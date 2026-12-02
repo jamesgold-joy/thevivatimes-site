@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>7일 물 단식 연구가 보여 준 것과 보여 주지 못한 것 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261006-bd540868">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261006-bd540868">
+<meta property="og:title" content="7일 물 단식 연구가 보여 준 것과 보여 주지 못한 것">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2024년 3월 학술지 네이처 메타볼리즘(Nature Metabolism)에 실린 7일 물 단식 연구가 2026년 10월 과학 뉴스 사이트에 다시 소개되며 화제가 됐습니다. 연구는 건강한 성인 12명에게서 단식 약 3일 뒤 혈액 단백질이 온몸에 걸쳐 크게 바뀌는 것을 ">
+<meta property="og:description" content="2024년 3월 학술지 네이처 메타볼리즘(Nature Metabolism)에 실린 7일 물 단식 연구가 2026년 10월 과학 뉴스 사이트에 다시 소개되며 화제가 됐습니다. 연구는 건강한 성인 12명에게서 단식 약 3일 뒤 혈액 단백질이 온몸에 걸쳐 크게 바뀌는 것을 ">
+<meta property="og:image" content="https://thevivatimes.com/img/bd540868/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/bd540868/photo.jpg">
+<meta name="twitter:title" content="7일 물 단식 연구가 보여 준 것과 보여 주지 못한 것">
+<meta property="article:published_time" content="2026-10-06T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T05:26:20+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "7일 물 단식 연구가 보여 준 것과 보여 주지 못한 것", "description": "2024년 3월 학술지 네이처 메타볼리즘(Nature Metabolism)에 실린 7일 물 단식 연구가 2026년 10월 과학 뉴스 사이트에 다시 소개되며 화제가 됐습니다. 연구는 건강한 성인 12명에게서 단식 약 3일 뒤 혈액 단백질이 온몸에 걸쳐 크게 바뀌는 것을 ", "datePublished": "2026-10-06T09:00:00+09:00", "dateModified": "2026-12-03T05:26:20+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261006-bd540868"}, "url": "https://thevivatimes.com/posts/2026/20261006-bd540868", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4391, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/bd540868/photo.jpg", "width": 1200, "height": 799}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "7일 물 단식 연구가 보여 준 것과 보여 주지 못한 것", "item": "https://thevivatimes.com/posts/2026/20261006-bd540868"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 7일 물 단식 연구가 보여 준 것과 보여 주지 못한 것</p><h1>7일 물 단식 연구가 보여 준 것과 보여 주지 못한 것</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 10월 06일 · 수정 2026년 12월 03일 · 약 9분 읽기</p><figure class="photo"><img alt="혈액 시료를 확인하는 연구자" height="799" src="/img/bd540868/photo.jpg" width="1200"/><figcaption>혈액 시료를 확인하는 연구자<br/>사진: National Eye Institute · <a href="https://commons.wikimedia.org/wiki/File:Checking_Blood_Sample_(9955279835).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">2024년 3월 학술지 네이처 메타볼리즘(Nature Metabolism)에 실린 7일 물 단식 연구가 2026년 10월 과학 뉴스 사이트에 다시 소개되며 화제가 됐습니다. 연구는 건강한 성인 12명에게서 단식 약 3일 뒤 혈액 단백질이 온몸에 걸쳐 크게 바뀌는 것을 관찰했지만, 그 변화가 건강에 이롭다는 것을 증명하지는 않았습니다. 장기 단식은 부작용과 금기가 분명해 의료진 감독 없이 따라 할 대상이 아닙니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">7일 물 단식 연구는 왜 다시 주목받나</a></li><li><a href="#s2">단식하면 몸에서는 어떤 일이 일어나나</a></li><li><a href="#s3">장기 단식 연구는 어떻게 이어져 왔나</a></li><li><a href="#s4">연구진은 결과를 어떻게 해석하나</a></li><li><a href="#s5">단식 연구 소식은 어떻게 읽어야 할까</a></li><li><a href="#s6">누가 장기 단식을 해서는 안 되나</a></li><li><a href="#s7">단식 연구는 앞으로 무엇을 밝혀야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>연구진은 7일 동안 물만 마신 자원자 12명의 혈액 단백질 약 3,000종을 매일 측정했습니다.</li><li>1,000종이 넘는 단백질이 유의하게 변했고, 전신 변화는 단식 3일 뒤에야 뚜렷해졌습니다.</li><li>평균 5.7kg이 빠졌지만 지방과 함께 근육 등 제지방도 줄었습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>단백질체(proteome)</b>: 혈액이나 조직에 있는 단백질 전체를 가리키는 말로, 한꺼번에 분석하면 여러 장기의 반응을 함께 볼 수 있습니다.</li><li><b>제지방량</b>: 체중에서 지방을 뺀 나머지 무게로, 근육과 뼈, 수분 등이 포함됩니다.</li></ul></div>
+<h2 id="s1">7일 물 단식 연구는 왜 다시 주목받나</h2><p>영국 퀸메리 런던대(Queen Mary University of London)가 2024년 3월 1일 발표한 7일 물 단식 연구가 2026년 10월 5일 과학 뉴스 사이트 사이언스데일리(ScienceDaily)에 다시 소개됐습니다. 새 연구가 아니라 2년 전 논문을 다시 정리한 기사입니다.</p><p>기사는 몸의 큰 분자 변화가 단식 약 3일 뒤에야 시작될 수 있다고 전했습니다. 이 내용은 '사흘은 굶어야 효과가 난다'로 오해되기 쉬워, 연구가 실제로 본 것을 짚어 볼 필요가 있습니다.</p>
+<h2 id="s2">단식하면 몸에서는 어떤 일이 일어나나</h2><p>음식이 들어오지 않으면 몸은 먹은 음식에서 얻던 포도당 대신 저장 지방을 주 에너지원으로 쓰기 시작합니다. 퀸메리 연구에서도 이 전환은 단식 첫 이틀에서 사흘 사이에 관찰됐습니다.</p><p>연구진은 혈액 단백질 약 3,000종을 단식 전과 중, 후로 추적했습니다. 단백질의 혈중 농도 변화는 여러 장기의 반응을 보여 주는 단서입니다. 연구진은 아홉 가지 반응 유형을 구분했고, 뇌 신경세포를 받치는 단백질 테나신-R(tenascin-R)의 큰 변화도 보고했습니다.</p>
+<h2 id="s3">장기 단식 연구는 어떻게 이어져 왔나</h2><p>단식은 오래전부터 종교적 이유로 행해졌고 뇌전증 치료에도 쓰였습니다. 극단적 사례로는 1973년 영국 의학지에 보고된 27세 남성의 382일 감독 단식이 있는데, 그는 의료진에게 혈당과 전해질을 계속 검사받았습니다.</p><p>2018년 미국의 한 의료 시설에서 이틀 이상 물 단식을 한 768건을 분석한 연구는 부작용 대부분이 가벼웠지만 심각한 부작용도 2건 있었다고 보고했습니다. 2019년 독일 부힝거 클리닉의 1,422명 관찰 연구는 부작용이 1% 미만이었지만, 하루 200~250kcal를 먹는 의료진 감독 프로그램이었고 클리닉 측 지원을 받은 연구였습니다.</p>
+<h2 id="s4">연구진은 결과를 어떻게 해석하나</h2><p>논문 저자들은 1,000종이 넘는 단백질이 자원자들 사이에서 일관되게 변했다고 밝혔습니다. 또 유전 정보로 212종의 단백질이 약 500가지 건강 결과와 어떻게 연결될지 추정해, 류머티즘 관절염이나 심장병과 관련해 이로울 수 있는 변화와 해로울 수 있는 변화를 함께 찾았습니다. 이는 추정일 뿐 임상 효과의 증명이 아닙니다.</p><p>공동 저자 마이크 피츠너(Maik Pietzner)는 병을 앓는 환자에게 단식은 선택지가 되지 못하는 경우가 많다며, 단식의 효과를 대신할 치료법 개발의 바탕을 만드는 것이 목표라고 설명했습니다. 시드니대 연구진은 2025년 5월, 20명이 약 10일간 물만 마신 연구에서 염증 단백질과 혈소판 활성이 늘었다며 심장·혈관 질환이 있는 사람은 단식 전 의사와 상의하라고 권고했습니다.</p>
+<h3>장기 단식 연구 비교</h3><table><tr><th>연구(발표)</th><th>대상·기간</th><th>주요 관찰</th></tr><tr><td>퀸메리 런던대(2024)</td><td>12명, 물 단식 7일</td><td>단백질 1,000종 이상 변화, 평균 5.7kg 감소</td></tr><tr><td>시드니대(2025)</td><td>20명, 물 단식 약 10일</td><td>체중 7.7% 감소, 염증 단백질 증가</td></tr><tr><td>폴란드 연구진(2021)</td><td>중년 남성 12명, 8일</td><td>탈수, 저나트륨혈증, 고요산혈증</td></tr><tr><td>부힝거 클리닉(2019)</td><td>1,422명, 4~21일</td><td>부작용 1% 미만, 2명 입원</td></tr></table>
+<h2 id="s5">단식 연구 소식은 어떻게 읽어야 할까</h2><p>단식 연구 소식을 접하면 결과를 생활 지침으로 바로 옮기지 말고 다음을 확인하는 것이 안전합니다. 지금까지의 장기 단식 연구는 모두 의료진 감독 아래 이뤄졌습니다.</p>
+<ul><li>참가자가 몇 명이고 건강한 사람만 대상으로 했는가</li><li>측정한 것이 혈액 지표의 변화인가, 실제 질병 감소인가</li><li>줄어든 체중에 근육 등 제지방이 얼마나 포함됐는가</li><li>의료진 감독과 회복식 기간이 있었는가</li><li>연구비를 누가 댔고 이해관계가 밝혀져 있는가</li></ul>
+<h2 id="s6">누가 장기 단식을 해서는 안 되나</h2><p>하버드 의대 건강 출판부는 가벼운 시간제한 식사조차 당뇨병이나 섭식장애가 있는 사람, 임신·수유 중인 사람, 약을 음식과 함께 먹어야 하는 사람은 예외로 둡니다. 부힝거 클리닉 연구는 악액질(극심한 쇠약), 거식증, 진행된 신장·간 기능 부전, 치매, 임신·수유를 금기로 보고 참가자에서 뺐습니다. 8일 물 단식 연구에서는 탈수와 저나트륨혈증이 나타나, 연구진은 단식을 더 이어 가면 해로울 것이라고 결론지었습니다.</p>
+<h2 id="s7">단식 연구는 앞으로 무엇을 밝혀야 하나</h2><p>7일 연구는 참가자가 12명뿐이고 기간이 짧아, 단백질 변화가 장기적으로 어떤 건강 결과로 이어지는지 알 수 없습니다. 시드니대 연구진도 장기 영향을 알려면 더 많은 연구가 필요하다고 밝혔습니다. 단식 없이 그 효과 일부를 재현하는 치료법이 연구진의 기대지만 아직은 가능성 단계입니다. 그전까지 장기 단식은 개인이 시도할 건강법이 아니라 의료 연구의 영역에 있습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>72시간 단식하면 몸이 리셋되나요?</h3><p>그렇지 않습니다. 연구는 단식 약 3일 뒤 혈액 단백질 변화가 뚜렷해진다는 것을 관찰했을 뿐, 몸이 초기화되거나 병이 낫는다는 것을 보여 주지 않았습니다.</p><h3>7일 단식으로 빠진 5.7kg은 모두 지방인가요?</h3><p>아닙니다. 지방과 제지방이 함께 줄었고, 식사를 다시 시작한 뒤 사흘 동안 제지방은 거의 회복됐지만 지방 감소는 유지됐습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>혈액 지표의 변화와 실제 건강 개선은 어떻게 구별해야 할까요?</li><li>건강 정보를 볼 때 연구 참가자 수와 조건을 먼저 확인하고 있습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.qmul.ac.uk/news/latest-news/2024/fmd/study-identifies-multi-organ-response-to-seven-days-without-food.html" rel="nofollow">퀸메리 런던대(Queen Mary University of London), 「Study identifies multi-organ response to seven days without food」, 2024-03-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=38429390&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nature Metabolism(PubMed), 「Systemic proteome adaptions to 7-day complete caloric restriction in humans」, 2024-03-01</a></li><li><a href="https://sciencedaily.com/releases/2026/10/261005012444.htm" rel="nofollow">사이언스데일리(ScienceDaily), 「Scientists reveal what seven days of fasting does to the human body」, 2026-10-05</a></li><li><a href="https://www.sydney.edu.au/news-opinion/news/2025/05/13/seek-medical-advice-before-attempting-water-only-fasting-diets-experts-warn.html" rel="nofollow">시드니대(University of Sydney), 「Seek medical advice before attempting water-only fasting diets, experts warn」, 2025-05-13</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=40268190&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Molecular Metabolism(PubMed), 「Prolonged fasting promotes systemic inflammation and platelet activation in humans」, 2025-04-21</a></li><li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0209353" rel="nofollow">PLOS ONE, 「Safety, health improvement and well-being during a 4 to 21-day fasting period in an observational study including 1422 subjects」, 2019-01-02</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=34414015&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Global Advances in Health and Medicine(PubMed), 「Is Water-Only Fasting Safe?」, 2021-08-05</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=29458369&amp;rettype=abstract&amp;retmode=text" rel="nofollow">BMC Complementary and Alternative Medicine(PubMed), 「Is fasting safe? A chart review of adverse events during medically supervised, water-only fasting」, 2018-02-20</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=4803438&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Postgraduate Medical Journal(PubMed), 「Features of a successful therapeutic fast of 382 days' duration」, 1973-03-01</a></li><li><a href="https://www.health.harvard.edu/blog/intermittent-fasting-surprising-update-2018062914156" rel="nofollow">하버드 의대 건강 출판부(Harvard Health Publishing), 「Intermittent fasting: Surprising update」, 2018-06-29</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#물단식 #장기단식 #단식연구 #단백질체 #네이처메타볼리즘 #건강정보</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250304-49505a29"><img src="/img/49505a29/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">중년 남성의 잠, 근력 운동은 얼마나 도움이 되나<span class="rc">건강과 의학 · 2025-03-04</span></span></a></li><li><a href="/posts/2026/20260209-a3733817"><img src="/img/a3733817/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">디카페인 커피도 몸에 이로울까, 대규모 연구가 말하는 것<span class="rc">건강과 의학 · 2026-02-09</span></span></a></li><li><a href="/posts/2026/20260522-11b1fdc5"><img src="/img/11b1fdc5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">수박 속 시트룰린은 혈압을 낮출까, 2026년 메타분석이 말하는 것<span class="rc">건강과 의학 · 2026-05-22</span></span></a></li><li><a href="/posts/2026/20260705-53070029"><img src="/img/53070029/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">혈당 스파이크, 기준 수치와 식후 관리법은 무엇인가<span class="rc">건강과 의학 · 2026-07-05</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
