@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250918-3b07433b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250918-3b07433b">
+<meta property="og:title" content="통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="행정안전부가 2026년 섬 방문의 해를 맞아 다리가 없는 섬에서 1박 이상 머무는 여행객에게 최대 10만 원을 지원하면서 통영 비진도 같은 배로만 가는 섬이 다시 주목받았습니다. 비진도는 비슷한 크기의 두 섬이 550m 모래톱으로 이어진 섬으로, 서쪽 모래 해변과 동쪽">
+<meta property="og:description" content="행정안전부가 2026년 섬 방문의 해를 맞아 다리가 없는 섬에서 1박 이상 머무는 여행객에게 최대 10만 원을 지원하면서 통영 비진도 같은 배로만 가는 섬이 다시 주목받았습니다. 비진도는 비슷한 크기의 두 섬이 550m 모래톱으로 이어진 섬으로, 서쪽 모래 해변과 동쪽">
+<meta property="og:image" content="https://thevivatimes.com/img/3b07433b/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3b07433b/photo.jpg">
+<meta name="twitter:title" content="통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법">
+<meta property="article:published_time" content="2025-09-18T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T02:46:56+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법", "description": "행정안전부가 2026년 섬 방문의 해를 맞아 다리가 없는 섬에서 1박 이상 머무는 여행객에게 최대 10만 원을 지원하면서 통영 비진도 같은 배로만 가는 섬이 다시 주목받았습니다. 비진도는 비슷한 크기의 두 섬이 550m 모래톱으로 이어진 섬으로, 서쪽 모래 해변과 동쪽", "datePublished": "2025-09-18T09:00:00+09:00", "dateModified": "2026-12-03T02:46:56+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250918-3b07433b"}, "url": "https://thevivatimes.com/posts/2025/20250918-3b07433b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3271, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3b07433b/photo.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법", "item": "https://thevivatimes.com/posts/2025/20250918-3b07433b"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법</p><h1>통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2025년 09월 18일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><figure class="photo"><img alt="통영 비진도 해안의 안산암 바위" height="675" src="/img/3b07433b/photo.jpg" width="1200"/><figcaption>통영 비진도 해안의 안산암 바위<br/>사진: Dittwjfsdgkvkdjg · <a href="https://commons.wikimedia.org/wiki/File:%EB%B9%84%EC%A7%84%EB%8F%841.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">행정안전부가 2026년 섬 방문의 해를 맞아 다리가 없는 섬에서 1박 이상 머무는 여행객에게 최대 10만 원을 지원하면서 통영 비진도 같은 배로만 가는 섬이 다시 주목받았습니다. 비진도는 비슷한 크기의 두 섬이 550m 모래톱으로 이어진 섬으로, 서쪽 모래 해변과 동쪽 몽돌 해변을 한자리에서 볼 수 있습니다. 배 시간과 바다 날씨를 먼저 확인하고 산호길을 걸으면 섬의 지형과 역사를 함께 읽을 수 있습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">왜 지금 배로만 가는 섬 여행이 주목받나</a></li><li><a href="#s2">비진도 여행은 무엇이 일정을 좌우하나</a></li><li><a href="#s3">비진도라는 이름과 모래톱은 어떻게 생겼나</a></li><li><a href="#s4">공식 자료로 본 비진도는 어떤 섬인가</a></li><li><a href="#s5">비진도 하루 일정은 어떻게 짤까</a></li><li><a href="#s6">비진도 여행은 앞으로 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>비진도는 통영에서 남쪽으로 10.5㎞, 한산도에서 남쪽으로 3㎞ 떨어진 한려해상국립공원의 섬입니다.</li><li>두 섬을 잇는 모래톱은 550m이고, 그 위의 비진해수욕장은 1975년 6월 공설 해수욕장으로 문을 열었습니다.</li><li>산호길은 2013년 10월 개통한 42.1㎞의 한려해상 바다백리길 가운데 비진도 구간입니다.</li><li>기상청은 해상 풍속 14m/s 이상이 3시간 이상 이어지거나 유의파고 3m 이상이 예상되면 풍랑주의보를 냅니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>사주</b>: 파도와 물살에 실려 온 모래가 길게 쌓여 바다 위에 만들어진 모래톱입니다.</li><li><b>몽돌해변</b>: 모래 대신 둥글게 닳은 작은 자갈이 깔린 해변을 말합니다.</li><li><b>바다백리길</b>: 국립공원관리공단이 통영 6개 섬의 주민 길을 이어 만든 한려해상국립공원 탐방로입니다.</li></ul></div>
+<h2 id="s1">왜 지금 배로만 가는 섬 여행이 주목받나</h2><p>행정안전부는 2026년 9월 7일 섬 방문의 해 두 번째 여행경비 지원을 발표했습니다(SBS Biz). 2026년 10월 1일부터 11월 4일까지 육지와 연결되지 않아 여객선을 타야 하는 섬에 1박 이상 머문 여행객에게 숙박비, 식비, 여객선 운임 등을 팀당 최대 10만 원까지 돌려주는 방식입니다.</p><p>7~8월 첫 지원이 호응을 얻자 다시 마련한 사업입니다. 통영 앞바다의 비진도는 이런 섬 여행의 장점을 잘 보여 주는 곳입니다. 다리가 없어 배를 타야 하지만, 그만큼 작은 섬의 지형과 마을이 온전히 남아 있습니다.</p>
+<h2 id="s2">비진도 여행은 무엇이 일정을 좌우하나</h2><p>섬 여행의 시간표는 배가 정합니다. 한국민족문화대백과사전에 따르면 통영항에서 비진도까지는 배로 40분 정도, 한산도에서는 10여 분이 걸리며 통영 여객선터미널에서 매일 배가 오갑니다. 섬 안에서는 걸어서 움직이는 것이 기본입니다.</p><p>두 번째 변수는 바다 날씨입니다. 기상청은 해상 풍속 14m/s 이상이 3시간 이상 이어지거나 유의파고 3m 이상이 예상될 때 풍랑주의보를 냅니다. 이런 날에는 배가 다니지 않을 수 있어 막배 시간과 예비 일정을 함께 정해 두는 것이 좋습니다.</p>
+<h2 id="s3">비진도라는 이름과 모래톱은 어떻게 생겼나</h2><p>비진(比珍)은 경치와 해산물이 보배에 견줄 만하다는 뜻에서 왔다는 설이 있고, 이순신 장군이 앞바다에서 보배로운 승리를 거둔 데서 왔다는 설도 있습니다. 조선 중기까지는 외비진도와 내비진도로 나뉘어 불렸습니다. 백과사전은 이를 근거로 두 섬을 잇는 사주가 발달한 지 오래되지 않았다고 설명합니다.</p><p>섬의 자연은 일찍부터 보호받았습니다. 비진도 팔손이나무 자생지는 1962년 12월 3일 천연기념물로 지정됐고, 1959년 사라호 태풍으로 큰 피해를 입은 적이 있습니다. 해수욕장은 1975년 6월 문을 열었고, 섬의 분교장은 2012년 3월 폐교됐습니다.</p>
+<h2 id="s4">공식 자료로 본 비진도는 어떤 섬인가</h2><p>비진도의 면적은 2.773㎢, 해안선은 9.0㎞이며 2024년 기준 101세대 180명이 삽니다. 주민 대부분은 북쪽 섬에 삽니다. 연평균기온은 14.9℃, 1월 평균기온은 3.0℃로 온화해 동백 군락과 아열대성 식물이 자랍니다.</p><p>해변이 양쪽으로 다른 이유도 기록돼 있습니다. 남해로 열린 동쪽은 파도가 거세 모래가 쌓이지 않아 몽돌해변이 됐고, 서쪽은 앞바다의 섬들이 파도를 막아 모래가 쌓였습니다. 국립공원관리공단은 30억여 원을 들여 2013년 10월 10일 6개 섬을 잇는 바다백리길을 열었고, 비진도 구간 이름이 산호길입니다(뉴스1).</p>
+<h3>기록으로 본 비진도 연표</h3><table><tr><th>시기</th><th>사건</th><th>자료</th></tr><tr><td>1959년</td><td>사라호 태풍으로 팔손이나무 자생지 큰 피해</td><td>한국민족문화대백과사전</td></tr><tr><td>1962년 12월</td><td>팔손이나무 자생지 천연기념물 지정</td><td>한국민족문화대백과사전</td></tr><tr><td>1975년 6월</td><td>비진해수욕장 공설 해수욕장 개장</td><td>한국민족문화대백과사전</td></tr><tr><td>2013년 10월</td><td>바다백리길 42.1㎞ 개통, 산호길 포함</td><td>뉴스1</td></tr><tr><td>2026년 10~11월</td><td>섬 방문의 해 2차 여행경비 지원</td><td>행정안전부 발표</td></tr></table>
+<h2 id="s5">비진도 하루 일정은 어떻게 짤까</h2><p>비진도는 모래톱을 중심으로 남북 두 섬을 오가는 구조입니다. 동쪽과 서쪽 해변 사이로 길이 나 있어 모래 해변과 몽돌 해변을 양옆에 두고 걸을 수 있고, 해수욕장을 지나 섬을 남북으로 가로지르는 길이 산호길 구간으로 지정돼 있습니다.</p>
+<ul><li>출발 전날과 당일 아침에 기상특보와 여객선 운항 여부를 확인합니다.</li><li>돌아오는 배 시간을 먼저 정하고 걷는 시간을 거꾸로 계산합니다.</li><li>언덕길이 있으므로 운동화와 마실 물을 챙깁니다.</li><li>해수욕은 백과사전이 전하는 개장 기간인 7월 10일부터 8월 20일 사이에 계획합니다.</li><li>1박을 하면 같은 모래톱에서 해돋이와 해넘이를 모두 볼 수 있습니다.</li></ul>
+<h2 id="s6">비진도 여행은 앞으로 어떻게 달라질까</h2><p>낙관 시나리오는 섬 방문 지원이 이어져 머무는 여행객이 늘고 민박과 식당이 활기를 찾는 경우입니다. 기본 시나리오는 여름 해수욕철에 방문이 몰리고 나머지 계절은 걷기 여행객이 꾸준히 찾는 지금의 흐름입니다. 비관 시나리오는 잦은 결항과 주민 감소로 섬의 편의시설이 줄어드는 경우입니다. 정부와 지자체의 섬 여행 지원이 이어지는지, 여객선 운항 횟수가 유지되는지가 그 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>비진도는 당일치기로 다녀올 수 있나요?</h3><p>통영항에서 배로 40분 정도라 당일 여행도 가능합니다. 다만 배 시간이 정해져 있어 해돋이와 해넘이까지 보려면 1박이 편합니다.</p><h3>날씨가 나쁘면 배가 뜨지 않나요?</h3><p>풍랑특보가 나오면 여객선이 결항할 수 있습니다. 출발 전날과 당일 아침에 기상청 특보와 선사 운항 안내를 확인합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>다리가 없는 섬의 불편함은 여행자에게 어떤 가치가 될 수 있을까요?</li><li>작은 섬에서 하룻밤 머물 때 주민을 위해 지켜야 할 예의는 무엇일까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://biz.sbs.co.kr/amp/article/20000333162" rel="nofollow">SBS Biz, 「'가을에는 섬으로' 최대 10만원 지원」, 2026-09-07</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0025242" rel="nofollow">한국학중앙연구원 한국민족문화대백과사전, 「비진도」, 2026-12-03</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0025243" rel="nofollow">한국학중앙연구원 한국민족문화대백과사전, 「비진해수욕장」, 2025-08-08</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0059367" rel="nofollow">한국학중앙연구원 한국민족문화대백과사전, 「통영 비진도 팔손이나무 자생지」, 2026-12-03</a></li><li><a href="https://www.weather.go.kr/w/forecast/guide/standard.do" rel="nofollow">기상청, 「기상특보 발표기준」, 2026-12-03</a></li><li><a href="https://www.mt.co.kr/society/2013/10/14/2013101411598210570" rel="nofollow">머니투데이(뉴스1), 「[르포] 한려해상 걷기좋은 '바다 백리길' 가보니」, 2013-10-14</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#통영여행 #비진도 #산호길 #바다백리길 #섬여행 #섬방문의해 #한려해상국립공원</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250917-4c21529a"><img src="/img/4c21529a/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">통영 만지도와 연대도, 출렁다리 건너는 1박 섬 여행 준비법<span class="rc">여행과 미식 · 2025-09-17</span></span></a></li><li><a href="/posts/2026/20260301-e6803954"><img src="/img/e6803954/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">강진 뒤 파나마시티, 3박 4일은 어떻게 돌아봐야 할까<span class="rc">여행과 미식 · 2026-03-01</span></span></a></li><li><a href="/posts/2025/20250918-a92ca508"><img src="/img/a92ca508/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">제주 우도 차량 제한 3년 연장, 전기자전거로 어떻게 돌까<span class="rc">여행과 미식 · 2025-09-18</span></span></a></li><li><a href="/posts/2025/20250817-beed8e5f"><img src="/img/beed8e5f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">페로제도 &#x27;비밀 목적지&#x27; 드라이브 여행은 어떻게 할까<span class="rc">여행과 미식 · 2025-08-17</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
