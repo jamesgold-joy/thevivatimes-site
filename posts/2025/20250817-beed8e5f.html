@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>페로제도 &#x27;비밀 목적지&#x27; 드라이브 여행은 어떻게 할까 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250817-beed8e5f">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250817-beed8e5f">
+<meta property="og:title" content="페로제도 &#x27;비밀 목적지&#x27; 드라이브 여행은 어떻게 할까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="페로제도 관광청(Visit Faroe Islands)은 2026년 8월 목적지를 미리 알려 주지 않는 드라이브 코스를 15개 늘려 모두 45개로 만들고 사계절 운영으로 바꿨습니다. 이름은 스스로 길을 찾는 차(Self-Navigating Cars)지만 자율주행차가 아니">
+<meta property="og:description" content="페로제도 관광청(Visit Faroe Islands)은 2026년 8월 목적지를 미리 알려 주지 않는 드라이브 코스를 15개 늘려 모두 45개로 만들고 사계절 운영으로 바꿨습니다. 이름은 스스로 길을 찾는 차(Self-Navigating Cars)지만 자율주행차가 아니">
+<meta property="og:image" content="https://thevivatimes.com/img/beed8e5f/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/beed8e5f/photo.jpg">
+<meta name="twitter:title" content="페로제도 &#x27;비밀 목적지&#x27; 드라이브 여행은 어떻게 할까">
+<meta property="article:published_time" content="2025-08-17T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T20:05:02+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "페로제도 '비밀 목적지' 드라이브 여행은 어떻게 할까", "description": "페로제도 관광청(Visit Faroe Islands)은 2026년 8월 목적지를 미리 알려 주지 않는 드라이브 코스를 15개 늘려 모두 45개로 만들고 사계절 운영으로 바꿨습니다. 이름은 스스로 길을 찾는 차(Self-Navigating Cars)지만 자율주행차가 아니", "datePublished": "2025-08-17T09:00:00+09:00", "dateModified": "2026-12-02T20:05:02+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250817-beed8e5f"}, "url": "https://thevivatimes.com/posts/2025/20250817-beed8e5f", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3792, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/beed8e5f/photo.jpg", "width": 1200, "height": 797}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "페로제도 '비밀 목적지' 드라이브 여행은 어떻게 할까", "item": "https://thevivatimes.com/posts/2025/20250817-beed8e5f"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 페로제도 &#x27;비밀 목적지&#x27; 드라이브 여행은 어떻게 할까</p><h1>페로제도 &#x27;비밀 목적지&#x27; 드라이브 여행은 어떻게 할까</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2025년 08월 17일 · 수정 2026년 12월 02일 · 약 8분 읽기</p><figure class="photo"><img alt="토르스하운 북쪽 스트레이모이섬의 산악도로" height="797" src="/img/beed8e5f/photo.jpg" width="1200"/><figcaption>토르스하운 북쪽 스트레이모이섬의 산악도로<br/>사진: Vincent van Zeijst · <a href="https://commons.wikimedia.org/wiki/File:Faroe_Islands,_Streymoy,_Oyggjarvegur_(road_No.10)_north_of_T%C3%B3rshavn.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">페로제도 관광청(Visit Faroe Islands)은 2026년 8월 목적지를 미리 알려 주지 않는 드라이브 코스를 15개 늘려 모두 45개로 만들고 사계절 운영으로 바꿨습니다. 이름은 스스로 길을 찾는 차(Self-Navigating Cars)지만 자율주행차가 아니라, 여행자가 직접 운전하며 휴대폰 안내에 따라 다음 장소를 하나씩 알게 되는 방식입니다. 한 코스는 3~6시간 걸리며, 유명 명소 대신 작은 마을과 전망대로 여행자를 흩어 보내는 것이 목적입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">페로제도의 비밀 목적지 드라이브는 무엇이 달라졌나</a></li><li><a href="#s2">목적지를 모르는 드라이브는 어떻게 작동하나</a></li><li><a href="#s3">페로제도는 어떻게 지금의 자치령이 됐나</a></li><li><a href="#s4">관광청과 정부는 관광객 분산을 어떻게 관리하나</a></li><li><a href="#s5">비밀 목적지 드라이브는 어떻게 준비하면 좋을까</a></li><li><a href="#s6">페로제도 관광 분산 실험은 앞으로 어떻게 될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>프로그램은 2025년 7월 코스 30개로 시작해 2026년 8월 45개로 늘었습니다.</li><li>관광청 시범 관찰에서 이 차량 이용자는 일반 렌터카 고객보다 주행 거리가 약 50% 짧았습니다.</li><li>자기 차를 쓰거나 하루 약 100달러부터 차를 빌려 참여할 수 있습니다.</li><li>페로제도 법에 따라 유료 숙소에 묵는 16세 이상 여행자는 1박 20크로네, 최대 200크로네를 냅니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>오버투어리즘</b>: 관광객이 특정 장소에 지나치게 몰려 주민 생활과 자연환경에 부담을 주는 현상입니다.</li><li><b>자치령</b>: 한 나라에 속하면서도 스스로 의회와 정부를 두고 정해진 분야를 직접 다스리는 지역입니다.</li><li><b>뢰그팅(Løgting)</b>: 페로제도의 의회로, 1948년 자치법 이후 페로제도 고유 사무에 대한 입법권을 가졌습니다.</li></ul></div>
+<h2 id="s1">페로제도의 비밀 목적지 드라이브는 무엇이 달라졌나</h2><p>트래블 매체 글로브트렌더가 2026년 8월 20일 전한 관광청 발표에 따르면, 현지 주민이 고른 코스 15개가 더해져 전체가 45개가 됐고 겨울 해안, 가을 풍경, 봄 마을 코스가 포함됐습니다. 관광청은 성수기 밖으로 여행을 분산하려는 조치라고 설명했습니다.</p><p>관광청 최고경영자 구드리드 회이고르(Guðrið Højgaard)는 작은 행동 유도가 쌓이면 의미 있는 효과를 낸다는 취지로 말했습니다.</p>
+<h2 id="s2">목적지를 모르는 드라이브는 어떻게 작동하나</h2><p>CNBC 보도에 따르면 여행자는 휴대폰으로 코스를 시작하고, 정해진 경로가 끝날 때까지 다음 정차지만 하나씩 안내받습니다. 경로는 다른 여행자와 같은 시간에 같은 장소에 도착하지 않도록 짜여 있고, 일부 코스는 페리로 섬을 건넙니다.</p><p>조건도 있습니다. 관광청은 참가자가 코스를 끝까지 따라가고 중간에 유명 관광지로 빠지지 않기로 약속해야 한다고 밝혔습니다. 차는 현지 렌터카 회사 62N과 함께 제공합니다.</p>
+<div class="case"><strong>현장 사례: 2025년 출시 당시 공개된 정차지</strong><br/>관광청은 2025년 7월 코스 30개를 내놓으면서 정차지 대부분을 비밀로 했고, 공개한 몇 곳 가운데 하나가 군도에서 가장 높은 봉우리들 아래 자리한 푼닝스바튼(Funningsvatn) 호수였습니다. CNBC는 주요 섬 18개에 약 5만 5천 명이 살고, 그 40%가 수도 토르스하운에 산다고 전했습니다.</div>
+<h2 id="s3">페로제도는 어떻게 지금의 자치령이 됐나</h2><p>2026년 6월 학술지 이라이프(eLife)에 실린 유전체 연구는 페로제도에 9세기 무렵 스칸디나비아와 브리튼제도 사람들이 정착했다고 설명합니다. 2006년 연구는 남성 정착민은 스칸디나비아계, 여성 정착민은 브리튼제도계가 많아 북대서양에서 가장 비대칭이 크다고 분석했습니다.</p><p>1948년 3월 23일 제정된 자치법(제137호)으로 페로제도는 덴마크 왕국 안의 자치 공동체가 됐고, 뢰그팅과 자치정부가 고유 사무를 맡았습니다. 이 법의 목록에는 관광도 페로제도 고유 사무로 올라 있습니다.</p>
+<h2 id="s4">관광청과 정부는 관광객 분산을 어떻게 관리하나</h2><p>관광청은 시범 운영 초기 관찰에서 이 차량 이용자가 일반 렌터카 고객보다 약 50% 적게 달렸고, 그만큼 불필요한 운전과 혼잡이 줄었다고 밝혔습니다. 다만 이는 관광청 자체 집계로, 독립적인 검증 결과는 아닙니다.</p><p>페로제도 정부는 2024년 5월 23일 의회가 지속가능 관광법을 통과시켰다고 발표했습니다. 이 법은 하이킹 길을 이용할 때 돈을 내야 하는 조건을 정하고, 숙박 요금 수입을 산책로 관리와 관광 계획에 쓰도록 했습니다.</p>
+<h3>페로제도 드라이브 여행 비용과 조건</h3><table><tr><th>항목</th><th>내용</th><th>근거</th></tr><tr><td>코스 수</td><td>2025년 30개 → 2026년 45개</td><td>관광청 발표</td></tr><tr><td>소요 시간</td><td>코스당 3~6시간</td><td>CNBC 보도</td></tr><tr><td>차량</td><td>자기 차 또는 하루 약 100달러부터 렌터카</td><td>CNBC 보도</td></tr><tr><td>숙박 요금</td><td>16세 이상 1박 20크로네, 최대 200크로네</td><td>페로제도 정부</td></tr><tr><td>환율</td><td>1달러 1,332.74원, 6.8322크로네(2026-11-27)</td><td>미국 연준</td></tr></table>
+<h2 id="s5">비밀 목적지 드라이브는 어떻게 준비하면 좋을까</h2><p>코스 하나가 3~6시간이므로 하루에 한 코스를 잡고, 나머지 시간은 숙소 주변 산책에 두는 것이 무리가 없습니다. 예약은 관광청 누리집에서 하며, 다음을 확인합니다.</p>
+<ul><li>자기 차로 할지, 하루 약 100달러(약 13만 원)부터인 렌터카를 빌릴지 정합니다.</li><li>페리가 포함된 코스인지, 운항 시간이 일정에 맞는지 확인합니다.</li><li>하이킹 길 일부는 유료이므로 정차지에서 안내판과 요금을 확인합니다.</li><li>숙박 요금 1박 20크로네(약 4천 원)를 예산에 넣습니다.</li></ul>
+<h2 id="s6">페로제도 관광 분산 실험은 앞으로 어떻게 될까</h2><p>사계절 코스가 자리 잡으면 여름에 몰리던 여행자가 봄·가을·겨울로 나뉘는 효과를 기대할 수 있습니다. 반대로 코스를 지키는지는 여행자의 약속에 기대므로, 이탈이 늘면 분산 효과가 약해질 수 있습니다. 관광청이 주행 거리와 방문지 분포를 독립적으로 검증해 공개하는지가 앞으로 지켜볼 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>정말 운전을 안 해도 되는 자율주행차인가요?</h3><p>아닙니다. 차가 스스로 달리는 것이 아니라 여행자가 운전하고, 휴대폰 안내가 다음 목적지를 하나씩 알려 주는 방식입니다.</p><h3>겨울에도 참여할 수 있나요?</h3><p>관광청은 2026년 8월 겨울 해안 코스 등을 더해 프로그램을 연중 운영한다고 밝혔습니다. 겨울에는 날씨와 도로 사정을 미리 확인하는 것이 좋습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>목적지를 모르고 떠나는 여행에서 기대되는 점과 불안한 점은 무엇입니까?</li><li>유명 관광지가 여행자를 분산하려면 어떤 방법을 더 쓸 수 있을까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://globetrender.com/2026/08/20/visit-faroe-islands-expands-self-navigating-cars-new-routes/" rel="nofollow">글로브트렌더(Globetrender, 페로제도 관광청 발표 인용), 「Visit Faroe Islands expands ‘self-navigating cars’ with new routes」, 2026-08-20</a></li><li><a href="https://www.cnbc.com/2025/07/10/faroe-islands-launch-trips-but-keep-the-stops-a-secret-.html" rel="nofollow">CNBC, 「Faroe Islands launch trips but keep the stops a secret」, 2025-07-10</a></li><li><a href="https://www.government.fo/en/news/news/faroese-parliament-enacts-law-to-promote-sustainable-tourism" rel="nofollow">페로제도 정부(The Government of the Faroe Islands), 「Faroese Parliament Enacts Law to Promote Sustainable Tourism」, 2024-05-23</a></li><li><a href="https://www.government.fo/en/foreign-relations/constitutional-status/the-home-rule-act" rel="nofollow">페로제도 정부(The Government of the Faroe Islands), 「Home Rule Act of the Faroe Islands, No. 137 of March 23rd, 1948」, 1948-03-23</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42300124&amp;rettype=abstract&amp;retmode=text" rel="nofollow">eLife(PubMed), 「Faroese whole genomes provide insight into ancestry and recent selection」, 2026-06-16</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=16434998&amp;rettype=abstract&amp;retmode=text" rel="nofollow">European Journal of Human Genetics(PubMed), 「Highly discrepant proportions of female and male Scandinavian and British Isles ancestry within the isolated population of the Faroe Islands」, 2006-04-01</a></li><li><a href="https://www.federalreserve.gov/releases/h10/20261130/" rel="nofollow">미국 연방준비제도(Federal Reserve), 「Foreign Exchange Rates H.10 Weekly, Release Date November 30, 2026」, 2026-11-30</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#페로제도 #북유럽여행 #드라이브여행 #오버투어리즘 #토르스하운 #렌터카여행</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250814-aaff9707"><img src="/img/aaff9707/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">대중교통이 무료인 룩셈부르크, 여행자는 어떻게 이용할까<span class="rc">여행과 미식 · 2025-08-14</span></span></a></li><li><a href="/posts/2025/20250819-d1bac492"><img src="/img/d1bac492/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">닝갈루 리프 고래상어 투어, 언제 가고 무엇을 지켜야 하나<span class="rc">여행과 미식 · 2025-08-19</span></span></a></li><li><a href="/posts/2026/20260301-e6803954"><img src="/img/e6803954/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">강진 뒤 파나마시티, 3박 4일은 어떻게 돌아봐야 할까<span class="rc">여행과 미식 · 2026-03-01</span></span></a></li><li><a href="/posts/2025/20250828-ec50b507"><img src="/img/ec50b507/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">푸꾸옥 국립공원 정글 트레킹, 무엇을 알고 가야 하나<span class="rc">여행과 미식 · 2025-08-28</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
