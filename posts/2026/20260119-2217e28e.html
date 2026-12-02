@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>다큐 &#x27;더 싱킹 게임&#x27;이 기록한 알파폴드, 노벨상 이후 어디까지 왔나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260119-2217e28e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260119-2217e28e">
+<meta property="og:title" content="다큐 &#x27;더 싱킹 게임&#x27;이 기록한 알파폴드, 노벨상 이후 어디까지 왔나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="알파폴드 데이터베이스는 2026년 10월 바이러스 단백질 복합체까지 담으며 쓰임새를 넓혔습니다. 다큐멘터리 &#x27;더 싱킹 게임(The Thinking Game)&#x27;은 구글 딥마인드가 이 인공지능을 만들어 50년 넘은 단백질 구조 예측 문제를 푼 순간을 기록한 작품입니다. 작">
+<meta property="og:description" content="알파폴드 데이터베이스는 2026년 10월 바이러스 단백질 복합체까지 담으며 쓰임새를 넓혔습니다. 다큐멘터리 &#x27;더 싱킹 게임(The Thinking Game)&#x27;은 구글 딥마인드가 이 인공지능을 만들어 50년 넘은 단백질 구조 예측 문제를 푼 순간을 기록한 작품입니다. 작">
+<meta property="og:image" content="https://thevivatimes.com/img/2217e28e/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/2217e28e/photo.jpg">
+<meta name="twitter:title" content="다큐 &#x27;더 싱킹 게임&#x27;이 기록한 알파폴드, 노벨상 이후 어디까지 왔나">
+<meta property="article:published_time" content="2026-01-19T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T05:02:40+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "다큐 '더 싱킹 게임'이 기록한 알파폴드, 노벨상 이후 어디까지 왔나", "description": "알파폴드 데이터베이스는 2026년 10월 바이러스 단백질 복합체까지 담으며 쓰임새를 넓혔습니다. 다큐멘터리 '더 싱킹 게임(The Thinking Game)'은 구글 딥마인드가 이 인공지능을 만들어 50년 넘은 단백질 구조 예측 문제를 푼 순간을 기록한 작품입니다. 작", "datePublished": "2026-01-19T09:00:00+09:00", "dateModified": "2026-12-03T05:02:40+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260119-2217e28e"}, "url": "https://thevivatimes.com/posts/2026/20260119-2217e28e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3954, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/2217e28e/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "다큐 '더 싱킹 게임'이 기록한 알파폴드, 노벨상 이후 어디까지 왔나", "item": "https://thevivatimes.com/posts/2026/20260119-2217e28e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 다큐 &#x27;더 싱킹 게임&#x27;이 기록한 알파폴드, 노벨상 이후 어디까지 왔나</p><h1>다큐 &#x27;더 싱킹 게임&#x27;이 기록한 알파폴드, 노벨상 이후 어디까지 왔나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 01월 19일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><figure class="photo"><img alt="2024년 노벨상 기자회견의 허사비스와 점퍼" height="800" src="/img/2217e28e/photo.jpg" width="1200"/><figcaption>2024년 노벨상 기자회견의 허사비스와 점퍼<br/>사진: Jennifer 8. Lee · <a href="https://commons.wikimedia.org/wiki/File:Demis_Hassabis_and_John_Jumper_at_2024_Nobel_Prize_Conference_4.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">알파폴드 데이터베이스는 2026년 10월 바이러스 단백질 복합체까지 담으며 쓰임새를 넓혔습니다. 다큐멘터리 '더 싱킹 게임(The Thinking Game)'은 구글 딥마인드가 이 인공지능을 만들어 50년 넘은 단백질 구조 예측 문제를 푼 순간을 기록한 작품입니다. 작품을 이해하려면 알파고에서 알파폴드, 2024년 노벨 화학상으로 이어진 과학적 성과와 함께 회사가 직접 공개한 영화라는 점을 알고 보는 것이 좋습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">알파폴드 데이터베이스에 무엇이 새로 더해졌나</a></li><li><a href="#s2">단백질 구조 예측은 왜 어려운 문제였나</a></li><li><a href="#s3">딥마인드는 게임에서 과학으로 어떻게 옮겨 갔나</a></li><li><a href="#s4">학계는 알파폴드의 성과를 어떻게 평가했나</a></li><li><a href="#s5">다큐 '더 싱킹 게임'은 어떻게 보면 좋을까</a></li><li><a href="#s6">알파폴드 이후 과학은 어디로 갈까</a></li><li><a href="#s7">한국 연구자는 어떻게 참여하고 있나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>구글 딥마인드는 2025년 11월 25일 '더 싱킹 게임'을 유튜브에 무료로 공개했습니다.</li><li>알파폴드는 CASP14에서 뼈대 오차 중간값 0.96Å으로 다른 방법을 크게 앞섰습니다.</li><li>알파폴드 데이터베이스는 2024년 2억 1,400만 개가 넘는 예측 구조를 담았습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>단백질 구조 예측</b>: 아미노산 서열만 보고 단백질이 접혀 이루는 입체 모양을 계산으로 알아내는 일입니다.</li><li><b>CASP</b>: 아직 공개되지 않은 실험 구조를 맞히게 해 예측 방법을 평가하는 2년 주기 국제 경연입니다.</li><li><b>범용인공지능(AGI)</b>: 특정 과제에 그치지 않고 사람처럼 폭넓은 지적 과제를 해내는 인공지능을 가리킵니다.</li></ul></div>
+<h2 id="s1">알파폴드 데이터베이스에 무엇이 새로 더해졌나</h2><p>영국 글래스고대 바이러스연구센터는 2026년 10월 9일 알파폴드 데이터베이스(AlphaFold Database)에 바이러스 단백질 복합체가 처음 추가됐다고 발표했습니다. 2,800종이 넘는 바이러스의 예측 구조가 들어갔고 엠폭스·홍역·B형 간염 바이러스도 포함됐습니다.</p><p>알파폴드가 탄생하는 순간은 다큐멘터리 '더 싱킹 게임'에 담겼습니다. 구글 딥마인드(Google DeepMind)는 알파폴드 5주년을 맞은 2025년 11월 25일 이 작품을 공식 유튜브 채널에 무료로 공개했습니다.</p>
+<h2 id="s2">단백질 구조 예측은 왜 어려운 문제였나</h2><p>단백질은 아미노산 사슬이 접혀 입체 모양을 이룬 분자이고, 그 모양이 기능을 좌우합니다. 실험으로 구조 하나를 밝히는 데 몇 달에서 몇 년이 걸려, 2021년까지 구조가 확인된 단백질은 약 10만 종에 그쳤습니다(네이처, 2021). 서열만으로 모양을 맞히는 문제는 50년 넘게 풀리지 않았습니다.</p><p>알파폴드는 여러 생물의 비슷한 서열을 나란히 비교한 정보와 단백질 구조에 관한 물리·생물학 지식을 딥러닝 설계에 녹여 이 문제에 접근했습니다.</p>
+<h2 id="s3">딥마인드는 게임에서 과학으로 어떻게 옮겨 갔나</h2><p>딥마인드는 먼저 게임으로 인공지능을 시험했습니다. 2016년 네이처 논문에서 바둑 프로그램 알파고는 유럽 챔피언을 5대 0으로 이겼고, 컴퓨터가 정식 바둑에서 프로 기사를 이긴 첫 사례가 됐습니다. 이후 알파고는 세계 챔피언까지 꺾었고, 2017년 발표된 알파고 제로는 사람의 기보 없이 스스로 학습해 이전 알파고에 100대 0으로 이겼습니다.</p><p>다음 무대는 과학이었습니다. 알파폴드2는 2020년 5~7월 열린 구조 예측 경연 CASP14에 참가했습니다.</p>
+<h2 id="s4">학계는 알파폴드의 성과를 어떻게 평가했나</h2><p>2021년 네이처 논문에 따르면 CASP14에서 알파폴드 구조의 뼈대 오차 중간값은 0.96Å으로, 두 번째로 좋은 방법의 2.8Å보다 훨씬 작았습니다.</p><p>유럽생물정보학연구소와 딥마인드가 운영하는 데이터베이스는 2021년 첫 공개 이후 500배로 커져 2024년 2억 1,400만 개가 넘는 예측 구조를 담았습니다(Nucleic Acids Research, 2024). 2024년 노벨 화학상은 데미스 허사비스(Demis Hassabis)와 존 점퍼(John Jumper), 단백질 설계 연구자 데이비드 베이커(David Baker)가 받았고, 네이처는 인공지능이 이룬 과학적 돌파구가 노벨상을 받은 첫 사례라고 전했습니다.</p>
+<h3>딥마인드 연구와 다큐가 다룬 주요 장면</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>2016</td><td>알파고, 유럽 챔피언에 5대 0 승리</td><td>정식 바둑에서 프로 기사를 이긴 첫 프로그램</td></tr><tr><td>2017</td><td>알파고 제로 발표</td><td>사람 기보 없이 학습, 이전 알파고에 100대 0</td></tr><tr><td>2020</td><td>CASP14 참가</td><td>뼈대 오차 중간값 0.96Å</td></tr><tr><td>2024</td><td>노벨 화학상</td><td>허사비스·점퍼·베이커 수상</td></tr><tr><td>2025-11-25</td><td>다큐 유튜브 무료 공개</td><td>알파폴드 5주년 기념</td></tr><tr><td>2026-10-09</td><td>바이러스 단백질 복합체 추가</td><td>2,800종 넘는 바이러스 수록</td></tr></table>
+<h2 id="s5">다큐 '더 싱킹 게임'은 어떻게 보면 좋을까</h2><p>이 작품은 알파고 다큐를 만든 제작진이 딥마인드 연구소 안에서 5년 동안 촬영했고, 딥마인드가 직접 공개했습니다. 연구자들의 긴장과 시행착오를 가까이 보여 주지만 회사 안의 시각으로 만들어졌다는 점을 감안해야 합니다. 다음 질문을 던지며 보면 도움이 됩니다.</p>
+<ul><li>영화 속 성과가 논문이나 독립된 경연으로 확인됐는가</li><li>게임을 이기는 인공지능과 과학 문제를 푸는 인공지능은 무엇이 다른가</li><li>범용인공지능이라는 목표를 회사 밖 전문가들은 어떻게 보는가</li><li>예측 구조가 실험으로 검증할 가설이라는 점이 드러나는가</li></ul>
+<h2 id="s6">알파폴드 이후 과학은 어디로 갈까</h2><p>글래스고대 발표처럼 예측 구조는 바이러스 대비와 백신 연구로 쓰임새를 넓히고 있습니다. 연구진은 다음 팬데믹에 대비해 지식을 미리 쌓아 두려는 것이라고 설명했습니다. 낙관적으로 보면 구조를 몰라 멈췄던 연구가 빨라집니다. 다만 예측은 실험을 대신하지 못하므로, 검증 실험과 데이터 공개가 함께 갖춰져야 한다는 과제가 남습니다.</p>
+<h2 id="s7">한국 연구자는 어떻게 참여하고 있나</h2><p>알파폴드 데이터베이스의 2024년 논문에는 서울대 생명과학부 연구진이 공동 저자로 참여했습니다. 2026년 10월 바이러스 단백질 확장에도 서울대와 성균관대가 협력 기관으로 이름을 올렸습니다. 확장된 자료는 누구나 무료로 쓸 수 있도록 공개됐습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>'더 싱킹 게임'은 어디서 볼 수 있나요?</h3><p>구글 딥마인드는 2025년 11월 25일부터 공식 유튜브 채널에서 이 다큐멘터리를 무료로 공개했습니다. 알파폴드 5주년을 기념한 공개였습니다.</p><h3>알파폴드 예측은 실험만큼 정확한가요?</h3><p>2021년 네이처 논문은 CASP14에서 알파폴드가 대부분의 경우 실험 구조에 견줄 만한 정확도를 보였다고 보고했습니다. 다만 단백질마다 정확도가 달라 함께 제공되는 신뢰도 추정치를 확인해야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>연구 대상이 된 회사가 직접 공개한 다큐멘터리는 어떤 점을 따져 보며 봐야 합니까?</li><li>인공지능의 예측을 과학적 사실로 받아들이려면 어떤 검증이 필요합니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.gla.ac.uk/research/az/cvr/engage/news/headline_1296637_en.html" rel="nofollow">영국 글래스고대 바이러스연구센터(University of Glasgow), 「AlphaFold Database adds viral protein complexes for the first time, to support pandemic preparedness」, 2026-10-09</a></li><li><a href="https://blog.google/technology/google-deepmind/the-thinking-game/" rel="nofollow">구글(Google DeepMind 공식 블로그), 「Watch 'The Thinking Game,' a documentary about Google DeepMind, for free on YouTube」, 2025-11-25</a></li><li><a href="https://www.nature.com/articles/s41586-021-03819-2" rel="nofollow">Nature (Jumper 외), 「Highly accurate protein structure prediction with AlphaFold」, 2021-07-15</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=37933859&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nucleic Acids Research(PubMed), 「AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences」, 2024-01-05</a></li><li><a href="https://www.nature.com/articles/d41586-024-03214-7" rel="nofollow">Nature 뉴스, 「Chemistry Nobel goes to developers of AlphaFold AI that predicts protein structures」, 2024-10-09</a></li><li><a href="https://www.nature.com/articles/nature16961" rel="nofollow">Nature (Silver 외), 「Mastering the game of Go with deep neural networks and tree search」, 2016-01-27</a></li><li><a href="https://www.nature.com/articles/nature24270" rel="nofollow">Nature (Silver 외), 「Mastering the game of Go without human knowledge」, 2017-10-18</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#더싱킹게임 #딥마인드 #알파폴드 #노벨화학상 #단백질구조 #인공지능</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260807-d50a67ed"><img src="/img/d50a67ed/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2026-08-07</span></span></a></li><li><a href="/posts/2024/20241115-412668ff"><img src="/img/412668ff/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">직장인 66.5%가 쓰는 AI, 분야 지도와 읽을 책은<span class="rc">시사와 공부(AI·IT) · 2024-11-15</span></span></a></li><li><a href="/posts/2025/20250909-853d2fa0"><img src="/img/853d2fa0/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">다음 편을 기다리게 하는 연재형 마케팅, 그 힘과 그늘<span class="rc">시사와 공부(AI·IT) · 2025-09-09</span></span></a></li><li><a href="/posts/2026/20260728-5414d2a7"><img src="/img/5414d2a7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나<span class="rc">시사와 공부(AI·IT) · 2026-07-28</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
