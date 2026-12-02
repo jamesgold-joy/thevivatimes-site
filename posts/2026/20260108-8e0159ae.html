@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>미국 새 식단 지침, 단백질·포화지방·김치를 어떻게 봐야 하나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260108-8e0159ae">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260108-8e0159ae">
+<meta property="og:title" content="미국 새 식단 지침, 단백질·포화지방·김치를 어떻게 봐야 하나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="스페인 나바라대 연구진이 2026년 11월호 『임상영양(Clinical Nutrition)』에 실은 추적 연구에서 2025~2030 미국 식단 지침을 잘 지킨 사람의 사망 위험은 뚜렷이 낮아지지 않았고, 지중해식 식단을 지킨 사람은 낮았습니다. 새 지침은 단백질을 늘리">
+<meta property="og:description" content="스페인 나바라대 연구진이 2026년 11월호 『임상영양(Clinical Nutrition)』에 실은 추적 연구에서 2025~2030 미국 식단 지침을 잘 지킨 사람의 사망 위험은 뚜렷이 낮아지지 않았고, 지중해식 식단을 지킨 사람은 낮았습니다. 새 지침은 단백질을 늘리">
+<meta property="og:image" content="https://thevivatimes.com/img/8e0159ae/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/8e0159ae/photo.jpg">
+<meta name="twitter:title" content="미국 새 식단 지침, 단백질·포화지방·김치를 어떻게 봐야 하나">
+<meta property="article:published_time" content="2026-01-08T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T23:51:04+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "미국 새 식단 지침, 단백질·포화지방·김치를 어떻게 봐야 하나", "description": "스페인 나바라대 연구진이 2026년 11월호 『임상영양(Clinical Nutrition)』에 실은 추적 연구에서 2025~2030 미국 식단 지침을 잘 지킨 사람의 사망 위험은 뚜렷이 낮아지지 않았고, 지중해식 식단을 지킨 사람은 낮았습니다. 새 지침은 단백질을 늘리", "datePublished": "2026-01-08T09:00:00+09:00", "dateModified": "2026-12-02T23:51:04+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260108-8e0159ae"}, "url": "https://thevivatimes.com/posts/2026/20260108-8e0159ae", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4287, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/8e0159ae/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "미국 새 식단 지침, 단백질·포화지방·김치를 어떻게 봐야 하나", "item": "https://thevivatimes.com/posts/2026/20260108-8e0159ae"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 미국 새 식단 지침, 단백질·포화지방·김치를 어떻게 봐야 하나</p><h1>미국 새 식단 지침, 단백질·포화지방·김치를 어떻게 봐야 하나</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 01월 08일 · 수정 2026년 12월 02일 · 약 9분 읽기</p><figure class="photo"><img alt="그릇에 담긴 배추김치" height="900" src="/img/8e0159ae/photo.jpg" width="1200"/><figcaption>그릇에 담긴 배추김치<br/>사진: Jeremy Keith · <a href="https://commons.wikimedia.org/wiki/File:Korean_cuisine-Kimchi-08.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">스페인 나바라대 연구진이 2026년 11월호 『임상영양(Clinical Nutrition)』에 실은 추적 연구에서 2025~2030 미국 식단 지침을 잘 지킨 사람의 사망 위험은 뚜렷이 낮아지지 않았고, 지중해식 식단을 지킨 사람은 낮았습니다. 새 지침은 단백질을 늘리라면서 포화지방 상한 10%는 유지해 모순 논란을 낳았고, 김치 같은 발효식품을 장 건강 항목에 넣었습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새 지침을 따르면 더 오래 살까</a></li><li><a href="#s2">단백질과 포화지방은 몸에서 어떻게 작용하나</a></li><li><a href="#s3">미국 식단 지침은 어떻게 바뀌어 왔나</a></li><li><a href="#s4">전문가들은 무엇을 문제로 보나</a></li><li><a href="#s5">새 지침을 내 식탁에 어떻게 적용할까</a></li><li><a href="#s6">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s7">김치를 먹는 한국인에게는 어떤 의미인가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>새 지침은 체중 1kg당 하루 1.2~1.6g의 단백질과 전지방 유제품 하루 3회분을 제시했습니다.</li><li>포화지방은 총열량의 10% 이하 기준을 유지했지만, 하버드 계산으로는 전지방 유제품 3회분만으로 17g에 이릅니다.</li><li>장 건강을 위해 김치·사워크라우트·케피어·미소 같은 발효식품을 권했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>포화지방</b>: 버터·소기름·붉은 고기·전지방 유제품에 많은 지방으로, 불포화지방 대신 먹으면 LDL 콜레스테롤을 높입니다.</li><li><b>마이크로바이옴</b>: 장 속에 사는 수조 개의 세균과 미생물 집단으로, 먹는 음식에 따라 구성이 달라집니다.</li></ul></div>
+<h2 id="s1">새 지침을 따르면 더 오래 살까</h2><p>스페인 나바라대 연구진은 2026년 11월호 『임상영양』에 대학 졸업자 1만 7855명을 중앙값 14.3년 추적한 결과를 실었습니다. 2025~2030 미국 식단 지침 준수 점수가 가장 높은 집단은 가장 낮은 집단보다 전체 사망 위험비가 0.87로, 의미 있는 차이가 없었습니다. 반면 지중해식 식단을 잘 지킨 집단의 사망 위험비는 0.68이었습니다.</p><p>이 지침은 미국 보건복지부와 농무부가 2026년 1월 진짜 음식을 먹으라는 구호로 내놓은 것입니다. 관찰 연구여서 인과 관계를 단정할 수는 없습니다.</p>
+<h2 id="s2">단백질과 포화지방은 몸에서 어떻게 작용하나</h2><p>단백질은 근육과 대사 기능을 유지하는 재료이지만, 음식으로 먹을 때는 함께 들어오는 지방·섬유질·나트륨이 건강 효과를 좌우합니다. 하버드 공중보건대학원은 구운 서로인 스테이크 4온스에 단백질 약 33g과 포화지방 약 5g이 있는 반면, 익힌 렌틸콩 한 컵에는 단백질 약 18g이 있고 포화지방은 거의 없다고 비교했습니다.</p><p>포화지방의 영향은 무엇으로 바꾸느냐에 달려 있습니다. 하버드의 쑨치(Qi Sun)와 프랭크 후(Frank Hu)는 2026년 8월 『영양학저널(Journal of Nutrition)』 리뷰에서 포화지방을 같은 열량의 불포화지방으로 바꾸면 LDL 콜레스테롤과 관상동맥질환 위험이 낮아지지만, 정제 탄수화물로 바꾸면 효과가 중립에 가깝다고 정리했습니다.</p>
+<h2 id="s3">미국 식단 지침은 어떻게 바뀌어 왔나</h2><p>미국 식단 지침은 1980년부터 5년마다 발표돼 왔습니다. 1992년 식품 피라미드는 이후 접시 모양의 마이플레이트로 바뀌었는데, 이번 판은 위아래를 뒤집은 피라미드를 다시 꺼냈습니다.</p><p>첨가당 기준은 더 엄격해졌습니다. 이전 지침은 하루 열량의 10%를 상한으로 뒀지만, 새 지침은 첨가당을 권장하지 않으며 한 끼에 10g을 넘지 말라고 했습니다. 아이가 첨가당을 피해야 하는 나이도 2세에서 10세로 높아졌습니다.</p>
+<h2 id="s4">전문가들은 무엇을 문제로 보나</h2><p>하버드 영양학과장 프랭크 후 교수는 2026년 1월 첨가당과 정제 곡물을 줄이라는 방향은 옳지만, 붉은 고기·버터·소기름에 대한 엇갈린 메시지가 포화지방 섭취와 심혈관 위험을 높일 수 있다고 지적했습니다. 하버드 계산으로 2,000kcal 식단의 포화지방 상한은 약 22g인데, 전지방 우유·그릭요구르트·체다치즈로 유제품 3회분을 채우면 17g이 되고 버터 한 큰술을 더하면 상한을 넘습니다.</p><p>단백질 권고에도 이견이 있습니다. 파시아코스(Stefan Pasiakos) 등 영양학자 6명은 2026년 11월 『영양학저널』에서 1.2~1.6g 권고가 체중 관리 시험 중심의 신속 문헌 검토에 기대고 있어 만성질환과의 관계를 충분히 다루지 못했다고 평가했습니다. 저자 일부는 축산·낙농 단체의 자문료나 연구비를 받은 이력을 밝혔습니다.</p>
+<h3>기관·연구별 평가 비교</h3><table><tr><th>기관·연구</th><th>발표</th><th>핵심 내용</th></tr><tr><td>미국 보건복지부·농무부</td><td>2026년 1월</td><td>단백질 1.2~1.6g/kg, 포화지방 10% 이하, 발효식품 권장</td></tr><tr><td>쑨치·프랭크 후(영양학저널)</td><td>2026년 8월</td><td>포화지방은 식물성 불포화지방으로 대체 권고</td></tr><tr><td>파시아코스 등(영양학저널)</td><td>2026년 11월</td><td>단백질 근거가 체중 연구에 치우침</td></tr><tr><td>나바라대 코호트(임상영양)</td><td>2026년 11월</td><td>지침 준수와 사망 위험 무관, 지중해식은 0.68</td></tr></table>
+<h2 id="s5">새 지침을 내 식탁에 어떻게 적용할까</h2><p>새 지침과 비판이 함께 동의하는 부분부터 실천하는 것이 무난합니다. 질환이 있다면 먼저 의료진과 상의합니다.</p>
+<ul><li>가당 음료와 짜거나 단 포장 간식을 줄인다</li><li>단백질은 양보다 출처를 보고 생선·콩류·견과를 자주 넣는다</li><li>전지방 유제품과 버터·소기름을 함께 늘리면 포화지방 상한을 넘기 쉽다는 점을 기억한다</li><li>만성콩팥병이 있으면 단백질 섭취를 늘리기 전에 의료진과 상의한다</li></ul>
+<h2 id="s6">앞으로 무엇을 지켜봐야 하나</h2><p>미국 정부는 학교와 군부대 급식의 조달 지침을 고치고 있습니다. 2026년 3월 미국 성인 천 명 조사에서 50%는 새 지침의 과학적 근거를 믿지 않았고 35%는 믿었습니다. 장기 연구가 지침 준수의 건강 효과를 확인하는지, 다음 개정에서 단백질 출처를 구분하는지가 앞으로 볼 대목입니다.</p>
+<h2 id="s7">김치를 먹는 한국인에게는 어떤 의미인가</h2><p>새 지침은 김치 같은 발효식품과 고섬유 식품이 다양한 마이크로바이옴을 돕는다고 적었습니다. 미국 스탠퍼드대의 2021년 『셀(Cell)』 연구에서는 발효식품을 많이 먹는 식단이 장내 미생물 다양성을 높이고 염증 지표를 낮췄습니다. 한국인 5만 8290명을 분석한 2023년 연구는 적당한 김치 섭취가 남성의 체중 관리와 관련 있다고 보고했습니다. 다만 김치의 소금을 생각하면 14세 이상 나트륨 하루 2,300mg 미만이라는 지침 기준도 함께 봐야 합니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>새 지침대로 단백질을 늘리면 누구에게나 좋은가요?</h3><p>지침도 만성질환이 있으면 의료진과 상의해 조정하라고 합니다. 관점 논문은 체중 연구 중심의 근거로 모두에게 같은 권고를 적용하기 어렵다고 봤습니다.</p><h3>버터와 소기름은 이제 건강한 기름인가요?</h3><p>지침은 올리브유 같은 기름을 우선하고 버터나 소기름도 선택지라고 적었지만, 포화지방 상한 10%는 그대로입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>짧고 쉬운 지침의 장점과 위험은 각각 무엇일까요?</li><li>한국인의 밥상에서 김치의 장점과 나트륨 부담을 어떻게 함께 관리할 수 있을까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42753340&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Clinical Nutrition(PubMed), 「Adherence to the 2025-2030 dietary guidelines (DGA) and risk of all-cause and cause-specific mortality」, 2026-09-03</a></li><li><a href="https://sandovalextension.nmsu.edu/documents/Dietary-Guidelines-for-Americans-2025-2030.pdf" rel="nofollow">미국 보건복지부·농무부(뉴멕시코주립대 게시본), 「Dietary Guidelines for Americans, 2025–2030」, 2026-01-07</a></li><li><a href="https://realfood.gov/" rel="nofollow">미국 보건복지부·농무부, 「Real Food Wins」, 2026-12-02</a></li><li><a href="https://www.dietaryguidelines.gov/" rel="nofollow">미국 농무부 Dietary Guidelines, 「DietaryGuidelines.gov」, 2026-12-02</a></li><li><a href="https://nutritionsource.hsph.harvard.edu/2026/01/09/dietary-guidelines-for-americans-2025-2030/" rel="nofollow">하버드 공중보건대학원 The Nutrition Source, 「Dietary Guidelines for Americans 2025-2030: Progress on added sugar, protein hype, saturated fat contradictions」, 2026-01-09</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42288139&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Nutrition(PubMed), 「Fatty Acids, Their Food Sources, and Cardiovascular Disease」, 2026-06-13</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42498030&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Nutrition(PubMed), 「Perspectives on the Protein Recommendations in the 2025-2030 Dietary Guidelines for Americans」, 2026-07-24</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42617891&amp;rettype=abstract&amp;retmode=text" rel="nofollow">American Journal of Preventive Medicine(PubMed), 「Public Perceptions of the 2025-2030 Dietary Guidelines for Americans」, 2026-08-19</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=34256014&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Cell(PubMed), 「Gut-microbiota-targeted diets modulate human immune status」, 2021-07-12</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=36752575&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Food &amp; Function(PubMed), 「Effect of kimchi intake on body weight of general community dwellers: a prospective cohort study」, 2023-02-21</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#미국식단지침 #단백질 #포화지방 #발효식품 #김치 #지중해식단</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260209-a3733817"><img src="/img/a3733817/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">디카페인 커피도 몸에 이로울까, 대규모 연구가 말하는 것<span class="rc">건강과 의학 · 2026-02-09</span></span></a></li><li><a href="/posts/2026/20261111-40a837e1"><img src="/img/40a837e1/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">매운 라면 한 봉지 나트륨이 하루 기준치 104%, 무엇을 조심할까<span class="rc">건강과 의학 · 2026-11-11</span></span></a></li><li><a href="/posts/2025/20250905-d1b5d3ad"><img src="/img/d1b5d3ad/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">50대 남성 1시간 홈트, 가슴과 엉덩이 근력 키우는 원칙<span class="rc">건강과 의학 · 2025-09-05</span></span></a></li><li><a href="/posts/2025/20250806-a06388b4"><img src="/img/a06388b4/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">제로 음료와 대체감미료, 커지는 우려를 어떻게 읽어야 하나<span class="rc">건강과 의학 · 2025-08-06</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
