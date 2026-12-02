@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>귄터 폰 하겐스 별세, 플라스티네이션이 남긴 업적과 윤리 논쟁 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260729-d9ac1fae">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260729-d9ac1fae">
+<meta property="og:title" content="귄터 폰 하겐스 별세, 플라스티네이션이 남긴 업적과 윤리 논쟁">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="인체 표본 전시 &#x27;보디 월즈(Body Worlds)&#x27;를 만든 독일 해부학자 귄터 폰 하겐스(Gunther von Hagens)가 2026년 7월 24일 세상을 떠났습니다. 그가 1977년 개발한 플라스티네이션은 시신의 수분과 지방을 굳는 고분자로 바꿔 썩지 않는 표본을">
+<meta property="og:description" content="인체 표본 전시 &#x27;보디 월즈(Body Worlds)&#x27;를 만든 독일 해부학자 귄터 폰 하겐스(Gunther von Hagens)가 2026년 7월 24일 세상을 떠났습니다. 그가 1977년 개발한 플라스티네이션은 시신의 수분과 지방을 굳는 고분자로 바꿔 썩지 않는 표본을">
+<meta property="og:image" content="https://thevivatimes.com/img/d9ac1fae/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/d9ac1fae/photo.jpg">
+<meta name="twitter:title" content="귄터 폰 하겐스 별세, 플라스티네이션이 남긴 업적과 윤리 논쟁">
+<meta property="article:published_time" content="2026-07-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T04:15:04+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "귄터 폰 하겐스 별세, 플라스티네이션이 남긴 업적과 윤리 논쟁", "description": "인체 표본 전시 '보디 월즈(Body Worlds)'를 만든 독일 해부학자 귄터 폰 하겐스(Gunther von Hagens)가 2026년 7월 24일 세상을 떠났습니다. 그가 1977년 개발한 플라스티네이션은 시신의 수분과 지방을 굳는 고분자로 바꿔 썩지 않는 표본을", "datePublished": "2026-07-29T09:00:00+09:00", "dateModified": "2026-12-03T04:15:04+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260729-d9ac1fae"}, "url": "https://thevivatimes.com/posts/2026/20260729-d9ac1fae", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 4138, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/d9ac1fae/photo.jpg", "width": 799, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "귄터 폰 하겐스 별세, 플라스티네이션이 남긴 업적과 윤리 논쟁", "item": "https://thevivatimes.com/posts/2026/20260729-d9ac1fae"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 귄터 폰 하겐스 별세, 플라스티네이션이 남긴 업적과 윤리 논쟁</p><h1>귄터 폰 하겐스 별세, 플라스티네이션이 남긴 업적과 윤리 논쟁</h1><p class="meta"><a href="/people/">인물</a> · 2026년 07월 29일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><figure class="photo"><img alt="보디 월즈 전시 개막 행사의 귄터 폰 하겐스" height="1200" src="/img/d9ac1fae/photo.jpg" width="799"/><figcaption>보디 월즈 전시 개막 행사의 귄터 폰 하겐스<br/>사진: Nick J. Webb · <a href="https://commons.wikimedia.org/wiki/File:Gunther_Von_Hagens.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">인체 표본 전시 '보디 월즈(Body Worlds)'를 만든 독일 해부학자 귄터 폰 하겐스(Gunther von Hagens)가 2026년 7월 24일 세상을 떠났습니다. 그가 1977년 개발한 플라스티네이션은 시신의 수분과 지방을 굳는 고분자로 바꿔 썩지 않는 표본을 만드는 기술로, 지금도 세계 여러 의학 교육기관에서 쓰입니다. 동시에 그는 시신의 출처와 동의, 공개 전시의 적절성을 두고 평생 논쟁의 한가운데 있었기에, 학계는 업적과 윤리 문제를 함께 기억해야 한다고 정리합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">폰 하겐스의 죽음 뒤 학계는 무엇을 돌아보나</a></li><li><a href="#s2">플라스티네이션은 어떤 원리로 몸을 보존하나</a></li><li><a href="#s3">그는 어떻게 해부학을 전시장으로 옮겼나</a></li><li><a href="#s4">그의 작업은 왜 윤리 논쟁을 불렀나</a></li><li><a href="#s5">인체 전시를 볼 때 무엇을 확인해야 하나</a></li><li><a href="#s6">그의 유산은 앞으로 어떻게 평가될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>플라스티네이션은 고정, 탈수, 진공 강제 함침, 경화의 네 단계로 표본을 만듭니다.</li><li>2004년 1월 독일 언론은 그의 중국 작업장 시신 가운데 처형된 사람이 있다고 보도했고, 그는 이를 부인했습니다.</li><li>2026년 9월 해부학 교육 학술지는 그의 유산을 균형 있게 평가하기 어렵다는 논평을 실었습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>플라스티네이션(plastination)</b>: 생체 조직의 수분과 지방을 실리콘이나 에폭시 같은 고분자로 바꿔 굳히는 표본 보존 기술입니다.</li><li><b>시신 기증 동의</b>: 본인이 살아 있을 때 사후 시신을 교육이나 연구, 전시에 쓰도록 서면으로 허락하는 절차입니다.</li></ul></div>
+<h2 id="s1">폰 하겐스의 죽음 뒤 학계는 무엇을 돌아보나</h2><p>폰 하겐스는 2026년 7월 24일 세상을 떠났습니다. 뉴질랜드 오타고대와 미국 하버드 의대 등의 해부학·생명윤리 연구자들은 2026년 9월 3일 학술지 「해부학 교육(Anatomical Sciences Education)」에 그의 유산을 돌아보는 논평을 실었습니다.</p><p>이들은 시신 출처와 전시, 공개 해부를 둘러싼 윤리 논란이 중요하지만, 플라스티네이션이 해부학 교육을 바꾼 사실이 가려져서는 안 된다고 했습니다.</p>
+<h2 id="s2">플라스티네이션은 어떤 원리로 몸을 보존하나</h2><p>폰 하겐스와 동료들이 1987년 정리한 논문에 따르면, 조직 속 물과 지방을 굳힐 수 있는 고분자로 바꾸면 마르고 냄새가 없으며 오래가는 표본이 됩니다. 과정은 고정, 탈수, 진공 강제 함침, 경화 순입니다. 탈수 단계에서 아세톤으로 물과 지방을 빼낸 뒤, 진공 속에서 아세톤이 기체로 빠져나간 자리에 수지가 스며듭니다(애리조나주립대 엠브리오 프로젝트).</p><p>실리콘은 탄력 있는 표본을, 에폭시 수지는 2.5mm 두께의 투명한 몸 단면을, 폴리에스터 수지는 회백질과 백질이 잘 구분되는 뇌 절편을 만듭니다. 2019년 학술 리뷰는 실리콘 방식이 가장 널리 쓰인다고 설명합니다.</p>
+<div class="case"><strong>현장 사례: 러시아 시신 압수 사건</strong><br/>NPR에 따르면 2001년 무렵 노보시비르스크 의학아카데미에서 폰 하겐스 연구소로 보내던 시신 56구와 뇌 표본 수백 점이 세관에 압수됐습니다. 시신을 넘긴 러시아 검시관은 노숙인과 수감자 시신 불법 판매로 유죄 판결을 받았지만 폰 하겐스는 기소되지 않았습니다.</div>
+<h2 id="s3">그는 어떻게 해부학을 전시장으로 옮겼나</h2><p>폰 하겐스는 1977년 하이델베르크대 해부학연구소에서 이 기술을 개발했습니다. 장기를 플라스틱 덩어리 속에 넣는 대신 조직 속에 플라스틱을 넣는 발상이었습니다. 1995년 일본에서 200점이 넘는 표본으로 첫 전시를 열었고, AP통신에 따르면 2004년 초까지 한국, 영국, 독일 등에서 1,400만 명 가까이 관람했습니다.</p><p>그는 중국 다롄에 작업장을 세웠고, 2004년 당시 직원 200명과 시신 645구가 있었습니다. 시신 한 구를 표본으로 만드는 데 최대 1,500시간이 걸린다고 그는 말했습니다. 런던에서는 영국에서 170여 년 만의 공개 부검을 열어 비판을 받았습니다.</p>
+<h2 id="s4">그의 작업은 왜 윤리 논쟁을 불렀나</h2><p>2004년 1월 독일 주간지 「슈피겔」은 다롄 작업장의 중국인 시신 가운데 적어도 2구에 처형을 뜻하는 머리 총상이 있다고 보도했습니다. 폰 하겐스는 사형수 시신을 받지 않는다고 부인하면서도 가능성을 완전히 배제할 수는 없다고 했고, 머리 손상이 있는 7구를 찾아 소각하겠다고 밝혔습니다. 하이델베르크 검찰은 수사 착수 여부를 검토한다고 했습니다.</p><p>NPR은 2006년 기증 서류가 시신과 분리돼 관리되기 때문에 기증자와 전시 표본을 잇는 기록이 분명하지 않다고 보도했습니다. 오타고대 해부학자 개러스 존스는 2009년 일부 전시에 대한 윤리적 반대는 타당하지만 전시 전체를 거부할 이유는 없다고 평가했습니다.</p>
+<h3>귄터 폰 하겐스와 플라스티네이션 연표</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>1977</td><td>하이델베르크대에서 플라스티네이션 개발</td><td>썩지 않고 만질 수 있는 표본 등장</td></tr><tr><td>1995</td><td>일본에서 첫 전시</td><td>해부학을 대중 전시장으로</td></tr><tr><td>1987</td><td>기술 총론 논문 발표</td><td>실리콘·에폭시·폴리에스터 방식 정리</td></tr><tr><td>2001</td><td>러시아발 시신 56구 세관 압수</td><td>시신 출처 논란의 시작</td></tr><tr><td>2004</td><td>「슈피겔」 중국 처형자 시신 보도</td><td>본인은 부인, 7구 소각 방침</td></tr><tr><td>2026</td><td>7월 24일 별세</td><td>업적과 윤리 문제의 재평가</td></tr></table>
+<h2 id="s5">인체 전시를 볼 때 무엇을 확인해야 하나</h2><p>존스는 2002년 논문에서 인체 표본을 공공장소에 전시할 근거는 박물관 정신에 바탕을 둔 교육 목적뿐이라고 했습니다. 관람객이나 학교가 전시를 고를 때 다음을 살피면 그 기준을 적용할 수 있습니다.</p>
+<ul><li>주최 측이 시신 기증 동의 절차를 구체적으로 공개하는가</li><li>기증 서류와 실제 표본을 확인한 외부 검증이 있었는가</li><li>표본 배치가 해부학 설명을 위한 것인가</li><li>어린이 관람 안내가 있는가</li></ul>
+<h2 id="s6">그의 유산은 앞으로 어떻게 평가될까</h2><p>교육 효과에 대한 근거는 아직 초기 단계입니다. 2016년 베를린 전시 관람객 조사에서 관람 뒤 집단의 해부학 퀴즈 평균은 16문항 가운데 9.08점으로 관람 전 집단의 8.11점보다 높았지만, 연구진은 더 엄밀한 연구가 필요하다고 밝혔습니다. 플라스티네이션이 교육 현장에 계속 쓰이는 한 그의 기술적 업적은 남고, 시신 출처의 투명성을 요구하는 윤리 기준도 함께 강화될 가능성이 큽니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>플라스티네이션 표본은 실제 사람의 몸인가요?</h3><p>네. 실제 시신의 수분과 지방을 고분자로 바꿔 굳힌 것이어서 조직의 형태가 그대로 남아 있습니다.</p><h3>전시된 시신은 모두 기증받은 것인가요?</h3><p>폰 하겐스 측은 기증자의 동의를 받았다고 밝혀 왔지만, 2004년과 2006년 보도는 일부 시신의 출처와 기록에 의문을 제기했습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>해부학 교육의 문턱을 낮춘 공로와 시신 출처의 불투명성은 어떻게 함께 평가해야 할까요?</li><li>인체 전시에 필요한 최소한의 윤리 기준은 무엇이라고 생각하나요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42689851&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Cornwall 외(Anatomical Sciences Education, PubMed), 「The legacy of Gunther von Hagens: Reflections on an anatomist and innovator who challenged the ethical boundaries of anatomy」, 2026-09-03</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=3555158&amp;rettype=abstract&amp;retmode=text" rel="nofollow">von Hagens 외(Anatomy and Embryology, PubMed), 「The current potential of plastination」, 1987-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=31532015&amp;rettype=abstract&amp;retmode=text" rel="nofollow">von Horst 외(Anatomia, Histologia, Embryologia, PubMed), 「History and development of plastination techniques」, 2019-09-18</a></li><li><a href="https://embryo.asu.edu/pages/gunther-von-hagens-plastination-technique" rel="nofollow">애리조나주립대 엠브리오 프로젝트(Arizona State University), 「Gunther von Hagens' Plastination Technique」, 2012-10-24</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=12373732&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Jones(Clinical Anatomy, PubMed), 「Re-inventing anatomy: the impact of plastination on how we see the human body」, 2002-11-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=19585569&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Jones·Whitaker(Clinical Anatomy, PubMed), 「Engaging with plastination and the Body Worlds phenomenon」, 2009-09-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=26789643&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Fonseca·Finn(Clinical Anatomy, PubMed), 「The impact of Body Worlds on adult visitors' knowledge on human anatomy」, 2016-02-02</a></li><li><a href="https://www.npr.org/2006/08/11/5637687/origins-of-exhibited-cadavers-questioned" rel="nofollow">NPR, 「Origins of Exhibited Cadavers Questioned」, 2006-08-11</a></li><li><a href="https://www.taipeitimes.com/News/feat/archives/2004/02/05/2003097594" rel="nofollow">타이베이타임스(AP 기사), 「'Dr Frankenstein' alive and well in China」, 2004-02-05</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#귄터폰하겐스 #플라스티네이션 #보디월즈 #해부학 #생명윤리 #시신기증</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260802-0cda6181"><img src="/img/0cda6181/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">폴 에르되시, 집 없이 1,500편을 쓴 수학자가 남긴 것<span class="rc">인물 · 2026-08-02</span></span></a></li><li><a href="/posts/2025/20251221-e7fe3b5f"><img src="/img/e7fe3b5f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">켄 오노, 수론 대가가 대학을 휴직하고 AI 증명 검증에 뛰어든 이유<span class="rc">인물 · 2025-12-21</span></span></a></li><li><a href="/posts/2024/20241115-0d3a1e0f"><img src="/img/0d3a1e0f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">로버트 F. 케네디 주니어, 환경 변호사에서 백신 논쟁의 보건장관으로<span class="rc">인물 · 2024-11-15</span></span></a></li><li><a href="/posts/2025/20250915-a6bb125e"><img src="/img/a6bb125e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">애거사 크리스티, 20억 부 팔린 추리 여왕은 어떻게 만들어졌나<span class="rc">인물 · 2025-09-15</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
