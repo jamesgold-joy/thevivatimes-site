@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260728-5414d2a7">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260728-5414d2a7">
+<meta property="og:title" content="키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="중국 문샷AI(Moonshot AI)가 2026년 7월 매개변수 2조 8천억 개의 키미 K3(Kimi K3) 가중치를 공개했고, 후속작 K3.1 Pro의 가중치도 내놓았습니다. 오픈웨이트는 누구나 모델을 내려받아 들여다보고 고쳐 쓸 수 있게 하지만, 학습 데이터와 실행">
+<meta property="og:description" content="중국 문샷AI(Moonshot AI)가 2026년 7월 매개변수 2조 8천억 개의 키미 K3(Kimi K3) 가중치를 공개했고, 후속작 K3.1 Pro의 가중치도 내놓았습니다. 오픈웨이트는 누구나 모델을 내려받아 들여다보고 고쳐 쓸 수 있게 하지만, 학습 데이터와 실행">
+<meta property="og:image" content="https://thevivatimes.com/img/5414d2a7/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/5414d2a7/photo.jpg">
+<meta name="twitter:title" content="키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나">
+<meta property="article:published_time" content="2026-07-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T17:56:24+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나", "description": "중국 문샷AI(Moonshot AI)가 2026년 7월 매개변수 2조 8천억 개의 키미 K3(Kimi K3) 가중치를 공개했고, 후속작 K3.1 Pro의 가중치도 내놓았습니다. 오픈웨이트는 누구나 모델을 내려받아 들여다보고 고쳐 쓸 수 있게 하지만, 학습 데이터와 실행", "datePublished": "2026-07-28T09:00:00+09:00", "dateModified": "2026-12-02T17:56:24+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260728-5414d2a7"}, "url": "https://thevivatimes.com/posts/2026/20260728-5414d2a7", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3905, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/5414d2a7/photo.jpg", "width": 417, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나", "item": "https://thevivatimes.com/posts/2026/20260728-5414d2a7"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나</p><h1>키미 K3가 보여 준 오픈웨이트 AI, 무엇이 열리고 무엇이 남았나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 07월 28일 · 수정 2026년 12월 02일 · 약 8분 읽기</p><figure class="photo"><img alt="대형 인공지능 모델을 돌리는 엔비디아 DGX GB200 서버" height="1200" src="/img/5414d2a7/photo.jpg" width="417"/><figcaption>대형 인공지능 모델을 돌리는 엔비디아 DGX GB200 서버<br/>사진: Pokiiri · <a href="https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">중국 문샷AI(Moonshot AI)가 2026년 7월 매개변수 2조 8천억 개의 키미 K3(Kimi K3) 가중치를 공개했고, 후속작 K3.1 Pro의 가중치도 내놓았습니다. 오픈웨이트는 누구나 모델을 내려받아 들여다보고 고쳐 쓸 수 있게 하지만, 학습 데이터와 실행에 드는 막대한 장비까지 열어 주지는 않습니다. 접근의 벽은 낮아졌지만 자본과 라이선스의 벽은 남아 있다는 것이 전문가들의 대체적인 평가입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">키미 K3 공개는 왜 주목받았나</a></li><li><a href="#s2">오픈웨이트 모델은 어떻게 작동하나</a></li><li><a href="#s3">공개 AI 모델은 어떻게 비공개 모델을 따라잡았나</a></li><li><a href="#s4">전문기관은 가중치 공개를 어떻게 보나</a></li><li><a href="#s5">기업과 개발자는 무엇을 따져야 하나</a></li><li><a href="#s6">오픈웨이트 경쟁은 어디로 갈까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>키미 K3는 전문가 896개 가운데 16개만 골라 쓰는 혼합 전문가 구조로, 토큰마다 1천40억 개의 매개변수만 계산합니다.</li><li>스탠퍼드대 AI 인덱스 2025는 공개 모델과 비공개 모델의 성능 차이가 1년 만에 8%에서 1.7%로 줄었다고 집계했습니다.</li><li>미국 상무부 산하 NTIA는 2024년 7월 보고서에서 가중치 공개를 제한할 근거가 아직 충분하지 않다며 위험 감시를 권고했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>가중치(weights)</b>: 인공지능이 학습으로 얻은 수많은 숫자로, 모델의 지식과 판단 방식이 여기에 담깁니다.</li><li><b>오픈웨이트 모델</b>: 가중치를 내려받아 직접 실행하고 고칠 수 있게 공개하되, 학습 데이터나 전 과정은 공개하지 않을 수 있는 모델입니다.</li><li><b>혼합 전문가(MoE)</b>: 작은 하위 신경망 여러 개 가운데 입력마다 일부만 골라 계산해 비용을 줄이는 구조입니다.</li></ul></div>
+<h2 id="s1">키미 K3 공개는 왜 주목받았나</h2><p>베이징시 정부에 따르면 문샷AI는 2026년 7월 16일 키미 K3를 발표했고, 매개변수 2조 8천억 개로 공개 모델 가운데 가장 큽니다. 전체 가중치는 7월 27일 허깅페이스(Hugging Face)에 올라왔고, 이후 K3를 추가 학습한 K3.1 Pro도 가중치가 공개됐습니다.</p><p>시장 반응은 엇갈렸습니다. 무어 인사이트 앤드 스트래티지의 패트릭 무어헤드는 CNBC에 이 반응을 딥시크 충격 때와 비슷한 과잉 반응이라고 평가했습니다. 백악관 과학기술정책실장은 문샷AI가 태국에서 엔비디아 GB300 서버를 썼다고 주장했다는 보도도 나왔습니다.</p>
+<h2 id="s2">오픈웨이트 모델은 어떻게 작동하나</h2><p>가중치를 공개하면 누구나 모델을 자기 서버에서 돌리고 추가 학습할 수 있습니다. 다만 학습 데이터와 학습 과정 전체가 공개되지 않으면 완전한 오픈소스라고 부르기 어렵습니다.</p><p>K3는 혼합 전문가 구조입니다. 전문가 896개 가운데 토큰마다 16개와 공용 전문가 2개만 작동해, 2조 8천억 개 가운데 1천40억 개만 계산에 씁니다. 그래도 가중치를 메모리에 올리는 데만 약 1.4TB가 필요해 일반 그래픽카드로는 실행할 수 없습니다(뉴욕대 상하이 RITS).</p>
+<h2 id="s3">공개 AI 모델은 어떻게 비공개 모델을 따라잡았나</h2><p>혼합 전문가 구조의 바탕은 2017년 1월 노엄 샤지어(Noam Shazeer) 등이 발표한 논문입니다. 이들은 매개변수가 1천억 개를 넘는 MoE로 계산 효율을 크게 잃지 않고 모델 용량을 1000배 넘게 늘릴 수 있음을 보였습니다.</p><p>2025년에는 딥시크 R1이 낮은 비용으로 주목받으며 공개 모델 경쟁에 불을 붙였습니다. 스탠퍼드대 AI 인덱스 2025에 따르면 GPT-3.5 수준 시스템의 추론 비용은 2022년 11월부터 2024년 10월까지 280배 넘게 떨어졌고, 공개·비공개 모델의 성능 차이는 1년 새 8%에서 1.7%로 줄었습니다.</p>
+<h2 id="s4">전문기관은 가중치 공개를 어떻게 보나</h2><p>미국 통신정보관리청(NTIA)은 2024년 7월 보고서에서 공개 모델이 자원이 적은 연구자까지 개발에 참여하게 하고 시장 지배력을 분산한다고 봤습니다. 동시에 공개를 제한할 근거는 아직 충분하지 않다며 정부가 위험을 계속 감시하라고 권고했습니다.</p><p>뱅크오브아메리카 분석가들은 2026년 7월 메모에서 K3가 중국의 연산 자원 제약 속에서도 사전 학습 확대와 구조 혁신으로 큰 성능 향상이 가능함을 보였다고 평가했습니다(CNBC 보도). 뉴욕대 상하이 RITS는 연구 기관에는 큰 이득이지만 개인에게는 병목이 접근에서 자본으로 옮겨 갔을 뿐이라고 분석했습니다.</p>
+<h3>키미 K3를 보는 기관별 시각</h3><table><tr><th>기관</th><th>발표일</th><th>견해</th></tr><tr><td>미국 NTIA</td><td>2024-07</td><td>공개 제한 근거 불충분, 위험 감시 권고</td></tr><tr><td>스탠퍼드대 AI 인덱스</td><td>2025-04</td><td>공개·비공개 성능 차이 1.7%로 축소</td></tr><tr><td>뱅크오브아메리카</td><td>2026-07 보도</td><td>연산 제약 속 구조 혁신의 성과</td></tr><tr><td>뉴욕대 상하이 RITS</td><td>2026-07</td><td>병목이 접근에서 자본으로 이동</td></tr></table>
+<h2 id="s5">기업과 개발자는 무엇을 따져야 하나</h2><p>오픈웨이트 모델을 쓸지 API로 쓸지는 다음 기준으로 판단할 수 있습니다.</p>
+<ul><li>라이선스 조건: K3는 연 매출 2천만 달러가 넘는 곳이 추론을 재판매하려면 별도 계약이 필요합니다</li><li>장비: 실제 서비스에는 가속기 64개 이상의 다중 노드 클러스터가 필요합니다</li><li>비용: API는 입력 100만 토큰당 3달러(약 4천 원), 출력 15달러(약 2만 원)입니다</li><li>데이터: 민감한 정보를 외부로 보내면 안 되는 경우 자체 설치가 유리합니다</li><li>성능: 회사가 밝힌 벤치마크는 자체 측정이므로 내 업무로 직접 시험합니다</li></ul>
+<h2 id="s6">오픈웨이트 경쟁은 어디로 갈까</h2><p>낙관 시나리오는 공개 모델이 비공개 모델과 거의 같은 성능을 내며 연구와 서비스 비용을 계속 낮추는 경우입니다. 기본 시나리오는 연구 기관과 대기업은 가중치를 활용하고, 대부분의 사용자는 API를 쓰는 이원 구조가 이어지는 경우입니다. 비관 시나리오는 미국의 수출 통제 강화와 중국 모델 사용 제한 논의가 공개 생태계를 쪼개는 경우입니다. 미국 원격 접근 보안법(RASA)의 상원 처리 여부가 신호입니다.</p>
+<div class="update"><strong>최근 소식</strong><br/>문샷AI는 K3를 추가 학습한 K3.1 Pro를 내놓고 Kimi K3.1 Pro License로 가중치를 공개했습니다(허깅페이스 모델 카드, 2026년 12월 확인).</div>
+<h2 id="s7">자주 묻는 질문</h2><h3>오픈웨이트와 오픈소스는 같은 말인가요?</h3><p>아닙니다. 오픈웨이트는 학습된 가중치를 공개한 것이고, 오픈소스는 보통 학습 데이터와 코드 등 재현에 필요한 요소까지 공개한 것을 말합니다.</p><h3>키미 K3를 개인 컴퓨터에서 돌릴 수 있나요?</h3><p>어렵습니다. 가중치만 약 1.4TB를 메모리에 올려야 해 여러 서버를 묶은 클러스터가 필요하므로 개인은 API를 쓰는 편이 현실적입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>가중치 공개는 AI 기술의 민주화일까요, 새로운 위험일까요?</li><li>내 업무에는 직접 설치한 모델과 API 가운데 무엇이 맞을까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://english.beijing.gov.cn/latest/news/202607/t20260718_4769700.html" rel="nofollow">베이징시 정부(english.beijing.gov.cn), 「Beijing-Based Enterprise Releases World's Largest Open-Source LLM: Kimi K3」, 2026-07-18</a></li><li><a href="https://rits.shanghai.nyu.edu/ai/kimi-k3-open-weights-ship-2-8t-parameters-1-4-tb-to-run/" rel="nofollow">뉴욕대 상하이 RITS, 「Kimi K3 Open Weights Ship: 2.8T Parameters, 1.4 TB to Run」, 2026-12-02</a></li><li><a href="https://www.cnbc.com/2026/07/17/moonshot-ai-kimi-k3-model-openai-anthropic-china.html" rel="nofollow">CNBC, 「China's Moonshot AI unveils Kimi K3 that rivals OpenAI, Anthropic」, 2026-07-17</a></li><li><a href="https://www.cnbc.com/2026/07/23/moonshot-kimi-nvidia-ai-chips-export-ban.html" rel="nofollow">CNBC, 「Moonshot AI accessed Nvidia's chips despite Chinese export ban, White House official says」, 2026-07-23</a></li><li><a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf" rel="nofollow">미국 통신정보관리청(NTIA), 「Dual-Use Foundation Models with Widely Available Model Weights」, 2024-07-30</a></li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" rel="nofollow">스탠퍼드대 인간중심AI연구소(HAI), 「The 2025 AI Index Report」, 2025-04-07</a></li><li><a href="https://arxiv.org/abs/1701.06538" rel="nofollow">arXiv(Shazeer 외), 「Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer」, 2017-01-23</a></li><li><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" rel="nofollow">문샷AI(허깅페이스 모델 카드), 「Kimi K3.1 Pro」, 2026-12-02</a></li><li><a href="https://data-api.ecb.europa.eu/service/data/EXR/D.KRW+USD.EUR.SP00.A?startPeriod=2026-12-01&amp;endPeriod=2026-12-01&amp;format=jsondata" rel="nofollow">유럽중앙은행(ECB), 「Euro foreign exchange reference rates, KRW and USD」, 2026-12-01</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#키미K3 #문샷AI #오픈웨이트 #혼합전문가 #중국AI #AI규제</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260725-745f1aeb"><img src="/img/745f1aeb/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앤트로픽은 왜 자체 AI 칩 설계에 뛰어들었나<span class="rc">시사와 공부(AI·IT) · 2026-07-25</span></span></a></li><li><a href="/posts/2025/20251219-d6d59755"><img src="/img/d6d59755/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 자판기는 왜 속았나, 긴 맥락에서 흔들리는 AI 에이전트<span class="rc">시사와 공부(AI·IT) · 2025-12-19</span></span></a></li><li><a href="/posts/2026/20260413-a7ab6a1e"><img src="/img/a7ab6a1e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI가 보안 취약점을 찾는 시대, 패치 물결에 어떻게 대비하나<span class="rc">시사와 공부(AI·IT) · 2026-04-13</span></span></a></li><li><a href="/posts/2026/20261121-38e8cf34"><img src="/img/38e8cf34/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2026-11-21</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
