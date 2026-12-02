@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250819-7036d2e6">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250819-7036d2e6">
+<meta property="og:title" content="미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 일리노이주 쿡카운티 의회는 2026년 11월 보장소득 예산 1,250만 달러를 승인했고, 같은 해 8월에는 대규모 무조건 현금 실험의 개정 논문이 나왔습니다. 저소득층 1,000명에게 3년 동안 매달 1,000달러를 준 이 실험에서 받은 사람들의 일하는 시간은 주">
+<meta property="og:description" content="미국 일리노이주 쿡카운티 의회는 2026년 11월 보장소득 예산 1,250만 달러를 승인했고, 같은 해 8월에는 대규모 무조건 현금 실험의 개정 논문이 나왔습니다. 저소득층 1,000명에게 3년 동안 매달 1,000달러를 준 이 실험에서 받은 사람들의 일하는 시간은 주">
+<meta property="og:image" content="https://thevivatimes.com/img/7036d2e6/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7036d2e6/photo.jpg">
+<meta name="twitter:title" content="미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나">
+<meta property="article:published_time" content="2025-08-19T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T23:19:12+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나", "description": "미국 일리노이주 쿡카운티 의회는 2026년 11월 보장소득 예산 1,250만 달러를 승인했고, 같은 해 8월에는 대규모 무조건 현금 실험의 개정 논문이 나왔습니다. 저소득층 1,000명에게 3년 동안 매달 1,000달러를 준 이 실험에서 받은 사람들의 일하는 시간은 주", "datePublished": "2025-08-19T09:00:00+09:00", "dateModified": "2026-12-02T23:19:12+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250819-7036d2e6"}, "url": "https://thevivatimes.com/posts/2025/20250819-7036d2e6", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3935, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7036d2e6/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나", "item": "https://thevivatimes.com/posts/2025/20250819-7036d2e6"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나</p><h1>미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2025년 08월 19일 · 수정 2026년 12월 02일 · 약 8분 읽기</p><figure class="photo"><img alt="쿡카운티 청사가 함께 있는 시카고 시청 건물" height="900" src="/img/7036d2e6/photo.jpg" width="1200"/><figcaption>쿡카운티 청사가 함께 있는 시카고 시청 건물<br/>사진: Ken Lund from Reno, Nevada, USA · <a href="https://commons.wikimedia.org/wiki/File:Chicago_City_Hall,_Chicago,_Illinois_(9179430367).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="nofollow noopener" target="_blank">CC BY-SA 2.0</a></figcaption></figure>
+<p class="lead">미국 일리노이주 쿡카운티 의회는 2026년 11월 보장소득 예산 1,250만 달러를 승인했고, 같은 해 8월에는 대규모 무조건 현금 실험의 개정 논문이 나왔습니다. 저소득층 1,000명에게 3년 동안 매달 1,000달러를 준 이 실험에서 받은 사람들의 일하는 시간은 주당 1~2시간 줄었습니다. 스트레스와 식량 사정은 첫해에 크게 좋아졌지만 오래가지 않았고, 신체·정신 건강의 뚜렷한 개선은 확인되지 않았습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">보장소득 논쟁은 왜 다시 주목받나</a></li><li><a href="#s2">현금을 주면 사람들은 왜 덜 일하거나 더 일할까</a></li><li><a href="#s3">미국은 현금 지급 실험을 어떻게 해 왔나</a></li><li><a href="#s4">연구진은 3년 실험 결과를 어떻게 분석했나</a></li><li><a href="#s5">현금 지원 실험 결과는 어떻게 읽어야 할까</a></li><li><a href="#s6">보장소득 정책은 앞으로 어디로 갈까</a></li><li><a href="#s7">한국의 소득보장 실험과는 무엇이 다른가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>실험군 1,000명은 매달 1,000달러, 대조군 2,000명은 매달 50달러를 2020년 11월부터 2023년 10월까지 받았습니다.</li><li>현금을 받은 사람들의 지원금 외 개인 소득은 대조군보다 해마다 약 1,900달러 줄었고 경제활동 참가는 4.2%포인트 낮아졌습니다.</li><li>늘어난 시간은 주로 여가에 쓰였고, 일자리의 질이나 학위 취득에서는 유의한 효과가 없었습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>보장소득</b>: 일정 대상에게 조건 없이 정기적으로 현금을 주는 제도로, 모든 국민에게 주는 기본소득보다 대상이 좁습니다.</li><li><b>음의 소득세</b>: 소득이 일정 수준보다 낮으면 정부가 돈을 돌려주고, 소득이 늘수록 지급액을 서서히 줄이는 제도입니다.</li><li><b>무작위 대조 실험</b>: 참가자를 추첨으로 나눠 한쪽에만 정책을 적용하고 두 집단을 비교해 효과를 재는 연구 방법입니다.</li></ul></div>
+<h2 id="s1">보장소득 논쟁은 왜 다시 주목받나</h2><p>쿡카운티(Cook County)는 2026년 11월 2027회계연도 예산에 보장소득 1,250만 달러를 넣었습니다. 이 카운티는 앞서 3,250가구에 2년 동안 매달 500달러를 조건 없이 줬고, 참여자의 75%가 재정적으로 더 안정됐다고 답했습니다.</p><p>같은 2026년 8월 전미경제연구소(NBER)에는 미국 텍사스·일리노이주에서 진행된 대규모 현금 실험의 개정 논문 두 편이 실렸습니다. 지방정부가 시범사업을 정규 제도로 바꾸려는 지금, 이 실험은 무엇을 기대하고 무엇을 기대하지 말아야 하는지 보여 줍니다.</p>
+<h2 id="s2">현금을 주면 사람들은 왜 덜 일하거나 더 일할까</h2><p>경제학은 두 방향의 힘을 봅니다. 소득이 늘면 생계를 위해 일할 필요가 줄어 노동시간이 줄 수 있습니다. 반대로 돈이 급한 사람에게 여유가 생기면 더 나은 일자리를 오래 찾거나 창업·교육에 투자할 수 있습니다.</p><p>제도 설계도 결과를 바꿉니다. 음의 소득세는 일해서 번 돈이 늘수록 지급액을 줄이므로 근로 의욕에 영향을 줍니다. 이번 실험처럼 소득과 상관없이 같은 액수를 주면 소득 효과만 따로 볼 수 있습니다.</p>
+<h2 id="s3">미국은 현금 지급 실험을 어떻게 해 왔나</h2><p>경제학자 밀턴 프리드먼은 1962년 음의 소득세를 제안했고, 뒤에 4인 가족에게 연 3,600달러(1978년 달러)를 보장하고 세율 50%를 적용하는 예를 들었습니다. 1960~1970년대 미국은 수백만 달러를 들여 현장 실험을 했고, 닉슨 대통령도 비슷한 안을 냈지만 의회를 통과하지 못했습니다.</p><p>1970년대 시애틀·덴버 실험에서는 세율을 낮추자 부부의 노동 공급이 줄었습니다. 알래스카는 1982년부터 모든 주민에게 영구기금 배당을 주는데, 2018년 연구는 고용 감소가 없고 시간제 근무가 1.8%포인트(17%) 늘었다고 분석했습니다.</p>
+<h2 id="s4">연구진은 3년 실험 결과를 어떻게 분석했나</h2><p>토론토대의 에바 비발트(Eva Vivalt) 등 연구진에 따르면 참가자는 2019년 가구소득이 연방 빈곤선의 300% 이하인 21~40세였습니다. 평균 가구소득이 약 29,900달러여서 지원금은 가구소득을 40% 늘리는 규모였습니다. 참가자의 배우자도 비슷한 정도로 일을 줄였고, 연구진은 다른 생산적 활동이 이를 메우지 않은 중간 정도의 노동 공급 효과라고 결론지었습니다.</p><p>건강 논문은 스트레스와 식량 사정이 크게 좋아졌지만 오래가지 않았고, 병원·응급실·치과 이용은 늘었다고 밝혔습니다. 첫해 이후 신체·정신 건강과 임상 생체 지표의 개선은 없었고, 자녀 건강에도 효과가 없었습니다.</p>
+<h3>주요 현금 지원 실험과 제도 비교</h3><table><tr><th>실험·제도</th><th>방식</th><th>노동 관련 결과</th></tr><tr><td>시애틀·덴버 실험(1970년대)</td><td>음의 소득세</td><td>세율을 낮추자 부부의 노동 공급 감소</td></tr><tr><td>알래스카 영구기금(1982~)</td><td>전 주민 연간 배당</td><td>고용 영향 없음, 시간제 17% 증가</td></tr><tr><td>오픈리서치 실험(2020~2023)</td><td>월 1,000달러 무조건 지급</td><td>주당 1~2시간 감소</td></tr><tr><td>서울 디딤돌소득(2022~2025)</td><td>중위소득 85% 차액의 절반</td><td>2년 차 근로소득 증가 가구 31.1%</td></tr></table>
+<h2 id="s5">현금 지원 실험 결과는 어떻게 읽어야 할까</h2><p>현금 실험 소식을 볼 때는 '효과가 있다, 없다'보다 다음 조건을 따져야 합니다.</p>
+<ul><li>추첨으로 나눈 비교 집단이 있는가</li><li>지원금이 원래 소득의 몇 퍼센트인가</li><li>몇 년 동안 줬고 끝난 뒤에도 추적했는가</li><li>설문뿐 아니라 고용보험 같은 행정 자료로 확인했는가</li><li>모든 사람에게 주는가, 저소득층에만 주는가</li><li>코로나19 같은 특수한 시기와 겹쳤는가</li></ul>
+<h2 id="s6">보장소득 정책은 앞으로 어디로 갈까</h2><p>지지하는 쪽은 현금이 비상 지출과 스트레스를 덜어 준다는 점을 강조합니다. 비판하는 쪽은 노동시간 감소와 재정 부담, 건강 개선이 오래가지 않는다는 점을 듭니다. 쿡카운티는 2027년 초까지 다음 단계 설계를 마칠 예정이어서, 대상을 어떻게 좁히고 효과를 어떻게 검증하는지가 다른 지방정부의 선택을 가를 신호입니다.</p>
+<h2 id="s7">한국의 소득보장 실험과는 무엇이 다른가</h2><p>서울시 디딤돌소득은 기준 중위소득 85%와 가구소득의 차액 절반을 지원하는 음의 소득세형 실험으로, 2022년 7월~2025년 6월 2,076가구가 받았습니다. 2024년 발표된 2년 차 분석에서 탈수급률은 8.6%, 근로소득이 늘어난 가구는 31.1%였습니다. 서울시는 2026년 11월 23일 3년 성과보고회를 열었습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>월 1,000달러를 받은 사람들은 일을 그만뒀나요?</h3><p>대부분 그만두지 않았습니다. 경제활동 참가가 4.2%포인트 낮아지고 일하는 시간이 주당 1~2시간 줄어드는 정도였습니다.</p><h3>이 실험 결과를 모든 국민 기본소득에 그대로 적용할 수 있나요?</h3><p>어렵습니다. 21~40세 저소득층 일부에게 3년 동안 준 실험이어서, 모든 사람에게 영구적으로 주는 제도의 물가·재정 효과까지 보여 주지는 않습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>현금 지원의 성공을 일하는 시간과 삶의 안정 가운데 무엇으로 판단해야 할까요?</li><li>모든 사람에게 주는 방식과 소득이 낮을수록 더 주는 방식 가운데 어느 쪽이 공정하다고 보십니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.cookcountyil.gov/promise" rel="nofollow">미국 쿡카운티(Cook County), 「Cook County Promise Guaranteed Income Pilot」, 2026-12-02</a></li><li><a href="https://nber.org/system/files/working_papers/w32719/w32719.pdf" rel="nofollow">전미경제연구소(NBER), 「The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States (Working Paper 32719, revised August 2026)」, 2026-08-01</a></li><li><a href="https://www.nber.org/system/files/working_papers/w32711/w32711.pdf" rel="nofollow">전미경제연구소(NBER), 「Does Income Affect Health? Evidence from a Randomized Controlled Trial of a Guaranteed Income (Working Paper 32711, revised August 2026)」, 2026-08-01</a></li><li><a href="https://www.nber.org/system/files/working_papers/w9751/w9751.pdf" rel="nofollow">전미경제연구소(NBER), 「The Negative Income Tax and the Evolution of U.S. Welfare Policy (Working Paper 9751)」, 2003-06-01</a></li><li><a href="https://www.nber.org/system/files/working_papers/w24312/w24312.pdf" rel="nofollow">전미경제연구소(NBER), 「The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund (Working Paper 24312)」, 2018-02-13</a></li><li><a href="https://mediahub.seoul.go.kr/archives/2012393" rel="nofollow">서울시 내 손안에 서울, 「디딤돌소득 2년 효과 톡톡! '탈수급·근로소득' 다 늘었다」, 2024-10-07</a></li><li><a href="https://mediahub.seoul.go.kr/archives/2019995" rel="nofollow">서울시 내 손안에 서울, 「직접 경험한 디딤돌소득 이야기 궁금하다면? 성과보고회 참여 신청」, 2026-11-10</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#기본소득 #보장소득 #현금지원 #노동공급 #디딤돌소득 #복지실험</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250807-e4a90fc8"><img src="/img/e4a90fc8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">기자와 PD를 꿈꾼다면, 취재 현장의 현실을 어떻게 미리 알아볼까<span class="rc">시사와 공부(AI·IT) · 2025-08-07</span></span></a></li><li><a href="/posts/2026/20260807-d50a67ed"><img src="/img/d50a67ed/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2026-08-07</span></span></a></li><li><a href="/posts/2024/20241104-d538487a"><img src="/img/d538487a/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">즐거움은 배움을 어떻게 오래 가게 하나, PISA 2025가 보여 준 것<span class="rc">시사와 공부(AI·IT) · 2024-11-04</span></span></a></li><li><a href="/posts/2025/20251219-d6d59755"><img src="/img/d6d59755/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 자판기는 왜 속았나, 긴 맥락에서 흔들리는 AI 에이전트<span class="rc">시사와 공부(AI·IT) · 2025-12-19</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

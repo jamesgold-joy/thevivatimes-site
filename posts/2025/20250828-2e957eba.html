@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250828-2e957eba">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250828-2e957eba">
+<meta property="og:title" content="노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="개정 노동조합법(노란봉투법)이 2026년 3월 10일 시행된 뒤 원청의 사용자성을 다투는 소송이 11월 2일 기준 32건으로 늘었습니다. 법은 하청 노동자의 근로조건을 실질적으로 결정하는 원청을 그 범위에서 사용자로 보고, 손해배상 책임은 사람마다 따로 정하게 했습니다">
+<meta property="og:description" content="개정 노동조합법(노란봉투법)이 2026년 3월 10일 시행된 뒤 원청의 사용자성을 다투는 소송이 11월 2일 기준 32건으로 늘었습니다. 법은 하청 노동자의 근로조건을 실질적으로 결정하는 원청을 그 범위에서 사용자로 보고, 손해배상 책임은 사람마다 따로 정하게 했습니다">
+<meta property="og:image" content="https://thevivatimes.com/img/2e957eba/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/2e957eba/photo.jpg">
+<meta name="twitter:title" content="노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나">
+<meta property="article:published_time" content="2025-08-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T23:22:06+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나", "description": "개정 노동조합법(노란봉투법)이 2026년 3월 10일 시행된 뒤 원청의 사용자성을 다투는 소송이 11월 2일 기준 32건으로 늘었습니다. 법은 하청 노동자의 근로조건을 실질적으로 결정하는 원청을 그 범위에서 사용자로 보고, 손해배상 책임은 사람마다 따로 정하게 했습니다", "datePublished": "2025-08-28T09:00:00+09:00", "dateModified": "2026-12-02T23:22:06+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250828-2e957eba"}, "url": "https://thevivatimes.com/posts/2025/20250828-2e957eba", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3478, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/2e957eba/photo.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나", "item": "https://thevivatimes.com/posts/2025/20250828-2e957eba"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나</p><h1>노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2025년 08월 28일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><figure class="photo"><img alt="개정 노동조합법을 의결한 여의도 국회의사당" height="675" src="/img/2e957eba/photo.jpg" width="1200"/><figcaption>개정 노동조합법을 의결한 여의도 국회의사당<br/>사진: Cjb8293 · <a href="https://commons.wikimedia.org/wiki/File:Republic_of_Korea_capitol.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">개정 노동조합법(노란봉투법)이 2026년 3월 10일 시행된 뒤 원청의 사용자성을 다투는 소송이 11월 2일 기준 32건으로 늘었습니다. 법은 하청 노동자의 근로조건을 실질적으로 결정하는 원청을 그 범위에서 사용자로 보고, 손해배상 책임은 사람마다 따로 정하게 했습니다. 다만 어디까지가 실질적 지배인지는 아직 노동위원회와 법원이 사건별로 가려 가는 중입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">노란봉투법 시행 뒤 현장에서는 무슨 일이 벌어지나</a></li><li><a href="#s2">개정 노동조합법은 무엇을 바꿨나</a></li><li><a href="#s3">노란봉투법이라는 이름은 어떻게 생겼나</a></li><li><a href="#s4">정부와 법원은 원청 교섭을 어떻게 판단하나</a></li><li><a href="#s5">원청 교섭 문제를 판단할 때 무엇을 확인할까</a></li><li><a href="#s6">원청 교섭 제도는 앞으로 어떻게 정착할까</a></li><li><a href="#s7">어떤 산업이 영향을 크게 받나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>개정법은 2025년 9월 9일 공포되고 2026년 3월 10일 시행됐습니다.</li><li>2026년 8월 14일 기준 하청노조 1천218곳이 원청 456곳에 교섭을 요구했습니다.</li><li>실제 교섭에 들어간 원청은 102곳으로 전체의 22.4%였습니다.</li><li>대법원은 2026년 5월 21일 개정 전 사건에는 옛 기준을 유지한다고 판결했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>사용자성</b>: 어떤 회사가 노동조합법상 교섭과 부당노동행위 책임을 지는 사용자에 해당하는지를 말합니다.</li><li><b>교섭창구 단일화</b>: 한 사업장에 노조가 여럿일 때 교섭 대표 노조를 정해 한 창구로 교섭하게 하는 절차입니다.</li><li><b>교섭단위 분리</b>: 업무와 이해관계가 크게 다른 노동자들을 별도 단위로 나눠 따로 교섭하게 하는 결정입니다.</li></ul></div>
+<h2 id="s1">노란봉투법 시행 뒤 현장에서는 무슨 일이 벌어지나</h2><p>법률신문이 2026년 11월 2일 기준 서울행정법원 계류 사건을 집계한 결과, 중앙노동위원회 결정에 불복한 소송은 32건이었고 대부분 원청의 사용자성 문제였습니다. 건설사가 특히 많았는데, 건설노조가 법 시행 직후 원청 건설사 90곳에 산업안전 교섭을 요구한 영향으로 풀이됩니다.</p><p>고용노동부 자료로는 8월 14일 기준 교섭 요구를 받은 원청 456곳 가운데 요구 사실을 공고한 곳이 149곳(32.7%)이었습니다(SBS Biz, 2026년 8월 30일).</p>
+<h2 id="s2">개정 노동조합법은 무엇을 바꿨나</h2><p>핵심은 두 조항입니다. 제2조는 근로계약 당사자가 아니더라도 근로조건을 실질적이고 구체적으로 지배·결정할 수 있는 자를 그 범위에서 사용자로 봅니다. 원청은 자신이 결정하는 근로조건, 예컨대 원청 사업장의 안전 설비에 대해서만 교섭 의무를 집니다.</p><p>노동쟁의 대상도 근로조건에 영향을 미치는 사업경영상 결정과 명백한 단체협약 위반으로 넓어졌습니다. 제3조는 불법 쟁의행위의 손해배상을 인정하더라도 배상의무자마다 귀책사유와 기여도에 따라 책임 범위를 따로 정하게 했습니다.</p>
+<h2 id="s3">노란봉투법이라는 이름은 어떻게 생겼나</h2><p>2014년 법원이 쌍용자동차 파업 노동자들에게 47억원 배상을 판결하자 시민들이 노란 봉투에 성금을 담아 보내면서 이 별칭이 붙었습니다(뉴시스). 앞서 대법원은 2010년 3월 25일 원청이 하청 노조 활동에 개입한 부당노동행위에 대해 실질적 지배력을 기준으로 사용자 책임을 인정했지만, 교섭 의무까지 넓히지는 않았습니다.</p><p>개정안은 2023년 11월 9일 국회를 통과했으나 정부가 12월 1일 임시국무회의에서 모호한 사용자 개념과 손해배상 원칙의 예외를 문제 삼아 시행되지 못했습니다. 법률 제21045호로 개정된 것은 2025년 9월입니다.</p>
+<h2 id="s4">정부와 법원은 원청 교섭을 어떻게 판단하나</h2><p>고용노동부와 중앙노동위원회는 2026년 2월 27일 매뉴얼에서 원청과의 교섭도 원칙적으로 전체 하청노동자 단위의 교섭창구 단일화를 거치되, 업무와 이해관계가 다르면 교섭단위를 나눌 수 있다고 밝혔습니다.</p><p>대법원 전원합의체는 2026년 5월 21일 2016년 조선소 하청노조 사건에서 개정 전 법에는 근로계약 관계를 기준으로 하는 종전 법리를 유지했습니다. 다만 개정법 사건에서는 노동3권의 실효적 보장이라는 입법목적에 맞게 해석하면 된다고 밝혔고, 대법관 4명은 반대의견을 냈습니다.</p>
+<h3>노란봉투법 연표</h3><table><tr><th>시기</th><th>사건</th><th>의미</th></tr><tr><td>2010년 3월</td><td>대법원 부당노동행위 판결</td><td>원청의 지배·개입 책임 인정</td></tr><tr><td>2014년</td><td>쌍용차 47억원 배상 판결</td><td>노란봉투 성금과 별칭 탄생</td></tr><tr><td>2023년 12월</td><td>정부 국무회의 심의</td><td>개정안 시행 무산</td></tr><tr><td>2025년 9월</td><td>법률 제21045호 공포</td><td>사용자 범위 확대 확정</td></tr><tr><td>2026년 3월</td><td>개정법 시행</td><td>원청 교섭 요구 본격화</td></tr><tr><td>2026년 5월</td><td>대법원 전원합의체 판결</td><td>개정 전 사건은 옛 기준</td></tr></table>
+<h2 id="s5">원청 교섭 문제를 판단할 때 무엇을 확인할까</h2><p>사용자성은 회사 전체가 아니라 근로조건 의제별로 따집니다. 하청 노동자, 원청 기업, 이를 지켜보는 투자자 모두 다음을 확인하면 쟁점을 정리할 수 있습니다.</p>
+<ul><li>요구한 의제를 원청이 실제로 정하는가(안전 설비, 작업 일정 등)</li><li>원청이 교섭 요구 사실을 공고했는가</li><li>노동위원회에 시정신청이나 교섭단위 분리 신청이 있는가</li><li>중앙노동위원회 판정에 행정소송과 집행정지가 걸렸는가</li><li>쟁의행위가 법 절차를 거쳤는가</li></ul>
+<h2 id="s6">원청 교섭 제도는 앞으로 어떻게 정착할까</h2><p>기본 시나리오는 서울행정법원 본안 판결이 쌓이며 의제별 교섭 범위가 좁혀지는 경로입니다. 법원이 중앙노동위원회 판단을 대체로 유지하면 산업안전 중심의 원청 교섭이 빠르게 늘 수 있습니다. 반대로 판단이 엇갈리면 소송과 쟁의가 함께 길어질 수 있으며, 교섭 타결 건수와 소송 건수의 추이가 그 신호입니다.</p>
+<h2 id="s7">어떤 산업이 영향을 크게 받나</h2><p>경제계가 2025년 8월 인용한 사내하청 비중은 조선업 63.8%, 건설업 48.3%, 철강업 36.9%였습니다(뉴시스). 하청 비중이 큰 업종일수록 교섭과 분쟁 비용이 실적에 반영될 여지가 큽니다. 반면 노동계는 교섭 제도화가 갈등을 미리 줄인다고 봅니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>원청은 하청 노동자의 임금도 교섭해야 하나요?</h3><p>원청이 그 근로조건을 실질적이고 구체적으로 결정하는 경우에만 그 범위에서 교섭 의무가 생깁니다. 임금을 하청업체가 정한다면 원청의 교섭 의무는 인정되기 어렵습니다.</p><h3>이제 불법 파업에도 손해배상을 청구할 수 없나요?</h3><p>청구는 가능합니다. 다만 법원이 배상 책임을 인정할 때 각자의 귀책사유와 기여도에 따라 책임 범위를 따로 정해야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>원청이 결정하는 근로조건의 경계를 어떻게 정하는 것이 공정하겠습니까?</li><li>원청 교섭 제도가 하청 노동자의 안전에 어떤 변화를 가져올 수 있겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=229162" rel="nofollow">법률신문, 「현장 안전 직결된 건설사에 집중(노란봉투법 관련 소송 32건)」, 2026-11-11</a></li><li><a href="https://biz.sbs.co.kr/amp/article/20000331556" rel="nofollow">SBS Biz, 「노란봉투법 반년…교섭 성사 5곳 중 1곳 수준」, 2026-08-30</a></li><li><a href="https://www.scourt.go.kr/sjudge/1779357778178_190258.pdf" rel="nofollow">대법원, 「2018다296229 단체교섭청구의 소 판결」, 2026-05-21</a></li><li><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19007" rel="nofollow">고용노동부, 「노조법 2·3조 현장 안착을 위한 공동브리핑」, 2026-02-27</a></li><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=277776" rel="nofollow">KDI 경제정보센터(고용노동부 자료), 「3월 10일, 개정 노동조합법 2·3조 시행」, 2026-03-10</a></li><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=279318" rel="nofollow">KDI 경제정보센터(고용노동부 자료), 「개정 노동조합법 시행 한달, 현장에서 제도 취지에 맞게 단계적 안착」, 2026-04-10</a></li><li><a href="https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2202444/detailRP" rel="nofollow">국민참여입법센터, 「노동조합 및 노동관계조정법 일부개정법률안(대안) 제안이유」, 2024-07-31</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148923296" rel="nofollow">정책브리핑(국무조정실), 「한 총리 노동조합법·방송 3법 개정안 심의」, 2023-12-01</a></li><li><a href="https://www.newsis.com/view/NISX20231109_0002515994" rel="nofollow">뉴시스, 「쌍용차 사태가 낳은 노란봉투법 뭐길래」, 2023-11-09</a></li><li><a href="https://www.newsis.com/view/NISX20250819_0003295583" rel="nofollow">뉴시스, 「美 관세 활약 조선업, 사내 하청 63.8%」, 2025-08-19</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#노란봉투법 #노동조합법 #원청교섭 #사용자성 #하청노동자 #중앙노동위원회</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261121-38e8cf34"><img src="/img/38e8cf34/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2026-11-21</span></span></a></li><li><a href="/posts/2026/20261121-50cfe56b"><img src="/img/50cfe56b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">윤석열 정부의 한일 관계 개선은 정권 교체 뒤 무엇을 남겼나<span class="rc">시사와 공부(AI·IT) · 2026-11-21</span></span></a></li><li><a href="/posts/2025/20251224-2deba2fd"><img src="/img/2deba2fd/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">개미 디저트 벌금형, 국내 식용곤충은 왜 10종뿐인가<span class="rc">시사와 공부(AI·IT) · 2025-12-24</span></span></a></li><li><a href="/posts/2024/20241203-7b61c2b6"><img src="/img/7b61c2b6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">제프리 힌턴은 왜 AI 개발 경쟁을 경고하나<span class="rc">시사와 공부(AI·IT) · 2024-12-03</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
