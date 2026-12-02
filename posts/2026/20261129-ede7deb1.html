@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261129-ede7deb1">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261129-ede7deb1">
+<meta property="og:title" content="가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 10월 미국 스포츠의학회 학술지에 실린 연구는 웨어러블이 재는 러닝 지표 가운데 케이던스·수직진폭·수직비율이 아킬레스건과 무릎에 걸리는 힘과 가장 강하게 연관된다고 보고했습니다. 지면접촉시간은 연관이 상대적으로 약했습니다. 이 숫자들은 자세를 이해하는 단서이">
+<meta property="og:description" content="2026년 10월 미국 스포츠의학회 학술지에 실린 연구는 웨어러블이 재는 러닝 지표 가운데 케이던스·수직진폭·수직비율이 아킬레스건과 무릎에 걸리는 힘과 가장 강하게 연관된다고 보고했습니다. 지면접촉시간은 연관이 상대적으로 약했습니다. 이 숫자들은 자세를 이해하는 단서이">
+<meta property="og:image" content="https://thevivatimes.com/img/ede7deb1/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/ede7deb1/photo.jpg">
+<meta name="twitter:title" content="가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법">
+<meta property="article:published_time" content="2026-11-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T06:51:44+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법", "description": "2026년 10월 미국 스포츠의학회 학술지에 실린 연구는 웨어러블이 재는 러닝 지표 가운데 케이던스·수직진폭·수직비율이 아킬레스건과 무릎에 걸리는 힘과 가장 강하게 연관된다고 보고했습니다. 지면접촉시간은 연관이 상대적으로 약했습니다. 이 숫자들은 자세를 이해하는 단서이", "datePublished": "2026-11-29T09:00:00+09:00", "dateModified": "2026-12-03T06:51:44+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261129-ede7deb1"}, "url": "https://thevivatimes.com/posts/2026/20261129-ede7deb1", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4517, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/ede7deb1/photo.jpg", "width": 1200, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법", "item": "https://thevivatimes.com/posts/2026/20261129-ede7deb1"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법</p><h1>가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 11월 29일 · 수정 2026년 12월 03일 · 약 9분 읽기</p><figure class="photo"><img alt="러닝 지표를 보여 주는 가민 러닝 워치" height="1200" src="/img/ede7deb1/photo.jpg" width="1200"/><figcaption>러닝 지표를 보여 주는 가민 러닝 워치<br/>사진: 3r1ccc · <a href="https://commons.wikimedia.org/wiki/File:Forerunner_265.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure>
+<p class="lead">2026년 10월 미국 스포츠의학회 학술지에 실린 연구는 웨어러블이 재는 러닝 지표 가운데 케이던스·수직진폭·수직비율이 아킬레스건과 무릎에 걸리는 힘과 가장 강하게 연관된다고 보고했습니다. 지면접촉시간은 연관이 상대적으로 약했습니다. 이 숫자들은 자세를 이해하는 단서이지 정답 점수가 아니며, 같은 속도에서 추세를 비교할 때 의미가 큽니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">러닝 워치의 숫자 가운데 무엇을 봐야 하나</a></li><li><a href="#s2">케이던스·보폭·수직진폭·지면접촉시간은 무슨 뜻인가</a></li><li><a href="#s3">보폭과 걸음 수 연구는 어떻게 발전했나</a></li><li><a href="#s4">연구자들은 이 지표를 어떻게 해석하나</a></li><li><a href="#s5">가민의 색깔 구간은 어떻게 읽어야 하나</a></li><li><a href="#s6">내 러닝 데이터는 어떻게 활용하면 좋을까</a></li><li><a href="#s7">러닝 지표 연구는 앞으로 무엇을 밝혀야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>건강한 러너 55명을 분석한 2026년 연구에서 케이던스·수직진폭·수직비율이 내부 부하와 가장 강하게 연관됐습니다.</li><li>2011년 연구에서 걸음 수를 평소보다 5~10% 늘리면 무릎이 흡수하는 에너지가 줄었습니다.</li><li>가민의 색깔 구간은 다른 러너와 비교한 백분위이며, 키가 크면 케이던스가 약간 낮게 나오는 것이 보통입니다.</li><li>부상 발생을 직접 추적한 고품질 장기 연구는 아직 부족합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>러닝 다이내믹스</b>: 케이던스, 보폭, 수직진폭, 지면접촉시간처럼 달리는 자세를 수치로 나타낸 지표 묶음입니다.</li><li><b>수직비율</b>: 수직진폭을 보폭으로 나눈 값으로, 앞으로 나아간 거리에 비해 몸이 얼마나 튀어 오르는지 보여 줍니다.</li><li><b>내부 부하</b>: 달릴 때 힘줄과 관절 안쪽에 실제로 걸리는 힘으로, 보통 체중의 몇 배인지로 나타냅니다.</li></ul></div>
+<h2 id="s1">러닝 워치의 숫자 가운데 무엇을 봐야 하나</h2><p>미국 인디애나대 연구진은 2026년 10월 16일 학술지 운동과학(Medicine &amp; Science in Sports &amp; Exercise)에 건강한 러너 55명의 실험을 실었습니다. 참가자는 가슴 스트랩과 발 센서를 차고 평소 속도의 70%에서 125%까지 12가지 속도로 38분을 달렸습니다.</p><p>케이던스, 수직진폭, 수직비율은 표준편차 하나만큼 달라질 때 아킬레스건과 무릎 관절의 힘이 체중의 0.4~0.6배까지 달라져 연관이 가장 강했습니다. 지면접촉시간 등은 연관이 더 약했고, 연구진은 케이던스가 일상에서 쓰기 가장 실용적이라고 봤습니다.</p>
+<h2 id="s2">케이던스·보폭·수직진폭·지면접촉시간은 무슨 뜻인가</h2><p>케이던스는 1분 동안 딛는 걸음 수(spm)이고, 보폭은 한 걸음에 나아가는 거리입니다. 달리는 속도는 케이던스와 보폭을 곱한 값이므로 같은 속도라면 걸음이 잦을수록 보폭은 짧아집니다.</p><p>수직진폭은 한 걸음마다 몸통이 위아래로 움직이는 높이(cm), 수직비율은 수직진폭을 보폭으로 나눈 비율입니다. 지면접촉시간은 발이 땅에 닿아 있는 시간을 밀리초(ms)로 잰 값입니다.</p>
+<h2 id="s3">보폭과 걸음 수 연구는 어떻게 발전했나</h2><p>1982년 캐버너(Cavanagh)와 윌리엄스는 러너 10명의 보폭을 다리 길이의 20% 범위에서 바꿔 보며 산소 소비를 쟀습니다. 모두 산소 소비가 가장 적은 보폭이 있었고, 스스로 고른 보폭은 그 최적값과 큰 차이가 없었습니다.</p><p>2011년 하이더샤이트(Heiderscheit) 연구팀은 러너 45명의 걸음 수를 평소보다 5%, 10% 늘리자 무릎이 흡수하는 에너지가 줄고, 10% 줄이면 모든 관절의 부담이 커진다고 보고했습니다. 2014년 체계적 문헌 고찰은 10개 연구에서 같은 경향을 확인했고, 2017년 영국 러프버러대 연구는 97명을 분석해 자세 변수 세 가지가 에너지 소비 차이의 39%를 설명한다고 밝혔습니다.</p>
+<h2 id="s4">연구자들은 이 지표를 어떻게 해석하나</h2><p>2016년 스포츠의학(Sports Medicine) 종설은 평소 보폭보다 최대 3% 짧은 범위와 낮은 수직진폭이 경제적인 달리기에 유리하다고 정리하면서도, 모두에게 맞는 이상적 자세를 권하는 데는 신중해야 한다고 밝혔습니다.</p><p>2018년 러너 20명 실험에서는 걸음을 잦게 하라는 신호와 덜 튀어 오르라는 신호가 모두 충격이 쌓이는 속도를 낮췄지만, 제동 충격을 줄인 것은 케이던스를 높였을 때뿐이었습니다. 2025년 체계적 문헌 고찰은 18개 연구를 검토해 5~10%의 완만한 케이던스 증가가 일관된 역학 변화를 보였다고 정리했습니다.</p>
+<h3>러닝 지표별 뜻과 연구 결과</h3><table><tr><th>지표</th><th>뜻</th><th>연구로 본 의미</th></tr><tr><td>케이던스</td><td>분당 걸음 수</td><td>5~10% 늘리면 무릎 부담 감소(2011, 2025)</td></tr><tr><td>보폭</td><td>한 걸음 거리</td><td>스스로 고른 보폭이 최적값에 가까움(1982)</td></tr><tr><td>수직진폭</td><td>몸의 상하 움직임</td><td>낮을수록 경제성에 유리(2016)</td></tr><tr><td>수직비율</td><td>수직진폭÷보폭</td><td>내부 부하와 강한 연관(2026)</td></tr><tr><td>지면접촉시간</td><td>발이 땅에 닿은 시간</td><td>내부 부하와 연관이 약한 편(2026)</td></tr></table>
+<h2 id="s5">가민의 색깔 구간은 어떻게 읽어야 하나</h2><p>가민 설명서에 따르면 색깔 구간은 많은 러너의 자료로 만든 백분위입니다. 예를 들어 상위 5%인 보라색은 케이던스 183spm 초과, 지면접촉시간 218ms 미만이고 중간인 초록색은 164~173spm입니다. 빨간색과 주황색은 경험이 적거나 느린 러너에게 흔한 값입니다. 키가 큰 러너는 케이던스가 약간 낮고 보폭과 수직진폭이 약간 크게 나오는 반면 수직비율은 키와 관련이 없다고 가민은 설명합니다.</p>
+<h2 id="s6">내 러닝 데이터는 어떻게 활용하면 좋을까</h2><p>지표는 하루 기록보다 같은 조건에서의 추세로 볼 때 쓸모가 큽니다. 연구와 임상 해설에서 공통으로 권하는 원칙은 다음과 같습니다.</p>
+<ul><li>비슷한 속도와 코스에서 잰 값끼리 비교하기</li><li>케이던스를 바꾼다면 평소 값보다 5% 안팎씩, 몇 주에 걸쳐 익히기</li><li>새 리듬에서는 피로가 빨리 올 수 있으니 거리를 줄여 적응하기</li><li>색깔 구간을 목표 점수로 여기지 않기</li><li>통증이 계속되면 숫자를 고치기 전에 전문가와 상담하기</li></ul>
+<h2 id="s7">러닝 지표 연구는 앞으로 무엇을 밝혀야 하나</h2><p>2026년 연구는 한 번의 실험에서 힘과의 연관을 잰 것으로, 누가 실제로 다쳤는지 추적하지는 않았습니다. 2025년 고찰도 장기적인 임상 효과를 확인할 고품질 전향적 연구가 필요하다고 밝혔습니다. 앞으로는 일상 훈련 중 웨어러블 기록과 부상 발생을 함께 추적한 연구가 이 숫자들의 쓰임새를 정해 줄 것입니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>케이던스 180이 정답인가요?</h3><p>아닙니다. 모든 러너에게 맞는 하나의 값은 없으며, 키와 속도에 따라 자연스러운 케이던스가 달라집니다. 평소 값에서 조금씩 바꿔 보는 것이 연구에서 쓰인 방식입니다.</p><h3>지면접촉시간이 짧을수록 좋은 건가요?</h3><p>경험 많은 러너일수록 짧은 경향은 있지만, 2026년 연구에서 지면접촉시간은 관절과 힘줄에 걸리는 힘과의 연관이 케이던스보다 약했습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 케이던스는 쉬운 달리기와 빠른 달리기에서 얼마나 다를까요?</li><li>숫자를 바꾸는 것과 편하게 오래 달리는 것 가운데 지금 나에게 더 중요한 것은 무엇일까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42885854&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Medicine &amp; Science in Sports &amp; Exercise(PubMed), 「Consumer Grade Wearable Sensor Metrics Are Associated with Internal Forces at Common Running Injury Locations」, 2026-10-16</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=20581720&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Medicine &amp; Science in Sports &amp; Exercise(PubMed), 「Effects of step rate manipulation on joint mechanics during running」, 2011-02-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=24790690&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Sports Health(PubMed), 「Influence of stride frequency and length on running mechanics: a systematic review」, 2014-05-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=7070254&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Medicine &amp; Science in Sports &amp; Exercise(PubMed), 「The effect of stride length variation on oxygen uptake during distance running」, 1982-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=28263283&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Medicine &amp; Science in Sports &amp; Exercise(PubMed), 「Running Technique is an Important Component of Running Economy and Performance」, 2017-07-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=26816209&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Sports Medicine(PubMed), 「Is There an Economical Running Technique? A Review of Modifiable Biomechanical Factors Affecting Running Economy」, 2016-06-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=30140556&amp;rettype=abstract&amp;retmode=text" rel="nofollow">International Journal of Sports Physical Therapy(PubMed), 「Altering cadence or vertical oscillation during running: effects on running related injury factors」, 2018-08-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=40964543&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Cureus(PubMed), 「The Influence of Running Cadence on Biomechanics and Injury Prevention: A Systematic Review」, 2025-08-17</a></li><li><a href="https://pmr.med.ufl.edu/wordpress/files/2022/09/Manipulating-cadence-in-runners.pdf" rel="nofollow">플로리다대 재활의학과(Current Sports Medicine Reports), 「Manipulating Cadence for Gait Re-training in Runners」, 2017-11-01</a></li><li><a href="https://www8.garmin.com/manuals/webhelp/GUID-C001C335-A8EC-4A41-AB0E-BAC434259F92/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html" rel="nofollow">가민(Garmin) 사용 설명서, 「Color Gauges and Running Dynamics Data」, 2026-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#러닝다이내믹스 #케이던스 #수직진폭 #지면접촉시간 #러닝자세 #가민</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260928-3605e1c2"><img src="/img/3605e1c2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">무릎을 스치듯 걷기, 걷기와 달리기의 발 간격은 얼마가 알맞을까<span class="rc">건강과 의학 · 2026-09-28</span></span></a></li><li><a href="/posts/2026/20260929-43517888"><img src="/img/43517888/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">HRV로 운동 강도를 정하면 정말 더 좋아질까, 임상시험이 답한 것<span class="rc">건강과 의학 · 2026-09-29</span></span></a></li><li><a href="/posts/2026/20260929-60022f5d"><img src="/img/60022f5d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법<span class="rc">건강과 의학 · 2026-09-29</span></span></a></li><li><a href="/posts/2026/20260508-d6176a84"><img src="/img/d6176a84/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">수면 자세와 건강, 바로 눕기와 옆으로 눕기 어떻게 고를까<span class="rc">건강과 의학 · 2026-05-08</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
