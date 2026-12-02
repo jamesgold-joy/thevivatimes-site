@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20251118-9752e9f2">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20251118-9752e9f2">
+<meta property="og:title" content="케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="유네스코 세계유산위원회는 2026년 부산 회의에서 케냐 투르카나 호수 국립공원을 위험에 처한 세계유산 목록에 그대로 두기로 했습니다. 상류 에티오피아의 댐과 개발이 호수의 물길을 바꾸고 있다는 우려가 풀리지 않았기 때문입니다. 이곳을 여행하려면 화석과 사막 호수의 가치">
+<meta property="og:description" content="유네스코 세계유산위원회는 2026년 부산 회의에서 케냐 투르카나 호수 국립공원을 위험에 처한 세계유산 목록에 그대로 두기로 했습니다. 상류 에티오피아의 댐과 개발이 호수의 물길을 바꾸고 있다는 우려가 풀리지 않았기 때문입니다. 이곳을 여행하려면 화석과 사막 호수의 가치">
+<meta property="og:image" content="https://thevivatimes.com/img/9752e9f2/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/9752e9f2/photo.jpg">
+<meta name="twitter:title" content="케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유">
+<meta property="article:published_time" content="2025-11-18T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T07:31:14+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유", "description": "유네스코 세계유산위원회는 2026년 부산 회의에서 케냐 투르카나 호수 국립공원을 위험에 처한 세계유산 목록에 그대로 두기로 했습니다. 상류 에티오피아의 댐과 개발이 호수의 물길을 바꾸고 있다는 우려가 풀리지 않았기 때문입니다. 이곳을 여행하려면 화석과 사막 호수의 가치", "datePublished": "2025-11-18T09:00:00+09:00", "dateModified": "2026-12-03T07:31:14+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20251118-9752e9f2"}, "url": "https://thevivatimes.com/posts/2025/20251118-9752e9f2", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 4084, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/9752e9f2/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유", "item": "https://thevivatimes.com/posts/2025/20251118-9752e9f2"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유</p><h1>케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2025년 11월 18일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><figure class="photo"><img alt="쿠비 포라 부근 투르카나 호수 동쪽 기슭의 해 질 녘" height="900" src="/img/9752e9f2/photo.jpg" width="1200"/><figcaption>쿠비 포라 부근 투르카나 호수 동쪽 기슭의 해 질 녘<br/>사진: Predatorywasp · <a href="https://commons.wikimedia.org/wiki/File:Sunset_over_Lake_Turkana.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure>
+<p class="lead">유네스코 세계유산위원회는 2026년 부산 회의에서 케냐 투르카나 호수 국립공원을 위험에 처한 세계유산 목록에 그대로 두기로 했습니다. 상류 에티오피아의 댐과 개발이 호수의 물길을 바꾸고 있다는 우려가 풀리지 않았기 때문입니다. 이곳을 여행하려면 화석과 사막 호수의 가치를 알기 전에 우리 외교부 여행경보와 에볼라 검역 조치부터 확인해야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">투르카나 호수는 왜 아직 위험유산인가</a></li><li><a href="#s2">사막 한가운데 호수는 어떻게 유지되나</a></li><li><a href="#s3">투르카나 호수 화석은 인류사에서 무엇을 알려 주나</a></li><li><a href="#s4">세계유산위원회와 전문기관은 무엇을 걱정하나</a></li><li><a href="#s5">투르카나 호수 여행 전 무엇을 확인해야 하나</a></li><li><a href="#s6">투르카나 호수의 앞날은 어떤 신호로 알 수 있나</a></li><li><a href="#s7">한국 여행자에게 투르카나 호수는 어떤 의미인가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>투르카나 호수 국립공원은 1997년 세계유산이 됐고 2018년부터 위험유산 목록에 올라 있습니다.</li><li>호수 물의 80%는 에티오피아 오모강에서 들어오며, 2015년 1월 깁3 댐 저수가 시작된 뒤 계절 수위 변화가 흐트러졌습니다.</li><li>외교부는 케냐 대부분을 2단계(여행자제), 에티오피아 접경 25km 등을 3단계(출국권고)로 정해 두었습니다.</li><li>2026년 10월 케냐에서 에볼라 환자가 나와 한국 입국 때 건강상태 신고가 필요합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>위험에 처한 세계유산</b>: 탁월한 가치가 심각한 위협을 받고 있어 국제사회의 긴급한 보호 조치가 필요한 세계유산 목록입니다.</li><li><b>닫힌 호수</b>: 강물이 흘러 들어오기만 하고 바다로 빠져나가는 출구가 없어 증발로만 물이 줄어드는 호수입니다.</li><li><b>전략환경평가(SEA)</b>: 여러 개발 사업이 한 지역에 함께 미치는 누적 영향을 계획 단계에서 따져 보는 평가입니다.</li></ul></div>
+<h2 id="s1">투르카나 호수는 왜 아직 위험유산인가</h2><p>세계유산위원회는 2026년 부산에서 열린 제48차 회의에서 케냐 정부의 위험유산 해제 요청을 받아들이지 않았습니다. 위원회는 케냐가 보고한 진전이 해제 조건 16개 지표 가운데 3개에만 해당한다고 판단했습니다.</p><p>여행 여건도 까다롭습니다. 케냐는 2026년 10월 6일 첫 에볼라 수입 환자를 확인했고, 세계보건기구(WHO)에 따르면 11월 15일까지 확진 9명, 사망 2명이 나왔습니다. 새 환자가 없으면 12월 23일 무렵 종식이 선언될 예정입니다.</p>
+<h2 id="s2">사막 한가운데 호수는 어떻게 유지되나</h2><p>투르카나 호수는 출구가 없는 닫힌 호수입니다. 국제자연보전연맹(IUCN)의 1997년 평가서에 따르면 물의 80%가 에티오피아 오모강에서 들어오고, 호수에서는 해마다 2.5~3m 두께의 물이 증발합니다. IUCN은 이 호수를 동아프리카에서 가장 짠 호수로 소개합니다.</p><p>호수 생태계는 오모강이 계절마다 불었다 줄었다 하는 리듬에 맞춰져 있습니다. 상류 댐이 발전량에 맞춰 물을 내보내면 이 리듬이 깨지고, 물고기와 이를 잡아 사는 주민이 영향을 받습니다.</p>
+<h2 id="s3">투르카나 호수 화석은 인류사에서 무엇을 알려 주나</h2><p>동쪽 기슭 쿠비 포라에서는 1968년 조사가 시작된 뒤 20년 만에 350종의 화석 분류군이 기록됐습니다. 2024년 학술지 사이언스에는 약 150만 년 전 호모 에렉투스와 파란트로푸스 보이세이의 발자국이 같은 지층에서 나왔다는 연구가 실렸습니다.</p><p>서쪽 기슭 나리오코토메에서는 약 160만 년 전 소년 호모 에렉투스의 골격이 나와 1985년 네이처에 보고됐습니다. 역시 서쪽의 로메퀴 3 유적에서는 330만 년 전 석기가 발견돼 2015년 보고됐습니다. 이 호수는 1997년 세계유산, 2018년 위험유산이 됐습니다.</p>
+<h2 id="s4">세계유산위원회와 전문기관은 무엇을 걱정하나</h2><p>IUCN은 2018년 깁3 댐 하류의 수위가 빠르게 낮아져 호수로 들어오는 계절 흐름이 깨졌다고 밝혔습니다. 높이 243m의 이 댐은 아프리카에서 두 번째로 큰 수력발전소입니다.</p><p>2026년 결정문은 최근 동아프리카 지구대 호수들의 수위가 오르고 있지만 원인이 아직 충분히 밝혀지지 않았고, 수위 상승이 오모강 유역 개발의 누적 영향 우려를 해소하지 못한다고 봤습니다. 위원회는 두 나라에 전략환경평가를 서두르라고 촉구했고, 에티오피아가 쿠라즈 사탕수수 사업과 깁4·깁5 댐 정보를 내지 않은 점을 유감으로 밝혔습니다.</p>
+<h3>투르카나 호수 보호와 연구의 연표</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>1968년</td><td>쿠비 포라 화석 조사 시작</td><td>20년 동안 화석 분류군 350종 기록</td></tr><tr><td>1985년</td><td>나리오코토메 소년 골격 보고</td><td>약 160만 년 전 호모 에렉투스</td></tr><tr><td>1997년</td><td>세계유산 등재</td><td>사막 호수와 화석 유적의 가치 인정</td></tr><tr><td>2015년</td><td>깁3 댐 저수 시작</td><td>계절 수위 변화 교란</td></tr><tr><td>2018년</td><td>위험유산 목록 등재</td><td>상류 개발 영향 우려</td></tr><tr><td>2026년</td><td>부산 회의에서 위험유산 유지</td><td>해제 지표 16개 중 3개만 진전</td></tr></table>
+<h2 id="s5">투르카나 호수 여행 전 무엇을 확인해야 하나</h2><p>시빌로이 국립공원은 나이로비에서 북쪽으로 약 720km, 에티오피아 국경 가까이 있습니다. 1997년 평가 당시 방문객이 드물어 야영객이 물자를 직접 챙겨야 했습니다. 떠나기 전 다음을 확인합니다.</p>
+<ul><li>외교부 해외안전여행에서 동선이 에티오피아 접경 25km 안에 드는지</li><li>영국 외교부가 안내하는 투르카나 일대 치안 작전과 이동 제한 여부</li><li>질병관리청이 2026년 10월 20일부터 요구한 큐코드(Q-CODE) 건강상태 신고 대상인지</li><li>WHO의 케냐 에볼라 종식 선언 여부</li></ul>
+<h2 id="s6">투르카나 호수의 앞날은 어떤 신호로 알 수 있나</h2><p>낙관 시나리오는 케냐와 에티오피아가 전략환경평가를 시작해 2027년 2월 1일 보고서에 진전을 담는 경우입니다. 기본 시나리오는 관리계획은 이어지지만 위험유산 지정이 유지되는 경우입니다. 비관 시나리오는 깁4·깁5 댐 같은 상류 개발이 평가 없이 진행되는 경우입니다. 여행자에게는 에볼라 종식 선언과 국경 지역 치안이 가장 가까운 신호입니다.</p>
+<h2 id="s7">한국 여행자에게 투르카나 호수는 어떤 의미인가</h2><p>이번 유지 결정은 부산에서 열린 세계유산위원회에서 나왔습니다. 외교부는 2025년 1월 8일 에티오피아·남수단 접경 25km 지역을 3단계로 올렸고, 질병관리청은 케냐를 에볼라 중점검역관리지역으로 지정했습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>투르카나 소년은 쿠비 포라에서 발견됐나요?</h3><p>아닙니다. 1985년 네이처 보고에 따르면 이 골격은 호수 서쪽 나리오코토메에서 나왔습니다. 쿠비 포라는 호수 동쪽의 화석 산지입니다.</p><h3>센트럴 아일랜드에는 악어가 몇 마리나 사나요?</h3><p>1981년 조사에서 약 12,000마리가 번식하는 것으로 추정됐지만, IUCN은 1997년 평가에서 최근 수치가 없다고 밝혔습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>상류 국가의 개발과 하류 세계유산 보호는 어떻게 조율할 수 있을까요?</li><li>여행경보가 내려진 지역의 문화유산은 어떤 방식으로 경험하는 것이 바람직할까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://whc.unesco.org/en/decisions/9040" rel="nofollow">유네스코 세계유산센터, 「Decision 48 COM 7A.52 Lake Turkana National Parks (Kenya)」, 2026-12-03</a></li><li><a href="https://whc.unesco.org/en/decisions/7321" rel="nofollow">유네스코 세계유산센터, 「Decision 42 COM 7B.92 Lake Turkana National Parks (Kenya)」, 2018-07-04</a></li><li><a href="https://whc.unesco.org/archive/advisory_body_evaluation/801.pdf" rel="nofollow">유네스코 세계유산센터(IUCN 평가서), 「Sibiloi/Central Island National Parks (Kenya) IUCN Technical Evaluation」, 1997-01-01</a></li><li><a href="https://iucn.org/news/iucn-42whc/201806/lake-turkana-listed-%E2%80%98-danger%E2%80%99-due-impacts-dam-advised-iucn" rel="nofollow">국제자연보전연맹(IUCN), 「Lake Turkana listed as 'in danger' due to impacts from dam, as advised by IUCN」, 2018-06-28</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=3929141&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nature(PubMed), 「Early Homo erectus skeleton from west Lake Turkana, Kenya」, 1985-08-29</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25993961&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nature(PubMed), 「3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya」, 2015-05-21</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=39607911&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Science(PubMed), 「Footprint evidence for locomotor diversity and shared habitats among early Pleistocene hominins」, 2024-11-29</a></li><li><a href="https://www.0404.go.kr/ntnSafetyInfo/206/detail" rel="nofollow">외교부 해외안전여행, 「케냐 국가·지역별 정보」, 2026-12-03</a></li><li><a href="https://www.0404.go.kr/bbs/travelAlertAjmt/ATC0000000048036/detail" rel="nofollow">외교부 해외안전여행, 「케냐 일부지역 여행경보 3단계 발령」, 2025-01-07</a></li><li><a href="https://www.0404.go.kr/bbs/safetyNtc/1157493/detail2?ntnCd=206" rel="nofollow">외교부 해외안전여행(주케냐 대사관), 「대사관 안전공지(10.19): 에볼라 추가확진자 발생」, 2026-10-19</a></li><li><a href="https://afro.who.int/sites/default/files/2026-11/Week%2047%20Situation%20Report.pdf" rel="nofollow">세계보건기구 아프리카지역사무소(WHO AFRO), 「Kenya Health Emergencies Week 47 Situation Report」, 2026-11-15</a></li><li><a href="https://www.gov.uk/foreign-travel-advice/kenya/regional-risks" rel="nofollow">영국 외교부(FCDO), 「Kenya travel advice: Regional risks」, 2026-11-06</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#투르카나호수 #케냐여행 #위험유산 #세계유산위원회 #인류화석 #여행경보</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251028-db53f232"><img src="/img/db53f232/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">튀니지 엘젬 원형경기장, 카이로우안과 함께 어떻게 볼까<span class="rc">여행과 미식 · 2025-10-28</span></span></a></li><li><a href="/posts/2025/20251013-a3e9a99c"><img src="/img/a3e9a99c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">샤름엘셰이크 홍해 스노클링, 지금 어떻게 여행해야 하나<span class="rc">여행과 미식 · 2025-10-13</span></span></a></li><li><a href="/posts/2025/20251001-a18f2221"><img src="/img/a18f2221/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">와카치나 오아시스 버기 투어, 떠나기 전 무엇을 확인해야 하나<span class="rc">여행과 미식 · 2025-10-01</span></span></a></li><li><a href="/posts/2025/20250903-628623cc"><img src="/img/628623cc/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까<span class="rc">여행과 미식 · 2025-09-03</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
