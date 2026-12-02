@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260323-cf6537b3">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260323-cf6537b3">
+<meta property="og:title" content="뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 3월 로이터 통신은 얼굴 없는 화가 뱅크시가 영국 브리스톨 출신 로빈 거닝엄이라고 보도했고, 뱅크시 측 변호인은 세부 내용 상당수가 정확하지 않다는 입장을 냈습니다. 익명은 거리 예술가에게 처벌 위험을 피하는 방패이자 관객이 작품만 보게 하는 장치지만, 법정">
+<meta property="og:description" content="2026년 3월 로이터 통신은 얼굴 없는 화가 뱅크시가 영국 브리스톨 출신 로빈 거닝엄이라고 보도했고, 뱅크시 측 변호인은 세부 내용 상당수가 정확하지 않다는 입장을 냈습니다. 익명은 거리 예술가에게 처벌 위험을 피하는 방패이자 관객이 작품만 보게 하는 장치지만, 법정">
+<meta property="og:image" content="https://thevivatimes.com/img/cf6537b3/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/cf6537b3/photo.jpg">
+<meta name="twitter:title" content="뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나">
+<meta property="article:published_time" content="2026-03-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T06:35:34+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나", "description": "2026년 3월 로이터 통신은 얼굴 없는 화가 뱅크시가 영국 브리스톨 출신 로빈 거닝엄이라고 보도했고, 뱅크시 측 변호인은 세부 내용 상당수가 정확하지 않다는 입장을 냈습니다. 익명은 거리 예술가에게 처벌 위험을 피하는 방패이자 관객이 작품만 보게 하는 장치지만, 법정", "datePublished": "2026-03-23T09:00:00+09:00", "dateModified": "2026-12-03T06:35:34+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260323-cf6537b3"}, "url": "https://thevivatimes.com/posts/2026/20260323-cf6537b3", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3852, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/cf6537b3/photo.jpg", "width": 900, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나", "item": "https://thevivatimes.com/posts/2026/20260323-cf6537b3"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나</p><h1>뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 03월 23일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><figure class="photo"><img alt="런던 뉴먼 스트리트의 뱅크시 벽화" height="1200" src="/img/cf6537b3/photo.jpg" width="900"/><figcaption>런던 뉴먼 스트리트의 뱅크시 벽화<br/>사진: Oxyman · <a href="https://commons.wikimedia.org/wiki/File:One_nation_under_CCTV_1.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.5" rel="nofollow noopener" target="_blank">CC BY 2.5</a></figcaption></figure>
+<p class="lead">2026년 3월 로이터 통신은 얼굴 없는 화가 뱅크시가 영국 브리스톨 출신 로빈 거닝엄이라고 보도했고, 뱅크시 측 변호인은 세부 내용 상당수가 정확하지 않다는 입장을 냈습니다. 익명은 거리 예술가에게 처벌 위험을 피하는 방패이자 관객이 작품만 보게 하는 장치지만, 법정에서 권리를 지키기 어렵게 만드는 약점이기도 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">로이터의 뱅크시 정체 보도는 무엇을 주장했나</a></li><li><a href="#s2">예술가는 왜 이름을 숨기나</a></li><li><a href="#s3">익명 창작은 언제부터 있었나</a></li><li><a href="#s4">법은 익명 작가를 어떻게 보호하나</a></li><li><a href="#s5">익명 작가의 작품과 필명 창작에서 무엇을 따져야 하나</a></li><li><a href="#s6">익명 예술은 앞으로 어떻게 될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>로이터의 정체 보도는 언론사의 취재 결론이며, 뱅크시 본인은 확인하지 않았습니다.</li><li>거리 예술가가 익명을 택하는 주된 이유는 허락 없는 벽화에 따르는 형사 처벌 위험입니다.</li><li>미국에서 익명 저작물은 첫 발행 후 95년과 창작 후 120년 가운데 짧은 기간 동안 보호됩니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>필명(pseudonym)</b>: 실명 대신 쓰는 이름으로, 작품의 주인임을 밝히면서도 실제 신원은 숨길 수 있게 해 줍니다.</li><li><b>베른협약</b>: 문학·예술 저작물 보호를 위한 국제조약으로, 익명·필명 저작물의 보호와 대리 행사 규정을 담고 있습니다.</li></ul></div>
+<h2 id="s1">로이터의 뱅크시 정체 보도는 무엇을 주장했나</h2><p>뱅크시(Banksy)를 둘러싼 가장 최근의 큰 사건은 2026년 3월 로이터 통신의 탐사보도입니다. 로이터는 뱅크시가 영국 브리스톨 출신 로빈 거닝엄(Robin Gunningham)이라는 취재 결과를 내놓았습니다. 미국 공영라디오 NPR는 이를 독자적으로 확인하지 않았다고 밝히며 취재 기자를 인터뷰했습니다.</p><p>뱅크시 본인은 답하지 않았습니다. 기자에 따르면 뱅크시의 변호인은 취재 내용의 많은 세부가 정확하다고 받아들이지 않는다고 했지만 근거는 내놓지 않았습니다. 로이터는 그가 정치·사회 담론에 영향을 준 공인이어서 대중이 정당한 관심을 가질 만하다고 설명했습니다.</p>
+<h2 id="s2">예술가는 왜 이름을 숨기나</h2><p>익명은 작가가 누구인지 알려지지 않은 상태이고, 필명은 실명 대신 다른 이름을 쓰는 방식입니다. 런던 시티대학교의 엔리코 보나디오(Enrico Bonadio) 등은 2024년 논문에서 거리 예술가가 익명을 택하는 주된 이유로 형사 처벌 위험을 꼽았습니다. 벽화 상당수가 건물주 허락 없이 그려지기 때문입니다.</p><p>법적 위험만이 이유는 아닙니다. 같은 논문은 작가의 전기가 없으면 관객이 작품을 더 자유롭게 해석한다는 예술가들의 증언을 소개합니다. 뱅크시의 경우 이름을 둘러싼 비밀이 작품을 더 매력적으로, 결국 더 값지게 만든다는 분석도 덧붙였습니다.</p>
+<div class="case"><strong>현장 사례: 파쇄된 그림이 더 비싸진 경매</strong><br/>2018년 소더비 경매에서 뱅크시의 '풍선을 든 소녀'가 140만 달러에 낙찰된 직후 액자 속 파쇄기가 작동해 그림 일부가 잘렸습니다. 이 작품은 2021년 10월 같은 방에서 다시 경매에 올라 2,540만 달러에 팔리며 작가 최고가를 기록했습니다(NPR).</div>
+<h2 id="s3">익명 창작은 언제부터 있었나</h2><p>보나디오 등은 호메로스라는 이름조차 만들어진 이름일 가능성을 소개하고, 영국 시인 셸리가 생전에 낸 글의 절반 이상이 익명이나 필명이었다는 연구를 인용합니다. 영국 주간지 이코노미스트는 1843년 창간 이래 기사를 익명으로 싣고 있습니다.</p><p>미국 의회도서관에 따르면 미국 헌법 비준을 설득한 연방주의자 논집(The Federalist Papers) 85편도 1787년 10월부터 1788년 5월까지 퍼블리어스(Publius)라는 필명으로 발표됐습니다. 실제 필자는 알렉산더 해밀턴, 제임스 매디슨, 존 제이였습니다. 익명은 글쓴이를 사회적·정치적 압력에서 풀어 주는 장치였습니다.</p>
+<h2 id="s4">법은 익명 작가를 어떻게 보호하나</h2><p>베른협약은 익명·필명 저작물도 보호하며, 작품에 이름이 오른 출판사를 작가의 대리인으로 보는 규정을 둡니다. 미국 저작권청은 익명·필명 저작물의 보호기간을 첫 발행 후 95년과 창작 후 120년 가운데 짧은 쪽으로 정하고, 실명이 저작권청 기록에 오르면 작가 생존 기간에 70년을 더한 기간으로 바뀐다고 안내합니다.</p><p>어려움은 소송에서 생깁니다. 보나디오 등에 따르면 유럽연합 지식재산청(EUIPO) 취소부는 2020년 9월 14일 뱅크시 측 회사 페스트 컨트롤(Pest Control Office)의 '꽃 던지는 사람' 상표를 악의적 출원으로 무효로 하면서, 저작권으로 보호받으려면 익명을 잃어야 하는 곤경을 지적했습니다. 반면 2022년 10월 25일 항소심판부는 개인정보를 일정 부분 비공개로 다뤄 달라는 요청이 가능하다고 봤고, 영국 법원도 2024년 3월 12일 한 명예훼손 소송에서 '뱅크시'라는 이름만 쓰도록 익명 명령을 내렸습니다.</p>
+<h3>익명 창작과 법·시장의 주요 장면</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>1787~1788</td><td>퍼블리어스 이름으로 연방주의자 논집 발표</td><td>정치적 글의 필명 전통</td></tr><tr><td>1843</td><td>이코노미스트 창간, 익명 기사 원칙</td><td>메시지를 앞세움</td></tr><tr><td>2007</td><td>파리 법원, 익명 작가 인베이더 판결</td><td>실명 없는 판결</td></tr><tr><td>2020·2022</td><td>EUIPO 상표 무효, 항소심의 비공개 허용</td><td>익명과 권리의 충돌</td></tr><tr><td>2026</td><td>로이터의 정체 보도</td><td>본인 확인 없음</td></tr></table>
+<h2 id="s5">익명 작가의 작품과 필명 창작에서 무엇을 따져야 하나</h2><p>익명에는 대가가 따릅니다. 작품을 사거나 소개하는 사람, 필명으로 활동하려는 창작자 모두 다음을 확인할 필요가 있습니다.</p>
+<ul><li>작품의 진위를 누가 보증하는가(로이터는 페스트 컨트롤이 뱅크시 작품을 인증한다고 보도)</li><li>권리를 대신 행사할 회사나 대리인이 계약으로 정해져 있는가</li><li>나라마다 익명 저작물의 보호기간이 다르다는 점을 알고 있는가</li><li>소송에서는 신원 노출 위험이 남는다는 점을 감안했는가</li></ul>
+<h2 id="s6">익명 예술은 앞으로 어떻게 될까</h2><p>보나디오 등은 익명 저작물의 실체적 보호에 걸맞게, 소송에서 신원을 감출 수 있는 명시적 절차가 필요하다고 제안합니다. 낙관적으로 보면 EUIPO 항소 결정과 영국 법원의 익명 명령이 선례가 됩니다. 비관적으로 보면 공개 기록과 언론의 추적으로 익명 유지가 점점 어려워집니다. 익명 작가가 실명 없이 저작권 소송에서 이기는 판결이 나오는지가 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>로이터 보도로 뱅크시의 정체가 확정된 건가요?</h3><p>아닙니다. 로이터의 취재 결론일 뿐 뱅크시 본인은 확인하지 않았고, 변호인은 많은 세부가 정확하지 않다는 입장을 냈습니다.</p><h3>익명으로 낸 작품에도 저작권이 있나요?</h3><p>있습니다. 베른협약과 각국 법은 익명·필명 저작물을 보호합니다. 다만 신원을 밝히지 않고 소송할 수 있는지는 나라마다 분명하지 않습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>작가의 이름을 아는 것은 작품 감상에 도움이 될까요, 방해가 될까요?</li><li>공익을 내세운 신원 추적 보도는 어디까지 정당할 수 있을까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.npr.org/transcripts/nx-s1-5753796" rel="nofollow">NPR, 「What a team of investigative reporters found out about Banksy's identity」, 2026-03-22</a></li><li><a href="https://www.npr.org/2021/10/14/1046134451/banksy-shredded-auction-sold-record" rel="nofollow">NPR, 「A half-shredded Banksy piece is auctioned for $25.4 million, a record for the artist」, 2021-10-14</a></li><li><a href="https://openaccess.city.ac.uk/id/eprint/36929/1/ssrn-4965334.pdf" rel="nofollow">시티 세인트조지스 런던대학교(Bonadio·Contardi·Egeland, Intellectual Property Quarterly), 「Can Artists Enforce Copyright while Remaining Anonymous? Some Reflections from a Street Art and Graffiti Perspective」, 2024-12-01</a></li><li><a href="https://www.copyright.gov/circs/circ15a.pdf" rel="nofollow">미국 저작권청(U.S. Copyright Office), 「Circular 15A: Duration of Copyright」, 2026-04-08</a></li><li><a href="https://guides.loc.gov/federalist-papers/full-text" rel="nofollow">미국 의회도서관(Library of Congress), 「Federalist Papers: Primary Documents in American History - Full Text」, 2026-12-03</a></li><li><a href="https://www.rte.ie/news/2026/0313/1563268-banksy-reuters-investigation" rel="nofollow">RTÉ, 「RTÉ News report on the Reuters investigation into Banksy's identity」, 2026-03-13</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#뱅크시 #익명예술 #거리예술 #저작권 #필명 #로이터</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250903-7666c90f"><img src="/img/7666c90f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">케데헌 &#x27;골든&#x27;의 성장 서사는 왜 세계를 움직였나<span class="rc">시사와 공부(AI·IT) · 2025-09-03</span></span></a></li><li><a href="/posts/2026/20260119-2217e28e"><img src="/img/2217e28e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">다큐 &#x27;더 싱킹 게임&#x27;이 기록한 알파폴드, 노벨상 이후 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2026-01-19</span></span></a></li><li><a href="/posts/2026/20260108-51e1b24b"><img src="/img/51e1b24b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">그린란드 1951년 방위협정, 미국은 왜 주권 대신 기지를 얻었나<span class="rc">시사와 공부(AI·IT) · 2026-01-08</span></span></a></li><li><a href="/posts/2026/20260110-520fdce9"><img src="/img/520fdce9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙<span class="rc">시사와 공부(AI·IT) · 2026-01-10</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
