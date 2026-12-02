@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>직원에게 2억 4천만 달러 나눈 파이브레본드, 매각 이익은 어떻게 나누나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20251226-7ebe4d3b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20251226-7ebe4d3b">
+<meta property="og:title" content="직원에게 2억 4천만 달러 나눈 파이브레본드, 매각 이익은 어떻게 나누나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 의회조사국(CRS)이 2026년 11월 19일 종업원지주제(ESOP) 보고서를 내면서, 회사를 팔 때 그 이익을 직원과 나누는 방식이 다시 주목받고 있습니다. 2025년 루이지애나주의 파이브레본드(Fibrebond)는 주식이 없는 직원 540명에게 매각 대금의 1">
+<meta property="og:description" content="미국 의회조사국(CRS)이 2026년 11월 19일 종업원지주제(ESOP) 보고서를 내면서, 회사를 팔 때 그 이익을 직원과 나누는 방식이 다시 주목받고 있습니다. 2025년 루이지애나주의 파이브레본드(Fibrebond)는 주식이 없는 직원 540명에게 매각 대금의 1">
+<meta property="og:image" content="https://thevivatimes.com/img/7ebe4d3b/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7ebe4d3b/photo.jpg">
+<meta name="twitter:title" content="직원에게 2억 4천만 달러 나눈 파이브레본드, 매각 이익은 어떻게 나누나">
+<meta property="article:published_time" content="2025-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T03:33:58+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "직원에게 2억 4천만 달러 나눈 파이브레본드, 매각 이익은 어떻게 나누나", "description": "미국 의회조사국(CRS)이 2026년 11월 19일 종업원지주제(ESOP) 보고서를 내면서, 회사를 팔 때 그 이익을 직원과 나누는 방식이 다시 주목받고 있습니다. 2025년 루이지애나주의 파이브레본드(Fibrebond)는 주식이 없는 직원 540명에게 매각 대금의 1", "datePublished": "2025-12-26T09:00:00+09:00", "dateModified": "2026-12-03T03:33:58+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20251226-7ebe4d3b"}, "url": "https://thevivatimes.com/posts/2025/20251226-7ebe4d3b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3670, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7ebe4d3b/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "직원에게 2억 4천만 달러 나눈 파이브레본드, 매각 이익은 어떻게 나누나", "item": "https://thevivatimes.com/posts/2025/20251226-7ebe4d3b"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 직원에게 2억 4천만 달러 나눈 파이브레본드, 매각 이익은 어떻게 나누나</p><h1>직원에게 2억 4천만 달러 나눈 파이브레본드, 매각 이익은 어떻게 나누나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2025년 12월 26일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><figure class="photo"><img alt="파이브레본드가 있는 루이지애나주 민든의 중심가" height="800" src="/img/7ebe4d3b/photo.jpg" width="1200"/><figcaption>파이브레본드가 있는 루이지애나주 민든의 중심가<br/>사진: Billy Hathorn · <a href="https://commons.wikimedia.org/wiki/File:Bricked_Main_Street,_Minden,_LA_IMG_7164.JPG" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">미국 의회조사국(CRS)이 2026년 11월 19일 종업원지주제(ESOP) 보고서를 내면서, 회사를 팔 때 그 이익을 직원과 나누는 방식이 다시 주목받고 있습니다. 2025년 루이지애나주의 파이브레본드(Fibrebond)는 주식이 없는 직원 540명에게 매각 대금의 15%인 약 2억 4,000만 달러를 보너스로 나눴습니다. 같은 나눔이라도 보너스, 종업원지주제, 이익공유는 세금과 받는 시점, 남아야 하는 기간이 서로 다릅니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">파이브레본드 직원들은 왜 거액의 보너스를 받았나</a></li><li><a href="#s2">매각 이익을 직원과 나누는 방법에는 무엇이 있나</a></li><li><a href="#s3">종업원지주제는 어떻게 생겨났나</a></li><li><a href="#s4">연구기관은 직원 몫 나누기의 효과를 어떻게 보나</a></li><li><a href="#s5">직원 몫 보너스를 받으면 무엇을 따져야 하나</a></li><li><a href="#s6">회사 매각 때 직원 몫 나누기는 늘어날까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>파이브레본드 직원은 평균 약 44만 3천 달러를 받지만 5년 동안 회사에 남아야 전액을 받습니다.</li><li>미국 종업원지주제는 2023년 약 6,500개 플랜에 가입자가 약 1,500만 명입니다.</li><li>보너스는 근로소득이라 연 100만 달러를 넘는 부분에 37% 원천징수가 적용됩니다.</li><li>2026년 10월 15일 제정된 소유를 통한 은퇴법은 비상장 주식 가치평가 기준을 정리했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>종업원지주제(ESOP)</b>: 회사가 세운 신탁이 자사 주식을 사서 직원 개인 계좌에 나눠 주는 미국의 퇴직연금 제도입니다.</li><li><b>잔류 보너스</b>: 정해진 기간 동안 회사에 계속 다녀야 나눠서 지급되는 보너스로, 인수합병 뒤 인력 이탈을 막는 데 쓰입니다.</li><li><b>베스팅(vesting)</b>: 회사가 넣어 준 몫이 근속 기간에 따라 직원의 확정된 권리로 바뀌는 일정입니다.</li></ul></div>
+<h2 id="s1">파이브레본드 직원들은 왜 거액의 보너스를 받았나</h2><p>미국 의회조사국은 2026년 11월 19일 보고서에서 종업원지주제가 기업 승계 수단으로 더 중요해질 수 있다고 봤습니다. 같은 해 10월 15일에는 소유를 통한 은퇴법(Retire through Ownership Act)이 제정됐습니다.</p><p>이 흐름에서 자주 거론되는 사례가 파이브레본드입니다. 포천(Fortune)의 2025년 12월 30일 보도에 따르면 46세 최고경영자 그레이엄 워커(Graham Walker)는 아버지가 세운 회사를 이튼(Eaton)에 팔면서(포천 보도 기준 매각가 17억 달러) 대금의 15%를 직원 몫으로 떼어 두는 것을 양보할 수 없는 조건으로 걸었습니다. 직원 540명이 받는 돈은 약 2억 4,000만 달러, 우리 돈 약 3,200억 원입니다(2026년 12월 2일 유럽중앙은행 기준 환율로 환산).</p>
+<h2 id="s2">매각 이익을 직원과 나누는 방법에는 무엇이 있나</h2><p>첫째는 파이브레본드처럼 매각 대금 일부를 보너스로 주는 방식입니다. 직원은 주식이 없어도 받지만 돈은 근로소득으로 과세됩니다. 미국 국세청(IRS)의 2026년 고용주 세금 안내서에 따르면 이런 추가 급여는 22%를 원천징수하고, 한 해 100만 달러를 넘는 부분은 37%를 뗍니다.</p><p>둘째는 종업원지주제입니다. 신탁이 주식을 사서 직원 계좌에 배분하고, 직원은 퇴직하거나 회사를 떠날 때 현금으로 받으며 그때 세금을 냅니다. 셋째인 이익공유는 해마다 이익의 일부를 나누는 방식입니다.</p>
+<div class="case"><strong>현장 사례: 29년 근속 직원의 선택</strong><br/>포천에 따르면 1995년 시급 5.35달러로 입사한 레시아 키(Lesia Key)는 보너스로 주택담보대출을 갚고 옷가게를 열었습니다. 65세 이상 직원은 5년 근속 조건에서 빠졌습니다.</div>
+<h2 id="s3">종업원지주제는 어떻게 생겨났나</h2><p>의회조사국 보고서에 따르면 변호사이자 경제학자 루이스 켈소(Louis Kelso)가 1956년 첫 종업원지주제를 만들었습니다. 은퇴하는 신문사 소유주의 회사를 직원들이 사도록 퇴직연금 자금을 계약금 30%로 쓰고 나머지는 대출로 갚게 한 구조였습니다.</p><p>이 방식은 1974년 근로자퇴직소득보장법(ERISA)에 퇴직연금의 한 종류로 들어갔습니다. 1978년 법은 화물철도회사 콘레일(Conrail)의 주식 15%를 종업원지주제가 갖게 했고, 정부는 나머지 85%를 1987년 상장으로 팔았습니다.</p>
+<h2 id="s4">연구기관은 직원 몫 나누기의 효과를 어떻게 보나</h2><p>의회조사국이 정리한 연구에서 종업원지주제를 도입한 제조업 사업장은 2010~2015년 노동생산성이 5.65~6.72% 높아졌습니다. 직원 소유와 이익공유를 함께 하고 권한도 넓힌 회사에서는 자발적 이직률이 17.7%에서 6.3%로 낮아졌습니다.</p><p>러트거스대 연구진은 2024년 1월 보고서에서 종업원지주제에 가입했던 은퇴자가 비슷한 조건의 다른 은퇴자보다 노후 자산이 약 두 배라고 추정했습니다. 다만 인과관계의 증거는 아니라고 밝혔고, 의회조사국은 한 회사 주식에 노후 자산이 몰리는 위험도 지적했습니다.</p>
+<h3>회사 매각 이익을 직원과 나누는 세 방식</h3><table><tr><th>방식</th><th>직원이 받는 것</th><th>세금과 조건</th></tr><tr><td>매각 보너스(파이브레본드)</td><td>대금의 15%, 1인 평균 약 44만 3천 달러</td><td>근로소득 과세, 5년 근속해야 전액</td></tr><tr><td>종업원지주제(ESOP)</td><td>신탁이 산 자사 주식이 개인 계좌에 배분</td><td>퇴직 때 과세, 3년 또는 6년 베스팅</td></tr><tr><td>이익공유</td><td>해마다 회사 이익의 일부</td><td>받을 때 근로소득으로 과세</td></tr></table>
+<h2 id="s5">직원 몫 보너스를 받으면 무엇을 따져야 하나</h2><p>파이브레본드 직원들은 큰돈에 놀랐지만 세금이 수표의 3분의 1 가까이를 가져가는 데도 놀랐다고 포천은 전했습니다. 보너스든 지분이든 다음을 먼저 확인하면 좋습니다.</p>
+<ul><li>전액을 받으려면 몇 년을 더 다녀야 하는가</li><li>해마다 나눠 받는가, 중간에 그만두면 얼마를 잃는가</li><li>근로소득으로 바로 과세되는가, 퇴직 때까지 과세가 미뤄지는가</li><li>받은 돈을 빚 상환, 비상금, 노후 자금 가운데 어디에 먼저 쓸 것인가</li></ul>
+<h2 id="s6">회사 매각 때 직원 몫 나누기는 늘어날까</h2><p>의회조사국은 2018년 미국 사업주의 51%가 55세 이상이었다는 인구조사국 자료를 들어, 베이비붐 세대 은퇴와 함께 승계 수단으로서 종업원지주제의 역할이 커질 수 있다고 봤습니다. 노동부는 가치평가 기준에 관한 규정안을 2026년 말 내겠다고 밝혔습니다. 규정이 명확해지면 확산이, 소송 위험이 남으면 신중론이 힘을 얻을 수 있습니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>파이브레본드 직원들은 주식이 없었는데 어떻게 돈을 받았나요?</h3><p>최고경영자가 매각 조건으로 대금의 15%를 직원 몫으로 정했기 때문입니다. 주식이 아니라 근속 조건이 붙은 보너스 형태로 5년에 걸쳐 지급됩니다.</p><h3>종업원지주제와 매각 보너스는 무엇이 다른가요?</h3><p>종업원지주제는 직원 계좌에 주식이 쌓이고 퇴직 때 과세되는 퇴직연금입니다. 매각 보너스는 현금을 근로소득으로 바로 받는 대신 지분은 남지 않습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>회사를 판 이익 가운데 직원 몫은 얼마가 적정하다고 생각합니까?</li><li>5년 근속 조건은 직원을 지키는 장치입니까, 묶어 두는 장치입니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.congress.gov/crs_external_products/R/PDF/R49521/R49521.1.pdf" rel="nofollow">미국 의회조사국(Congressional Research Service), 「Employee Stock Ownership Plans (ESOPs): Background and Policy (R49521)」, 2026-11-19</a></li><li><a href="https://fortune.com/2025/12/30/fibrebond-ceo-graham-walker-leaves-443000-to-each-employee-240-million/" rel="nofollow">포천(Fortune), 「Exiting CEO left each employee at his family-owned company a $443,000 gift」, 2025-12-30</a></li><li><a href="https://www.irs.gov/publications/p15" rel="nofollow">미국 국세청(IRS), 「Publication 15 (2026), (Circular E), Employer's Tax Guide」, 2026-01-01</a></li><li><a href="https://smlr.rutgers.edu/sites/default/files/Documents/Centers/Institute_Employee_Ownership/ResearchBriefs/January2024_RB_ESOPs_Retiree_Wealth.pdf" rel="nofollow">러트거스대 종업원소유·이익공유연구소(Rutgers SMLR), 「ESOPs and Retiree Wealth: Evidence from the Health and Retirement Study」, 2024-01-01</a></li><li><a href="https://data-api.ecb.europa.eu/service/data/EXR/D.USD+KRW.EUR.SP00.A?startPeriod=2026-12-02&amp;endPeriod=2026-12-02&amp;format=jsondata" rel="nofollow">유럽중앙은행(ECB), 「Euro foreign exchange reference rates USD, KRW (원화 환산 기준)」, 2026-12-02</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#파이브레본드 #종업원지주제 #ESOP #매각보너스 #이익공유 #잔류보너스</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250819-7036d2e6"><img src="/img/7036d2e6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미국 기본소득 실험, 월 1,000달러는 일과 삶을 어떻게 바꿨나<span class="rc">시사와 공부(AI·IT) · 2025-08-19</span></span></a></li><li><a href="/posts/2025/20250831-22a6f34b"><img src="/img/22a6f34b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하늘을 나는 전기차, 상용화 목표가 2028년으로 밀린 이유는<span class="rc">시사와 공부(AI·IT) · 2025-08-31</span></span></a></li><li><a href="/posts/2025/20251219-d6d59755"><img src="/img/d6d59755/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 자판기는 왜 속았나, 긴 맥락에서 흔들리는 AI 에이전트<span class="rc">시사와 공부(AI·IT) · 2025-12-19</span></span></a></li><li><a href="/posts/2025/20251015-f0f330e5"><img src="/img/f0f330e5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나<span class="rc">시사와 공부(AI·IT) · 2025-10-15</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
