@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2024/20241121-7451b402">
+<meta property="og:url" content="https://thevivatimes.com/posts/2024/20241121-7451b402">
+<meta property="og:title" content="마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 웨이크포리스트 대학교는 2026~2027학년도 입학 지원서에 마야 안젤루의 말을 하나 골라 자기 삶과 잇는 에세이 문항을 넣었습니다. 세상을 떠난 지 10년이 넘은 시인이 여전히 교육 현장에 불려 나오는 까닭은, 그가 어린 시절의 침묵과 차별을 자서전과 시로 증언">
+<meta property="og:description" content="미국 웨이크포리스트 대학교는 2026~2027학년도 입학 지원서에 마야 안젤루의 말을 하나 골라 자기 삶과 잇는 에세이 문항을 넣었습니다. 세상을 떠난 지 10년이 넘은 시인이 여전히 교육 현장에 불려 나오는 까닭은, 그가 어린 시절의 침묵과 차별을 자서전과 시로 증언">
+<meta property="og:image" content="https://thevivatimes.com/img/7451b402/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7451b402/photo.jpg">
+<meta name="twitter:title" content="마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나">
+<meta property="article:published_time" content="2024-11-21T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T16:52:40+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나", "description": "미국 웨이크포리스트 대학교는 2026~2027학년도 입학 지원서에 마야 안젤루의 말을 하나 골라 자기 삶과 잇는 에세이 문항을 넣었습니다. 세상을 떠난 지 10년이 넘은 시인이 여전히 교육 현장에 불려 나오는 까닭은, 그가 어린 시절의 침묵과 차별을 자서전과 시로 증언", "datePublished": "2024-11-21T09:00:00+09:00", "dateModified": "2026-12-02T16:52:40+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2024/20241121-7451b402"}, "url": "https://thevivatimes.com/posts/2024/20241121-7451b402", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 3479, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7451b402/photo.jpg", "width": 900, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나", "item": "https://thevivatimes.com/posts/2024/20241121-7451b402"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나</p><h1>마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나</h1><p class="meta"><a href="/people/">인물</a> · 2024년 11월 21일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><figure class="photo"><img alt="1993년 대통령 취임식에서 시를 낭송하는 마야 안젤루" height="1200" src="/img/7451b402/photo.jpg" width="900"/><figcaption>1993년 대통령 취임식에서 시를 낭송하는 마야 안젤루<br/>사진: Staff photographer (Clinton Library) · <a href="https://commons.wikimedia.org/wiki/File:Angelou_at_Clinton_inauguration_(cropped).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">미국 웨이크포리스트 대학교는 2026~2027학년도 입학 지원서에 마야 안젤루의 말을 하나 골라 자기 삶과 잇는 에세이 문항을 넣었습니다. 세상을 떠난 지 10년이 넘은 시인이 여전히 교육 현장에 불려 나오는 까닭은, 그가 어린 시절의 침묵과 차별을 자서전과 시로 증언해 개인의 상처를 공동체의 역사로 바꿨기 때문입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 대학 입시에 왜 마야 안젤루가 등장했나</a></li><li><a href="#s2">자서전 한 권이 어떻게 사회를 바꾸는 증언이 되나</a></li><li><a href="#s3">침묵하던 소녀는 어떤 길을 걸어 시인이 됐나</a></li><li><a href="#s4">기록과 연구는 안젤루를 어떻게 평가하나</a></li><li><a href="#s5">안젤루의 삶에서 무엇을 배울 수 있나</a></li><li><a href="#s6">앞으로 안젤루는 어떻게 기억될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>안젤루는 1928년 4월 4일 미주리주 세인트루이스에서 태어나 아칸소주 스탬프스의 할머니 집에서 자랐습니다.</li><li>1960년 남부기독교지도자회의(SCLC) 뉴욕 사무소의 북부 조정관을 맡아 마틴 루서 킹 목사를 도왔습니다.</li><li>1993년 클린턴 대통령 취임식에서 자작시를 낭송한 첫 흑인 여성이 됐습니다.</li><li>2022년 1월 10일 미국 25센트 동전에 처음 오른 흑인 여성이 됐습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>자서전 연작</b>: 한 사람이 자기 삶을 시기별로 나눠 여러 권으로 이어 쓴 기록으로, 안젤루의 대표 장르입니다.</li><li><b>남부기독교지도자회의(SCLC)</b>: 마틴 루서 킹 목사가 이끈 민권 단체로, 비폭력 운동으로 흑인의 평등한 권리를 요구했습니다.</li><li><b>레이놀즈 석좌교수</b>: 웨이크포리스트 대학교가 미국학 분야에 둔 종신 교수직으로, 안젤루가 1981년부터 별세 때까지 맡았습니다.</li></ul></div>
+<h2 id="s1">2026년 대학 입시에 왜 마야 안젤루가 등장했나</h2><p>웨이크포리스트 대학교 입학처는 2026년 7월 22일, 8월 1일 열리는 2026~2027학년도 지원서의 변경 사항을 알렸습니다. 지원자는 네 가지 에세이 문항 가운데 하나만 고르는데, 그중 하나가 안젤루의 말을 골라 자기 경험과 연결하라는 300단어 문항입니다.</p><p>같은 대학의 세크레스트 예술 시리즈는 2027년 3월 18일 소프라노 앤절라 브라운이 안젤루가 직접 고른 시에 곡을 붙인 리처드 대니얼푸어의 연가곡을 부르는 공연을 연다고 밝혔습니다. 아칸소 백과사전도 2026년 9월 9일 그의 항목을 고쳐 실었습니다.</p>
+<h2 id="s2">자서전 한 권이 어떻게 사회를 바꾸는 증언이 되나</h2><p>자서전은 한 사람의 기억이지만, 차별받던 집단의 일상이 기록으로 남지 않던 시대에는 그 자체가 역사 자료가 됩니다. 안젤루는 인종 분리가 있던 남부의 작은 마을, 가난, 어린 시절의 폭력 피해를 숨기지 않고 써서 독자가 한 소녀의 눈으로 제도를 보게 했습니다.</p><p>미국 의회도서관은 첫 자서전의 제목이 1890년대 폴 로런스 던바의 시 「연민」의 후렴에서 왔고, 새장은 흑인 여성을 묶는 인종차별과 여성 혐오의 은유라고 설명합니다.</p>
+<h2 id="s3">침묵하던 소녀는 어떤 길을 걸어 시인이 됐나</h2><p>1931년 부모가 이혼하자 안젤루는 오빠와 함께 아칸소주 스탬프스의 할머니에게 보내졌습니다. 여덟 살 무렵 어머니 집에서 성범죄 피해를 당한 뒤 자기 말이 가해자의 죽음을 불렀다고 여겨 여러 해 동안 말을 하지 않았습니다.</p><p>샌프란시스코로 옮긴 뒤에는 흑인 최초의 케이블카 차장으로 일했고, 1944년 아들을 낳았습니다. 무용수와 가수로 일하다 1954년부터 오페라 「포기와 베스」 순회공연에 참여했습니다. 1960년대에는 킹 목사의 SCLC에서 일했고, 이집트 카이로와 가나에서 기자와 대학 행정가로 지냈습니다. 1968년 4월 4일 자신의 생일에 킹 목사가 암살된 뒤 작가 제임스 볼드윈의 권유로 첫 자서전을 썼습니다.</p>
+<h2 id="s4">기록과 연구는 안젤루를 어떻게 평가하나</h2><p>미국 의회도서관은 2022년 글에서 『새장에 갇힌 새가 왜 노래하는지 나는 아네』가 1969년 나오자마자 미국 문학의 이정표가 됐고 지금도 학교에서 가르치는 고전이라고 평가했습니다. 같은 글은 그가 시·에세이·회고록 등 베스트셀러를 30권 넘게 냈다고 전합니다.</p><p>아칸소 백과사전에 따르면 이 책은 열 개가 넘는 언어로 번역됐고, 그는 쉰 개가 넘는 명예 학위를 받았습니다. 스탠퍼드대 킹 연구소는 그가 SCLC에서 여섯 달만 일했지만 모금 행사를 이끈 공로에 킹 목사가 고마워했다고 기록합니다. 2016년 메리 제인 럽턴의 연구서, 2025년 예일대 출판부의 스콧 스턴 저서 등 학술 연구도 이어지고 있습니다.</p>
+<h3>연표로 보는 마야 안젤루</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>1928년</td><td>세인트루이스 출생</td><td>본명 마거리트 애니 존슨</td></tr><tr><td>1960년</td><td>SCLC 북부 조정관</td><td>민권운동 모금 활동</td></tr><tr><td>1969년</td><td>첫 자서전 출간</td><td>미국 문학의 이정표</td></tr><tr><td>1981년</td><td>웨이크포리스트 종신 교수</td><td>별세 때까지 강의</td></tr><tr><td>1993년</td><td>대통령 취임식 시 낭송</td><td>흑인 여성 최초</td></tr><tr><td>2011년</td><td>대통령 자유 훈장</td><td>오바마 대통령 수여</td></tr><tr><td>2022년</td><td>25센트 동전 도안</td><td>흑인 여성 최초</td></tr></table>
+<h2 id="s5">안젤루의 삶에서 무엇을 배울 수 있나</h2><p>그의 이력은 한 분야의 성공보다 여러 경험을 엮어 자기 목소리를 만든 과정에 가깝습니다. 기록에서 읽을 수 있는 태도는 다음과 같습니다.</p>
+<ul><li>상처를 숨기기보다 정확한 문장으로 기록해 다른 사람의 이해로 바꾼다</li><li>춤·노래·연기·저널리즘처럼 다른 분야의 경험을 글쓰기의 재료로 쓴다</li><li>생계를 위한 일과 공동체를 위한 일을 함께 이어 간다</li><li>늦게 시작해도 된다는 것을 보여 준다: 첫 자서전은 마흔 무렵에 나왔다</li></ul>
+<h2 id="s6">앞으로 안젤루는 어떻게 기억될까</h2><p>2028년은 그의 탄생 백 주년입니다. 웨이크포리스트 대학교는 해마다 4월 그의 생일 무렵 윈스턴세일럼 베일리 공원에서 낭독회를 열고, 그의 이름을 딴 예술상도 운영합니다. 2027년 3월 연가곡 공연처럼 그의 시를 새로 해석하는 작업과 학술 연구가 백 주년을 앞두고 더 늘어날 것으로 보입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>마야 안젤루의 대표작은 무엇인가요?</h3><p>1969년 나온 첫 자서전 『새장에 갇힌 새가 왜 노래하는지 나는 아네』가 대표작이며, 1993년 취임식에서 낭송한 시 「아침의 맥박에 대하여」도 널리 알려져 있습니다.</p><h3>안젤루는 민권운동에서 어떤 일을 했나요?</h3><p>1960년 SCLC 뉴욕 사무소의 북부 조정관으로 모금 공연을 기획했고, 가나에서 돌아온 뒤에는 맬컴 엑스의 아프리카계미국인통합기구 일을 도왔습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>개인의 상처를 기록하는 일이 사회에 어떤 변화를 가져올 수 있을까요?</li><li>여러 직업을 거친 경험은 한 사람의 전문성에 어떤 도움이 될까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://admissions.wfu.edu/2026/07/wake-forest-applications-open-august-1-heres-whats-new/" rel="nofollow">웨이크포리스트 대학교 입학처, 「Wake Forest Applications Open August 1! Here's What's New.」, 2026-07-22</a></li><li><a href="https://secrest.wfu.edu/2026-27/" rel="nofollow">웨이크포리스트 대학교 세크레스트 예술 시리즈, 「2026-2027 Season」, 2026-12-02</a></li><li><a href="https://blogs.loc.gov/loc/2022/01/trailblazing-american-women-on-quarters/" rel="nofollow">미국 의회도서관(Library of Congress), 「The U.S. Mint quarters saluting women trailblazers for 2022」, 2022-01-10</a></li><li><a href="https://kinginstitute.stanford.edu/angelou-maya" rel="nofollow">스탠퍼드대 마틴 루서 킹 연구소, 「Angelou, Maya」, 2026-12-02</a></li><li><a href="https://encyclopediaofarkansas.net/entries/Maya-Angelou-1085" rel="nofollow">아칸소 백과사전(Encyclopedia of Arkansas), 「Maya Angelou (1928–2014)」, 2026-09-09</a></li><li><a href="https://zsr.wfu.edu/2026/2026-maya-angelou-garden-party/" rel="nofollow">웨이크포리스트 대학교 ZSR 도서관, 「2026 Maya Angelou Garden Party」, 2026-01-14</a></li><li><a href="https://wakethearts.wfu.edu/angelou-award-nominations/" rel="nofollow">웨이크포리스트 대학교 Wake the Arts, 「Wake Forest University Maya Angelou Award」, 2026-12-02</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#마야안젤루 #미국문학 #민권운동 #자서전 #흑인여성작가 #웨이크포리스트</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2024/20241115-0d3a1e0f"><img src="/img/0d3a1e0f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">로버트 F. 케네디 주니어, 환경 변호사에서 백신 논쟁의 보건장관으로<span class="rc">인물 · 2024-11-15</span></span></a></li><li><a href="/posts/2026/20260812-4e9bc20e"><img src="/img/4e9bc20e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까<span class="rc">건강과 의학 · 2026-08-12</span></span></a></li><li><a href="/posts/2025/20250819-a3ef65f7"><img src="/img/a3ef65f7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">파타고니아 빙하 여행, 페리토 모레노는 어떻게 볼까<span class="rc">여행과 미식 · 2025-08-19</span></span></a></li><li><a href="/posts/2025/20250814-aaff9707"><img src="/img/aaff9707/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">대중교통이 무료인 룩셈부르크, 여행자는 어떻게 이용할까<span class="rc">여행과 미식 · 2025-08-14</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
