@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250904-66f370e9">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250904-66f370e9">
+<meta property="og:title" content="일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="일본 후생노동성은 2026년 9월 1일 기준 100세 이상 인구가 10만 7,677명으로 처음 10만 명을 넘었다고 발표했습니다. 그러나 오래 사는 사람이 늘어나는 것과 인간 수명의 한계가 늘어나는 것은 다른 문제입니다. 검증된 최고 기록은 여전히 122세이며, 150">
+<meta property="og:description" content="일본 후생노동성은 2026년 9월 1일 기준 100세 이상 인구가 10만 7,677명으로 처음 10만 명을 넘었다고 발표했습니다. 그러나 오래 사는 사람이 늘어나는 것과 인간 수명의 한계가 늘어나는 것은 다른 문제입니다. 검증된 최고 기록은 여전히 122세이며, 150">
+<meta property="og:image" content="https://thevivatimes.com/img/66f370e9/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/66f370e9/photo.jpg">
+<meta name="twitter:title" content="일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가">
+<meta property="article:published_time" content="2025-09-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T06:26:50+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가", "description": "일본 후생노동성은 2026년 9월 1일 기준 100세 이상 인구가 10만 7,677명으로 처음 10만 명을 넘었다고 발표했습니다. 그러나 오래 사는 사람이 늘어나는 것과 인간 수명의 한계가 늘어나는 것은 다른 문제입니다. 검증된 최고 기록은 여전히 122세이며, 150", "datePublished": "2025-09-04T09:00:00+09:00", "dateModified": "2026-12-03T06:26:50+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250904-66f370e9"}, "url": "https://thevivatimes.com/posts/2025/20250904-66f370e9", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4060, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/66f370e9/photo.jpg", "width": 682, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가", "item": "https://thevivatimes.com/posts/2025/20250904-66f370e9"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가</p><h1>일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2025년 09월 04일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><figure class="photo"><img alt="20~30대 무렵의 잔 칼망" height="1200" src="/img/66f370e9/photo.jpg" width="682"/><figcaption>20~30대 무렵의 잔 칼망<br/>사진: Gustave Ouvière · <a href="https://commons.wikimedia.org/wiki/File:JeanneCalmentaged40.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">일본 후생노동성은 2026년 9월 1일 기준 100세 이상 인구가 10만 7,677명으로 처음 10만 명을 넘었다고 발표했습니다. 그러나 오래 사는 사람이 늘어나는 것과 인간 수명의 한계가 늘어나는 것은 다른 문제입니다. 검증된 최고 기록은 여전히 122세이며, 150세 전망은 관찰이 아니라 계산으로 얻은 추정입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">일본 100세 이상 인구 10만 명 돌파는 무엇을 뜻하나</a></li><li><a href="#s2">인간 수명에는 왜 한계가 있다고 보나</a></li><li><a href="#s3">장수 기록은 어떻게 검증돼 왔나</a></li><li><a href="#s4">연구자들은 150세 가능성을 어떻게 보나</a></li><li><a href="#s5">150세 주장을 볼 때 무엇을 확인할까</a></li><li><a href="#s6">앞으로 인간 수명은 어떻게 될까</a></li><li><a href="#s7">한국인의 기대수명과 100세 생존 확률은</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>일본의 100세 이상 인구는 2026년 9월 1일 기준 10만 7,677명이며 그 가운데 여성이 9만 4,298명입니다.</li><li>가장 철저히 검증된 장수 기록은 1997년 숨진 잔 칼망의 122세 164일입니다.</li><li>2024년 네이처 에이징 연구는 고소득 국가의 기대수명 개선이 1990년 이후 느려졌다고 분석했습니다.</li><li>2026년 npj 에이징 연구는 체세포 돌연변이만 남겨도 중앙 수명이 146~194세로 제한된다고 계산했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>기대수명</b>: 현재의 사망률이 이어진다고 가정할 때 태어난 아이가 평균적으로 살 것으로 기대되는 햇수입니다.</li><li><b>최대 수명</b>: 한 종에서 개체가 실제로 도달할 수 있는 가장 긴 수명으로, 기대수명과 구분됩니다.</li><li><b>외삽</b>: 관찰한 자료의 추세를 자료 범위 밖까지 늘려 값을 추정하는 계산 방법입니다.</li></ul></div>
+<h2 id="s1">일본 100세 이상 인구 10만 명 돌파는 무엇을 뜻하나</h2><p>일본 후생노동성은 2026년 9월 15일 100세 이상 인구가 10만 7,677명으로 1년 전보다 7,914명 늘었다고 발표했습니다. 노인복지법이 생긴 1963년에는 153명이었습니다.</p><p>같은 해 6월 학술지 npj 에이징에는 인간 수명의 이론적 상한을 계산한 연구가 실렸습니다. 100세 시대가 현실이 되면서 150세까지 살 수 있느냐는 질문이 다시 커지고 있습니다.</p>
+<h2 id="s2">인간 수명에는 왜 한계가 있다고 보나</h2><p>세계보건기구(WHO)는 노화를 시간이 지나며 분자와 세포 손상이 쌓여 신체·정신 능력이 줄고 질병과 사망 위험이 커지는 과정으로 설명합니다. 기대수명은 감염병과 사고를 줄이면 늘어나지만, 최대 수명은 이 손상의 속도에 묶여 있습니다.</p><p>러시아 스콜텍 연구진은 2026년 6월 25일 발표한 논문에서 분열하지 않는 신경세포와 심근세포가 수명의 병목이라고 분석했습니다. 노화하지 않는 가상의 몸이라면 중앙 수명이 1,759년이지만, 체세포 돌연변이만 더해도 156년으로 줄어든다는 계산입니다.</p>
+<h2 id="s3">장수 기록은 어떻게 검증돼 왔나</h2><p>20세기 동안 고소득 국가의 출생 시 기대수명은 공중보건과 의학 발전으로 약 30년 늘었습니다. 하지만 최고 기록은 달랐습니다. 2016년 네이처 논문은 100세 이후 생존 개선 폭이 줄고, 세계 최고령자의 사망 나이가 1990년대 이후 늘지 않았다고 보고했습니다.</p><p>1997년 숨진 프랑스의 잔 칼망(Jeanne Calment)은 122세 164일로 가장 철저히 검증된 기록입니다. 딸과 신원이 바뀌었다는 의혹이 나오자 연구진은 2019년 원래 검증 자료와 추가 문서로 그 주장이 부정확한 사실에 기댄 것이라고 반박했습니다.</p>
+<h2 id="s4">연구자들은 150세 가능성을 어떻게 보나</h2><p>올샨스키(S. Jay Olshansky) 연구진은 2024년 네이처 에이징에서 한국을 포함한 최장수 8개국과 홍콩·미국의 1990~2019년 자료를 분석했습니다. 생물학적 노화를 크게 늦추지 못하면 100세까지 생존하는 비율이 여성 15%, 남성 5%를 넘기 어렵다는 결론입니다.</p><p>반론도 있습니다. 2018년 사이언스 논문은 이탈리아의 105세 이상 3,836명을 분석해 105세 이후 사망 위험이 더 오르지 않고 평탄해진다고 보고했습니다. 150세 추정의 근거로 자주 인용되는 2021년 혈액검사 연구는 회복력 감소 추세를 외삽해 120~150세를 제시했고, 연구비는 저자들이 속한 기업이 댔습니다.</p>
+<h3>인간 수명 한계에 대한 연구 비교</h3><table><tr><th>연구</th><th>발표</th><th>핵심 결과</th></tr><tr><td>Dong 등, 네이처</td><td>2016-10-05</td><td>최고령자 사망 나이가 1990년대 이후 정체</td></tr><tr><td>Barbi 등, 사이언스</td><td>2018-06-29</td><td>105세 이후 사망 위험 평탄화</td></tr><tr><td>Pyrkov 등, 네이처 커뮤니케이션즈</td><td>2021-05-25</td><td>혈액 지표 외삽으로 120~150세 한계 추정</td></tr><tr><td>Olshansky 등, 네이처 에이징</td><td>2024-10-07</td><td>100세 생존 여성 15%, 남성 5% 넘기 어려움</td></tr><tr><td>Efimov 등, npj 에이징</td><td>2026-06-25</td><td>돌연변이만으로 중앙 수명 146~194세</td></tr></table>
+<h2 id="s5">150세 주장을 볼 때 무엇을 확인할까</h2><p>생쥐에게 라파마이신을 먹인 실험에서는 중앙 수명이 수컷 23%, 암컷 26% 늘었지만 사람의 결과가 아닙니다. 수명 연장 소식을 볼 때는 다음을 확인하는 것이 좋습니다.</p>
+<ul><li>사람에게서 관찰한 결과인지, 동물·세포 실험인지</li><li>실제 관찰값인지, 추세를 늘려 계산한 추정인지</li><li>기대수명과 최대 수명 가운데 무엇을 말하는지</li><li>연구비를 낸 곳과 이해관계가 밝혀져 있는지</li><li>더 오래 사는 기간이 건강한 기간인지</li></ul>
+<h2 id="s6">앞으로 인간 수명은 어떻게 될까</h2><p>기본 시나리오는 100세 이상 인구가 계속 늘되 최고 기록은 120세 안팎에 머무는 경로입니다. 노화 자체를 늦추는 치료가 사람에게서 입증되면 상한이 움직일 수 있다는 것이 낙관 시나리오입니다. 기대수명 개선이 계속 둔화하는 것이 비관 쪽 신호입니다. WHO는 균형 잡힌 식사, 규칙적인 신체활동, 금연이 만성질환 위험을 줄이고 돌봄이 필요한 시기를 늦춘다고 강조합니다.</p>
+<h2 id="s7">한국인의 기대수명과 100세 생존 확률은</h2><p>국가데이터처가 2025년 12월 3일 발표한 2024년 생명표에서 출생아 기대수명은 83.7년으로 역대 최고였습니다. 남자 80.8년, 여자 86.6년입니다. 100세까지 생존할 확률은 남자 1.2%, 여자 4.8%였고, 질병 없이 지내는 기간은 66.4년으로 추정됐습니다(뉴시스 보도).</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>사람이 150세까지 살 수 있다는 말은 사실인가요?</h3><p>관찰된 사실이 아니라 혈액 지표나 수학 모형으로 계산한 추정입니다. 검증된 최고 기록은 잔 칼망의 122세 164일입니다.</p><h3>100세 이상 인구가 늘면 최대 수명도 늘어난 것인가요?</h3><p>그렇지 않습니다. 100세에 도달하는 사람이 많아진 것은 기대수명 향상의 결과이고, 최고령 기록은 1990년대 이후 크게 늘지 않았습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>오래 사는 것과 건강하게 사는 것 가운데 연구의 목표는 어디에 두어야 할까요?</li><li>동물 실험의 수명 연장 결과를 사람에게 적용하기 전에 무엇을 확인해야 할까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.mhlw.go.jp/stf/houdou/newpage_002341.html" rel="nofollow">일본 후생노동성, 「令和8年度百歳の高齢者へのお祝い状及び記念品の贈呈について」, 2026-09-15</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42350444&amp;rettype=abstract&amp;retmode=text" rel="nofollow">npj Aging(PubMed), 「Somatic mutations impose an entropic upper bound on human lifespan」, 2026-06-25</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=39375565&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nature Aging(PubMed), 「Implausibility of radical life extension in humans in the twenty-first century」, 2024-10-07</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=27706136&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nature(PubMed), 「Evidence for a limit to human lifespan」, 2016-10-05</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=29954979&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Science(PubMed), 「The plateau of human mortality: Demography of longevity pioneers」, 2018-06-29</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=31529019&amp;rettype=abstract&amp;retmode=text" rel="nofollow">J Gerontol A(PubMed), 「The Real Facts Supporting Jeanne Calment as the Oldest Ever Human」, 2019-11-13</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=34035236&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nature Communications(PubMed), 「Longitudinal analysis of blood markers reveals progressive loss of resilience and predicts human lifespan limit」, 2021-05-25</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=24341993&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Aging Cell(PubMed), 「Rapamycin-mediated lifespan increase in mice is dose and sex dependent」, 2014-02-09</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/ageing-and-health" rel="nofollow">세계보건기구(WHO), 「Ageing and health」, 2025-10-01</a></li><li><a href="https://www.newsis.com/view/NISX20251203_0003426271" rel="nofollow">뉴시스, 「작년 출생아 기대수명 83.7년 '역대 최고'…건강수명 66.4년 '유병장수'」, 2025-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#수명한계 #기대수명 #100세인구 #노화연구 #잔칼망 #장수 #생명표</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251105-1376b750"><img src="/img/1376b750/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하라하치부, 배를 80%만 채우는 식사법은 효과가 있을까<span class="rc">건강과 의학 · 2025-11-05</span></span></a></li><li><a href="/posts/2026/20260101-ad40b854"><img src="/img/ad40b854/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미니-EAT 아홉 문항으로 내 식단의 질을 가늠할 수 있을까<span class="rc">건강과 의학 · 2026-01-01</span></span></a></li><li><a href="/posts/2026/20260812-4e9bc20e"><img src="/img/4e9bc20e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까<span class="rc">건강과 의학 · 2026-08-12</span></span></a></li><li><a href="/posts/2024/20241112-b093bc8b"><img src="/img/b093bc8b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한국 비만 기준 BMI 25, 27로 올려야 할까<span class="rc">건강과 의학 · 2024-11-12</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
