@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>돼지간 샐러드, E형 간염을 막으려면 얼마나 익혀야 하나 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261002-09c204d7">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261002-09c204d7">
+<meta property="og:title" content="돼지간 샐러드, E형 간염을 막으려면 얼마나 익혀야 하나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="홍콩 식품안전센터는 2026년 7월 불을 끈 뒤 죽이나 국에 날 돼지간을 넣는 방식으로는 E형 간염 바이러스를 없애기 어렵다고 경고했습니다. 돼지간은 불을 켠 채 1cm보다 얇게 썰어 충분히 끓이거나 볶아야 하며, 실험 연구에서는 간 제품 속을 71℃로 20분 가열해야">
+<meta property="og:description" content="홍콩 식품안전센터는 2026년 7월 불을 끈 뒤 죽이나 국에 날 돼지간을 넣는 방식으로는 E형 간염 바이러스를 없애기 어렵다고 경고했습니다. 돼지간은 불을 켠 채 1cm보다 얇게 썰어 충분히 끓이거나 볶아야 하며, 실험 연구에서는 간 제품 속을 71℃로 20분 가열해야">
+<meta property="og:image" content="https://thevivatimes.com/img/09c204d7/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/09c204d7/photo.jpg">
+<meta name="twitter:title" content="돼지간 샐러드, E형 간염을 막으려면 얼마나 익혀야 하나">
+<meta property="article:published_time" content="2026-10-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T04:48:40+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "돼지간 샐러드, E형 간염을 막으려면 얼마나 익혀야 하나", "description": "홍콩 식품안전센터는 2026년 7월 불을 끈 뒤 죽이나 국에 날 돼지간을 넣는 방식으로는 E형 간염 바이러스를 없애기 어렵다고 경고했습니다. 돼지간은 불을 켠 채 1cm보다 얇게 썰어 충분히 끓이거나 볶아야 하며, 실험 연구에서는 간 제품 속을 71℃로 20분 가열해야", "datePublished": "2026-10-02T09:00:00+09:00", "dateModified": "2026-12-03T04:48:40+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261002-09c204d7"}, "url": "https://thevivatimes.com/posts/2026/20261002-09c204d7", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4027, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/09c204d7/photo.jpg", "width": 1200, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "돼지간 샐러드, E형 간염을 막으려면 얼마나 익혀야 하나", "item": "https://thevivatimes.com/posts/2026/20261002-09c204d7"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 돼지간 샐러드, E형 간염을 막으려면 얼마나 익혀야 하나</p><h1>돼지간 샐러드, E형 간염을 막으려면 얼마나 익혀야 하나</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 10월 02일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><figure class="photo"><img alt="식재료로 쓰이는 돼지간" height="1200" src="/img/09c204d7/photo.jpg" width="1200"/><figcaption>식재료로 쓰이는 돼지간<br/>사진: Fumikas Sagisavas · <a href="https://commons.wikimedia.org/wiki/File:Pork_liver.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure>
+<p class="lead">홍콩 식품안전센터는 2026년 7월 불을 끈 뒤 죽이나 국에 날 돼지간을 넣는 방식으로는 E형 간염 바이러스를 없애기 어렵다고 경고했습니다. 돼지간은 불을 켠 채 1cm보다 얇게 썰어 충분히 끓이거나 볶아야 하며, 실험 연구에서는 간 제품 속을 71℃로 20분 가열해야 바이러스가 완전히 비활성화됐습니다. 간은 비타민 A도 매우 많아 유럽식품안전청은 임신 중이거나 임신을 계획하는 여성에게 간 제품을 먹지 말라고 권고합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">왜 지금 돼지간 익히는 법이 다시 강조되나</a></li><li><a href="#s2">E형 간염은 어떻게 고기를 통해 옮겨지나</a></li><li><a href="#s3">돼지간의 위험은 어떻게 확인돼 왔나</a></li><li><a href="#s4">보건당국은 어떤 기준을 제시하나</a></li><li><a href="#s5">집에서 돼지간을 안전하게 익히려면 어떻게 하나</a></li><li><a href="#s6">앞으로 무엇이 더 밝혀져야 하나</a></li><li><a href="#s7">국내 E형 간염은 무엇으로 감염되나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>E형 간염 유전자형 3·4형은 덜 익힌 고기를 통해 동물에서 사람으로 옮겨질 수 있습니다.</li><li>국내 E형 간염 신고는 2021년 494명에서 2025년 915명(잠정)으로 늘었습니다.</li><li>식약처의 일반 육류 기준은 중심온도 75℃에서 1분 이상이지만, 간 제품 실험에서는 더 긴 가열이 필요했습니다.</li><li>유럽식품안전청은 성인의 비타민 A(레티놀) 상한을 하루 3,000μg RE로 유지했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>E형 간염 바이러스</b>: 간에 염증을 일으키는 바이러스로, 오염된 물이나 덜 익힌 고기를 통해 감염될 수 있습니다.</li><li><b>인수공통감염</b>: 동물과 사람 사이에서 옮겨 가는 감염으로, 돼지·멧돼지·사슴 등이 E형 간염의 병원소가 됩니다.</li><li><b>상한섭취량</b>: 건강에 해가 나타나지 않을 것으로 보는 하루 섭취량의 최대 기준치입니다.</li></ul></div>
+<h2 id="s1">왜 지금 돼지간 익히는 법이 다시 강조되나</h2><p>홍콩 식품안전센터(CFS)는 2026년 7월 소식지에서 덜 익힌 돼지간이 E형 간염을 옮길 수 있다며, 날 간을 불 끈 죽이나 국에 넣는 습관을 지적했습니다. 불을 켠 채 두께에 따라 3~5분 이상 끓이거나 볶고, 간을 1cm보다 얇게 썰라고 권고했습니다.</p><p>아일랜드 식품안전청도 2026년 6월 25일 보고서에서 자국을 포함한 여러 나라의 돼지고기 제품에서 E형 간염 바이러스 유전자가 확인됐다고 밝혔습니다.</p>
+<h2 id="s2">E형 간염은 어떻게 고기를 통해 옮겨지나</h2><p>세계보건기구(WHO)에 따르면 유전자형 1·2형은 주로 오염된 물로 사람 사이에 퍼지고, 3·4형은 덜 익힌 고기를 통해 동물에서 사람으로 옮겨집니다. 감염은 대개 2~6주 안에 저절로 낫지만 드물게 급성 간부전으로 진행합니다.</p><p>질병관리청 지침은 잠복기를 15~64일로 보고, 1% 미만의 환자에서 간기능이 급격히 나빠질 수 있다고 설명합니다. 바이러스는 열에 비교적 강해, 겉색이 변한 것만으로는 속까지 안전하다고 단정할 수 없습니다.</p>
+<h2 id="s3">돼지간의 위험은 어떻게 확인돼 왔나</h2><p>2007년 미국 연구진은 식료품점에서 산 돼지간 127팩 가운데 14팩에서 바이러스 유전자를 찾았고, 그중 일부를 돼지에 접종하자 실제 감염이 일어났습니다. 시판 간 속 바이러스가 살아 있음을 보여 준 연구입니다.</p><p>2012년 프랑스 식품환경노동위생청(Anses) 연구는 간으로 만든 식품 속 온도를 71℃로 20분 유지해야 바이러스가 완전히 비활성화된다고 보고했습니다. 한국은 2020년 7월부터 E형 간염을 제2급 법정감염병으로 정해 모든 사례를 집계하고 있습니다.</p>
+<h2 id="s4">보건당국은 어떤 기준을 제시하나</h2><p>식약처는 식중독 예방을 위해 육류를 중심온도 75℃ 이상에서 1분 이상 가열하라고 권장합니다. 다만 일본 연구진의 2025년 문헌 고찰은 오염된 식품을 95℃에서 10분 처리하는 것을 가장 안전한 방법 가운데 하나로 제안해, 간처럼 위험이 큰 식품은 일반 기준보다 넉넉히 익히는 편이 안전하다는 점을 시사합니다.</p><p>비타민 A에 대해 유럽식품안전청은 2024년 6월 성인 상한을 하루 3,000μg RE로 유지하고, 간과 내장을 한 달에 한 번 이하로 먹으면 상한을 넘을 가능성이 낮다고 평가했습니다. 영국 국민보건서비스(NHS)도 간에 든 많은 비타민 A가 태아에게 해로울 수 있다며 임신 중 간 섭취를 피하라고 안내합니다.</p>
+<h3>기관별 가열 기준과 권고 비교</h3><table><tr><th>기관·연구</th><th>발표</th><th>내용</th></tr><tr><td>홍콩 식품안전센터</td><td>2026년 7월</td><td>불 켠 채 3~5분 이상, 1cm보다 얇게</td></tr><tr><td>식약처</td><td>2023년 3월</td><td>육류 중심온도 75℃ 이상 1분 이상</td></tr><tr><td>Anses 연구</td><td>2012년</td><td>간 식품 속 71℃ 20분에서 완전 비활성화</td></tr><tr><td>일본 연구진 문헌 고찰</td><td>2025년</td><td>95℃ 10분 처리를 안전한 방법으로 제안</td></tr><tr><td>유럽식품안전청</td><td>2024년 6월</td><td>임신 중·임신 계획 시 간 제품 섭취 자제</td></tr></table>
+<h2 id="s5">집에서 돼지간을 안전하게 익히려면 어떻게 하나</h2><p>샐러드에 올릴 간도 먼저 완전히 익힌 뒤 굽거나 볶아 향을 내는 순서가 안전합니다. 조리할 때 다음을 지킵니다.</p>
+<ul><li>간을 1cm보다 얇고 고르게 썬다</li><li>불을 끈 국물에 넣지 말고 불을 켠 채 끓이거나 볶는다</li><li>가장 두꺼운 조각 속까지 익었는지 조리용 온도계로 확인한다</li><li>날 간에 닿은 칼·도마·손은 바로 씻고 샐러드 채소와 분리한다</li><li>임신 중이거나 만성 간질환·면역저하가 있으면 의료진과 상의한다</li></ul>
+<h2 id="s6">앞으로 무엇이 더 밝혀져야 하나</h2><p>2012년 Anses 연구진은 가열이 식품 속 바이러스에 미치는 영향에 관한 자료가 적다고 지적했고, 2025년 고찰도 일부 열처리 방법의 효과는 아직 확립되지 않았다고 봤습니다. 자료가 쌓이면 가정 조리에 맞는 구체적 기준이 나올 수 있습니다. 백신은 중국 등 일부 나라에서만 허가돼 있어 당분간은 충분한 가열과 위생이 가장 확실한 예방법입니다.</p>
+<h2 id="s7">국내 E형 간염은 무엇으로 감염되나</h2><p>질병관리청이 2020~2023년 확진 1,782건 가운데 감염원이 확인된 127건을 분석한 결과 회·해산물이 23.6%, 젓갈이 19.7%, 돼지고기와 소고기가 각각 11.0%였습니다. 돼지간만이 아니라 날로 먹는 음식 전반에 주의가 필요하다는 뜻입니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>돼지간을 살짝 데쳐 먹어도 괜찮나요?</h3><p>권하지 않습니다. 홍콩 식품안전센터는 불을 끈 국물에 넣는 정도로는 바이러스를 없애기 어렵다고 했고, 실험에서는 더 긴 가열이 필요했습니다.</p><h3>임신 중에 간 요리를 먹어도 되나요?</h3><p>유럽식품안전청과 영국 국민보건서비스는 비타민 A가 태아에게 해로울 수 있어 임신 중이거나 임신을 계획할 때 간과 간 제품을 피하라고 권고합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>집에서 고기의 속 온도를 확인해 본 적이 있습니까?</li><li>영양이 많은 식품이라도 섭취 빈도를 조절해야 하는 이유는 무엇일까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_240_03.html" rel="nofollow">홍콩 식품안전센터(Centre for Food Safety), 「Food Safety Focus (240th Issue) - Safe Cooking of Pig Liver to Prevent Hepatitis E」, 2026-07</a></li><li><a href="https://www.fsai.ie/news-and-alerts/latest-news/fsai-publishes-report-on-hepatitis-e-virus-in-pigs" rel="nofollow">아일랜드 식품안전청(FSAI), 「FSAI publishes report on hepatitis E virus in pigs」, 2026-06-25</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/55/307089/download.do" rel="nofollow">질병관리청, 「2026년도 바이러스 간염(A형·B형·C형·E형) 관리지침」, 2026-05-15</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/hepatitis-e" rel="nofollow">세계보건기구(WHO), 「Hepatitis E fact sheet」, 2026-12-03</a></li><li><a href="https://www.mfds.go.kr/webzine/202303/sub04.html" rel="nofollow">식품의약품안전처, 「돼지고기, 덜 익혀 먹어도 되는 걸까?」, 2023-03</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=17325364&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of General Virology(PubMed), 「Detection and characterization of infectious Hepatitis E virus from commercial pig livers sold in local grocery stores in the USA」, 2007-03</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=22610436&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Applied and Environmental Microbiology(PubMed), 「Thermal inactivation of infectious hepatitis E virus in experimentally contaminated food」, 2012-05-18</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=40431713&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Viruses(PubMed), 「Thermal Inactivation of Hepatitis E Virus: A Narrative Review」, 2025-05-14</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=38846679&amp;rettype=abstract&amp;retmode=text" rel="nofollow">유럽식품안전청(EFSA Journal, PubMed), 「Scientific opinion on the tolerable upper intake level for preformed vitamin A and β-carotene」, 2024-06-06</a></li><li><a href="https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/" rel="nofollow">영국 국민보건서비스(NHS), 「Foods to avoid in pregnancy」, 2026-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#돼지간 #E형간염 #식품안전 #비타민A #임신식단 #조리온도</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250804-ead2a61f"><img src="/img/ead2a61f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">해조류와 해산물 속 비소, 무엇을 얼마나 조심해야 하나<span class="rc">건강과 의학 · 2025-08-04</span></span></a></li><li><a href="/posts/2025/20250806-a06388b4"><img src="/img/a06388b4/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">제로 음료와 대체감미료, 커지는 우려를 어떻게 읽어야 하나<span class="rc">건강과 의학 · 2025-08-06</span></span></a></li><li><a href="/posts/2026/20260323-d9bc7a2c"><img src="/img/d9bc7a2c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">맨몸 코어·균형 운동, 집과 회사에서 무엇을 얼마나 할까<span class="rc">건강과 의학 · 2026-03-23</span></span></a></li><li><a href="/posts/2026/20261111-40a837e1"><img src="/img/40a837e1/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">매운 라면 한 봉지 나트륨이 하루 기준치 104%, 무엇을 조심할까<span class="rc">건강과 의학 · 2026-11-11</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
