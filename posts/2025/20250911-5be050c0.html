@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>아제르바이잔 무비자 시행, 바쿠와 &#x27;불의 땅&#x27;은 어떻게 여행할까 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250911-5be050c0">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250911-5be050c0">
+<meta property="og:title" content="아제르바이잔 무비자 시행, 바쿠와 &#x27;불의 땅&#x27;은 어떻게 여행할까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="아제르바이잔은 2026년 7월 1일부터 1년 동안 한국 일반 여권 소지자의 관광 목적 무비자 입국을 허용했습니다. 한 번에 30일까지, 기간 중 3회까지 머물 수 있어 바쿠와 근교를 둘러보기가 한결 쉬워졌습니다. 다만 육로 입국 제한, 15일 넘게 머물 때의 체류 등록">
+<meta property="og:description" content="아제르바이잔은 2026년 7월 1일부터 1년 동안 한국 일반 여권 소지자의 관광 목적 무비자 입국을 허용했습니다. 한 번에 30일까지, 기간 중 3회까지 머물 수 있어 바쿠와 근교를 둘러보기가 한결 쉬워졌습니다. 다만 육로 입국 제한, 15일 넘게 머물 때의 체류 등록">
+<meta property="og:image" content="https://thevivatimes.com/img/5be050c0/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/5be050c0/photo.jpg">
+<meta name="twitter:title" content="아제르바이잔 무비자 시행, 바쿠와 &#x27;불의 땅&#x27;은 어떻게 여행할까">
+<meta property="article:published_time" content="2025-09-11T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T02:20:00+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "아제르바이잔 무비자 시행, 바쿠와 '불의 땅'은 어떻게 여행할까", "description": "아제르바이잔은 2026년 7월 1일부터 1년 동안 한국 일반 여권 소지자의 관광 목적 무비자 입국을 허용했습니다. 한 번에 30일까지, 기간 중 3회까지 머물 수 있어 바쿠와 근교를 둘러보기가 한결 쉬워졌습니다. 다만 육로 입국 제한, 15일 넘게 머물 때의 체류 등록", "datePublished": "2025-09-11T09:00:00+09:00", "dateModified": "2026-12-03T02:20:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250911-5be050c0"}, "url": "https://thevivatimes.com/posts/2025/20250911-5be050c0", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3680, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/5be050c0/photo.jpg", "width": 1200, "height": 1182}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "아제르바이잔 무비자 시행, 바쿠와 '불의 땅'은 어떻게 여행할까", "item": "https://thevivatimes.com/posts/2025/20250911-5be050c0"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 아제르바이잔 무비자 시행, 바쿠와 &#x27;불의 땅&#x27;은 어떻게 여행할까</p><h1>아제르바이잔 무비자 시행, 바쿠와 &#x27;불의 땅&#x27;은 어떻게 여행할까</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2025년 09월 11일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><figure class="photo"><img alt="바쿠 구시가지의 처녀의 탑" height="1182" src="/img/5be050c0/photo.jpg" width="1200"/><figcaption>바쿠 구시가지의 처녀의 탑<br/>사진: Ludvig14 · <a href="https://commons.wikimedia.org/wiki/File:Baku_Maiden_Tower_004_7736.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">아제르바이잔은 2026년 7월 1일부터 1년 동안 한국 일반 여권 소지자의 관광 목적 무비자 입국을 허용했습니다. 한 번에 30일까지, 기간 중 3회까지 머물 수 있어 바쿠와 근교를 둘러보기가 한결 쉬워졌습니다. 다만 육로 입국 제한, 15일 넘게 머물 때의 체류 등록, 아르메니아 국경 지대 같은 조건을 먼저 확인해야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">한국인 무비자 입국은 어떻게 바뀌었나</a></li><li><a href="#s2">바쿠에서는 이동과 결제를 어떻게 하나</a></li><li><a href="#s3">바쿠는 왜 '불의 땅'이라 불리나</a></li><li><a href="#s4">공식 기관은 여행자에게 무엇을 당부하나</a></li><li><a href="#s5">바쿠 여행 동선은 어떻게 짜면 좋을까</a></li><li><a href="#s6">아제르바이잔 여행 여건은 앞으로 어떻게 바뀔까</a></li><li><a href="#s7">한국과 아제르바이잔은 어떤 관계인가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>무비자 기간은 2026년 7월 1일부터 2027년 7월 1일까지이며 회당 30일, 최대 3회 입국할 수 있습니다.</li><li>바쿠 성곽 도시는 처녀의 탑과 시르반샤 궁전을 품은 유네스코 세계유산입니다.</li><li>바쿠 지하철은 3개 노선, 27개 역, 40.7km이고 공항과 도심은 H1 급행버스가 15분 간격으로 잇습니다.</li><li>영국 외교부는 아르메니아 국경 5km 이내 여행을 하지 말라고 권고합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>이체리셰헤르(Icheri Sheher)</b>: 바쿠의 성벽 안 옛 시가지로, 좁은 골목과 중세 건축이 남아 있는 지역입니다.</li><li><b>바키카르트(BakıKart)</b>: 바쿠의 지하철과 버스 요금을 내는 통합 교통카드로, 실물 카드와 QR 승차권이 있습니다.</li><li><b>체류 등록</b>: 아제르바이잔에 15일 넘게 머무는 외국인이 국가이민청에 머무는 곳을 신고하는 절차입니다.</li></ul></div>
+<h2 id="s1">한국인 무비자 입국은 어떻게 바뀌었나</h2><p>아제르바이잔 국가이민청(State Migration Service)은 2026년 7월 1일부터 2027년 7월 1일까지 한국과 일본의 일반 여권 소지자가 관광 목적으로 비자 없이 입국할 수 있게 했습니다(캐스피언 포스트, 2026년 7월 1일). 기간 중 3회까지 입국할 수 있고, 한 번에 30일까지 머뭅니다.</p><p>취업·학업·사업처럼 관광이 아닌 목적이거나 허용 기간보다 오래 머물려면 여전히 비자가 필요합니다. 1년 한시 조치이므로 출발 전 연장 여부를 확인해야 합니다.</p>
+<h2 id="s2">바쿠에서는 이동과 결제를 어떻게 하나</h2><p>관문은 바쿠 헤이다르 알리예프 국제공항(GYD)입니다. 영국 외교부(FCDO)에 따르면 아제르바이잔은 항공 입국만 제한 없이 허용하고 육로·해로 입국은 제한합니다. 공항 1·2터미널 출구에서는 H1 급행버스가 15분 간격으로 도심을 오가며, 비접촉 은행카드로 바로 낼 수 있습니다.</p><p>시내 이동의 중심은 1967년 첫 노선을 연 바쿠 지하철로, 지금은 3개 노선 27개 역 40.7km입니다. 바키카르트 실물 카드나 QR 승차권, 근거리무선통신(NFC) 은행카드, 애플페이·구글페이로 결제합니다.</p>
+<h2 id="s3">바쿠는 왜 '불의 땅'이라 불리나</h2><p>바쿠의 천연가스는 오래전부터 신앙과 맞닿아 있었습니다. 유네스코 자문기구 국제기념물유적협의회(ICOMOS)의 평가서에 따르면 처녀의 탑 아래 세 층은 기원전 7~6세기까지 거슬러 올라갈 수 있고, 땅속 15m까지 이어진 통로는 천연가스로 꺼지지 않는 불을 피우던 시설로 보입니다. 탑은 8층, 높이 29.5m, 지름 16.5m입니다.</p><p>바쿠는 9세기부터 1538년까지 시르반 왕국에 속했고, 이후 사파비 왕조와 오스만 제국의 지배를 거쳤습니다. 15세기에 지어진 시르반샤 궁전은 18세기 러시아 해군의 포격으로 크게 부서진 뒤 복원됐습니다.</p>
+<h2 id="s4">공식 기관은 여행자에게 무엇을 당부하나</h2><p>ICOMOS는 성벽 안 도시가 아제르바이잔에 몇 남지 않은 중세 도시라고 평가하며 세계유산 등재를 권고했습니다. 영국 외교부는 바쿠의 범죄 수준이 대체로 낮지만 밤에 도심에서 날치기를 조심하라고 안내합니다.</p><p>같은 기관은 지뢰와 불발탄 위험이 있는 남서부 일부 지역은 꼭 필요한 경우가 아니면 가지 말고, 아르메니아 국경 5km 이내는 여행하지 말라고 권고합니다. 15일 넘게 머물면 국가이민청에 등록해야 하고, 현지 유심을 30일 넘게 쓰려면 우체국에서 등록해야 합니다.</p>
+<h3>바쿠 여행 조건 한눈에 보기</h3><table><tr><th>항목</th><th>내용</th><th>근거</th></tr><tr><td>무비자 입국</td><td>2026년 7월 1일~2027년 7월 1일, 회당 30일·최대 3회</td><td>국가이민청 발표</td></tr><tr><td>입국 경로</td><td>항공 입국만 제한 없음, 육로·해로 제한</td><td>영국 외교부</td></tr><tr><td>체류 등록</td><td>15일 넘게 머물면 등록 의무</td><td>영국 외교부</td></tr><tr><td>공항–도심</td><td>H1 급행버스 15분 간격, 비접촉 카드 결제</td><td>바쿠 지하철</td></tr><tr><td>시내 교통</td><td>지하철 3개 노선·27개 역·40.7km</td><td>바쿠 지하철</td></tr></table>
+<h2 id="s5">바쿠 여행 동선은 어떻게 짜면 좋을까</h2><p>무비자 30일 안에서는 바쿠를 거점으로 삼고 근교를 하루씩 다녀오는 방식이 효율적입니다. 출발 전과 현지에서 다음을 확인합니다.</p>
+<ul><li>첫날: 이체리셰헤르의 처녀의 탑과 시르반샤 궁전을 걸어서 둘러봅니다.</li><li>근교: 천연가스 불꽃이 타오르는 야나르다그와 고부스탄 암각화 지대는 차량 투어로 다녀옵니다.</li><li>교통: 공항 버스와 지하철은 비접촉 카드로 탈 수 있어 교통카드 없이도 시작할 수 있습니다.</li><li>입국: 허가 없이 남서부 칸켄디 등을 방문한 기록이 있으면 입국이 거부될 수 있습니다.</li><li>체류: 15일을 넘기면 머무는 곳을 등록합니다.</li></ul>
+<h2 id="s6">아제르바이잔 여행 여건은 앞으로 어떻게 바뀔까</h2><p>기본 시나리오는 1년 한시 무비자가 관광 수요를 넓히고 교통 통합으로 바쿠 안 이동이 편해지는 흐름입니다. 2026년 5월 7일 대통령령으로 바쿠 지하철이 버스·택시 회사를 통합했고, 2030년까지 새 역 10곳을 짓기로 했습니다. 낙관 시나리오는 무비자 연장이며, 비관 시나리오는 지역 정세 악화로 여행 제한이 넓어지는 경우입니다. 2027년 7월 만료 전 발표가 판단 신호입니다.</p>
+<h2 id="s7">한국과 아제르바이잔은 어떤 관계인가</h2><p>두 나라는 1992년 3월 23일 외교관계를 맺었고, 2006년 3월 바쿠에 한국대사관이, 2007년 3월 서울에 아제르바이잔대사관이 문을 열었습니다. 외교부에 따르면 2024년 현지 교민은 180명입니다. 통화는 마나트(AZN)이고 면적은 한반도의 40% 정도입니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>한국인은 아제르바이잔에 비자 없이 얼마나 머물 수 있나요?</h3><p>2026년 7월 1일부터 2027년 7월 1일까지 관광 목적이면 한 번에 30일까지, 기간 중 3회까지 비자 없이 머물 수 있습니다.</p><h3>조지아에서 육로로 넘어갈 수 있나요?</h3><p>영국 외교부에 따르면 아제르바이잔은 육로·해로 입국을 제한하고 항공 입국만 제한 없이 허용합니다. 육로 일정은 출발 전 최신 공지를 확인해야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>30일 무비자 일정이라면 바쿠 밖에서 꼭 보고 싶은 곳은 어디입니까?</li><li>한시 무비자가 끝난 뒤에도 같은 여행이 가능할지 어떻게 확인하겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://caspianpost.com/azerbaijan/azerbaijan-introduces-visa-free-travel-for-japanese-and-south-korean-tourists" rel="nofollow">캐스피언 포스트(The Caspian Post), 「Azerbaijan Introduces Visa-Free Travel for Japanese and South Korean Tourists」, 2026-07-01</a></li><li><a href="https://whc.unesco.org/archive/advisory_body_evaluation/958.pdf" rel="nofollow">유네스코 세계유산센터(ICOMOS 평가서), 「Baku (Azerbaijan) No 958: Advisory Body Evaluation」, 2000-10-17</a></li><li><a href="https://www.gov.uk/foreign-travel-advice/azerbaijan/entry-requirements" rel="nofollow">영국 외교부(FCDO), 「Azerbaijan travel advice: Entry requirements」, 2026-12-03</a></li><li><a href="https://www.gov.uk/foreign-travel-advice/azerbaijan/safety-and-security" rel="nofollow">영국 외교부(FCDO), 「Azerbaijan travel advice: Safety and security」, 2026-12-03</a></li><li><a href="https://metro.gov.az/en/about" rel="nofollow">바쿠 지하철(Baku Metropolitan), 「About Baku Metro」, 2026-12-03</a></li><li><a href="https://metro.gov.az/en/airport-connection" rel="nofollow">바쿠 지하철(Baku Metropolitan), 「Airport connection」, 2026-12-03</a></li><li><a href="https://metro.gov.az/en/guide-subway" rel="nofollow">바쿠 지하철(Baku Metropolitan), 「Guide to the subway」, 2026-12-03</a></li><li><a href="https://www.mofa.go.kr/www/nation/m_3458/view.do?seq=110" rel="nofollow">외교부, 「아제르바이잔공화국 국가 정보」, 2026-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#아제르바이잔 #바쿠여행 #무비자 #처녀의탑 #카프카스 #세계유산</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250903-f5f87002"><img src="/img/f5f87002/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">프라하 가족여행, 천문시계에서 프라하 성까지 어떻게 걸어 볼까<span class="rc">여행과 미식 · 2025-09-03</span></span></a></li><li><a href="/posts/2025/20250818-cc6bdb67"><img src="/img/cc6bdb67/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">장쑤성 옌청 골프 여행, 비용과 동선은 어떻게 짤까<span class="rc">여행과 미식 · 2025-08-18</span></span></a></li><li><a href="/posts/2025/20250823-9284696c"><img src="/img/9284696c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">구이린 리강과 양숴, 뗏목과 서가를 어떻게 여행할까<span class="rc">여행과 미식 · 2025-08-23</span></span></a></li><li><a href="/posts/2025/20250825-b32cdb31"><img src="/img/b32cdb31/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">상하이 시니어 여행, 와이탄에서 임시정부 청사까지 무엇을 알아야 하나<span class="rc">여행과 미식 · 2025-08-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
