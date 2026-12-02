@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-948e3d8e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-948e3d8e">
+<meta property="og:title" content="[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 14편(마지막) 백핸드 네트샷 하나를 제대로 치는 데 필요한 요소는 열 가지가 넘습니다. 그런데 연구는 한 번에 한 가지만 말할 때 가장 잘 는다고 합니다. 코치의 일은 말을 더하는 것이 아니라 고르는 것입니다. 세계">
+<meta property="og:description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 14편(마지막) 백핸드 네트샷 하나를 제대로 치는 데 필요한 요소는 열 가지가 넘습니다. 그런데 연구는 한 번에 한 가지만 말할 때 가장 잘 는다고 합니다. 코치의 일은 말을 더하는 것이 아니라 고르는 것입니다. 세계">
+<meta property="og:image" content="https://thevivatimes.com/img/948e3d8e/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/948e3d8e/01.jpg">
+<meta name="twitter:title" content="[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점">
+<meta property="article:published_time" content="2026-11-25T16:16:44+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:43:18.989806+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점", "description": "코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 14편(마지막) 백핸드 네트샷 하나를 제대로 치는 데 필요한 요소는 열 가지가 넘습니다. 그런데 연구는 한 번에 한 가지만 말할 때 가장 잘 는다고 합니다. 코치의 일은 말을 더하는 것이 아니라 고르는 것입니다. 세계", "datePublished": "2026-11-25T16:16:44+09:00", "dateModified": "2026-11-26T11:43:18.989806+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-948e3d8e"}, "url": "https://thevivatimes.com/posts/2026/20261125-948e3d8e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 5207, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/948e3d8e/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 고급 연재", "url": "https://thevivatimes.com/badminton/level3/"}, "position": 14}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 고급 연재", "item": "https://thevivatimes.com/badminton/level3/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점", "item": "https://thevivatimes.com/posts/2026/20261125-948e3d8e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level3/">배드민턴 고급 연재</a> › [배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점</p><p class="series"><a href="/badminton/level3/">배드민턴 고급 연재</a> · 14편 / 14편</p><h1>[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 10분 읽기</p>
+<p class="series">코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 14편(마지막)</p>
+<p><strong>백핸드 네트샷 하나를 제대로 치는 데 필요한 요소는 열 가지가 넘습니다. 그런데 연구는 한 번에 한 가지만 말할 때 가장 잘 는다고 합니다. 코치의 일은 말을 더하는 것이 아니라 고르는 것입니다.</strong> 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 마지막이자 가장 긴 모듈은 운동 학습입니다. 능력과 기술의 구분, 기술의 분류, 신경계, 정보 처리, 기억, 운동 프로그램을 거쳐 코치가 매일 쓰는 두 가지, 피드백과 주의 초점에 이릅니다. 이 편은 그 두 가지와 암묵적 학습을 중심으로, 세 시리즈 39편을 닫습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">운동 학습이란: 신경과 근육이 바뀌는 것</a></li><li><a href="#s2">기술의 네 가지 분류</a></li><li><a href="#s3">운동 프로그램: 뼈대와 표면</a></li><li><a href="#s4">피드백 1: 양, 한 가지면 충분하다</a></li><li><a href="#s5">피드백 2: 내용, 판단어를 빼라</a></li><li><a href="#s6">피드백 3: 우선순위, 안전이 먼저</a></li><li><a href="#s7">피드백 4: 명시성과 시기</a></li><li><a href="#s8">주의 초점: 몸이 아니라 결과를 보게</a></li><li><a href="#s9">암묵적 학습과 명시적 학습</a></li><li><a href="#s10">시리즈를 마치며</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 초점" height="900" loading="lazy" src="/img/948e3d8e/01.jpg" width="1200"/>
+<figcaption>기술은 근육이 아니라 신경에 새겨진다. 그래서 코치의 말이 중요하다. 사진: Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+</figure>
+<h2 id="s1">운동 학습이란: 신경과 근육이 바뀌는 것</h2>
+<p>운동 학습은 "움직임을 만들어 내는 능력을 결정하는 내부 과정의 변화"로 정의되는데, 매뉴얼은 그것을 "움직임을 통제하는 신경계와 근육계의 변화"로 좁힙니다. 기술이 는다는 것은 근육이 세진 것이 아니라 신경이 다른 순서와 타이밍으로 근육을 부르게 된 것입니다. 2편에서 가른 능력(타고나는 쪽)과 기술(연습으로 길러지는 쪽)이 여기서 다시 나오고, 능력 테스트로 미래 챔피언을 찾는 것이 왜 챔피언을 탈락시키기 쉬운지가 다시 확인됩니다. 능력 테스트는 사실 "그 아이의 부모가 얼마나 같이 놀아 줬나"를 재고 있을 수 있습니다.</p>
+<h2 id="s2">기술의 네 가지 분류</h2>
+<table>
+<tr><th>분류</th><th>구분</th><th>배드민턴</th></tr>
+<tr><td>지각·인지·운동</td><td>읽기 중심인가, 판단 중심인가, 실행 중심인가</td><td>예측은 지각, 샷 선택은 인지, 스윙은 운동. 셋이 섞여 있다</td></tr>
+<tr><td>불연속·연속·연속동작</td><td>시작과 끝이 분명한가, 이어지는가, 여러 불연속이 순서로 이어지는가</td><td>서브는 불연속, 랠리는 연속동작</td></tr>
+<tr><td>개방·폐쇄</td><td>환경이 변하는가(개방), 고정인가(폐쇄)</td><td>서브는 폐쇄에 가깝고 나머지는 개방. 그래서 폐쇄 종목의 측정법이 안 맞는다(2편)</td></tr>
+<tr><td>숙련도</td><td>초보·중급·숙련</td><td>같은 기술도 단계마다 다르게 가르친다</td></tr>
+</table>
+<h2 id="s3">운동 프로그램: 뼈대와 표면</h2>
+<p>몸은 움직임을 하나하나 새로 계산하지 않고 저장된 프로그램을 불러 씁니다. 매뉴얼은 이것을 "일반화된 운동 프로그램"으로 설명합니다. <strong>깊은 명령</strong>은 어떤 근육을 어떤 순서로, 서로 어떤 상대적 타이밍으로 쓰는지이고, <strong>표면 조정</strong>은 속도, 힘, 쓰는 팔다리입니다. 머리 위로 던지기가 한 프로그램이고, 클리어·드롭·스매시는 그 프로그램의 표면 조정입니다. 이것이 입문 8편의 "같은 스윙에서 세 샷"과 중급 5편의 "같은 준비 자세에서 다른 공"의 과학적 근거입니다. 좋은 코칭은 새 프로그램을 자꾸 만드는 것이 아니라 하나의 깊은 프로그램을 잘 만든 뒤 표면 조정을 넓히는 것입니다.</p>
+<h2 id="s4">피드백 1: 양, 한 가지면 충분하다</h2>
+<p>피드백은 선수가 스스로 느끼는 내재적 피드백(보고, 듣고, 느끼는 것)과 바깥에서 오는 외재적 피드백으로 나뉘고, 외재적 피드백의 가장 큰 원천이 코치의 말입니다. 백핸드 네트샷에는 셔틀콕 보기, 엄지 그립, 일찍 잡기, 밀기, 편안한 뻗기, 발·발목·무릎 정렬, 골반 회전, 뒷발 바깥 향하기, 뒷팔 펴기, 라켓 헤드 손 아래 등 요소가 많아 코치는 한꺼번에 고치고 싶어집니다. 그러나 사람의 기억과 학습 연구는 한 번에 처리할 수 있는 말의 양에 심한 한계가 있음을 보여 주고, <strong>한 가지 정보만으로도 최적의 향상이 일어날 수 있다</strong>는 제안까지 있습니다. 말이 없으면 선수에게 재료가 없고, 말이 많으면 혼란스럽습니다. 입문 4편의 "하나만 고치기"가 여기서 연구로 뒷받침됩니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+동호회 레슨에서 열의 있는 코치가 입문자의 하이클리어 한 번을 보고 쏟아내는 말은 대개 이렇습니다. "팔꿈치 올리고, 몸 돌리고, 왼손 들고, 뒷발 차고, 공 끝까지 보고." 다섯 가지입니다. 입문자는 다음 공에서 다섯 가지를 다 떠올리려다 결국 셔틀콕을 헛치고, 세 번째 공쯤에는 처음보다 못 칩니다. 같은 코치가 "뒷발로 바닥을 차고 치세요" 한 가지만 말하면 두세 번 만에 공이 길어집니다. 다른 네 가지는 틀린 말이 아니라 순서가 아니었을 뿐입니다. 코치의 실력은 아는 것의 양이 아니라 지금 말하지 않을 네 가지를 고를 수 있는지에서 드러납니다.</div>
+<h2 id="s5">피드백 2: 내용, 판단어를 빼라</h2>
+<p>피드백은 선수가 연결할 수 있는 것이어야 합니다. 백핸드 드라이브 준비에 "손목시계를 봐"처럼 몸이 바로 그릴 수 있는 말이 좋습니다. 그리고 매뉴얼은 "못했어, 훌륭해, 좋아, 나빠" 같은 <strong>판단어</strong>의 효과를 의심합니다. 판단어는 코칭에 감정을 끌어들여 수행을 좋게 하기보다 나쁘게 만든다는 지적입니다. 10편의 피드백 1단계가 "관찰"인 이유이고, 중급 12편의 "잘했어" 대신 "그 블록 각도 좋았어"의 이유입니다.</p>
+<h2 id="s6">피드백 3: 우선순위, 안전이 먼저</h2>
+<p>한 가지만 말하려면 무엇을 먼저 말할지 정해야 합니다. 매뉴얼의 방법은 기술의 요소를 가장 필수적인 것부터 덜 필수적인 것까지 <strong>순서대로 목록</strong>으로 만들고, 선수의 오류 중 가장 높은 우선순위 하나만 골라 피드백하고, 고쳐지면 다음으로 내려가는 것입니다. 목록을 만드는 기준은 셋입니다. 안전이 먼저(런지하는 다리의 발·발목·무릎 정렬이 1순위인 이유), 그 샷에 절대적으로 필요한 것이 다음(위로 치는 샷이니 라켓 헤드가 손 아래, 조절을 위한 밀기), 그리고 다른 요소에 함께 이익을 주는 것(편안한 뻗기는 일찍 잡기와 골반 회전에 도움). 이 방법은 축구, 리듬체조, 웨이트에서 효과가 확인됐고, 매뉴얼은 배드민턴에서도 토론을 시작하자고 합니다. 자신의 주력 샷 하나로 이 목록을 만들어 보는 것이 레벨 3 코치의 과제입니다.</p>
+<h2 id="s7">피드백 4: 명시성과 시기</h2>
+<p>초보자에게는 "밀어서 조절해"처럼 고치는 법을 직접 말하는 것이 좋습니다. 해결책을 모르기 때문입니다. 경험 많은 선수에게는 덜 명시적으로, 질문으로 스스로 답을 찾게 합니다. 9편의 네 단계 질문이 여기 쓰입니다. 시기도 중요합니다. 피드백의 효과는 <strong>그 피드백이 사라진 뒤에도 선수가 그 기술을 할 수 있는가</strong>로 판단합니다. 치기 직전 "뻗어!"를 외치는 코치는 선수의 기술 안에 자기 목소리를 집어넣고 있는 것입니다. 그 목소리 없이는 안 되는 기술이 됩니다. 처방은 피드백을 줄이고, 몇 번의 시도 뒤로 미루고, 선수가 요청할 때 주는 것입니다.</p>
+<h2 id="s8">주의 초점: 몸이 아니라 결과를 보게</h2>
+<p>운동 학습 연구에서 가장 일관된 결과 중 하나는 <strong>외적 초점</strong>의 우위입니다. 몸의 부위("손목을 꺾어")에 주의를 두는 내적 초점보다, 움직임의 결과나 도구("셔틀콕을 테이프 위로 굴려")에 두는 외적 초점이 점프 높이, 멀리뛰기, 던지기 정확도, 민첩성 달리기, 수영 속도, 근지구력, 근전도 측정까지 거의 모든 과제에서 더 나은 결과를 냈습니다. 설명은 몸에 주의를 두면 자동적인 조절이 방해받는다는 것입니다. 적용에는 두 가지 조건이 있습니다. 숙련자는 더 먼 초점(높은 서브의 깊이와 높이, 나아가 상대의 예상 리턴)이 가능하고, 초보자는 몸에서 가까운 외적 초점(서브 시작 때 라켓을 위로 가리키기)이 좋습니다. 그리고 동작이 복잡할수록 외적 초점이 더 중요합니다. 코치의 말을 점검하는 가장 간단한 방법은 "몸 부위 이름이 들어갔나"를 세는 것입니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+네트샷을 배우는 입문자에게 "손목 고정하고 라켓 면을 세워"라고 말하면 흔히 팔 전체가 굳고 공은 네트에 걸립니다. 몸의 부위에 주의가 가면서 자동으로 되던 조절이 멈추기 때문입니다. 같은 사람에게 "셔틀콕을 네트 테이프 위로 살짝 굴려 넘긴다고 생각해 보세요"라고 바꿔 말하면, 아무 기술 설명 없이도 라켓 면이 저절로 서고 공이 테이프를 타고 넘어갑니다. 동호회 레슨에서 이 한 문장의 교체만으로 "손이 굳는다"는 호소가 줄어드는 것을 자주 봅니다. 몸에 대한 말은 몸을 멈추게 하고, 결과에 대한 말은 몸이 스스로 길을 찾게 합니다.</div>
+<h2 id="s9">암묵적 학습과 명시적 학습</h2>
+<p>암묵적 학습은 무엇을 배웠는지 의식하지 못한 채 우연히 배우는 것이고, 명시적 학습은 규칙을 알고 의식적으로 배우는 것입니다. 연구자들은 다른 과제로 의식을 점유해(알파벳을 외우며 치기) 암묵적 학습을 강제했지만, 그러면 학습이 크게 느려집니다. 매뉴얼의 결론은 균형입니다. 학습은 순수하게 암묵적이거나 명시적이지 않고 둘 사이의 연속선 위에 있으며, 억지로 한쪽 끝으로 밀기보다 <strong>암묵적 쪽으로 부드럽게 기울이는</strong> 것이 낫습니다. 실무적으로는 8편의 "규칙이 숨겨진 연습"과 이 편의 외적 초점이 그 기울임입니다. 선수가 규칙을 말로 설명하지 못해도 몸이 하는 것, 그것이 암묵적으로 배운 기술이고, 긴장한 경기에서 무너지지 않는 쪽도 그쪽입니다.</p>
+<h2 id="s10">시리즈를 마치며</h2>
+<p>입문 12편은 코트에서 무엇을 하는지를, 중급 13편은 1년을 어떻게 쓰는지를, 이 고급 14편은 10년의 경로와 그 끝의 엘리트, 그리고 그 모든 것의 과학을 다뤘습니다. 세 시리즈를 한 문장으로 접으면 이렇습니다. <strong>선수는 환경에서 자라고, 환경은 코치의 말과 질문과 설계로 만들어지며, 그 말은 적을수록 좋다.</strong> 레벨 3 매뉴얼이 기술 모듈을 하나만 둔 이유를 이제 아실 것입니다. 이번 주말, 코트에서 누군가에게 하려던 다섯 마디 중 네 마디를 삼키고 한 마디만 하세요. 그 한 마디에 몸 부위 이름이 없다면 더 좋습니다. 그것이 세 시리즈 39편을 읽는 가장 좋은 방법입니다.</p>
+<div class="drill"><strong>이번 주 과제: 우선순위 목록 한 장</strong><br/>
+자신의 주력 샷 하나(또는 가르치는 선수의 약점 샷 하나)의 요소를 생각나는 대로 모두 적은 뒤, 안전 → 절대 필요 → 다른 요소에 이익 순으로 번호를 매깁니다. 다음 연습에서 그 샷에 대해 1번 요소 하나만 피드백하고, 그 피드백에서 몸 부위 이름을 빼고 결과를 가리키는 말로 바꿔 봅니다.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>말 피드백의 양에 대해 연구가 시사하는 것은?</li>
+<li>피드백 우선순위 목록을 만드는 세 기준은?</li>
+<li>내적 초점과 외적 초점 중 어느 쪽이 유리하고, 초보자와 숙련자의 초점 거리는 어떻게 다른가요?</li>
+</ol></div>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 3 코치 교육 매뉴얼(디지털판)의 교육 체계와 순서를 참고해 새로 쓴 글입니다. 매뉴얼의 문장, 표, 그림, 양식은 사용하지 않았으며 우선순위 목록 예는 재구성했습니다. 운동 학습 개념(Schmidt, Wulf, Magill 등)은 공개된 학술 연구입니다.</p>
+<p class="tags">#배드민턴고급 #코치피드백 #운동학습 #주의초점 #BWF #백핸드네트샷 #피드백</p><div class="pn"><a href="/posts/2026/20261125-97e9bcb7" rel="prev">← [배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 </a><span></span></div><aside class="series-box"><strong><a href="/badminton/level3/">배드민턴 고급 연재</a></strong> 전체 14편 중 14편<ol class="eps" start="12"><li><a href="/posts/2026/20261125-fc3c8ccc">12편 · [배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도</a></li><li><a href="/posts/2026/20261125-97e9bcb7">13편 · [배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립</a></li><li><strong><a href="/posts/2026/20261125-948e3d8e">14편 · [배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 </a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level3/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-347f9a46"><img src="/img/347f9a46/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 10편] 한 팀이 되는 기술: 인정, 동료 피드백, 갈등<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-c83bc930"><img src="/img/c83bc930/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 8편] 실망이 배움을 만든다: 복잡성, 학습 이론, 성찰<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-cc1a802b"><img src="/img/cc1a802b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 2편] 좋은 코치, 좋은 연습 파트너의 조건: 나만의 코칭 철학 만들기<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-8f5f5476"><img src="/img/8f5f5476/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 7편] 코트 옆 코치: 대회 현장에서 선수를 돕는 법<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

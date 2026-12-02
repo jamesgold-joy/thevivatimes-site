@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-acdf3ba7">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-acdf3ba7">
+<meta property="og:title" content="[배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 12편(마지막) 배드민턴이 오래가는 동호회에는 공통점이 있습니다. 누구나 비슷한 횟수로 경기하고, 실력이 비슷한 사람과 붙고, 결과가 눈에 보이는 방식으로 운영된다는 것. 세계배드민턴연맹(BWF) 코치 매뉴얼의 마지막 ">
+<meta property="og:description" content="처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 12편(마지막) 배드민턴이 오래가는 동호회에는 공통점이 있습니다. 누구나 비슷한 횟수로 경기하고, 실력이 비슷한 사람과 붙고, 결과가 눈에 보이는 방식으로 운영된다는 것. 세계배드민턴연맹(BWF) 코치 매뉴얼의 마지막 ">
+<meta property="og:image" content="https://thevivatimes.com/img/acdf3ba7/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/acdf3ba7/01.jpg">
+<meta name="twitter:title" content="[배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴">
+<meta property="article:published_time" content="2026-11-25T12:00:50+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:42:15.506791+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴", "description": "처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 12편(마지막) 배드민턴이 오래가는 동호회에는 공통점이 있습니다. 누구나 비슷한 횟수로 경기하고, 실력이 비슷한 사람과 붙고, 결과가 눈에 보이는 방식으로 운영된다는 것. 세계배드민턴연맹(BWF) 코치 매뉴얼의 마지막 ", "datePublished": "2026-11-25T12:00:50+09:00", "dateModified": "2026-11-26T11:42:15.506791+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-acdf3ba7"}, "url": "https://thevivatimes.com/posts/2026/20261125-acdf3ba7", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 3887, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/acdf3ba7/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 입문 연재", "url": "https://thevivatimes.com/badminton/level1/"}, "position": 12}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 입문 연재", "item": "https://thevivatimes.com/badminton/level1/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴", "item": "https://thevivatimes.com/posts/2026/20261125-acdf3ba7"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level1/">배드민턴 입문 연재</a> › [배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴</p><p class="series"><a href="/badminton/level1/">배드민턴 입문 연재</a> · 12편 / 12편</p><h1>[배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 8분 읽기</p>
+<p class="series">처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 12편(마지막)</p>
+<p><strong>배드민턴이 오래가는 동호회에는 공통점이 있습니다. 누구나 비슷한 횟수로 경기하고, 실력이 비슷한 사람과 붙고, 결과가 눈에 보이는 방식으로 운영된다는 것.</strong> 세계배드민턴연맹(BWF) 코치 매뉴얼의 마지막 두 모듈은 대회 운영 방식과 장애인 선수 지도입니다. 둘은 다른 주제처럼 보이지만 하나의 질문을 공유합니다. "어떻게 하면 더 많은 사람이 코트에 서게 할까." 시리즈의 마지막 편으로 그 두 가지를 다룹니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">토너먼트: 빠르지만 절반은 한 경기만</a></li><li><a href="#s2">리그: 모두가 모두와, 시간은 많이</a></li><li><a href="#s3">래더와 피라미드: 상시로 돌아가는 순위표</a></li><li><a href="#s4">클럽 매치플레이: 동호회 정기 모임에 맞는 방식</a></li><li><a href="#s5">어떤 방식을 고를까: 인원과 시간으로 정하기</a></li><li><a href="#s6">파라배드민턴: 분류와 코트, 그리고 지도의 원칙</a></li><li><a href="#s7">지적장애·청각장애 선수와 함께 치기</a></li><li><a href="#s8">시리즈를 마치며</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, 래더, 그리고 파라배드민턴" height="900" loading="lazy" src="/img/acdf3ba7/01.jpg" width="1200"/>
+<figcaption>좋은 운영은 체육관을 모두의 공간으로 만든다. 사진: Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+</figure>
+<h2 id="s1">토너먼트: 빠르지만 절반은 한 경기만</h2>
+<p>이기면 올라가고 지면 끝나는 토너먼트는 운영이 가장 단순하고 결말이 분명합니다. 16명이면 15경기로 끝납니다. 단점도 분명합니다. 참가자의 절반은 단 한 경기만 하고 집에 갑니다. 초보자가 많은 동호회 대회에서 토너먼트만 쓰면 가장 운동이 필요한 사람이 가장 적게 뛰게 됩니다. 쓰려면 패자끼리 다시 붙는 패자부활 방식을 붙이거나, 조별 리그 뒤의 결선에만 토너먼트를 쓰는 것이 좋습니다.</p>
+<h2 id="s2">리그: 모두가 모두와, 시간은 많이</h2>
+<p>리그는 참가자 모두가 서로 한 번씩 경기합니다. 6명이면 15경기, 8명이면 28경기입니다. 모두가 같은 횟수로 뛰고 순위가 공정하게 나오지만, 경기 수가 인원의 제곱에 가깝게 늘어 시간이 많이 듭니다. 그래서 보통 4~6명씩 조를 나눠 조별 리그를 하고, 조 1·2위끼리 결선을 치릅니다. 승점 같으면 승자승, 다음은 득실 점수 차로 순위를 정한다는 규칙을 미리 공지해 두면 뒷말이 없습니다.</p>
+<h2 id="s3">래더와 피라미드: 상시로 돌아가는 순위표</h2>
+<p>래더(사다리)는 회원 이름을 순위대로 세로로 붙여 두고, 아래 사람이 바로 위 한두 칸의 사람에게 도전해 이기면 자리를 바꾸는 방식입니다. 대회 날을 따로 잡지 않아도 평소 모임에서 자연스럽게 경기가 생깁니다. 피라미드는 같은 원리인데 한 줄이 아니라 층으로 쌓아, 같은 층의 사람과 먼저 붙어 이긴 뒤 윗층에 도전하는 방식입니다. 사람이 많을 때 래더보다 경기가 더 많이 생깁니다. 두 방식 모두 "한 달에 최소 한 번은 도전을 받아야 한다" 같은 규칙이 있어야 순위표가 멈추지 않습니다.</p>
+<h2 id="s4">클럽 매치플레이: 동호회 정기 모임에 맞는 방식</h2>
+<p>매주 모이는 동호회에는 그날 온 사람으로 바로 짜는 방식이 필요합니다. 흔한 방법은 실력대로 두세 그룹을 나누고, 그룹 안에서 파트너를 바꾸며 복식을 돌리는 것입니다. 한 사람이 네 명의 다른 파트너와 한 게임씩 하고 개인 승수를 세면, 혼자 와도 경기 수가 보장되고 매번 다른 사람과 치게 됩니다. 핵심은 코트 배정표를 종이 한 장에 미리 그려 두는 것입니다. 그날 즉석에서 짜면 잘하는 사람끼리만 치는 일이 생깁니다.</p>
+<h2 id="s5">어떤 방식을 고를까: 인원과 시간으로 정하기</h2>
+<table>
+<tr><th>상황</th><th>권하는 방식</th></tr>
+<tr><td>하루 대회, 인원 많고 시간 적음</td><td>조별 리그 + 결선 토너먼트</td></tr>
+<tr><td>하루 대회, 인원 적음(8명 이하)</td><td>풀 리그</td></tr>
+<tr><td>매주 모이는 동호회</td><td>클럽 매치플레이 + 분기별 래더</td></tr>
+<tr><td>실력 차가 큰 모임</td><td>실력별 그룹을 나눈 뒤 각 그룹 안에서 리그</td></tr>
+</table>
+<div class="case"><strong>현장 사례</strong><br/>
+동호회 창립 기념 대회를 토너먼트 하나로 치른 뒤 다음 모임부터 초보 회원이 줄어드는 일이 흔합니다. 첫 경기에서 진 절반이 세 시간 동안 구경만 하고 돌아갔기 때문입니다. 같은 인원을 4~5명씩 실력별 조로 나눠 조별 리그를 치르고 결선만 토너먼트로 바꾼 모임은 모두가 최소 세 경기를 뛰고, "승자승, 득실차" 규칙을 미리 붙여 두어 뒷말도 줄어듭니다. 결론: 대회 방식은 운영자의 편의가 아니라 참가자의 경기 수로 고릅니다.</div>
+<h2 id="s6">파라배드민턴: 분류와 코트, 그리고 지도의 원칙</h2>
+<p>파라배드민턴은 2020 도쿄 패럴림픽부터 정식 종목이 됐습니다. 선수는 장애 유형과 정도에 따라 분류되는데, 크게 휠체어 두 등급, 서서 경기하는 하지 장애 두 등급, 상지 장애 한 등급, 저신장 한 등급으로 나뉩니다. 휠체어 경기는 코트의 절반(한쪽 긴 쪽)만 쓰고 앞 서브 라인 앞 구역은 아웃으로 처리하며, 서서 치는 일부 등급도 반 코트로 경기합니다. 이렇게 하면 이동 범위가 선수의 몸에 맞춰져 랠리가 길고 전술적인 경기가 됩니다.</p>
+<p>지도 원칙은 사실 이 시리즈에서 배운 것과 같습니다. 선수를 먼저 관찰하고, 할 수 있는 것에서 시작하고, 종목을 그 사람에 맞게 바꾸는 것. BWF 매뉴얼이 강조하는 것은 "장애를 가르치는 것이 아니라 그 사람을 가르친다"는 자세입니다. 휠체어 선수에게는 상체 회전과 라켓 면 기술이, 하지 장애 선수에게는 균형과 자리 선택이, 상지 장애 선수에게는 비장애 선수와 거의 같은 기술이 중심이 됩니다. 코치가 미리 알아야 할 것은 안전과 관련된 부분입니다. 휠체어 브레이크 상태, 의족이나 보조기의 상태, 바닥의 상태를 연습 전에 확인합니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+2024년 파리 패럴림픽에서 한국 배드민턴은 휠체어 등급에서 메달 세 개를 땄습니다. 최정만이 남자 단식 WH1 은메달, 정재군·유수영이 남자 복식 WH1-2 은메달, 김정준이 남자 단식 WH2 동메달 결정전에서 동료 유수영을 2-1로 이겨 동메달입니다. 반 코트 휠체어 경기는 이동 범위 대신 상체 회전과 라켓 면, 자리 선택의 싸움이 됩니다. 결론: 종목을 사람에게 맞추면 경기는 덜 치열해지지 않고 다른 방식으로 치열해집니다.</div>
+<h2 id="s7">지적장애·청각장애 선수와 함께 치기</h2>
+<p>지적장애 선수를 지도할 때는 설명을 짧게, 한 번에 한 가지씩, 그리고 시범을 더 많이 씁니다. 4편에서 배운 "말보다 세 번 보여 주기"가 그대로 적용됩니다. 규칙은 단순하게 시작해 하나씩 더합니다. 청각장애 선수와는 눈을 맞춘 뒤 말하고, 손짓과 시범으로 소통하며, 심판 신호도 눈에 보이는 방식으로 정합니다. 청각장애 배드민턴은 데플림픽에서 비장애 규칙과 같은 코트에서 경기하며, 기술 수준도 매우 높습니다. 두 경우 모두 핵심은 같습니다. 그 사람이 지금 할 수 있는 것을 찾고, 거기서 한 칸 위를 함께 오르는 것.</p>
+<div class="drill"><strong>오늘의 한 가지 연습: 다음 모임 배정표 한 장</strong><br/>
+다음 동호회 모임에 올 사람 수를 가정하고, 실력별 두 그룹과 4게임짜리 파트너 교대 배정표를 종이 한 장에 미리 그려 보세요. 코트 번호, 게임 순서, 쉬는 사람 자리까지. 이 한 장이 있는 모임과 없는 모임의 분위기는 전혀 다릅니다.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>초보자가 많은 동호회 대회에서 토너먼트만 쓰면 생기는 문제는?</li>
+<li>휠체어 파라배드민턴 경기는 코트를 어떻게 쓰나요?</li>
+<li>장애인 선수 지도의 핵심 원칙을 한 문장으로 말해 보세요.</li>
+</ol></div>
+<h2 id="s8">시리즈를 마치며</h2>
+<p>열두 편을 돌아보면 뼈대는 몇 줄입니다. 경기의 목적은 상대가 받기 어려운 곳에 셔틀콕을 보내는 것이고, 그 방법은 상대보다 일찍 셔틀콕에 도착하는 것이며, 그래서 발이 라켓보다 먼저입니다. 가르칠 때는 보여 주고, 하나만 고치고, 성공할 수 있는 조건을 만들어 줍니다. 그리고 몸을 데우고 마음을 다루고 다치지 않게 합니다. 세계 최고 선수의 코치가 배우는 내용도 이 뼈대 위에 있습니다. 이번 주말, 라켓을 들고 코트에 나가 1편의 "셔틀콕 10번 쳐 올리기"부터 다시 해 보세요. 그것이 이 시리즈를 읽는 가장 좋은 방법입니다.</p>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 1 코치 교육 매뉴얼(2판, 2017)의 교육 체계와 순서를 참고해, 초보자 눈높이에서 새로 쓴 글입니다. 매뉴얼의 문장과 그림은 사용하지 않았습니다. 파라배드민턴 분류와 코트 규정은 BWF 파라배드민턴 규정의 기본 틀을 요약한 것으로, 세부 규정은 대회 요강을 확인하세요.</p>
+<p class="tags">#배드민턴 #동호회대회 #리그운영 #래더방식 #파라배드민턴 #토너먼트 #BWF</p><div class="pn"><a href="/posts/2026/20261125-a088c870" rel="prev">← [배드민턴 입문 11편] 몸과 마음 준비: 준비운동, 체력, </a><span></span></div><aside class="series-box"><strong><a href="/badminton/level1/">배드민턴 입문 연재</a></strong> 전체 12편 중 12편<ol class="eps" start="10"><li><a href="/posts/2026/20261125-711f1a4c">10편 · [배드민턴 입문 10편] 복식과 혼합복식: 둘이 서는 자리와 바뀌는 순서</a></li><li><a href="/posts/2026/20261125-a088c870">11편 · [배드민턴 입문 11편] 몸과 마음 준비: 준비운동, 체력, 다섯 가지 </a></li><li><strong><a href="/posts/2026/20261125-acdf3ba7">12편 · [배드민턴 입문 12편] 동호회 대회 운영법과 모두의 배드민턴: 리그, </a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level1/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-711f1a4c"><img src="/img/711f1a4c/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 10편] 복식과 혼합복식: 둘이 서는 자리와 바뀌는 순서<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-2d2d8dfc"><img src="/img/2d2d8dfc/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-8f5f5476"><img src="/img/8f5f5476/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 7편] 코트 옆 코치: 대회 현장에서 선수를 돕는 법<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-db775065"><img src="/img/db775065/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 1편] 1년을 어떻게 짤까: 연간 계획, 대회 등급, 훈련 부하<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

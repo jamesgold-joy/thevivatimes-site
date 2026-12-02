@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-2d2d8dfc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-2d2d8dfc">
+<meta property="og:title" content="[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 4편 같은 내용을 가르쳐도 어떤 코치 앞에서는 10분 만에 되고 어떤 코치 앞에서는 한 달이 걸립니다. 차이는 &quot;전달&quot;의 기술에 있습니다. 세계배드민턴연맹(BWF) 코치 매뉴얼에서 가장 분량이 많은 부분이 바로 이 전달">
+<meta property="og:description" content="처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 4편 같은 내용을 가르쳐도 어떤 코치 앞에서는 10분 만에 되고 어떤 코치 앞에서는 한 달이 걸립니다. 차이는 &quot;전달&quot;의 기술에 있습니다. 세계배드민턴연맹(BWF) 코치 매뉴얼에서 가장 분량이 많은 부분이 바로 이 전달">
+<meta property="og:image" content="https://thevivatimes.com/img/2d2d8dfc/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/2d2d8dfc/01.jpg">
+<meta name="twitter:title" content="[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기">
+<meta property="article:published_time" content="2026-11-25T11:57:12+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:42:15.500201+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기", "description": "처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 4편 같은 내용을 가르쳐도 어떤 코치 앞에서는 10분 만에 되고 어떤 코치 앞에서는 한 달이 걸립니다. 차이는 \"전달\"의 기술에 있습니다. 세계배드민턴연맹(BWF) 코치 매뉴얼에서 가장 분량이 많은 부분이 바로 이 전달", "datePublished": "2026-11-25T11:57:12+09:00", "dateModified": "2026-11-26T11:42:15.500201+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-2d2d8dfc"}, "url": "https://thevivatimes.com/posts/2026/20261125-2d2d8dfc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 3246, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/2d2d8dfc/01.jpg", "width": 1280, "height": 960}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 입문 연재", "url": "https://thevivatimes.com/badminton/level1/"}, "position": 4}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 입문 연재", "item": "https://thevivatimes.com/badminton/level1/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기", "item": "https://thevivatimes.com/posts/2026/20261125-2d2d8dfc"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level1/">배드민턴 입문 연재</a> › [배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기</p><p class="series"><a href="/badminton/level1/">배드민턴 입문 연재</a> · 4편 / 12편</p><h1>[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 6분 읽기</p>
+<p class="series">처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 4편</p>
+<p><strong>같은 내용을 가르쳐도 어떤 코치 앞에서는 10분 만에 되고 어떤 코치 앞에서는 한 달이 걸립니다.</strong> 차이는 "전달"의 기술에 있습니다. 세계배드민턴연맹(BWF) 코치 매뉴얼에서 가장 분량이 많은 부분이 바로 이 전달 기술입니다. 시범을 어떻게 보여 주고, 말을 얼마나 하고, 피드백을 어떻게 주고, 셔틀콕을 어떻게 던져 주느냐. 이 편은 그 핵심만 추려 초보자를 가르치는 분, 그리고 자기 자신을 가르치는 분을 위해 정리했습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">사람마다 배우는 방식이 다르다</a></li><li><a href="#s2">시범: 말보다 세 번 보여 주기</a></li><li><a href="#s3">질문: 답을 주지 말고 찾게 하기</a></li><li><a href="#s4">피드백: 샌드위치보다 "하나만"</a></li><li><a href="#s5">기술이 몸에 붙는 세 단계</a></li><li><a href="#s6">연습 설계: 쉬운 것에서 어려운 것으로</a></li><li><a href="#s7">셔틀콕 던져 주기, 코치의 숨은 기술</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던져 주기" height="960" loading="lazy" src="/img/2d2d8dfc/01.jpg" width="1280"/>
+<figcaption>좋은 연습 환경은 코치가 만든다. 사진: Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+</figure>
+<h2 id="s1">사람마다 배우는 방식이 다르다</h2>
+<p>어떤 사람은 보면 따라 하고, 어떤 사람은 설명을 들어야 움직이고, 어떤 사람은 직접 몇 번 해 봐야 감이 옵니다. 보는 사람, 듣는 사람, 하는 사람. 세 유형이 한 코트에 섞여 있다고 생각하면 가르치는 방식이 자연스럽게 바뀝니다. 짧게 보여 주고, 한 문장으로 말하고, 바로 하게 하는 것. 이 세 가지를 1분 안에 모두 하면 누구에게나 닿습니다.</p>
+<h2 id="s2">시범: 말보다 세 번 보여 주기</h2>
+<p>시범은 코치가 가진 가장 강한 도구입니다. 요령은 세 가지입니다. 첫째, <strong>전체 동작을 실제 속도로</strong> 먼저 보여 줍니다. 둘째, <strong>천천히 한 번 더</strong>, 이때 봐야 할 지점 하나만 말합니다("라켓 머리가 어디서 출발하는지 보세요"). 셋째, 다시 실제 속도로. 보는 사람이 코치의 왼쪽과 오른쪽을 헷갈리지 않도록 같은 방향을 보고 서는 것도 중요합니다. 말을 많이 할수록 보는 사람은 덜 봅니다.</p>
+<h2 id="s3">질문: 답을 주지 말고 찾게 하기</h2>
+<p>"팔꿈치를 더 들어"라고 말하는 것과 "지금 셔틀콕이 네트에 걸린 이유가 뭘까?"라고 묻는 것은 결과가 다릅니다. 질문을 받은 사람은 자기 몸을 돌아보고 스스로 답을 찾습니다. 그렇게 찾은 답은 오래 남습니다. 초보자에게 좋은 질문은 짧고, 하나이고, "예/아니오"로 끝나지 않는 질문입니다. "라켓이 셔틀콕에 닿을 때 손목은 어디를 보고 있었어요?" 같은 식입니다. 혼자 연습하는 분은 영상을 보며 자기에게 같은 질문을 던지면 됩니다.</p>
+<h2 id="s4">피드백: 샌드위치보다 "하나만"</h2>
+<p>피드백의 원칙은 두 가지면 충분합니다. <strong>즉시</strong>, 그리고 <strong>하나만</strong>. 동작 직후 10초 안에, 고칠 점 하나만 말합니다. 세 가지를 한 번에 말하면 뇌는 하나도 고치지 못합니다. 그리고 "틀렸다"가 아니라 "다음엔 이렇게"라는 방향으로 말합니다. "너무 늦게 쳤어"보다 "셔틀콕이 네트 높이로 떨어지기 전에 쳐 보자"가 다음 동작을 바꿉니다. 잘된 것을 먼저 말하는 것도 좋지만, 핵심은 양이 아니라 명확함입니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+레슨 첫 달에 많이 나오는 장면입니다. 초보자가 클리어를 짧게 치자 코치가 "늦었어, 팔꿈치 내려갔어, 발도 안 갔어"라고 세 가지를 한 번에 말합니다. 다음 공은 더 짧아집니다. 같은 상황에서 "셔틀콕이 어깨 위에 있을 때 쳐 보자" 한 가지만 말해 준 경우에는 다음 공이 길어지고, 팔꿈치와 발은 저절로 따라옵니다. 결론: 피드백은 양이 아니라 하나의 분명한 방향입니다.</div>
+<h2 id="s5">기술이 몸에 붙는 세 단계</h2>
+<table>
+<tr><th>단계</th><th>모습</th><th>코치가 할 일</th></tr>
+<tr><td>이해하는 단계</td><td>동작을 생각하며 한다. 느리고 뚝뚝 끊긴다</td><td>시범을 많이, 말은 적게. 성공할 수 있게 조건을 쉽게</td></tr>
+<tr><td>다듬는 단계</td><td>대체로 되지만 가끔 틀린다</td><td>반복 횟수를 늘리고 피드백은 하나씩. 조건을 조금씩 어렵게</td></tr>
+<tr><td>자동화 단계</td><td>생각 없이 된다. 상대를 보며 칠 수 있다</td><td>게임 상황에 넣는다. 압박 속에서도 되게 만든다</td></tr>
+</table>
+<p>초보자는 대부분 첫 단계에 있습니다. 이 단계에서 "왜 안 돼"라고 재촉하면 둘째 단계로 가지 못합니다. 느리고 끊기는 것이 정상이라는 사실을 가르치는 사람과 배우는 사람 모두 알고 있어야 합니다.</p>
+<h2 id="s6">연습 설계: 쉬운 것에서 어려운 것으로</h2>
+<p>좋은 연습은 사다리처럼 짜입니다. 제자리에서 하기 → 한 걸음 움직여서 하기 → 코치가 던져 주는 셔틀콕으로 하기 → 라켓으로 쳐 주는 셔틀콕으로 하기 → 상대와 랠리 속에서 하기 → 점수가 걸린 게임에서 하기. 한 칸에서 10개 중 7개쯤 되면 다음 칸으로 올라갑니다. 10개 중 3개도 안 되면 한 칸 내려갑니다. 이 오르내림이 자연스러워야 연습이 지루하지도, 좌절스럽지도 않습니다.</p>
+<h2 id="s7">셔틀콕 던져 주기, 코치의 숨은 기술</h2>
+<p>BWF 매뉴얼이 꽤 긴 분량을 할애하는 것이 바로 "피딩", 즉 셔틀콕을 던져 주거나 쳐 주는 기술입니다. 초보자가 똑같은 위치, 똑같은 높이의 셔틀콕을 받을 수 있어야 동작에만 집중할 수 있기 때문입니다. 손으로 던질 때는 셔틀콕의 코르크 부분을 손가락으로 가볍게 잡고, 아래에서 위로 부드럽게 올립니다. 네트 앞 기술에는 짧고 높게, 뒤쪽 기술에는 길고 높게. 던지는 사람이 흔들리면 받는 사람의 동작도 흔들립니다. 둘이 연습할 때 한 사람이 "코치 역할"로 20개를 던져 주고 바꾸는 방식이 가장 효율적입니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+동호회에서 둘이 연습할 때 가장 흔한 실패는 던져 주는 사람이 지루해져 셔틀콕을 아무 데나 던지는 것입니다. 받는 사람은 매번 다른 자리로 움직여야 하니 동작이 아니라 쫓아가기에 집중하게 되고, 20개를 던져도 같은 스윙을 두 번 하지 못합니다. 던지는 사람이 "같은 높이, 같은 자리"를 자기 목표로 삼으면 받는 사람의 스윙이 10개 안에 안정됩니다. 결론: 피딩의 질이 연습의 질입니다. 던져 주는 사람도 연습 중입니다.</div>
+<div class="drill"><strong>오늘의 한 가지 연습: 20개 던져 주기</strong><br/>
+짝과 함께 네트 가까이 서서, 한 사람이 손으로 셔틀콕을 20개 던져 주고 다른 사람은 네트 너머로 가볍게 넘기기만 합니다. 던지는 사람은 "같은 높이, 같은 위치"에 집중하고, 받는 사람은 "라켓 면이 네트를 향하게"만 신경 씁니다. 20개 뒤 역할을 바꿉니다. 셔틀콕 던지기 자체가 코치 훈련입니다.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>시범을 보여 줄 때 말은 몇 가지만 해야 할까요?</li>
+<li>피드백의 두 가지 원칙은 무엇인가요?</li>
+<li>10개 중 3개도 안 될 때 연습 사다리에서 어떻게 해야 할까요?</li>
+</ol></div>
+<p>다음 편에서는 아이와 어른이 왜 다르게 배우는지, 성장 단계에 따라 연습을 어떻게 바꿔야 하는지를 다룹니다.</p>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 1 코치 교육 매뉴얼(2판, 2017)의 교육 체계와 순서를 참고해, 초보자 눈높이에서 새로 쓴 글입니다. 매뉴얼의 문장과 그림은 사용하지 않았습니다.</p>
+<p class="tags">#배드민턴 #배드민턴입문 #코칭 #시범 #피드백 #셔틀콕</p><div class="pn"><a href="/posts/2026/20261125-9ead4da4" rel="prev">← [배드민턴 입문 3편] 연습을 설계하는 법: 목표 세우기와 한</a><a href="/posts/2026/20261125-c018dd07" rel="next">[배드민턴 입문 5편] 아이와 어른은 다르게 배운다: 성장 단 →</a></div><aside class="series-box"><strong><a href="/badminton/level1/">배드민턴 입문 연재</a></strong> 전체 12편 중 4편<ol class="eps" start="2"><li><a href="/posts/2026/20261125-cc1a802b">2편 · [배드민턴 입문 2편] 좋은 코치, 좋은 연습 파트너의 조건: 나만의 코</a></li><li><a href="/posts/2026/20261125-9ead4da4">3편 · [배드민턴 입문 3편] 연습을 설계하는 법: 목표 세우기와 한 시간 세션</a></li><li><strong><a href="/posts/2026/20261125-2d2d8dfc">4편 · [배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그</a></strong></li><li><a href="/posts/2026/20261125-c018dd07">5편 · [배드민턴 입문 5편] 아이와 어른은 다르게 배운다: 성장 단계와 실력이</a></li><li><a href="/posts/2026/20261125-0bfaa4ca">6편 · [배드민턴 입문 6편] 발부터 시작한다: 스플릿 스텝과 코트 이동의 기본</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level1/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-cc1a802b"><img src="/img/cc1a802b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 2편] 좋은 코치, 좋은 연습 파트너의 조건: 나만의 코칭 철학 만들기<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-86a15f57"><img src="/img/86a15f57/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-88ea026a"><img src="/img/88ea026a/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 6편] 중급 풋워크: 서브 리턴 이동과 구역별 돌아오기<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-8f5f5476"><img src="/img/8f5f5476/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 7편] 코트 옆 코치: 대회 현장에서 선수를 돕는 법<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-809ab452">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-809ab452">
+<meta property="og:title" content="[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 4편 상대의 스매시를 받아 넘기는 순간, 초보자는 &quot;살았다&quot;고 생각하고 중급자는 &quot;어디로 보냈나&quot;를 생각합니다. 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 타구 기술 열일곱 개 중 여섯 개가 수비 샷입니다.">
+<meta property="og:description" content="한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 4편 상대의 스매시를 받아 넘기는 순간, 초보자는 &quot;살았다&quot;고 생각하고 중급자는 &quot;어디로 보냈나&quot;를 생각합니다. 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 타구 기술 열일곱 개 중 여섯 개가 수비 샷입니다.">
+<meta property="og:image" content="https://thevivatimes.com/img/809ab452/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/809ab452/01.jpg">
+<meta name="twitter:title" content="[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비">
+<meta property="article:published_time" content="2026-11-25T14:40:28+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:41:24.141519+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비", "description": "한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 4편 상대의 스매시를 받아 넘기는 순간, 초보자는 \"살았다\"고 생각하고 중급자는 \"어디로 보냈나\"를 생각합니다. 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 타구 기술 열일곱 개 중 여섯 개가 수비 샷입니다.", "datePublished": "2026-11-25T14:40:28+09:00", "dateModified": "2026-11-26T11:41:24.141519+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-809ab452"}, "url": "https://thevivatimes.com/posts/2026/20261125-809ab452", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 3509, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/809ab452/01.jpg", "width": 1280, "height": 808}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 중급 연재", "url": "https://thevivatimes.com/badminton/level2/"}, "position": 4}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 중급 연재", "item": "https://thevivatimes.com/badminton/level2/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비", "item": "https://thevivatimes.com/posts/2026/20261125-809ab452"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level2/">배드민턴 중급 연재</a> › [배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비</p><p class="series"><a href="/badminton/level2/">배드민턴 중급 연재</a> · 4편 / 13편</p><h1>[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 7분 읽기</p>
+<p class="series">한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 4편</p>
+<p><strong>상대의 스매시를 받아 넘기는 순간, 초보자는 "살았다"고 생각하고 중급자는 "어디로 보냈나"를 생각합니다.</strong> 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 타구 기술 열일곱 개 중 여섯 개가 수비 샷입니다. 단식에서 스매시를 막는 블록 네 가지(포핸드·백핸드 × 스트레이트·크로스), 그리고 몸 쪽으로 날아오는 공을 처리하는 백핸드 드라이브 수비와 백핸드 롱 수비. 1부에서 "수비의 목표는 중립으로 되돌리는 것"이라고 했는데, 이 편은 그 되돌리는 방법의 종류와 선택법입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">수비 자세: 라켓은 어디에, 무게는 어디에</a></li><li><a href="#s2">블록의 원리: 치지 않고 받친다</a></li><li><a href="#s3">스트레이트 블록과 크로스 블록</a></li><li><a href="#s4">몸 쪽으로 오는 공: 백핸드가 답인 이유</a></li><li><a href="#s5">드라이브 수비와 롱 수비, 두 가지 되돌리기</a></li><li><a href="#s6">수비 선택표</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비" height="808" loading="lazy" src="/img/809ab452/01.jpg" width="1280"/>
+<figcaption>좋은 수비는 받아내는 것이 아니라 다음 공을 만드는 것이다. 사진: Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+</figure>
+<h2 id="s1">수비 자세: 라켓은 어디에, 무게는 어디에</h2>
+<p>스매시가 오기 전, 즉 내가 공을 띄운 직후의 자세가 수비의 절반입니다. 발은 어깨보다 조금 넓게, 무릎을 굽혀 무게를 앞발 안쪽에 두고, 라켓은 몸 앞 허리와 가슴 사이 높이에서 <strong>백핸드 그립</strong>으로 세워 둡니다. 왜 백핸드 그립이냐. 단식에서 스매시는 몸의 왼쪽(오른손잡이)과 몸 중앙으로 가장 많이 오고, 포핸드 쪽으로 오는 공도 백핸드 그립에서 살짝 돌려 받는 것이 그 반대보다 빠르기 때문입니다. 1부 6편의 스플릿 스텝은 여기서도 그대로 쓰입니다. 상대가 치는 순간 가볍게 뛰어 착지하면 좌우 어느 쪽이든 첫걸음이 나옵니다.</p>
+<h2 id="s2">블록의 원리: 치지 않고 받친다</h2>
+<p>블록은 스매시의 힘을 빌려 셔틀콕을 네트 앞에 짧게 떨어뜨리는 샷입니다. 스윙이 없습니다. 라켓 면을 셔틀콕이 올 길에 <strong>미리 내어놓고</strong>, 접촉 순간 그립을 살짝 쥐어 면을 고정합니다. 면이 네트 쪽으로 조금 기울어 있으면 셔틀콕은 힘을 잃고 네트를 넘어 떨어집니다. 초보자가 블록에 실패하는 이유는 거의 하나입니다. 라켓을 뒤로 빼서 치려 하는 것. 스매시는 라켓을 뒤로 뺄 시간을 주지 않습니다. 면을 내어놓고 기다리는 것이 블록의 전부입니다. 그립이 느슨해야 합니다. 꽉 쥔 라켓은 힘을 흡수하지 못해 셔틀콕이 멀리 튕겨 상대의 두 번째 스매시 재료가 됩니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+동호회 체육관에서 스매시를 받는 초보자를 보면 거의 모두 라켓을 뒤로 뺍니다. 치려는 것입니다. 그러면 라켓이 돌아오기 전에 셔틀콕이 지나가거나, 간신히 맞아도 멀리 튕겨 두 번째 스매시 재료가 됩니다. 반면 라켓을 몸 앞에 세워 두고 면만 내어놓는 사람은 힘이 없어 보여도 셔틀콕이 네트 앞에 짧게 떨어지고, 이번에는 상대가 앞으로 뛰어나와야 합니다. 블록은 치는 것이 아니라 받치는 것이라는 말을 몸으로 이해하는 순간 수비가 공격으로 바뀝니다.</div>
+<h2 id="s3">스트레이트 블록과 크로스 블록</h2>
+<p><strong>스트레이트 블록</strong>은 셔틀콕이 온 방향 그대로 네트 앞에 되돌리는 것으로, 면을 네트와 평행하게 두면 됩니다. 가장 안전하고 가장 빠른 수비입니다. <strong>크로스 블록</strong>은 면을 대각선으로 기울여 반대쪽 네트 앞으로 보내는 것입니다. 상대 단식 선수는 스매시 후 스트레이트 쪽으로 따라 들어오는 습관이 있어, 크로스 블록은 상대를 코트 대각선 끝까지 뛰게 만듭니다. 그러나 셔틀콕이 네트 위를 길게 지나므로 상대가 중앙에 서서 기다리면 네트 킬을 맞습니다. 레벨 2가 블록을 포핸드·백핸드 각각 스트레이트와 크로스로 네 개나 나누는 것은, 네 가지를 모두 같은 준비 자세에서 낼 수 있어야 상대가 수비 방향을 읽지 못하기 때문입니다. 연습 순서는 백핸드 스트레이트 → 포핸드 스트레이트 → 백핸드 크로스 → 포핸드 크로스입니다.</p>
+<h2 id="s4">몸 쪽으로 오는 공: 백핸드가 답인 이유</h2>
+<p>잘하는 상대는 코트 구석이 아니라 <strong>몸</strong>으로 스매시를 보냅니다. 포핸드로도 백핸드로도 치기 어려운 오른쪽 어깨와 허리 사이가 표적입니다. BWF가 몸 쪽 수비를 백핸드 기술로만 다루는 이유는 명확합니다. 몸 앞에서 포핸드로 치려면 팔꿈치가 몸에 걸리고, 백핸드는 팔꿈치를 몸 앞으로 내밀어 라켓을 몸 중심 앞에 세울 수 있어 오른쪽 어깨 근처까지 커버가 됩니다. 몸 쪽 공이 오면 팔꿈치를 앞으로 들어 라켓 면을 몸과 셔틀콕 사이에 세우고, 상체를 살짝 왼쪽으로 돌려 공간을 만듭니다. 이때 라켓 헤드가 손보다 위에 있어야 합니다. 헤드가 아래로 처지면 셔틀콕이 네트에 꽂힙니다.</p>
+<h2 id="s5">드라이브 수비와 롱 수비, 두 가지 되돌리기</h2>
+<table>
+<tr><th>샷</th><th>어떻게</th><th>셔틀콕이 가는 곳</th><th>언제</th></tr>
+<tr><td>백핸드 드라이브 수비</td><td>팔꿈치를 앞으로 밀며 짧고 빠르게 민다. 면은 거의 수직</td><td>네트 위를 낮고 빠르게 지나 상대 중간 코트</td><td>상대가 스매시 후 앞으로 들어올 때, 복식에서 상대 앞 사람 옆을 지날 때</td></tr>
+<tr><td>백핸드 롱 수비</td><td>팔꿈치를 펴며 면을 위로 열어 길게 밀어 올린다</td><td>높고 깊게 상대 뒤쪽 라인</td><td>밀리고 있을 때, 자리를 되찾을 시간이 필요할 때</td></tr>
+</table>
+<p>둘 다 동작의 전반은 같습니다. 접촉 직전 면의 각도와 팔꿈치를 어디까지 펴는가만 다릅니다. 그래서 같은 준비 자세에서 상대가 구분할 수 없습니다. 1부 9편의 원칙을 기억하세요. 밀릴 때는 높이. 롱 수비는 멋이 없지만 단식 랠리를 가장 많이 살려 내는 샷입니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+안세영은 2024 파리 올림픽 여자 단식 결승에서 중국의 허빙자오를 21-13, 21-16으로 꺾고 금메달을 땄습니다. 2023 항저우 아시안게임 결승에서 다친 오른 무릎에 테이프를 붙인 채였지만, 상대의 공격을 끈질기게 받아 넘기는 수비가 경기를 지배했다는 평가를 받았습니다. 그 수비는 단순히 살려 내는 공이 아니라 상대를 다시 뛰게 만드는 공으로 돌아갔습니다. 수비의 목표는 받아내는 것이 아니라 다음 공을 만드는 것이라는 이 편의 원칙 그대로입니다.</div>
+<h2 id="s6">수비 선택표</h2>
+<table>
+<tr><th>상대의 상태</th><th>내 선택</th></tr>
+<tr><td>스매시 후 스트레이트로 따라 들어온다</td><td>크로스 블록</td></tr>
+<tr><td>스매시 후 중앙에 서서 기다린다</td><td>스트레이트 블록 또는 롱 수비</td></tr>
+<tr><td>스매시가 몸으로 왔다</td><td>백핸드 드라이브 수비(상대가 앞에 있으면 롱 수비)</td></tr>
+<tr><td>내 자세가 무너졌다</td><td>무조건 롱 수비, 높고 깊게</td></tr>
+</table>
+<div class="drill"><strong>이번 주 연습 과제: 면만 내어놓는 블록 30개</strong><br/>
+짝이 네트 너머 중간 코트에서 가볍게 스매시를 보내 줍니다(전력이 아니어도 됩니다). 백핸드 그립으로 라켓을 몸 앞에 세운 채, 스윙 없이 면만 내어 네트 앞에 떨어뜨리는 스트레이트 블록 30개. 라켓이 뒤로 빠지면 짝이 "뒤!"라고 알려 줍니다. 20개 이상 네트 앞 서브 라인 안에 떨어지면 다음 주는 크로스 블록으로 바꿉니다.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>스매시를 기다릴 때 라켓 그립은 포핸드일까요, 백핸드일까요? 이유는?</li>
+<li>블록에서 스윙을 하지 않는 이유는 무엇일까요?</li>
+<li>드라이브 수비와 롱 수비의 동작 차이는 어디에서 생기나요?</li>
+</ol></div>
+<p>다음 편은 속이는 오버헤드입니다. 슬라이스, 리버스 슬라이스, 스틱 스매시. 같은 스윙에서 다른 공이 나오는 기술입니다.</p>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 2 코치 교육 매뉴얼(초판, 2013)의 교육 체계와 순서를 참고해, 동호인 눈높이에서 새로 쓴 글입니다. 매뉴얼의 문장, 표, 그림, 양식은 사용하지 않았습니다.</p>
+<p class="tags">#배드민턴 #스매시블록 #수비샷 #백핸드 #BWF #몸쪽수비 #배드민턴기술</p><div class="pn"><a href="/posts/2026/20261125-6dff6485" rel="prev">← [배드민턴 중급 3편] 네트 앞의 마술: 스핀 네트샷과 크로스</a><a href="/posts/2026/20261125-fb9ff8b7" rel="next">[배드민턴 중급 5편] 속이는 오버헤드: 슬라이스, 리버스 슬 →</a></div><aside class="series-box"><strong><a href="/badminton/level2/">배드민턴 중급 연재</a></strong> 전체 13편 중 4편<ol class="eps" start="2"><li><a href="/posts/2026/20261125-db1afe08">2편 · [배드민턴 중급 2편] 나이에 맞는 배드민턴: 6세부터 성인까지 언제 무</a></li><li><a href="/posts/2026/20261125-6dff6485">3편 · [배드민턴 중급 3편] 네트 앞의 마술: 스핀 네트샷과 크로스 네트샷</a></li><li><strong><a href="/posts/2026/20261125-809ab452">4편 · [배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비</a></strong></li><li><a href="/posts/2026/20261125-fb9ff8b7">5편 · [배드민턴 중급 5편] 속이는 오버헤드: 슬라이스, 리버스 슬라이스, 스</a></li><li><a href="/posts/2026/20261125-88ea026a">6편 · [배드민턴 중급 6편] 중급 풋워크: 서브 리턴 이동과 구역별 돌아오기</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level2/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-88ea026a"><img src="/img/88ea026a/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 6편] 중급 풋워크: 서브 리턴 이동과 구역별 돌아오기<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-8f5f5476"><img src="/img/8f5f5476/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 7편] 코트 옆 코치: 대회 현장에서 선수를 돕는 법<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-86a15f57"><img src="/img/86a15f57/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-60bc12db"><img src="/img/60bc12db/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 7편] 그립과 서브: 던지기 놀이에서 첫 서브까지<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

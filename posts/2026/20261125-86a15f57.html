@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-86a15f57">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-86a15f57">
+<meta property="og:title" content="[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 8편 배드민턴 기술 이름은 많아 보이지만, 코트를 세 구역으로 나누면 열 개 남짓으로 정리됩니다. 세계배드민턴연맹(BWF)은 타구 기술을 네트 앞(전위), 중간(중위), 뒤(후위)로 나눠 가르칩니다. 이 편은 그 지도를">
+<meta property="og:description" content="처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 8편 배드민턴 기술 이름은 많아 보이지만, 코트를 세 구역으로 나누면 열 개 남짓으로 정리됩니다. 세계배드민턴연맹(BWF)은 타구 기술을 네트 앞(전위), 중간(중위), 뒤(후위)로 나눠 가르칩니다. 이 편은 그 지도를">
+<meta property="og:image" content="https://thevivatimes.com/img/86a15f57/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/86a15f57/01.jpg">
+<meta name="twitter:title" content="[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도">
+<meta property="article:published_time" content="2026-11-25T11:57:12+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:42:15.503199+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도", "description": "처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 8편 배드민턴 기술 이름은 많아 보이지만, 코트를 세 구역으로 나누면 열 개 남짓으로 정리됩니다. 세계배드민턴연맹(BWF)은 타구 기술을 네트 앞(전위), 중간(중위), 뒤(후위)로 나눠 가르칩니다. 이 편은 그 지도를", "datePublished": "2026-11-25T11:57:12+09:00", "dateModified": "2026-11-26T11:42:15.503199+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-86a15f57"}, "url": "https://thevivatimes.com/posts/2026/20261125-86a15f57", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 3332, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/86a15f57/01.jpg", "width": 1200, "height": 1108}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 입문 연재", "url": "https://thevivatimes.com/badminton/level1/"}, "position": 8}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 입문 연재", "item": "https://thevivatimes.com/badminton/level1/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도", "item": "https://thevivatimes.com/posts/2026/20261125-86a15f57"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level1/">배드민턴 입문 연재</a> › [배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도</p><p class="series"><a href="/badminton/level1/">배드민턴 입문 연재</a> · 8편 / 12편</p><h1>[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 7분 읽기</p>
+<p class="series">처음 치는 배드민턴, 세계연맹 코치처럼 배우기 · 8편</p>
+<p><strong>배드민턴 기술 이름은 많아 보이지만, 코트를 세 구역으로 나누면 열 개 남짓으로 정리됩니다.</strong> 세계배드민턴연맹(BWF)은 타구 기술을 네트 앞(전위), 중간(중위), 뒤(후위)로 나눠 가르칩니다. 이 편은 그 지도를 한 장에 그린 뒤, 각 구역에서 초보자가 먼저 익힐 기술과 공통 원리를 짚습니다. 모든 동작을 한 번에 익히려 하지 말고, 지도를 보며 "지금 내가 어디를 배우고 있는지"를 아는 것이 목적입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">모든 타구에 통하는 세 가지 물리 원리</a></li><li><a href="#s2">기본 스트로크 지도 한 장</a></li><li><a href="#s3">네트 앞: 네트샷, 리프트, 킬</a></li><li><a href="#s4">중간: 블록과 드라이브</a></li><li><a href="#s5">뒤: 클리어, 드롭, 스매시</a></li><li><a href="#s6">초보자가 배우는 순서</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도" height="1108" loading="lazy" src="/img/86a15f57/01.jpg" width="1200"/>
+<figcaption>뒤쪽 코트의 공격, 스매시. 사진: Wikimedia Commons (CC BY-SA 2.0)</figcaption>
+</figure>
+<h2 id="s1">모든 타구에 통하는 세 가지 물리 원리</h2>
+<p>BWF 매뉴얼은 기술을 하나씩 설명하기 전에 생체역학 원리를 먼저 둡니다. 초보자에게 필요한 것은 세 가지입니다. 첫째, <strong>힘은 몸의 큰 부위에서 작은 부위로 흐릅니다.</strong> 다리와 몸통이 돌고, 어깨, 팔꿈치, 손목 순서로 이어져 마지막에 라켓 머리가 가장 빨라집니다. 팔만 쓰면 이 사슬이 끊깁니다. 둘째, <strong>라켓 면이 향한 방향으로 셔틀콕이 갑니다.</strong> 방향이 틀리면 스윙이 아니라 맞는 순간의 면을 봐야 합니다. 셋째, <strong>높은 타점이 많은 선택지를 줍니다.</strong> 머리 위에서 치면 클리어, 드롭, 스매시 중 고를 수 있고, 무릎 아래에서 치면 띄우는 것 외에 길이 없습니다. 앞 편에서 발을 먼저 배운 이유가 여기서 다시 나옵니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+2023년 4월 인도의 사트윅사이라지 란키레디는 일본 요넥스 공장의 측정 조건에서 시속 565킬로미터의 스매시로 기네스 세계기록을 세웠습니다. 이전 기록은 2013년 말레이시아 탄분헝의 493킬로미터였습니다. 이런 속도는 팔 힘이 아니라 다리와 몸통의 회전이 어깨, 팔꿈치, 손목을 거쳐 라켓 머리에 모이는 사슬에서 나옵니다. 결론: 큰 부위에서 작은 부위로 힘이 흐른다는 원리는 세계기록에서도, 초보자의 첫 클리어에서도 같습니다.</div>
+<h2 id="s2">기본 스트로크 지도 한 장</h2>
+<table>
+<tr><th>구역</th><th>기술</th><th>셔틀콕의 길</th><th>쓰는 때</th></tr>
+<tr><td rowspan="3">네트 앞</td><td>네트샷</td><td>네트를 살짝 넘어 바로 떨어진다</td><td>상대를 앞으로 끌어내거나 뒤에 있을 때</td></tr>
+<tr><td>네트 리프트</td><td>높고 깊게 상대 뒤로</td><td>네트 앞에서 수세일 때 시간을 벌기</td></tr>
+<tr><td>네트 킬</td><td>네트 위에서 아래로 짧게 찍는다</td><td>상대 네트샷이 떠올랐을 때</td></tr>
+<tr><td rowspan="2">중간</td><td>블록</td><td>빠른 공을 짧게 막아 네트 앞에 떨어뜨린다</td><td>스매시를 받을 때</td></tr>
+<tr><td>드라이브</td><td>네트 위를 평평하게 빠르게</td><td>복식 중간 싸움</td></tr>
+<tr><td rowspan="3">뒤</td><td>클리어</td><td>높고 깊게 상대 뒤쪽 라인으로</td><td>시간을 벌고 상대를 뒤로 밀기</td></tr>
+<tr><td>드롭</td><td>뒤에서 부드럽게 네트 앞으로</td><td>상대를 앞으로 끌어내기</td></tr>
+<tr><td>스매시</td><td>위에서 아래로 가장 빠르게</td><td>상대가 띄운 공을 끝내기</td></tr>
+</table>
+<p>포핸드와 백핸드를 나누면 가짓수가 두 배가 되지만, 길과 쓰는 때는 같습니다. 초보 단계에서 백핸드는 네트 앞 기술과 짧은 서브에서 주로 쓰고, 뒤쪽 백핸드는 나중으로 미뤄도 됩니다. 뒤 왼쪽은 앞 편에서 본 "라운드" 발놀림으로 머리 위에서 포핸드로 치는 것이 먼저입니다.</p>
+<h2 id="s3">네트 앞: 네트샷, 리프트, 킬</h2>
+<p>네트 앞 기술의 공통점은 <strong>라켓을 크게 휘두르지 않는다</strong>는 것입니다. 네트샷은 라켓 면을 셔틀콕 아래에 받쳐 가볍게 밀어 올리듯 넘깁니다. 손목을 꺾어 치면 네트에 걸리거나 떠오릅니다. 리프트는 같은 자세에서 손목과 팔꿈치를 펴며 위로 보내 상대 뒤 라인까지 보냅니다. 두 기술의 준비 자세가 같아야 상대가 어느 쪽인지 늦게 알아챕니다. 킬은 네트보다 높이 떠오른 셔틀콕을 라켓 머리로 짧게 찍는 것인데, 라켓이 네트에 닿으면 실점이니 팔을 뻗은 채 손목만 쓰는 연습이 필요합니다.</p>
+<h2 id="s4">중간: 블록과 드라이브</h2>
+<p>중간 구역은 복식에서 가장 바쁜 곳입니다. 상대 스매시가 올 때 라켓 면을 세워 그대로 막아 네트 앞에 떨어뜨리는 것이 블록입니다. 힘을 빼야 짧게 떨어집니다. 드라이브는 네트 위를 평평하게 빠르게 주고받는 공격적인 기술로, 팔꿈치를 몸 앞에 두고 짧은 스윙으로 칩니다. 이 구역에서는 라켓을 늘 가슴 앞 높이에 세워 두는 "준비 라켓"이 기술 자체보다 중요합니다. 라켓이 내려와 있으면 아무것도 못 칩니다.</p>
+<h2 id="s5">뒤: 클리어, 드롭, 스매시</h2>
+<p>뒤쪽 세 기술은 <strong>준비 동작이 똑같습니다.</strong> 몸을 옆으로 돌리고, 라켓 쪽 팔꿈치를 어깨 높이로 들고, 반대 손은 셔틀콕을 가리킵니다. 여기서 라켓 면의 각도와 스윙 속도만 달라집니다. 라켓 면이 하늘 쪽을 보고 끝까지 휘두르면 클리어, 같은 스윙을 부드럽게 줄이면 드롭, 라켓 면을 앞으로 덮어 가장 빠르게 휘두르면 스매시입니다. 초보자는 세 기술 중 <strong>클리어</strong>를 먼저 완성하는 것이 좋습니다. 클리어가 되면 뒤로 밀린 상황에서 시간을 벌 수 있고, 같은 동작에서 드롭과 스매시가 자연히 갈라져 나옵니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+동호회에서 "스매시부터 배우고 싶다"는 초보자가 많지만, 몇 달 뒤 경기에서 가장 아쉬워하는 것은 클리어입니다. 밀린 상황에서 뒤 라인까지 보내지 못해 셔틀콕이 상대 코트 중간에 짧게 떠오르고 그대로 내려찍히는 장면이 반복됩니다. 클리어가 뒤 라인 1미터 안에 꾸준히 떨어지기 시작한 사람은 같은 스윙에서 드롭과 스매시가 자연히 갈라져 나와 공격 횟수가 오히려 늘어납니다. 결론: 이어 가는 기술이 끝내는 기술을 만듭니다.</div>
+<h2 id="s6">초보자가 배우는 순서</h2>
+<p>BWF 매뉴얼의 순서를 참고해 초보자에게 권하는 순서는 이렇습니다. 짧은 서브 → 네트샷 → 포핸드 클리어 → 네트 리프트 → 높은 서브 → 드롭 → 스매시 → 드라이브와 블록. 서브와 네트샷이 되면 랠리가 시작되고, 클리어와 리프트가 되면 랠리가 이어지고, 드롭과 스매시가 되면 랠리를 끝낼 수 있습니다. 끝내는 기술을 먼저 배우고 싶은 마음은 모두 같지만, 이어 가는 기술이 없으면 끝낼 기회가 오지 않습니다.</p>
+<div class="drill"><strong>오늘의 한 가지 연습: 클리어 대 클리어 20회</strong><br/>
+짝과 뒤쪽 코트에서 서로 높은 클리어만 주고받습니다. 목표는 셔틀콕이 상대 뒤쪽 라인 1미터 안에 떨어지는 것. 20회 연속 랠리가 목표입니다. 셔틀콕이 짧아지면 발이 늦은 것이고, 옆으로 새면 라켓 면 방향이 틀린 것입니다. 원인을 발과 면 둘 중 하나로만 좁혀 보세요.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>뒤쪽 세 기술(클리어, 드롭, 스매시)의 공통점은 무엇인가요?</li>
+<li>네트 앞 기술에서 라켓을 크게 휘두르면 어떤 일이 생길까요?</li>
+<li>초보자가 스매시보다 클리어를 먼저 배워야 하는 이유는?</li>
+</ol></div>
+<p>다음 편은 "머리"입니다. 단식에서 어디에 서고 어디로 보내야 하는지, 베이스 포지션과 공간의 전술을 다룹니다.</p>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 1 코치 교육 매뉴얼(2판, 2017)의 교육 체계와 순서를 참고해, 초보자 눈높이에서 새로 쓴 글입니다. 매뉴얼의 문장과 그림은 사용하지 않았습니다.</p>
+<p class="tags">#배드민턴 #기본스트로크 #네트샷 #클리어 #드롭 #스매시</p><div class="pn"><a href="/posts/2026/20261125-60bc12db" rel="prev">← [배드민턴 입문 7편] 그립과 서브: 던지기 놀이에서 첫 서브</a><a href="/posts/2026/20261125-4e284b0f" rel="next">[배드민턴 입문 9편] 단식 전술의 기본: 베이스 포지션과 공 →</a></div><aside class="series-box"><strong><a href="/badminton/level1/">배드민턴 입문 연재</a></strong> 전체 12편 중 8편<ol class="eps" start="6"><li><a href="/posts/2026/20261125-0bfaa4ca">6편 · [배드민턴 입문 6편] 발부터 시작한다: 스플릿 스텝과 코트 이동의 기본</a></li><li><a href="/posts/2026/20261125-60bc12db">7편 · [배드민턴 입문 7편] 그립과 서브: 던지기 놀이에서 첫 서브까지</a></li><li><strong><a href="/posts/2026/20261125-86a15f57">8편 · [배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도</a></strong></li><li><a href="/posts/2026/20261125-4e284b0f">9편 · [배드민턴 입문 9편] 단식 전술의 기본: 베이스 포지션과 공간의 싸움</a></li><li><a href="/posts/2026/20261125-711f1a4c">10편 · [배드민턴 입문 10편] 복식과 혼합복식: 둘이 서는 자리와 바뀌는 순서</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level1/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-2d2d8dfc"><img src="/img/2d2d8dfc/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 4편] 가르치고 배우는 기술: 시범, 질문, 피드백, 그리고 셔틀콕 던<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-0bfaa4ca"><img src="/img/0bfaa4ca/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 6편] 발부터 시작한다: 스플릿 스텝과 코트 이동의 기본<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-809ab452"><img src="/img/809ab452/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-6dff6485"><img src="/img/6dff6485/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 3편] 네트 앞의 마술: 스핀 네트샷과 크로스 네트샷<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

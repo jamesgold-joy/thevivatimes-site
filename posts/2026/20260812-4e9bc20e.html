@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260812-4e9bc20e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260812-4e9bc20e">
+<meta property="og:title" content="치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="보건복지부 추계에 따르면 한국의 65세 이상 치매 환자는 2026년 101만 명으로 처음 100만 명을 넘습니다. 랜싯 치매위원회는 바꿀 수 있는 위험요인 14가지가 인구 전체 치매의 약 45%와 관련된다고 추정했고, 세계보건기구(WHO)는 2026년 7월 새 지침에서">
+<meta property="og:description" content="보건복지부 추계에 따르면 한국의 65세 이상 치매 환자는 2026년 101만 명으로 처음 100만 명을 넘습니다. 랜싯 치매위원회는 바꿀 수 있는 위험요인 14가지가 인구 전체 치매의 약 45%와 관련된다고 추정했고, 세계보건기구(WHO)는 2026년 7월 새 지침에서">
+<meta property="og:image" content="https://thevivatimes.com/img/4e9bc20e/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/4e9bc20e/photo.jpg">
+<meta name="twitter:title" content="치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까">
+<meta property="article:published_time" content="2026-08-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T16:34:58+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까", "description": "보건복지부 추계에 따르면 한국의 65세 이상 치매 환자는 2026년 101만 명으로 처음 100만 명을 넘습니다. 랜싯 치매위원회는 바꿀 수 있는 위험요인 14가지가 인구 전체 치매의 약 45%와 관련된다고 추정했고, 세계보건기구(WHO)는 2026년 7월 새 지침에서", "datePublished": "2026-08-12T09:00:00+09:00", "dateModified": "2026-12-02T16:34:58+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260812-4e9bc20e"}, "url": "https://thevivatimes.com/posts/2026/20260812-4e9bc20e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 3859, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/4e9bc20e/photo.jpg", "width": 900, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까", "item": "https://thevivatimes.com/posts/2026/20260812-4e9bc20e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/travel/">여행과 미식</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까</p><h1>치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 08월 12일 · 수정 2026년 12월 02일 · 약 8분 읽기</p><figure class="photo"><img alt="운동기구를 이용하는 한국의 노년 여성" height="1200" src="/img/4e9bc20e/photo.jpg" width="900"/><figcaption>운동기구를 이용하는 한국의 노년 여성<br/>사진: Clementina · <a href="https://commons.wikimedia.org/wiki/File:Exercise_machine_in_use.JPG" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">보건복지부 추계에 따르면 한국의 65세 이상 치매 환자는 2026년 101만 명으로 처음 100만 명을 넘습니다. 랜싯 치매위원회는 바꿀 수 있는 위험요인 14가지가 인구 전체 치매의 약 45%와 관련된다고 추정했고, 세계보건기구(WHO)는 2026년 7월 새 지침에서 신체 활동과 금연을 가장 강하게 권고했습니다. 다만 이 수치는 인구 단위 추정이어서 개인의 예방을 보장하지는 않습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">치매 환자 100만 명 시대는 왜 지금 화제인가</a></li><li><a href="#s2">치매 위험은 어떻게 쌓이고 줄어드나</a></li><li><a href="#s3">치매 예방 연구는 어떻게 발전해 왔나</a></li><li><a href="#s4">WHO와 랜싯 위원회는 무엇을 권하나</a></li><li><a href="#s5">오늘부터 무엇을 확인하면 좋을까</a></li><li><a href="#s6">치매 예방 연구는 앞으로 무엇을 밝혀야 하나</a></li><li><a href="#s7">한국의 치매 부담은 얼마나 되나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>보건복지부 조사에서 65세 이상 치매 유병률은 2016년 9.50%에서 2023년 9.25%로 조금 낮아졌습니다.</li><li>랜싯 치매위원회 2024년 보고서는 14가지 위험요인의 인구 기여 위험도를 45.3%로 계산했습니다.</li><li>WHO는 2026년 7월 15일 치매 위험 감소 지침 2판을 내고 맞춤형 복합 중재를 새로 권고했습니다.</li><li>비타민 B·E, 오메가3, 종합비타민 보충제는 치매 예방 목적으로 권고되지 않았습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>인구 기여 위험도(PAF)</b>: 어떤 위험요인이 모두 사라졌을 때 인구 전체에서 줄어들 수 있는 질병의 비율을 추정한 값입니다.</li><li><b>경도인지장애</b>: 검사에서 인지 기능 저하가 확인되지만 일상생활 능력은 유지되어 치매가 아닌 상태입니다.</li><li><b>복합 중재</b>: 운동·식단·인지 활동·혈관 위험 관리처럼 여러 위험요인을 한꺼번에 다루는 방법입니다.</li></ul></div>
+<h2 id="s1">치매 환자 100만 명 시대는 왜 지금 화제인가</h2><p>보건복지부가 2025년 3월 발표한 치매역학조사 추계에서 65세 이상 치매 환자는 2025년 97만 명, 2026년 101만 명입니다. 머니투데이는 2026년 9월 18일 치매극복의 날 기획에서 전국 257개 치매안심센터가 있어도 일부 지역은 정밀검사까지 2~3개월을 기다린다고 전했습니다.</p><p>같은 해 7월 15일 WHO는 2019년 이후 7년 만에 치매 위험 감소 지침 2판을 냈습니다. 환자 수가 늘어나는 지금, 무엇이 위험을 낮춘다는 근거가 있는지 아는 일이 중요해졌습니다.</p>
+<h2 id="s2">치매 위험은 어떻게 쌓이고 줄어드나</h2><p>WHO에 따르면 치매는 여러 질환과 손상이 뇌를 망가뜨려 기억·사고·일상 수행 능력이 떨어지는 상태이고, 알츠하이머병이 60~70%를 차지합니다. 위험은 생애 전체에 걸쳐 쌓이며, 특정 시기에 더 크게 작용하는 요인도 있습니다.</p><p>랜싯 위원회는 뇌에 병리 변화가 있어도 곧바로 치매가 되지는 않는다고 설명합니다. 신체·인지·사회 활동으로 쌓은 인지 예비능과 혈관 손상의 감소가 일부 고소득 국가에서 연령별 치매 발생률이 낮아진 이유로 꼽힙니다.</p>
+<h2 id="s3">치매 예방 연구는 어떻게 발전해 왔나</h2><p>랜싯 치매위원회는 2017년과 2020년 보고서에서 12가지 위험요인이 치매의 40%와 관련된다고 봤습니다. 2024년 보고서는 높은 LDL 콜레스테롤과 교정하지 않은 시력 저하를 더해 14가지로 늘렸고, 인구 기여 위험도를 45.3%로 계산했습니다.</p><p>실천 연구도 이어졌습니다. 2015년 핀란드 FINGER 시험은 위험군 1,260명에게 2년간 식단·운동·인지 훈련·혈관 위험 관리를 함께 적용해 인지 점수의 작은 개선을 보고했습니다. 2025년 미국 POINTER 시험에서는 2,111명 가운데 체계적으로 지원받은 집단의 인지 점수가 스스로 실천한 집단보다 해마다 0.029 표준편차 더 올랐습니다.</p>
+<h2 id="s4">WHO와 랜싯 위원회는 무엇을 권하나</h2><p>WHO가 2026년 7월 15일 낸 지침 2판은 인지 기능이 정상인 성인에게 신체 활동을 강한 권고로, 담배를 피우는 성인에게 금연 지원을 강한 권고로 제시했습니다. 맞춤형 복합 중재와 난청인의 보청기 사용은 조건부 권고이며, 비타민·오메가3 보충제는 치매 예방 목적으로 권고하지 않았습니다.</p><p>랜싯 위원회는 40세부터 수축기 혈압 130mmHg 이하를 유지하고 중년부터 LDL 콜레스테롤을 확인해 관리하라고 제안했습니다. 위원회는 위험요인 관리가 인구의 위험을 낮추지만 개인이 치매를 피한다고 보장하지는 않는다고 덧붙였습니다.</p>
+<h3>WHO 지침 2판(2026년 7월)의 주요 권고</h3><table><tr><th>권고 내용</th><th>권고 강도</th><th>근거 확실성</th></tr><tr><td>정상 인지 성인의 신체 활동</td><td>강한 권고</td><td>중간</td></tr><tr><td>흡연자의 금연 지원</td><td>강한 권고</td><td>낮음</td></tr><tr><td>맞춤형 복합 중재</td><td>조건부 권고</td><td>중간~높음</td></tr><tr><td>난청인의 보청기</td><td>조건부 권고</td><td>낮음</td></tr><tr><td>비타민·오메가3 보충제</td><td>권고하지 않음(강함)</td><td>중간</td></tr></table>
+<h2 id="s5">오늘부터 무엇을 확인하면 좋을까</h2><p>근거의 강도를 기준으로 우선순위를 정할 수 있습니다. 약이나 치료를 바꾸는 판단은 반드시 의료진과 상의합니다.</p>
+<ul><li>몸을 움직이는 시간을 늘리고 오래 앉아 있는 시간을 줄입니다.</li><li>담배를 피운다면 금연 지원 서비스를 이용합니다.</li><li>건강검진에서 혈압·혈당·LDL 콜레스테롤 수치를 확인합니다.</li><li>잘 들리지 않거나 잘 보이지 않으면 검사를 받습니다.</li><li>사람을 만나고 읽기·놀이 같은 인지 활동을 이어 갑니다.</li><li>기억력이 걱정되면 가까운 치매안심센터에서 선별검사를 받습니다.</li></ul>
+<h2 id="s6">치매 예방 연구는 앞으로 무엇을 밝혀야 하나</h2><p>랜싯 위원회는 복합 중재 연구가 아직 예비 단계이며 40건이 넘는 시험이 진행 중이라고 밝혔습니다. 낙관적으로 보면 맞춤형 복합 중재가 실제 치매 발생을 줄인다는 결과가 나올 수 있습니다. 반대로 당뇨병과 비만이 늘면 연령별 발생률이 다시 오를 수 있다는 경고도 있습니다. 한국은 경도인지장애 진단자가 2033년 400만 명을 넘을 것으로 추정돼, 이들의 진행을 늦추는 방법이 핵심 과제입니다.</p>
+<h2 id="s7">한국의 치매 부담은 얼마나 되나</h2><p>2023년 조사에서 경도인지장애 유병률은 28.42%였고, 지역사회 치매 환자 가족의 45.8%가 돌봄 부담을 느꼈습니다. 환자 1인당 연간 관리 비용은 지역사회 1,733.9만 원, 요양병원·시설 3,138.2만 원입니다. 복지부는 65세 이상 고졸 이상 비율 상승과 과음·흡연 감소를 유병률이 낮아진 요인으로 꼽았습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>위험요인을 모두 관리하면 치매를 피할 수 있나요?</h3><p>보장되지 않습니다. 45%라는 값은 인구 전체에서 추정한 비율이며, 랜싯 위원회도 개인이 치매를 피한다고 보장하지 않는다고 밝혔습니다.</p><h3>치매 예방을 위해 영양제를 먹어야 하나요?</h3><p>WHO 지침 2판은 비타민 B·E, 오메가3, 종합비타민 보충제를 치매 예방 목적으로 권고하지 않았습니다. 결핍이 확인된 경우는 의료진과 상의합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 생활에서 근거가 가장 강한 신체 활동과 금연 가운데 먼저 바꿀 것은 무엇입니까?</li><li>가족의 기억력 변화가 걱정될 때 어디에서 먼저 도움을 받겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.mt.co.kr/article/2026091813024736803" rel="nofollow">머니투데이, 「검사부터 입소까지 '번호표'…치매환자 100만 시대 "갈 곳이 없다"」, 2026-09-18</a></li><li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1484959" rel="nofollow">보건복지부, 「2023년 치매역학조사 및 실태조사 결과 발표」, 2025-03-12</a></li><li><a href="https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content" rel="nofollow">세계보건기구(WHO), 「Risk reduction of cognitive decline and dementia: WHO guidelines, second edition」, 2026-07-15</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/dementia" rel="nofollow">세계보건기구(WHO), 「Dementia fact sheet」, 2026-10-26</a></li><li><a href="https://discovery.ucl.ac.uk/id/eprint/10196488/1/Livingston_Lancet%20Commission%20accepted%20version.pdf" rel="nofollow">The Lancet(UCL 저장본), 「Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission」, 2024-07-31</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25771249&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(The Lancet), 「A 2 year multidomain intervention to prevent cognitive decline in at-risk elderly people (FINGER)」, 2015-03-12</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=40720610&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(JAMA), 「Structured vs Self-Guided Multidomain Lifestyle Interventions for Global Cognitive Function: The US POINTER Randomized Clinical Trial」, 2025-08-26</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#치매예방 #치매위험요인 #경도인지장애 #랜싯치매위원회 #WHO치매지침 #치매안심센터</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260301-e6803954"><img src="/img/e6803954/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">강진 뒤 파나마시티, 3박 4일은 어떻게 돌아봐야 할까<span class="rc">여행과 미식 · 2026-03-01</span></span></a></li><li><a href="/posts/2026/20261125-62d64aed"><img src="/img/62d64aed/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 4편] 열두 살은 몇 살인가: 생활 연령, 발달 연령, 훈련 연령<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-1199f081"><img src="/img/1199f081/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 9편] 질문으로 코칭하기: 시스템적 코칭과 네 가지 질문<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-db775065"><img src="/img/db775065/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 1편] 1년을 어떻게 짤까: 연간 계획, 대회 등급, 훈련 부하<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-fc3c8ccc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-fc3c8ccc">
+<meta property="og:title" content="[배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 12편 열세 살 선수의 무릎 아래가 아프다고 할 때, 그것은 게으름도 자세 문제도 아닐 수 있습니다. 자라는 뼈가 힘줄에 당겨지고 있는 것입니다. 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 열한 번째 모듈은 골격, 근">
+<meta property="og:description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 12편 열세 살 선수의 무릎 아래가 아프다고 할 때, 그것은 게으름도 자세 문제도 아닐 수 있습니다. 자라는 뼈가 힘줄에 당겨지고 있는 것입니다. 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 열한 번째 모듈은 골격, 근">
+<meta property="og:image" content="https://thevivatimes.com/img/fc3c8ccc/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/fc3c8ccc/01.jpg">
+<meta name="twitter:title" content="[배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점">
+<meta property="article:published_time" content="2026-11-25T16:16:44+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:43:18.987807+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점", "description": "코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 12편 열세 살 선수의 무릎 아래가 아프다고 할 때, 그것은 게으름도 자세 문제도 아닐 수 있습니다. 자라는 뼈가 힘줄에 당겨지고 있는 것입니다. 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 열한 번째 모듈은 골격, 근", "datePublished": "2026-11-25T16:16:44+09:00", "dateModified": "2026-11-26T11:43:18.987807+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-fc3c8ccc"}, "url": "https://thevivatimes.com/posts/2026/20261125-fc3c8ccc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 3900, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/fc3c8ccc/01.jpg", "width": 1033, "height": 1200}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 고급 연재", "url": "https://thevivatimes.com/badminton/level3/"}, "position": 12}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 고급 연재", "item": "https://thevivatimes.com/badminton/level3/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점", "item": "https://thevivatimes.com/posts/2026/20261125-fc3c8ccc"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level3/">배드민턴 고급 연재</a> › [배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점</p><p class="series"><a href="/badminton/level3/">배드민턴 고급 연재</a> · 12편 / 14편</p><h1>[배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 8분 읽기</p>
+<p class="series">코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 12편</p>
+<p><strong>열세 살 선수의 무릎 아래가 아프다고 할 때, 그것은 게으름도 자세 문제도 아닐 수 있습니다. 자라는 뼈가 힘줄에 당겨지고 있는 것입니다.</strong> 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 열한 번째 모듈은 골격, 근육, 내분비(호르몬) 세 체계가 태아기부터 노년까지 어떻게 변하는지를 설명하고, 각 체계 끝에 "코칭에의 시사점"을 붙입니다. 4편의 발달 연령과 5편의 단계별 목표가 "무엇을 언제"였다면, 이 편은 그 "언제"의 생물학적 근거입니다. 자녀를 선수반에 보낸 부모와, 40대에 배드민턴을 시작한 동호인 모두에게 해당하는 내용입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">뼈: 성장판이 닫히기 전까지</a></li><li><a href="#s2">뼈가 주는 코칭 시사점</a></li><li><a href="#s3">근육: 출생 후에는 커지기만 한다</a></li><li><a href="#s4">근육이 주는 코칭 시사점</a></li><li><a href="#s5">호르몬: 느리지만 강력한 지휘자</a></li><li><a href="#s6">나이 드는 몸: 동호인을 위한 부분</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도 시점" height="1200" loading="lazy" src="/img/fc3c8ccc/01.jpg" width="1033"/>
+<figcaption>주니어 선수의 몸은 완성품이 아니라 공사 중인 건물이다. 사진: Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+</figure>
+<h2 id="s1">뼈: 성장판이 닫히기 전까지</h2>
+<p>긴 뼈는 태아기에 연골 모형으로 시작해 가운데부터 뼈로 바뀌고, 출생 후 양 끝에 두 번째 뼈 형성 중심이 생깁니다. 그 사이에 연골로 된 <strong>성장판</strong>이 있어 뼈의 길이 성장을 담당합니다. 성장판이 모두 뼈로 바뀌는 10대 후반에 키 성장이 끝납니다. 뼈의 성분도 바뀝니다. 아이의 뼈는 유기질(탄소 섬유)과 무기질(칼슘 등)이 반반이라 휘는 힘과 누르는 힘을 모두 잘 견디고, 노년에는 무기질 비율이 훨씬 높아져 부러지기 쉬워집니다. 20대 중반부터 골량은 해마다 평균 1%씩 줄고, 그 속도는 식사, 호르몬, 운동이 좌우합니다. 운동은 뼈 형성을 자극합니다.</p>
+<h2 id="s2">뼈가 주는 코칭 시사점</h2>
+<table>
+<tr><th>시사점</th><th>이유</th><th>실무</th></tr>
+<tr><td>어린 선수의 연습은 규칙적으로 바꿀 것</td><td>같은 동작의 반복 부하가 성장판을 손상해 성장을 방해할 수 있다</td><td>한 가지 점프·런지 드릴을 길게 반복하지 않기, 매 세션 내용 변화</td></tr>
+<tr><td>성장 급등기에 무릎 아래 통증을 주의</td><td>무릎 힘줄이 붙는 정강이뼈 부위가 성장기에 당겨져 아픈 질환(오스굿-슐라터)</td><td>점프·스쿼트·런지의 양을 줄이고, 울퉁불퉁하거나 딱딱하거나 미끄러운 바닥에서의 장시간 활동을 피하기</td></tr>
+<tr><td>식사의 무기질을 생애 단계마다 확인</td><td>칼슘 등 무기질이 뼈 형성과 유지에 필요</td><td>중급 13편의 영양 원칙</td></tr>
+<tr><td>나이 든 선수에게 균형 훈련 강조</td><td>낙상으로 인한 손목·엉덩이 골절 예방</td><td>중급 9편의 균형 훈련을 매일</td></tr>
+</table>
+<div class="case"><strong>현장 사례</strong><br/>
+주니어 선수반에서 성장 급등기 아이가 "무릎 아래가 아프다"고 할 때 자주 벌어지는 일입니다. 부모는 "꾀병 아니냐", 코치는 "런지 자세가 나빠서"라고 하고, 점프 드릴은 그대로 이어집니다. 몇 주 뒤 아이는 뛰는 것을 피하기 시작하고, 어느 날 "재미없다"며 그만둡니다. 정강이뼈 위쪽 힘줄 부착부가 자라는 뼈에 당겨져 아픈 성장기 통증은 자세나 의지의 문제가 아니라 시기의 문제입니다. 석 달마다 키를 재는 클럽은 그 시기를 미리 알고 점프와 런지의 양을 줄여 아이를 잃지 않습니다. 통증을 태도로 읽는 순간 코치는 선수를 잃습니다.</div>
+<h2 id="s3">근육: 출생 후에는 커지기만 한다</h2>
+<p>태아기에는 근육 세포의 수가 늘고 크기도 커지지만, 출생 후 근육량 증가는 거의 <strong>세포가 커지는 것</strong>으로 일어납니다. 출생 시 근육은 체중의 약 4분의 1이고, 굵기는 성장과 함께 자연히 늘되 운동 강도로 더 늘릴 수 있으며, 길이는 수축 단위가 더해지고 늘어나며 자랍니다. 사춘기 전에는 남녀 근육량 차이가 아주 작습니다. 사춘기 후 젊은 남성은 평균 체중의 54%, 여성은 45%가 근육이 되고, 여성은 13세쯤, 남성은 17세쯤 그 비율에 도달합니다. 근섬유는 지구력에 맞는 1형(지근)과 짧고 강한 활동에 맞는 2형(속근)으로 나뉘고, 1형의 비율은 생후 12개월에 고정됩니다. 한 신경세포와 그것이 움직이는 근육 세포들을 운동 단위라 하는데, 한 운동 단위의 근섬유는 모두 같은 형입니다.</p>
+<h2 id="s4">근육이 주는 코칭 시사점</h2>
+<p>매뉴얼은 세 가지 질문을 던집니다. 사춘기 전 남녀의 근육량이 비슷하다면, <strong>11세 이하 대회에서 남녀가 함께 경기해도 되지 않는가</strong>(5편의 샘플링 단계 대회 설계와 연결됩니다). 다리 근육량도 비슷하다면 여자 경기에 점프가 더 들어와야 하지 않는가. 실제로 최근 여자 단식은 후위 점프가 많은 운동 능력 중심으로 바뀌고 있습니다. 그리고 속근·지근 비율을 근육 조직 검사로 재어 엘리트 선발에 써야 하는가. 마지막 질문에 대한 매뉴얼의 태도는 2편과 같습니다. 측정할 수 있다고 해서 예측할 수 있는 것은 아닙니다.</p>
+<h2 id="s5">호르몬: 느리지만 강력한 지휘자</h2>
+<p>신경계가 신경 자극으로 빠르게 몸을 통제한다면, 내분비계는 혈류를 타는 호르몬으로 느리게 통제합니다. 뇌의 시상하부가 감각 정보를 해석해 뇌하수체에 명령하고, 뇌하수체가 다른 샘들을 지휘합니다. 성장은 뇌하수체의 <strong>성장 호르몬</strong>이 이끌고, 갑상선은 산소 사용과 골격 성장을 돕고, 부갑상선은 칼슘과 인을 조절해 신경과 근육이 일하게 하며, 부신은 스트레스 반응과 에너지 동원을 맡고, 성호르몬이 사춘기의 남녀 차이를 만듭니다. 코치가 이것을 알아야 하는 이유는 하나입니다. 성장 급등기의 급격한 변화, 사춘기의 기분과 수면과 식욕의 변화, 여자 선수의 월경 주기가 모두 호르몬의 일이고, 선수의 의지 문제가 아니라는 것. 그 시기의 기복을 성격이나 태도로 읽는 코치는 선수를 잃습니다.</p>
+<h2 id="s6">나이 드는 몸: 동호인을 위한 부분</h2>
+<p>매뉴얼은 노화도 다룹니다. 20대 중반부터 50세까지 근육량은 약 10% 줄고 80세에는 30%까지 줄 수 있습니다. 세포 수는 50세까지 5% 정도만 줄다가 80세에 35%까지 줄고, 세포 크기도 운동을 유지하지 않으면 줄어듭니다. 심장 근육의 양과 탄력도 줄고 큰 혈관도 굳지만, 그 감소의 많은 부분은 나이 자체보다 <strong>활동이 줄어서</strong> 생깁니다. 적절한 식사와 꾸준한 운동이 감소를 크게 늦춥니다. 40대에 시작한 동호인에게 이것은 좋은 소식입니다. 근육은 나이와 상관없이 자극에 반응하고, 중급 10편의 근력 8가지가 그 자극입니다. 다만 뼈는 다릅니다. 균형 훈련으로 넘어지지 않는 것이 50대 이후 배드민턴의 첫 번째 체력 과제입니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+동호회에서 50대에 입문한 회원들이 한두 해 뒤 공통으로 하는 말이 있습니다. "스매시는 늘었는데 뒷공 받으러 가다 넘어질 것 같아요." 근육은 나이와 상관없이 자극에 반응하니 힘은 붙는데, 균형과 발목의 반응은 따로 훈련하지 않으면 늘지 않기 때문입니다. 실제로 이 연령대의 큰 부상은 스매시 중이 아니라 뒤로 물러나며 발이 엉키거나 땀에 미끄러져 손목을 짚을 때 일어납니다. 준비 운동에 한 발 서기와 눈 감고 체중 옮기기 1분을 넣은 모임과 넣지 않은 모임의 차이는 몇 년 뒤 출석부에 나타납니다. 50대 이후의 첫 체력 과제는 세게 치는 것이 아니라 넘어지지 않는 것입니다.</div>
+<div class="drill"><strong>이번 주 과제: 몸의 단계 적기</strong><br/>
+자신 또는 자녀의 몸이 지금 어느 단계인지 한 줄로 적어 보세요. 성장판이 열린 시기(10대 후반 이전), 완성기(20대), 유지기(30~40대), 보존기(50대 이후). 그리고 그 단계의 첫 번째 과제를 위 글에서 찾아 적습니다. 성장기라면 "반복 부하 줄이기", 보존기라면 "균형 훈련 매일". 다음 연습 계획에 그 한 줄을 반영합니다.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>어린 선수의 연습을 규칙적으로 바꿔야 하는 이유는?</li>
+<li>사춘기 전 남녀의 근육량 차이가 대회 설계에 주는 시사점은?</li>
+<li>노화에 따른 근육 감소의 많은 부분은 무엇 때문인가요?</li>
+</ol></div>
+<p>다음 편은 생체역학입니다. 힘은 어디서 오는가, 왜 느슨한 그립이 더 빠른 라켓 헤드를 만드는가, 점프 착지는 왜 타협인가.</p>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 3 코치 교육 매뉴얼(디지털판)의 교육 체계와 순서를 참고해 새로 쓴 글입니다. 매뉴얼의 문장, 표, 그림, 양식은 사용하지 않았습니다. 성장과 노화 관련 내용은 일반적 생리학 지식이며 의학적 조언이 아닙니다. 통증이 있으면 진료를 받으세요.</p>
+<p class="tags">#배드민턴 #골격근육 #성장판 #호르몬 #발달단계 #BWF</p><div class="pn"><a href="/posts/2026/20261125-179935a1" rel="prev">← [배드민턴 고급 11편] 0.3초를 먼저 읽는 눈: 예측과 속</a><a href="/posts/2026/20261125-97e9bcb7" rel="next">[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본  →</a></div><aside class="series-box"><strong><a href="/badminton/level3/">배드민턴 고급 연재</a></strong> 전체 14편 중 12편<ol class="eps" start="10"><li><a href="/posts/2026/20261125-347f9a46">10편 · [배드민턴 고급 10편] 한 팀이 되는 기술: 인정, 동료 피드백, 갈등</a></li><li><a href="/posts/2026/20261125-179935a1">11편 · [배드민턴 고급 11편] 0.3초를 먼저 읽는 눈: 예측과 속임수</a></li><li><strong><a href="/posts/2026/20261125-fc3c8ccc">12편 · [배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도</a></strong></li><li><a href="/posts/2026/20261125-97e9bcb7">13편 · [배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립</a></li><li><a href="/posts/2026/20261125-948e3d8e">14편 · [배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 </a></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level3/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-62d64aed"><img src="/img/62d64aed/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 4편] 열두 살은 몇 살인가: 생활 연령, 발달 연령, 훈련 연령<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-347f9a46"><img src="/img/347f9a46/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 10편] 한 팀이 되는 기술: 인정, 동료 피드백, 갈등<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-db1afe08"><img src="/img/db1afe08/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 2편] 나이에 맞는 배드민턴: 6세부터 성인까지 언제 무엇을 배우나<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-8f5f5476"><img src="/img/8f5f5476/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 7편] 코트 옆 코치: 대회 현장에서 선수를 돕는 법<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/travel/">여행과 미식</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
