@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261203-47ce8191">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261203-47ce8191">
+<meta property="og:title" content="룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 10월 룰라 대통령의 4선이 확정되자 브라질 10년 만기 국채 금리가 연 15.450%로 뛰었고, 중앙은행은 11월 4일 기준금리를 13.75%로 동결했습니다. 신흥국 최고 수준의 실질금리는 장점이지만 재정적자와 헤알화 급락이 이자를 지울 수 있습니다. 역사">
+<meta property="og:description" content="2026년 10월 룰라 대통령의 4선이 확정되자 브라질 10년 만기 국채 금리가 연 15.450%로 뛰었고, 중앙은행은 11월 4일 기준금리를 13.75%로 동결했습니다. 신흥국 최고 수준의 실질금리는 장점이지만 재정적자와 헤알화 급락이 이자를 지울 수 있습니다. 역사">
+<meta property="og:image" content="https://thevivatimes.com/img/47ce8191/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/47ce8191/photo.jpg">
+<meta name="twitter:title" content="룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까">
+<meta property="article:published_time" content="2026-12-03T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T10:05:36+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까", "description": "2026년 10월 룰라 대통령의 4선이 확정되자 브라질 10년 만기 국채 금리가 연 15.450%로 뛰었고, 중앙은행은 11월 4일 기준금리를 13.75%로 동결했습니다. 신흥국 최고 수준의 실질금리는 장점이지만 재정적자와 헤알화 급락이 이자를 지울 수 있습니다. 역사", "datePublished": "2026-12-03T09:00:00+09:00", "dateModified": "2026-12-03T10:05:36+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261203-47ce8191"}, "url": "https://thevivatimes.com/posts/2026/20261203-47ce8191", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 4608, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/47ce8191/photo.jpg", "width": 800, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까", "item": "https://thevivatimes.com/posts/2026/20261203-47ce8191"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까</p><h1>룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 03일 · 약 9분 읽기</p><figure class="photo"><img alt="브라질리아의 브라질 중앙은행 본관" height="1200" src="/img/47ce8191/photo.jpg" width="800"/><figcaption>브라질리아의 브라질 중앙은행 본관<br/>사진: Banco Central do Brasil · <a href="https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_%22Sede%22_do_Banco_Central_do_Brasil_em_Bras%C3%ADlia.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">2026년 10월 룰라 대통령의 4선이 확정되자 브라질 10년 만기 국채 금리가 연 15.450%로 뛰었고, 중앙은행은 11월 4일 기준금리를 13.75%로 동결했습니다. 신흥국 최고 수준의 실질금리는 장점이지만 재정적자와 헤알화 급락이 이자를 지울 수 있습니다. 역사적으로는 금리 인하가 시작되고 헤알화가 안정된 국면에 성과가 좋았습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">룰라 4선 뒤 브라질 국채 시장에 무슨 일이 있었나</a></li><li><a href="#s2">브라질 국채 수익은 무엇으로 결정되나</a></li><li><a href="#s3">과거 위기 때 브라질 금리와 환율은 어떻게 움직였나</a></li><li><a href="#s4">전문기관은 브라질 국채를 어떻게 보나</a></li><li><a href="#s5">어떤 조건에서 사고팔았을 때 유리했나</a></li><li><a href="#s6">앞으로 브라질 국채는 어떤 시나리오로 갈리나</a></li><li><a href="#s7">한국 투자자가 알아야 할 세금과 환전은</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>브라질 중앙은행 시장 설문(2026년 11월 27일)은 기준금리를 2027년 말 13%, 2028년 말 11.25%로 예상합니다.</li><li>JP모건은 브라질 실질 정책금리를 약 9.5%로 추산해 칠레 0.4%, 페루 -0.3%보다 크게 높다고 봤습니다.</li><li>한국 투자자의 브라질 국채 이자는 국내 과세가 없지만 환율 손실은 투자자 몫입니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>셀릭(Selic)</b>: 브라질 중앙은행 통화정책위원회(Copom)가 정하는 기준금리로, 국채 금리의 바탕입니다.</li><li><b>듀레이션</b>: 금리 변화에 채권 가격이 얼마나 민감한지 나타내는 값으로, 만기가 길수록 큽니다.</li><li><b>실질금리</b>: 명목금리에서 기대 물가상승률을 뺀 값으로, 물가를 감안한 실제 수익입니다.</li></ul></div>
+<h2 id="s1">룰라 4선 뒤 브라질 국채 시장에 무슨 일이 있었나</h2><p>2026년 10월 25일 대선 결선에서 룰라(Luiz Inácio Lula da Silva) 대통령이 51.76%를 얻어 4선에 성공했습니다(머니투데이). 다음 날 10년 만기 국채 금리는 2.46%포인트 올라 연 15.450%가 됐고 헤알화 가치는 약 8% 떨어졌습니다(한국경제).</p><p>브라질 중앙은행(Banco Central do Brasil)은 11월 4일 기준금리를 13.75%로 묶어 인하를 멈췄습니다. 시장은 GDP의 약 83%인 국가부채를 걱정합니다.</p>
+<h2 id="s2">브라질 국채 수익은 무엇으로 결정되나</h2><p>국채 수익은 이자, 채권 가격, 환율로 정해집니다. 채권 가격은 금리가 내리면 오르고 오르면 내리며, 듀레이션이 긴 장기채일수록 크게 움직입니다. 외국인은 헤알화가 약해지면 수익이 줄어듭니다.</p><p>브라질 국고청(Tesouro Nacional)에 따르면 고정금리 국채로는 만기 4년 이내 할인채 LTN과 연 10% 이표를 주는 만기 6년 초과 NTN-F가 있고, NTN-B는 소비자물가(IPCA)에 연동됩니다.</p>
+<h2 id="s3">과거 위기 때 브라질 금리와 환율은 어떻게 움직였나</h2><p>2002년 대선 혼란 때 중앙은행은 10월 14일 임시 회의에서 기준금리를 18%에서 21%로 올렸고 2003년 2월 26.5%까지 높였습니다. 2015년 9월 9일 S&amp;P가 등급을 BBB-에서 BB+로 내리자 브라질은 7년간 지킨 투자등급을 잃었습니다(이투데이).</p><p>그달 1헤알은 284원까지 떨어졌지만 기준금리가 2016년 10월 14.25%에서 2017년 9월 8.25%로 내리는 동안 360원 수준으로 회복했습니다(머니투데이). 2024년에는 헤알화 가치가 27.3% 떨어져 한국 투자자가 큰 손실을 봤습니다(한국경제).</p>
+<h2 id="s4">전문기관은 브라질 국채를 어떻게 보나</h2><p>중앙은행은 11월 회의록에서 기대 인플레이션이 목표에서 벗어난 만큼 더 강한 긴축을 더 오래 유지해야 한다고 밝혔습니다. Focus 설문(11월 27일)의 2027년 물가 예상은 약 5.2%입니다.</p><p>JP모건은 11월 10일 기준금리가 2027년 1분기까지 동결된 뒤 연말 12.25%로 내린다고 봤지만 인상 위험도 커졌다고 했고, 선거 직후 헤알화·국채 투자 의견을 비중 확대에서 중립으로 낮췄습니다(경향신문). 무디스는 Ba1(안정적)이지만 믿을 만한 적자 감축 계획이 없으면 전망을 낮출 수 있다고 했고, S&amp;P와 피치는 BB(안정적)입니다(미 국무부).</p>
+<h3>기관별 견해와 전망</h3><table><tr><th>기관</th><th>발표일</th><th>견해·전망</th></tr><tr><td>브라질 중앙은행</td><td>2026-11-04</td><td>13.75% 동결, 긴축 장기화</td></tr><tr><td>Focus 설문</td><td>2026-11-27</td><td>2027년 말 13%, 2028년 말 11.25%</td></tr><tr><td>JP모건</td><td>2026-11-10</td><td>2027년 말 12.25%, 인상 위험</td></tr><tr><td>JP모건 자산운용</td><td>2026년 7월</td><td>신흥국 중 실질금리 최고</td></tr><tr><td>무디스</td><td>2026-10-26</td><td>Ba1 안정적, 하향 압력</td></tr><tr><td>S&amp;P·피치</td><td>2026년</td><td>BB 안정적</td></tr></table>
+<h2 id="s5">어떤 조건에서 사고팔았을 때 유리했나</h2><p>기록상 성과가 좋았던 때는 높은 기준금리가 내리기 시작하고 헤알화가 안정된 국면입니다. 인하가 시작된 2016년 국내 판매 브라질 채권 수익률은 70% 안팎이었습니다(머니투데이). 반대로 기준금리가 2020년 8월 2%에서 2022년 8월 13.75%로 오른 시기와 대선·재정 불안이 겹친 2002년, 2026년 10월에는 채권값이 눌렸습니다.</p>
+<ul><li>Copom 결정(2027년 첫 회의 1월 26~27일)</li><li>매주 Focus 설문과 매월 소비자물가(IPCA)</li><li>12월 예산 표결 등 재정 신호</li><li>원·헤알 환율(신한투자증권은 270원 후반 아래면 환차손 우려)</li><li>신용평가사의 등급 전망</li></ul>
+<h2 id="s6">앞으로 브라질 국채는 어떤 시나리오로 갈리나</h2><p>기본 시나리오는 Focus 설문처럼 기준금리가 천천히 내리는 경로입니다. 낙관 시나리오는 2030년까지 GDP의 약 1.3% 재정흑자라는 정부 목표에 구체적 방안이 나와 금리와 헤알화가 안정되는 경우입니다(파이낸셜뉴스). 비관 시나리오는 JP모건 추정처럼 2027년 재정적자가 GDP의 8.0%, 총부채가 86%에 이르는 경우입니다.</p>
+<h2 id="s7">한국 투자자가 알아야 할 세금과 환전은</h2><p>한·브라질 조세조약 제11조 제3항 나목은 브라질 정부 채권의 이자를 브라질에서만 과세하도록 했고, 국세청은 국내 과세와 원천징수가 없다고 해석합니다. 브라질 국고청은 2022년 안내서에서 조세회피처가 아닌 나라 비거주자의 국채 수익 세율을 0%로, IOF(금융거래세)는 매입 30일 안에 팔 때만 매긴다고 했습니다(최신 세율은 증권사 확인).</p><p>원화로 사면 달러를 거쳐 헤알로 두 번 환전하고(신한투자증권 안내) 환 헤지가 어려워, 원화 수익은 환율에 좌우됩니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>다른 나라 국채보다 나은 점은 무엇인가요?</h3><p>JP모건 자산운용은 2026년 7월 브라질을 신흥국 중 실질금리가 가장 높은 나라로 꼽았습니다. 다만 이는 투기등급 신용도와 큰 환율 변동의 대가입니다.</p><h3>어느 나라 국채든 무엇부터 확인해야 하나요?</h3><p>신용등급, 금리 방향과 듀레이션, 실질금리, 통화 가치, 유동성, 세금을 확인하고 한 나라에 몰지 않고 나눠 담는 것이 기본입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>높은 이자와 환율 위험 가운데 내 투자 기간에 더 큰 영향을 주는 것은 무엇입니까?</li><li>브라질 재정 개혁이 신뢰를 얻었는지 어떤 지표로 확인하겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.bcb.gov.br/content/copom/copomminutes/Minutes_282_v2.pdf" rel="nofollow">브라질 중앙은행(Banco Central do Brasil), 「Minutes of the 282nd Meeting of the Monetary Policy Committee (Copom)」, 2026-11-10</a></li><li><a href="https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$filter=Data%20eq%20'2026-11-27'%20and%20baseCalculo%20eq%200%20and%20(Indicador%20eq%20'IPCA'%20or%20Indicador%20eq%20'Selic'%20or%20Indicador%20eq%20'C%C3%A2mbio')&amp;$format=json&amp;$select=Indicador,Data,DataReferencia,Mediana" rel="nofollow">브라질 중앙은행(Banco Central do Brasil), 「Focus 시장 전망 설문 연간 중간값(2026년 11월 27일 자료)」, 2026-11-27</a></li><li><a href="https://www.bcb.gov.br/api/servico/sitebcb/historicotaxasjuros" rel="nofollow">브라질 중앙은행(Banco Central do Brasil), 「Histórico das taxas de juros (Selic)」, 2026-11-04</a></li><li><a href="https://www.bcb.gov.br/api/search/app/normativos/buscanormativos?querytext=ContentType:normativo%20AND%20contentSource:normativos%20AND%20NumeroOWSNMBR:45452&amp;rowlimit=5&amp;startrow=0&amp;sortlist=Data1OWSDATE:descending&amp;refinementfilters=" rel="nofollow">브라질 중앙은행(Banco Central do Brasil), 「Comunicado nº 45.452 — Copom 2027년 정례회의 일정」, 2026-06-23</a></li><li><a href="https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/42696_1435156/2022_02_16__GuiaInvestidoresNaoResidentes%20%281%29.pdf" rel="nofollow">브라질 재무부 국고청(Tesouro Nacional), 「Non-Resident Investor Handout: How to Access the Brazilian Federal Government Bonds Market」, 2022-02-16</a></li><li><a href="https://www.state.gov/reports/2026-investment-climate-statements/brazil" rel="nofollow">미국 국무부(U.S. Department of State), 「2026 Investment Climate Statements: Brazil」, 2026-12-03</a></li><li><a href="https://privatebank.jpmorgan.com/latam/pt/insights/markets-and-investing/america-latina-em-foco/america-latina-2027-de-las-urnas-a-las-decisiones-economicas" rel="nofollow">JP모건 프라이빗뱅크(J.P. Morgan Private Bank), 「América Latina 2027: das urnas às decisões econômicas」, 2026-11-10</a></li><li><a href="https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/regional/en/pdfs/emd-quarterly-q3-2026.pdf" rel="nofollow">JP모건 자산운용(J.P. Morgan Asset Management), 「Investment themes for emerging market debt – Q3 2026」, 2026-07-17</a></li><li><a href="https://shinhangroup.com/kr/archive/insight/extend/detail/33270" rel="nofollow">신한투자증권(신한금융 인사이트), 「브라질 8월 통화정책회의 리뷰와 국채 전망」, 2026-08-07</a></li><li><a href="https://open.shinhansec.com/mobilealpha/html/CS/AP8530M14.html" rel="nofollow">신한투자증권, 「채권 투자 자주 묻는 질문(브라질국채 중개)」, 2026-12-03</a></li><li><a href="https://casenote.kr/%EA%B5%AD%EC%84%B8%EC%B2%AD/%EA%B5%AD%EC%A0%9C%EC%84%B8%EC%9B%90%EA%B4%80%EB%A6%AC%EB%8B%B4%EB%8B%B9%EA%B4%80%EC%8B%A4-158-f60a09" rel="nofollow">국세청 질의회신(케이스노트 수록), 「브라질 정부 등이 역외에서 발행한 채권의 이자에 대한 과세여부(국제세원관리담당관실-158)」, 2013-05-16</a></li><li><a href="https://www.mt.co.kr/world/2026/10/27/2026102706370898791" rel="nofollow">머니투데이(뉴스1·FT 인용), 「룰라 당선에 브라질 화폐가치 1999년 이후 최대 폭락…헤알화 8%↓」, 2026-10-27</a></li><li><a href="https://www.hankyung.com/article/202610278430i" rel="nofollow">한국경제, 「코로나 이후 최대 낙폭…룰라 당선에 브라질 금융시장 패닉」, 2026-10-27</a></li><li><a href="https://khan.co.kr/article/202610270731001" rel="nofollow">경향신문, 「룰라 재선에 브라질 금융시장 급락」, 2026-10-27</a></li><li><a href="https://www.fnnews.com/news/202610271843052671" rel="nofollow">파이낸셜뉴스, 「룰라 재집권에 브라질 금융 '쇼크'」, 2026-10-27</a></li><li><a href="https://www.etoday.co.kr/news/view/1216620" rel="nofollow">이투데이, 「피치, 브라질 국가 신용등급 또 강등」, 2015-10-16</a></li><li><a href="https://www.mt.co.kr/stock/2017/09/20/2017091417075278817" rel="nofollow">머니투데이, 「너무 핫한 '브라질 채권'에 데지 않으려면」, 2017-09-20</a></li><li><a href="https://www.hankyung.com/amp/2025013043301" rel="nofollow">한국경제, 「브라질 국채 '쓴맛' 봤지만…다시 담는 韓 투자자들」, 2025-01-30</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#브라질국채 #셀릭금리 #헤알화 #신흥국채권 #국채투자 #실질금리 #조세조약 #룰라</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261018-67def7fa"><img src="/img/67def7fa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나스닥 급락과 30년 국채 5%대, 금리는 주가를 어떻게 바꾸나<span class="rc">투자 · 2026-10-18</span></span></a></li><li><a href="/posts/2026/20261018-67dfcee9"><img src="/img/67dfcee9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미국 10년물 금리 6% 경고, 채권시장은 왜 주식보다 먼저 흔들리나<span class="rc">투자 · 2026-10-18</span></span></a></li><li><a href="/posts/2026/20261023-d2eb65d2"><img src="/img/d2eb65d2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">메타 8250억 달러 약정, AI 투자는 빚으로 지어지나<span class="rc">투자 · 2026-10-23</span></span></a></li><li><a href="/posts/2026/20261203-ada464ef"><img src="/img/ada464ef/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">엘니뇨·흑해·비료값, 2027년 곡물 가격은 얼마나 오를까<span class="rc">투자 · 2026-12-03</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
