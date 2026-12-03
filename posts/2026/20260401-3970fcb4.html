@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260401-3970fcb4">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260401-3970fcb4">
+<meta property="og:title" content="태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="태국은 2026년 9월 15일부터 60일 무비자 제도를 없앴지만, 한국인은 양자 협정에 따른 90일 무비자 대상으로 남았습니다. 따라서 석 달 이내 체류를 1년에 두 번 하는 것은 무비자로도 가능하지만 체류 기간은 입국 심사관이 정합니다. 만 50세 이상이 체류 자격을">
+<meta property="og:description" content="태국은 2026년 9월 15일부터 60일 무비자 제도를 없앴지만, 한국인은 양자 협정에 따른 90일 무비자 대상으로 남았습니다. 따라서 석 달 이내 체류를 1년에 두 번 하는 것은 무비자로도 가능하지만 체류 기간은 입국 심사관이 정합니다. 만 50세 이상이 체류 자격을">
+<meta property="og:image" content="https://thevivatimes.com/img/3970fcb4/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3970fcb4/photo.jpg">
+<meta name="twitter:title" content="태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까">
+<meta property="article:published_time" content="2026-04-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T09:48:36+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까", "description": "태국은 2026년 9월 15일부터 60일 무비자 제도를 없앴지만, 한국인은 양자 협정에 따른 90일 무비자 대상으로 남았습니다. 따라서 석 달 이내 체류를 1년에 두 번 하는 것은 무비자로도 가능하지만 체류 기간은 입국 심사관이 정합니다. 만 50세 이상이 체류 자격을", "datePublished": "2026-04-01T09:00:00+09:00", "dateModified": "2026-12-03T09:48:36+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260401-3970fcb4"}, "url": "https://thevivatimes.com/posts/2026/20260401-3970fcb4", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3918, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3970fcb4/photo.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까", "item": "https://thevivatimes.com/posts/2026/20260401-3970fcb4"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까</p><h1>태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 04월 01일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><figure class="photo"><img alt="방콕 수완나품 공항의 입국 심사대" height="675" src="/img/3970fcb4/photo.jpg" width="1200"/><figcaption>방콕 수완나품 공항의 입국 심사대<br/>사진: Exec8 · <a href="https://commons.wikimedia.org/wiki/File:Bangkok_Suvarnabhumi_Airport_-_Arrivals_-_Immigration_(for_Wikimania_2020).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">태국은 2026년 9월 15일부터 60일 무비자 제도를 없앴지만, 한국인은 양자 협정에 따른 90일 무비자 대상으로 남았습니다. 따라서 석 달 이내 체류를 1년에 두 번 하는 것은 무비자로도 가능하지만 체류 기간은 입국 심사관이 정합니다. 만 50세 이상이 체류 자격을 분명히 하려면 비이민 O-A 비자를 받고, 체류 허가 중 출국할 때 재입국 허가를 챙기는 것이 공식 규정에 맞는 방법입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">태국 무비자 제도는 무엇이 바뀌었나</a></li><li><a href="#s2">비자 유효기간과 체류 기간은 어떻게 다른가</a></li><li><a href="#s3">O-A 보험 기준은 어떻게 바뀌어 왔나</a></li><li><a href="#s4">공식 기관은 장기 체류자에게 무엇을 요구하나</a></li><li><a href="#s5">석 달씩 두 번 머물려면 무엇을 확인해야 하나</a></li><li><a href="#s6">앞으로 태국 장기 체류는 어떻게 될까</a></li><li><a href="#s7">한국 신청자가 특히 주의할 점은</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>태국 관보에 2026년 8월 31일 실린 새 무비자 제도는 9월 15일부터 시행됐습니다.</li><li>O-A 비자는 만 50세 이상, 예금 80만 바트 또는 월 소득 6만 5,000바트 이상이 조건입니다.</li><li>O-A 신청자의 건강보험 보장액 기준은 10만 달러(300만 바트)입니다.</li><li>재입국 허가 수수료는 1회 1,000바트, 복수 3,800바트입니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>비이민 O-A 비자</b>: 일하지 않고 태국에 장기 체류하려는 만 50세 이상 외국인에게 주는 1년 체류용 비자입니다.</li><li><b>재입국 허가(Re-entry Permit)</b>: 이미 받은 체류 허가 기간 안에 출국했다가 다시 들어올 수 있게 하는 이민국 허가입니다.</li><li><b>90일 신고(TM.47)</b>: 태국에 90일 넘게 머무는 외국인이 90일마다 거주지를 이민국에 알리는 의무 신고입니다.</li></ul></div>
+<h2 id="s1">태국 무비자 제도는 무엇이 바뀌었나</h2><p>태국 내각은 2026년 5월 19일 비자 면제 제도 개편을 승인했고, 관련 고시가 8월 31일 관보에 실려 9월 15일부터 시행됐습니다. 60일 무비자는 폐지됐고 관광 목적 30일 무비자 대상은 60개 나라·지역으로 정리됐습니다.</p><p>태국 외교부 요약표에서 한국은 양자 협정에 따른 90일 무비자 5개국에 들어 있습니다. 태국관광청은 보안 기관이 디지털 도착카드(TDAC) 시스템을 강화해 출입국 기록을 확인하고, 입국 특례가 목적대로 쓰이게 할 것이라고 전했습니다.</p>
+<h2 id="s2">비자 유효기간과 체류 기간은 어떻게 다른가</h2><p>태국 외교부는 비자 유효기간과 체류 기간이 같지 않다고 설명합니다. 유효기간은 비자를 써서 입국해야 하는 기한이고, 체류 기간은 도착 때 입국 심사관이 허가하는 기간입니다.</p><p>O-A 비자는 만 50세 이상이 일하지 않고 머무는 조건으로 발급됩니다. 외교부 안내에 따르면 첫 입국일부터 1년 체류가 허가되고, 예금 80만 바트나 월 소득 6만 5,000바트, 또는 둘을 합쳐 80만 바트 이상을 증명해야 합니다. 여권은 18개월 이상 남아 있어야 합니다.</p>
+<h2 id="s3">O-A 보험 기준은 어떻게 바뀌어 왔나</h2><p>태국 보건부 지침에 따르면 2019년 10월 31일부터 O-A 신청자는 외래 4만 바트, 입원 40만 바트 이상을 보장하는 보험이 필요했습니다. 70세가 넘으면 태국 보험 가입이 어렵다는 문제가 제기됐습니다.</p><p>태국 내각은 2021년 6월 15일 기준을 고쳐 코로나19 치료를 포함해 보장액 10만 달러(300만 바트) 이상의 보험이나 사회보장을 요구했습니다. 외래·입원 기준만 적힌 옛 안내는 지금 O-A 신청에 맞지 않습니다.</p>
+<h2 id="s4">공식 기관은 장기 체류자에게 무엇을 요구하나</h2><p>주한 태국대사관은 2021년 9월 27일부터 한국 거주자의 비자 신청을 태국 e비자 누리집으로만 받습니다. 대사관 방문은 필요 없고 한국 국적자는 비자 수수료가 면제되며, 서류에 문제가 없으면 약 5영업일 안에 결과를 볼 수 있습니다. 신청은 입국 2~3개월 전부터 가능합니다.</p><p>태국 정부 안내에 따르면 90일 넘게 머무는 외국인은 90일마다 거주지를 신고해야 하고, 늦으면 2,000바트, 적발되면 5,000바트의 벌금이 붙습니다. 출국 뒤 다시 들어오면 날짜 계산은 0부터 다시 시작합니다.</p>
+<h3>기관별 장기 체류 관련 규정</h3><table><tr><th>기관</th><th>발표일</th><th>내용</th></tr><tr><td>태국 정부홍보국</td><td>2026-09-04</td><td>9월 15일부터 60일 무비자 폐지</td></tr><tr><td>태국 외교부</td><td>2026-05-22</td><td>한국은 양자 협정 90일 대상</td></tr><tr><td>태국 보건부</td><td>2021-06-15 승인</td><td>O-A 보험 보장 10만 달러 이상</td></tr><tr><td>주한 태국대사관</td><td>2026-10-28</td><td>e비자 신청, 한국인 수수료 면제</td></tr><tr><td>태국 정부 안내</td><td>2023-03-08</td><td>재입국 허가 1,000·3,800바트</td></tr></table>
+<h2 id="s5">석 달씩 두 번 머물려면 무엇을 확인해야 하나</h2><p>체류 계획을 세울 때는 무비자와 O-A 가운데 어느 자격으로 들어갈지부터 정합니다. 다음을 차례로 확인합니다.</p>
+<ul><li>한 번 머무는 기간이 90일을 넘지 않는지 계산합니다.</li><li>O-A를 택하면 재정 증빙과 300만 바트 보장 보험을 준비합니다.</li><li>체류 허가 중 출국한다면 공항이나 이민국에서 재입국 허가를 받습니다.</li><li>연장할 때 80만 바트 요건을 계속 충족하는지 확인합니다.</li><li>입국 전 TDAC를 작성하고 여권 도장의 체류 만료일을 확인합니다.</li></ul>
+<h2 id="s6">앞으로 태국 장기 체류는 어떻게 될까</h2><p>기본 시나리오는 한국의 90일 협정 무비자가 유지되고, TDAC 기록으로 반복 장기 체류를 더 꼼꼼히 보는 흐름입니다. 협정 재검토나 심사 강화 발표가 나오면 무비자 반복 체류는 더 어려워질 수 있습니다. 반대로 e비자 절차가 더 간소해지면 O-A 같은 정식 비자로 옮기기가 쉬워집니다. 태국 외교부와 주한 태국대사관 공지를 수시로 확인해야 합니다.</p>
+<h2 id="s7">한국 신청자가 특히 주의할 점은</h2><p>주한 태국대사관은 신청 시점에 한국에 머물고 있어야 한다고 안내합니다. O-A 신청 서류의 범죄경력 증명서와 건강진단서는 발급 3개월 이내여야 합니다. 이 글은 공식 규정을 정리한 것이며 개별 사안은 대사관이나 태국 이민국에 확인해야 합니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>한국인은 비자 없이 태국에 90일 머물 수 있나요?</h3><p>태국 외교부 요약표에 따르면 한국은 양자 협정에 따른 90일 무비자 대상입니다. 다만 실제 체류 기간은 입국 심사관이 여권에 찍는 도장으로 정해집니다.</p><h3>O-A 비자로 석 달 머물다 한국에 다녀오면 체류 허가가 유지되나요?</h3><p>체류 허가 기간 안에 다시 들어오려면 출국 전에 재입국 허가를 받아야 합니다. 태국 외교부는 국제공항에서도 신청할 수 있다고 안내합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 체류 계획에는 무비자와 O-A 비자 가운데 어느 쪽이 더 맞습니까?</li><li>1년 동안 태국에 머무는 날짜를 어떻게 기록하고 관리하겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://thailand.prd.go.th/en/content/category/detail/id/48/iid/538547" rel="nofollow">태국 정부홍보국(PRD), 「Revision of Thailand's Visa Exemption and Visa on Arrival Schemes」, 2026-09-04</a></li><li><a href="https://image.mfa.go.th/mfa/0/wdW3FTtVMc/2026-05-22/ตารางทบทวนมาตรการ_ver._eng.pdf" rel="nofollow">태국 외교부(Ministry of Foreign Affairs), 「Summary: The revision of Thailand's visa exemption and VoA schemes, 2026」, 2026-05-22</a></li><li><a href="https://thailand.go.th/event-detail/thai-cabinet-approves-updated-visa-measures-pending-royal-gazette-publication" rel="nofollow">태국 정부 포털(TAT 발표 전재), 「Thai Cabinet approves updated visa measures pending Royal Gazette publication」, 2026-07-19</a></li><li><a href="https://mfa.go.th/en/page/non-immigrant-visa-o-a" rel="nofollow">태국 외교부(Ministry of Foreign Affairs), 「Non-Immigrant Visa O-A (Long Stay)」, 2022-11-30</a></li><li><a href="https://www.mfa.go.th/en/page/questions-answers-on-thai-visa" rel="nofollow">태국 외교부(Ministry of Foreign Affairs), 「Questions &amp; Answers on Thai Visa」, 2026-12-03</a></li><li><a href="https://thaimedhub.hss.moph.go.th/wp-content/uploads/2024/05/4.Guideline-on-Non-Immigrant-O-A-Visa-1.pdf" rel="nofollow">태국 보건부 보건서비스지원국, 「The Guideline on the Amendment to Additional Criteria for Purchasing Health Insurance of Non-Thai Nationals Applying for Non-Immigrant O-A Visa」, 2024-05-01</a></li><li><a href="https://seoul.thaiembassy.org/en/publicservice/visa-application-information" rel="nofollow">주한 태국대사관(Royal Thai Embassy, Seoul), 「Visa Application Information」, 2026-10-28</a></li><li><a href="https://www.thailand.go.th/event-detail/001-01-057" rel="nofollow">태국 정부 포털, 「General service fees for foreigners」, 2023-03-08</a></li><li><a href="https://thailand.go.th/event-detail/001-01-018" rel="nofollow">태국 정부 포털(이민국 제1과 자료), 「Foreigner's notification of staying in Thailand longer than 90 days」, 2023-07-10</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#태국은퇴비자 #OA비자 #태국무비자 #재입국허가 #90일신고 #태국장기체류 #TDAC</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250816-1fd0ba83"><img src="/img/1fd0ba83/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">태국 콘캔 한 달 살기, 비자·날씨·준비는 어떻게 하나<span class="rc">여행과 미식 · 2025-08-16</span></span></a></li><li><a href="/posts/2025/20251014-94162972"><img src="/img/94162972/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">카보베르데 공항세 인상, 크리올 섬나라 입국과 여행 준비<span class="rc">여행과 미식 · 2025-10-14</span></span></a></li><li><a href="/posts/2025/20250911-5be050c0"><img src="/img/5be050c0/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아제르바이잔 무비자 시행, 바쿠와 &#x27;불의 땅&#x27;은 어떻게 여행할까<span class="rc">여행과 미식 · 2025-09-11</span></span></a></li><li><a href="/posts/2025/20250825-b32cdb31"><img src="/img/b32cdb31/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">상하이 시니어 여행, 와이탄에서 임시정부 청사까지 무엇을 알아야 하나<span class="rc">여행과 미식 · 2025-08-25</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
