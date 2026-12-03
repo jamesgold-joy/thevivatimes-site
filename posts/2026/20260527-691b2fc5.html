@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>누사 페니다 클링킹 비치, 공룡 절벽을 안전하게 걷는 3박 4일 | 비바 타임즈</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260527-691b2fc5">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260527-691b2fc5">
+<meta property="og:title" content="누사 페니다 클링킹 비치, 공룡 절벽을 안전하게 걷는 3박 4일">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 9월 12일 누사 페니다 클링킹 비치에서 혼자 절벽 끝으로 가는 길을 찾던 호주인 관광객이 미끄러져 숨졌습니다. 클링킹은 깊은 바다와 맞닿은 가파른 바위 절벽 아래 작은 만이어서, 정해진 계단을 벗어나는 순간 구조조차 어려운 곳입니다. 3박 4일이라면 절벽은">
+<meta property="og:description" content="2026년 9월 12일 누사 페니다 클링킹 비치에서 혼자 절벽 끝으로 가는 길을 찾던 호주인 관광객이 미끄러져 숨졌습니다. 클링킹은 깊은 바다와 맞닿은 가파른 바위 절벽 아래 작은 만이어서, 정해진 계단을 벗어나는 순간 구조조차 어려운 곳입니다. 3박 4일이라면 절벽은">
+<meta property="og:image" content="https://thevivatimes.com/img/691b2fc5/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/691b2fc5/photo.jpg">
+<meta name="twitter:title" content="누사 페니다 클링킹 비치, 공룡 절벽을 안전하게 걷는 3박 4일">
+<meta property="article:published_time" content="2026-05-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T10:31:36+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "누사 페니다 클링킹 비치, 공룡 절벽을 안전하게 걷는 3박 4일", "description": "2026년 9월 12일 누사 페니다 클링킹 비치에서 혼자 절벽 끝으로 가는 길을 찾던 호주인 관광객이 미끄러져 숨졌습니다. 클링킹은 깊은 바다와 맞닿은 가파른 바위 절벽 아래 작은 만이어서, 정해진 계단을 벗어나는 순간 구조조차 어려운 곳입니다. 3박 4일이라면 절벽은", "datePublished": "2026-05-27T09:00:00+09:00", "dateModified": "2026-12-03T10:31:36+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260527-691b2fc5"}, "url": "https://thevivatimes.com/posts/2026/20260527-691b2fc5", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3680, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/691b2fc5/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "누사 페니다 클링킹 비치, 공룡 절벽을 안전하게 걷는 3박 4일", "item": "https://thevivatimes.com/posts/2026/20260527-691b2fc5"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 누사 페니다 클링킹 비치, 공룡 절벽을 안전하게 걷는 3박 4일</p><h1>누사 페니다 클링킹 비치, 공룡 절벽을 안전하게 걷는 3박 4일</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 05월 27일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><figure class="photo"><img alt="누사 페니다 클링킹 비치의 공룡 모양 절벽" height="900" src="/img/691b2fc5/photo.jpg" width="1200"/><figcaption>누사 페니다 클링킹 비치의 공룡 모양 절벽<br/>사진: Chainwit. · <a href="https://commons.wikimedia.org/wiki/File:Kelingking_Beach_(T-Rex_Bay)_of_Nusa_Penida,_Bali_(2025)_-_img_08.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener" target="_blank">CC BY 4.0</a></figcaption></figure>
+<p class="lead">2026년 9월 12일 누사 페니다 클링킹 비치에서 혼자 절벽 끝으로 가는 길을 찾던 호주인 관광객이 미끄러져 숨졌습니다. 클링킹은 깊은 바다와 맞닿은 가파른 바위 절벽 아래 작은 만이어서, 정해진 계단을 벗어나는 순간 구조조차 어려운 곳입니다. 3박 4일이라면 절벽은 이른 아침 정해진 길로만 걷고, 나머지 일정은 해양보호구역의 만타가오리 관찰처럼 규칙이 있는 활동으로 채우는 것이 안전합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 9월 클링킹 비치에서 무슨 일이 있었나</a></li><li><a href="#s2">클링킹 절벽은 왜 위험한가</a></li><li><a href="#s3">누사 페니다는 어떻게 관광지가 됐나</a></li><li><a href="#s4">전문가들은 이 바다를 어떻게 지키라고 하나</a></li><li><a href="#s5">3박 4일 일정은 어떻게 짜야 안전할까</a></li><li><a href="#s6">클링킹 관광은 앞으로 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2026년 9월 사고 때 높은 파도로 바다 쪽 구조가 막혀 구조대가 좁은 계단으로 시신을 옮기는 데 1시간 반이 걸렸습니다.</li><li>발리 주지사는 2025년 11월 23일 클링킹 절벽의 유리 엘리베이터 공사를 멈추고 철거를 명령했습니다.</li><li>누사 페니다 바다는 2014년 약 2만 헥타르의 국가 해양보호구역으로 지정됐습니다.</li><li>2012~2018년 연구에서 만타가오리 624마리가 5,913회 관찰됐습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>인도네시아 관통류(ITF)</b>: 태평양 물이 인도네시아 섬 사이를 지나 인도양으로 흐르는 큰 해류로, 롬복 해협을 지납니다.</li><li><b>해양보호구역(MPA)</b>: 생태계를 지키려고 구역을 나눠 어업·관광 같은 이용을 관리하는 바다입니다.</li><li><b>만타가오리</b>: 플랑크톤을 걸러 먹는 큰 가오리로, 인도네시아는 2014년부터 전면 보호종으로 정했습니다.</li></ul></div>
+<h2 id="s1">2026년 9월 클링킹 비치에서 무슨 일이 있었나</h2><p>인도네시아 국영 안타라통신은 2026년 9월 13일, 전날 오전 9시께 호주 국적 여성이 클링킹 비치 절벽에서 떨어져 숨졌다고 전했습니다. 발리 수색구조청(Basarnas) 누사 페니다 대응반은 이 여성이 혼자 절벽 끝으로 가는 길을 찾다 미끄러진 것으로 봤습니다.</p><p>구조대는 바다로 접근하려 했지만 높은 파도 때문에 포기했고, 가파르고 좁은 계단을 직접 오르내리며 1시간 반 만에 시신을 옮겼습니다. 해변 안전요원과 경찰, 해군, 마을 주민이 함께 나섰습니다.</p>
+<h2 id="s2">클링킹 절벽은 왜 위험한가</h2><p>누사 페니다는 발리와 롬복 사이를 흐르는 인도네시아 관통류의 길목에 있습니다. 2019년 학술지 Frontiers in Marine Science 논문은 이곳의 만들이 가파른 바위 절벽과 깊은 물에 둘러싸여 있고, 해류의 세기가 계절마다 달라진다고 설명합니다.</p><p>같은 바다 조건이 만타가오리와 개복치가 먹이를 찾는 풍요로운 바다를 만들지만, 해변에서는 파도와 조류를 거세게 합니다. 해변을 오가는 길도 가파르고 좁은 계단이어서, 사고가 나면 구조가 늦어집니다.</p>
+<h2 id="s3">누사 페니다는 어떻게 관광지가 됐나</h2><p>같은 논문에 따르면 누사 페니다·렘봉안·체닝안 세 섬에는 48,000명이 살며, 1990년대부터 관광지가 됐습니다. 2015년 해양보호구역 방문객은 해마다 약 200,000명으로 추정됐고 연 7.7%씩 늘었습니다.</p><p>보호구역은 2010년 지역 차원에서 먼저 만들어졌고, 인도네시아 해양수산부는 2014년 3월 21일 장관령으로 이 바다를 해양 관광공원으로 관리하는 국가 보호구역으로 지정했습니다. 같은 해 1월 27일에는 만타가오리를 전면 보호종으로 정했습니다.</p>
+<h2 id="s4">전문가들은 이 바다를 어떻게 지키라고 하나</h2><p>머독대 저마노프(Elitza Germanov) 연구진은 2012~2018년 사진 식별 자료로 만타가오리 624마리를 확인했습니다. 12.4km 떨어진 만타베이는 어린 개체의 먹이터, 만타포인트는 청소와 짝짓기 장소였고, 44%가 두 곳을 오갔습니다. 번식 행동은 해마다 5월에 가장 많았습니다.</p><p>만타포인트의 하루 평균 배 수는 2012년 5.3척에서 2017년 13.4척으로 153% 늘었고, 약 14%는 지느러미 상처나 낚싯줄 흔적이 있었습니다. 연구진은 배 숫자와 접촉 규칙을 정하고 어업 규제를 강화하라고 권고했습니다. 발리 주정부는 절벽 엘리베이터가 공간계획과 해안 관리법 등 적어도 다섯 가지 법규를 어겼다고 판단했습니다.</p>
+<h3>누사 페니다 해양보호구역과 클링킹 연표</h3><table><tr><th>시기</th><th>사건</th><th>의미</th></tr><tr><td>1990년대</td><td>관광 시작</td><td>세 섬 주민 48,000명</td></tr><tr><td>2010년</td><td>지역 해양보호구역 설정</td><td>만타·개복치 서식지 관리</td></tr><tr><td>2014년</td><td>국가 보호구역 지정, 만타 전면 보호</td><td>해양 관광공원으로 관리</td></tr><tr><td>2017년</td><td>만타포인트 배 13.4척</td><td>2012년보다 153% 증가</td></tr><tr><td>2025년 11월</td><td>유리 엘리베이터 공사 중단</td><td>철거·복구 명령</td></tr><tr><td>2026년 9월</td><td>절벽 추락 사고</td><td>파도로 해상 구조 불가</td></tr></table>
+<h2 id="s5">3박 4일 일정은 어떻게 짜야 안전할까</h2><p>클링킹에서 지킬 원칙은 단순합니다. 정해진 전망대와 계단만 쓰고, 혼자 다른 길을 찾지 않는 것입니다. 일정은 다음처럼 나누면 무리가 없습니다.</p>
+<ul><li>첫째 날: 발리 본섬에서 배로 건너가 쉬기, 발리 관광세 등 요금은 공식 안내로 확인</li><li>둘째 날: 붐비기 전 이른 아침 클링킹 전망대를 보고, 계단은 체력과 날씨가 될 때만 내려가기</li><li>셋째 날: 허가된 업체와 만타 스노클링·다이빙, 가오리에게 손대지 않기</li><li>넷째 날: 파도가 높은 날 배편이 바뀔 수 있으니 여유 있게 발리로 돌아가기</li><li>비 온 뒤 미끄러운 흙길, 높은 파도 예보, 출입 금지 표지는 그대로 따르기</li></ul>
+<h2 id="s6">클링킹 관광은 앞으로 어떻게 달라질까</h2><p>기본 시나리오는 엘리베이터 대신 기존 계단과 안전요원 중심의 관리가 이어지는 경로입니다. 발리 주지사는 6개월 안에 철거하고 3개월 동안 원상 복구하라고 명령했습니다. 낙관 시나리오는 배 수 제한 같은 연구진 권고가 제도화되는 경우이고, 비관 시나리오는 방문객이 계속 늘며 사고와 서식지 압박이 함께 커지는 경우입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>클링킹 해변까지 내려가도 되나요?</h3><p>계단은 가파르고 좁아 체력과 날씨가 따라야 합니다. 파도가 높은 날은 구조대도 바다로 접근하지 못했으므로 전망대에서만 보는 것이 안전합니다.</p><h3>만타가오리는 언제 보기 좋나요?</h3><p>연구에 따르면 만타는 일 년 내내 이곳에 머물고, 짝짓기 행동은 5월에 가장 많았습니다. 다만 배가 몰리는 시기에는 거리를 두고 손대지 않아야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>인생 사진을 찍으려는 욕구와 안전 규칙이 부딪칠 때 여행자는 무엇을 기준으로 삼아야 할까요?</li><li>편의 시설을 늘리는 개발과 경관 보전 사이의 균형은 누가 정해야 할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://en.antaranews.com/news/431161/sar-recovers-australian-womans-body-from-kelingking-beach-cliff" rel="nofollow">안타라통신(ANTARA), 「SAR recovers Australian woman's body from Kelingking Beach cliff」, 2026-09-13</a></li><li><a href="https://inp.polri.go.id/artikel/bali-governor-orders-glass-lift-at-kelingking-beach-cliff-to-stop-immediately" rel="nofollow">인도네시아 국가경찰(INP), 「Bali Governor Orders Glass Lift at Kelingking Beach Cliff to Stop Immediately」, 2025-11-24</a></li><li><a href="https://peraturan.bpk.go.id/Download/152490/Kepmen%20KKP%20Nomor%2024%20Tahun%202014.pdf" rel="nofollow">인도네시아 해양수산부(BPK 법령 데이터베이스), 「Keputusan Menteri Kelautan dan Perikanan Nomor 24/KEPMEN-KP/2014 tentang Kawasan Konservasi Perairan Nusa Penida」, 2014-03-21</a></li><li><a href="https://peraturan.bpk.go.id/Download/152471/Kepmen%20KKP%20Nomor%204%20Tahun%202014.pdf" rel="nofollow">인도네시아 해양수산부(BPK 법령 데이터베이스), 「Keputusan Menteri Kelautan dan Perikanan Nomor 4/KEPMEN-KP/2014 tentang Penetapan Status Perlindungan Penuh Ikan Pari Manta」, 2014-01-27</a></li><li><a href="https://doi.org/10.3389/fmars.2019.00215" rel="nofollow">Frontiers in Marine Science, 「Contrasting Habitat Use and Population Dynamics of Reef Manta Rays Within the Nusa Penida Marine Protected Area, Indonesia」, 2019-05-01</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#누사페니다 #클링킹비치 #발리여행 #만타가오리 #해양보호구역 #여행안전 #인도네시아</p>
+<aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251117-98c496f0"><img src="/img/98c496f0/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">세부 오슬롭 고래상어와 카와산 캐녀닝, 무엇을 알고 가야 하나<span class="rc">여행과 미식 · 2025-11-17</span></span></a></li><li><a href="/posts/2025/20251207-7e8d9384"><img src="/img/7e8d9384/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">카라모안 제도, 서바이버 촬영지를 3일 2박으로 제대로 보는 법<span class="rc">여행과 미식 · 2025-12-07</span></span></a></li><li><a href="/posts/2026/20260227-bff46c1b"><img src="/img/bff46c1b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">잉글랜드 퍼벡 섬, 쥐라기 코스트 절벽과 코프 성을 안전하게 걷는 법<span class="rc">여행과 미식 · 2026-02-27</span></span></a></li><li><a href="/posts/2025/20251218-caa181e5"><img src="/img/caa181e5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">남아공 골든 게이트 하이랜드 국립공원, 사암 절벽과 공룡 둥지를 1박 2일로<span class="rc">여행과 미식 · 2025-12-18</span></span></a></li></ul></section>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
