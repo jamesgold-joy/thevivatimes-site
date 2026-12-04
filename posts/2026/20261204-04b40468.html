@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-04b40468">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-04b40468">
+<meta property="og:title" content="노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="질병관리청이 2026년 10월 29일 낸 손상 통계에서 추락·낙상 입원율은 10년 사이 56.1% 늘었습니다. 낙상을 부르는 근력과 균형 저하는 국민체력100의 어르신 체력측정으로 미리 확인할 수 있습니다. 세계보건기구(WHO)는 모든 노인에게 균형과 근력을 함께 기르">
+<meta property="og:description" content="질병관리청이 2026년 10월 29일 낸 손상 통계에서 추락·낙상 입원율은 10년 사이 56.1% 늘었습니다. 낙상을 부르는 근력과 균형 저하는 국민체력100의 어르신 체력측정으로 미리 확인할 수 있습니다. 세계보건기구(WHO)는 모든 노인에게 균형과 근력을 함께 기르">
+<meta property="og:image" content="https://thevivatimes.com/img/04b40468/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/04b40468/01.jpg">
+<meta name="twitter:title" content="노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T16:15:14+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일", "description": "질병관리청이 2026년 10월 29일 낸 손상 통계에서 추락·낙상 입원율은 10년 사이 56.1% 늘었습니다. 낙상을 부르는 근력과 균형 저하는 국민체력100의 어르신 체력측정으로 미리 확인할 수 있습니다. 세계보건기구(WHO)는 모든 노인에게 균형과 근력을 함께 기르", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T16:15:14+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-04b40468"}, "url": "https://thevivatimes.com/posts/2026/20261204-04b40468", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4429, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/04b40468/01.jpg", "width": 897, "height": 1200}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "국민체력100으로 시작하는 체력 관리", "url": "https://thevivatimes.com/series/국민체력100으로-시작하는-체력-관리/"}, "position": 4}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "국민체력100으로 시작하는 체력 관리", "item": "https://thevivatimes.com/series/국민체력100으로-시작하는-체력-관리/"}, {"@type": "ListItem", "position": 4, "name": "노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일", "item": "https://thevivatimes.com/posts/2026/20261204-04b40468"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/국민체력100으로-시작하는-체력-관리/">국민체력100으로 시작하는 체력 관리</a> › 노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-04b40468</p><p class="series"><a href="/series/국민체력100으로-시작하는-체력-관리/">국민체력100으로 시작하는 체력 관리</a> · 4편 / 9편</p><h1>노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 04일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468&amp;text=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468&amp;title=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC&amp;body=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">질병관리청이 2026년 10월 29일 낸 손상 통계에서 추락·낙상 입원율은 10년 사이 56.1% 늘었습니다. 낙상을 부르는 근력과 균형 저하는 국민체력100의 어르신 체력측정으로 미리 확인할 수 있습니다. 세계보건기구(WHO)는 모든 노인에게 균형과 근력을 함께 기르는 복합 운동을 주 3일 이상 하라고 권고합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">노인 낙상 입원은 얼마나 늘었나</a></li><li><a href="#s2">근력과 균형이 떨어지면 왜 넘어지나</a></li><li><a href="#s3">노인 운동 권고는 어떻게 바뀌어 왔나</a></li><li><a href="#s4">어떤 운동이 낙상을 줄인다고 보나</a></li><li><a href="#s5">어르신 체력측정과 균형운동은 어떻게 시작하나</a></li><li><a href="#s6">어르신 체력 관리는 앞으로 어떻게 달라지나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>추락·낙상 입원율은 인구 10만 명당 2014년 736명에서 2024년 1,149명으로 늘었습니다.</li><li>2024년 75세 이상 여성의 추락·낙상 입원율은 인구 10만 명당 6,468명이었습니다.</li><li>국민체력100 어르신 측정은 악력, 의자에서 일어서기, 3m 표적 돌아오기, 8자 보행 등을 봅니다.</li><li>코크런 문헌고찰에서 균형·기능 운동은 낙상 발생률을 24% 줄였습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>근감소증</b>: 나이가 들며 근육량과 함께 근력이나 신체 수행 능력이 떨어지는 상태입니다.</li><li><b>평형성</b>: 몸의 중심을 잡고 자세를 유지하거나 움직이면서 균형을 지키는 능력입니다.</li><li><b>복합 운동</b>: 균형·근력·유산소 요소를 한 프로그램에 섞은 운동으로, WHO가 노인에게 권하는 형태입니다.</li></ul></div>
+<figure><img alt="노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일" height="1200" loading="lazy" src="/img/04b40468/01.jpg" width="897"/><figcaption>공원에서 태극권으로 균형을 기르는 사람</figcaption></figure>
+<h2 id="s1">노인 낙상 입원은 얼마나 늘었나</h2><p>질병관리청은 2026년 10월 29일 「손상 발생 현황 INJURY FACTBOOK 2026」을 냈습니다. 운수사고 입원율은 2014년 인구 10만 명당 731명에서 2024년 426명으로 41.7% 줄었지만, 추락·낙상 입원율은 736명에서 1,149명으로 56.1% 늘었습니다.</p><p>부담은 고령층에 몰립니다. 75세 이상 손상 입원율은 같은 기간 5,786명에서 7,922명으로 36.9% 올랐고, 75세 이상 추락·낙상 중증외상 환자의 장애율은 86.0%로 모든 연령대에서 가장 높았습니다.</p>
+<h2 id="s2">근력과 균형이 떨어지면 왜 넘어지나</h2><p>WHO는 노인의 낙상 위험이 균형·근력·보행·시력·인지 능력이 떨어질 때 커지고, 어지럼증을 일으키는 약이나 질환도 영향을 준다고 설명합니다. 넘어진 뒤 자신감을 잃어 덜 움직이면 허약이 더 깊어지는 악순환이 생깁니다.</p><p>근력 저하는 근감소증과도 이어집니다. 아시아 근감소증 연구그룹(AWGS)은 2019년 개정 기준에서 악력이 남성 28kg, 여성 18kg 미만이면 근력이 낮고, 의자에서 다섯 번 일어서는 데 12초 이상 걸리면 신체 수행 능력이 낮다고 봤습니다.</p>
+<h2 id="s3">노인 운동 권고는 어떻게 바뀌어 왔나</h2><p>WHO는 2010년 권고에서 거동이 불편한 노인에게 균형 운동을 주 3일 이상 하라고 했습니다. 2020년 새 지침은 이 권고를 모든 노인으로 넓혀, 기능적 균형과 근력 훈련을 강조한 복합 운동을 중강도 이상으로 주 3일 이상 하라고 했습니다.</p><p>한국인을 위한 신체활동 지침서도 2023년 개정에서 노인에게 근력운동 주 2일 이상과 평형성 운동 주 3일 이상을 권했습니다. 국민체력100도 2025년 6월 어르신 4·5등급을 8자 보행과 상·하지 근기능 기준으로 새로 만들었습니다.</p>
+<h2 id="s4">어떤 운동이 낙상을 줄인다고 보나</h2><p>코크런(Cochrane)이 2019년 1월 낸 체계적 문헌고찰은 지역사회에 사는 60세 이상을 대상으로 한 무작위 대조 시험 108건, 2만 3,407명을 분석했습니다. 운동 전체로는 낙상 발생률이 23%, 균형·기능 운동은 24% 줄었고, 여기에 근력운동을 더한 복합 운동은 34% 줄어든 것으로 추정됐습니다.</p><p>국내에서는 한국스포츠과학원 연구진이 2013~2019년 국민체력100에 참여한 65세 이상 21만 8,848명을 분석했습니다. 체력 등급이 높을수록 체질량지수·체지방률·허리둘레가 낮았고, 당시 4단계 기준에서 가장 낮은 등급에 든 비율은 남성 47.0%, 여성 46.1%였습니다.</p>
+<h3>기관별 노인 낙상·체력 관련 견해</h3><table><tr><th>기관</th><th>발표일</th><th>견해·권고</th></tr><tr><td>세계보건기구(WHO) 지침</td><td>2020-11</td><td>모든 노인에게 균형·근력 중심 복합 운동 주 3일 이상</td></tr><tr><td>코크런 체계적 문헌고찰</td><td>2019-01</td><td>운동으로 낙상 발생률 23% 감소, 복합 운동은 34% 감소 추정</td></tr><tr><td>아시아 근감소증 연구그룹</td><td>2020-02</td><td>악력 남성 28kg·여성 18kg 미만이면 근력 저하</td></tr><tr><td>질병관리청</td><td>2026-10-29</td><td>추락·낙상 입원율 10년간 56.1% 증가, 연령별 예방관리 필요</td></tr></table>
+<h2 id="s5">어르신 체력측정과 균형운동은 어떻게 시작하나</h2><p>국민체력100은 만 65세 이상에게 상지 근기능(악력), 하지 근기능(의자에 앉았다 일어서기), 평형성(3m 표적 돌아오기), 유연성, 심폐지구력(6분 걷기 또는 2분 제자리 걷기), 협응력(8자 보행)을 잽니다. 부모님과 갈 때 챙길 것은 다음과 같습니다.</p>
+<ul><li>국민체력100 누리집이나 센터 전화로 예약하고 온라인 사전 문진을 마칩니다.</li><li>운동복·운동화 차림에 신분증을 챙기고, 측정 직전 과식은 피합니다.</li><li>당일 혈압이 수축기 160mmHg 또는 이완기 100mmHg 이상이면 측정이 제한될 수 있습니다.</li><li>결과지에서 3m 표적 돌아오기·8자 보행·의자 일어서기 기록을 먼저 봅니다.</li><li>처방받은 균형·근력 운동을 주 3일 이상 일정에 넣고 집 안 계단·조명도 점검합니다.</li><li>심장질환·고혈압·관절 질환이 있거나 어지럼증을 일으키는 약을 먹는다면 강한 운동 전에 의사와 상의합니다.</li></ul>
+<h2 id="s6">어르신 체력 관리는 앞으로 어떻게 달라지나</h2><p>문체부가 2025년 12월 공개한 국민체력측정통계 분석에서 65세 이상 재참여자는 의자에서 일어섰다 앉기 횟수가 약 0.5~3회 늘었습니다. 반면 80세 이상은 건강체력 도달률이 크게 떨어져 고령자 지원이 시급하다는 과제가 나왔습니다.</p><p>낙관 시나리오는 인증센터가 늘어 동네에서 정기 측정을 받는 것이고, 비관 시나리오는 초고령층이 늘며 낙상 입원이 계속 증가하는 것입니다. 응급실 손상환자 중 80세 이상 비율이 2015년 3.2%에서 2025년 9.5%로 오른 점이 경고 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>어르신 체력측정은 몇 살부터 받나요?</h3><p>국민체력100은 만 65세 이상에게 노인용 측정 항목을 적용하며 이용료는 무료입니다. 서울시 체력인증센터도 어르신 인증형 측정을 운영합니다.</p><h3>균형운동은 어떤 것을 하면 되나요?</h3><p>코크런 문헌고찰에서는 균형·기능 운동에 근력운동을 더한 프로그램의 효과가 컸고, 태극권도 선택지로 제시됐습니다. 구체적 동작과 강도는 운동처방에서 받는 것이 안전합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>부모님이 의자에서 일어설 때 손을 짚는지, 걸을 때 균형이 흔들리는지 최근에 살펴본 적이 있습니까?</li><li>집 안에서 넘어지기 쉬운 곳은 어디이고 무엇부터 바꿀 수 있습니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.kdca.go.kr/bbs/kdca/42/313103/artclView.do" rel="nofollow">질병관리청, 「우리나라 손상 발생과 변화를 한눈에, 손상 발생 현황 INJURY FACTBOOK 2026 발간」, 2026-10-29</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/311589/artclView.do" rel="nofollow">질병관리청, 「손상 원인 1위 추락·낙상, 고령층에 특히 위험 (2024년 퇴원손상통계)」, 2026-06-29</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/312311/artclView.do" rel="nofollow">질병관리청, 「어린이는 추락, 노인은 낙상에 주의하세요! (2025 손상유형 및 원인 통계)」, 2026-08-26</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/falls" rel="nofollow">세계보건기구(WHO), 「Falls fact sheet」, 2026-12-04</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7719906/fullTextXML" rel="nofollow">영국스포츠의학저널(Bull 외, WHO 지침 개발그룹), 「World Health Organization 2020 guidelines on physical activity and sedentary behaviour」, 2020-11-25</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=30703272&amp;rettype=abstract&amp;retmode=text" rel="nofollow">코크런 체계적 문헌고찰(Sherrington 외), 「Exercise for preventing falls in older people living in the community」, 2019-01-31</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=32033882&amp;rettype=abstract&amp;retmode=text" rel="nofollow">아시아 근감소증 연구그룹(Chen 외, J Am Med Dir Assoc), 「Asian Working Group for Sarcopenia: 2019 Consensus Update on Sarcopenia Diagnosis and Treatment」, 2020-02-04</a></li><li><a href="https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=%5B0522%5D%EB%AC%B8%EC%B2%B4%EB%B6%80%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C-%EC%B2%B4%EB%A0%A5%EC%9D%B8%EC%A6%9D%EC%9D%98+%EB%93%B1%EA%B8%89%EB%B3%84+%EA%B8%B0%EC%A4%80%EA%B3%BC+%EC%A0%88%EC%B0%A8%EC%97%90+%EA%B4%80%ED%95%9C+%EA%B7%9C%EC%A0%95+%EA%B0%9C%EC%A0%95+%EC%8B%9C%ED%96%89.pdf&amp;pRealName=20250522080158351009421011_PRESS20250522080158798469.pdf&amp;pPath=0302000000&amp;pFlag=" rel="nofollow">문화체육관광부, 「나의 체력은 몇 등급? 나에게 맞는 운동은? (체력인증의 등급별 기준과 절차에 관한 규정 개정 시행)」, 2025-05-22</a></li><li><a href="https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=%5B1222%5D%EB%AC%B8%EC%B2%B4%EB%B6%80%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C-%EA%B5%AD%EB%AF%BC%EC%B2%B4%EB%A0%A5100+%EC%82%AC%EC%97%85+%ED%99%95%EB%8C%80.pdf&amp;pRealName=20251222080406833505621105_PRESS20251222080406937993.pdf&amp;pPath=0302000000&amp;pFlag=" rel="nofollow">문화체육관광부, 「국민체력100 사업 확대로 국민 건강체력 책임진다」, 2025-12-22</a></li><li><a href="https://kjss.sports.re.kr/assets/pdf/155/journal-33-2-161.pdf" rel="nofollow">한국스포츠과학원(한국체육과학회지), 「Differences in Blood Pressure and Obesity According to the Physical Fitness Level for Korean Older Persons: Considering Data from the National Fitness 100」, 2022-06-30</a></li><li><a href="https://www.rda.go.kr/webzine/2026/10/3_1.html" rel="nofollow">농촌진흥청 그린매거진, 「내 체력은 몇 등급일까? 과학적 체력 측정의 시작」, 2026-10-01</a></li><li><a href="https://koreascience.kr/article/JAKO202432740528696.pdf" rel="nofollow">한국치위생학회지(한국인을 위한 신체활동 지침서 2023 인용), 「한국 노인의 신체활동과 구강노쇠의 관련성」, 2024-10-30</a></li><li><a href="https://mediahub.seoul.go.kr/archives/2016996" rel="nofollow">서울시 미디어허브, 「운동도 체력에 맞게! 부모님과 함께 서울체력9988 체력인증센터 체험기」, 2026-02-09</a></li><li><a href="https://www.korea.kr/news/reporterView.do?newsId=148922482" rel="nofollow">정책브리핑 정책기자단, 「국민체력100, 든든한 운동 길잡이가 되다!」, 2023-11-16</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#국민체력100 #체력관리 #노인낙상 #낙상예방 #균형운동 #근감소증 #어르신체력 #체력측정</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468&amp;text=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468&amp;title=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC&amp;body=%EB%85%B8%EC%9D%B8%20%EB%82%99%EC%83%81%20%EB%A7%89%EB%8A%94%20%EC%B2%B4%EB%A0%A5%2C%20%EC%96%B4%EB%A5%B4%EC%8B%A0%20%EC%B2%B4%EB%A0%A5%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EA%B7%A0%ED%98%95%EC%9A%B4%EB%8F%99%20%EC%A3%BC%203%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-04b40468">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261204-1264cae2" rel="prev">← 국민체력100 체력 등급 6단계 읽는 법, 결과지로 받는 운동</a><a href="/posts/2026/20261204-7af32764" rel="next">청소년 체력 4·5등급 16.9%, 하루 60분 신체활동이 필 →</a></div><aside class="series-box"><strong><a href="/series/국민체력100으로-시작하는-체력-관리/">국민체력100으로 시작하는 체력 관리</a></strong> 전체 9편 중 4편<ol class="eps" start="2"><li><a href="/posts/2026/20261204-e3f004d3">2편 · 국민체력100 측정 항목 6가지, 악력부터 왕복달리기까지 무엇을 재나</a></li><li><a href="/posts/2026/20261204-1264cae2">3편 · 국민체력100 체력 등급 6단계 읽는 법, 결과지로 받는 운동처방 활용</a></li><li><strong><a href="/posts/2026/20261204-04b40468">4편 · 노인 낙상 막는 체력, 어르신 체력측정과 균형운동 주 3일</a></strong></li><li><a href="/posts/2026/20261204-7af32764">5편 · 청소년 체력 4·5등급 16.9%, 하루 60분 신체활동이 필요한 이유</a></li><li><a href="/posts/2026/20261204-3ef286ff">6편 · 걷기 운동 일주일 150분, 중강도와 고강도 구분하는 법</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/국민체력100으로-시작하는-체력-관리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261204-8ca0ba21"><img src="/img/8ca0ba21/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">근력운동 주 2회 이상, 나이 들수록 근육을 지키는 법<span class="rc">건강과 의학 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261204-ed29b9db"><img src="/img/ed29b9db/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">국민체력100 무료 체력측정, 전국 96곳 인증센터 예약하는 법<span class="rc">건강과 의학 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20260722-9a3c59f7"><img src="/img/9a3c59f7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">50·60대 근력 운동, 근감소증을 막으려면 집에서 무엇부터 할까<span class="rc">건강과 의학 · 2026-07-22</span></span></a></li><li><a href="/posts/2026/20260323-d9bc7a2c"><img src="/img/d9bc7a2c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">맨몸 코어·균형 운동, 집과 회사에서 무엇을 얼마나 할까<span class="rc">건강과 의학 · 2026-03-23</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
