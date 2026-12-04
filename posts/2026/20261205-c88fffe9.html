@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261205-c88fffe9">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261205-c88fffe9">
+<meta property="og:title" content="코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 12월 4일 코스피가 5.01% 하락한 5,241.55로 마감했다. 한국은행 기준금리가 11월 26일 3.25%로 인상된 직후여서 금리 민감도가 높은 시점에서 외국인과 개인이 동반 매도한 것이 직접 원인이다. 투자자는 단기 등락보다 금리 인상 사이클 후반부의">
+<meta property="og:description" content="2026년 12월 4일 코스피가 5.01% 하락한 5,241.55로 마감했다. 한국은행 기준금리가 11월 26일 3.25%로 인상된 직후여서 금리 민감도가 높은 시점에서 외국인과 개인이 동반 매도한 것이 직접 원인이다. 투자자는 단기 등락보다 금리 인상 사이클 후반부의">
+<meta property="og:image" content="https://thevivatimes.com/img/c88fffe9/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/c88fffe9/01.jpg">
+<meta name="twitter:title" content="코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준">
+<meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-05T09:00:00+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준", "description": "2026년 12월 4일 코스피가 5.01% 하락한 5,241.55로 마감했다. 한국은행 기준금리가 11월 26일 3.25%로 인상된 직후여서 금리 민감도가 높은 시점에서 외국인과 개인이 동반 매도한 것이 직접 원인이다. 투자자는 단기 등락보다 금리 인상 사이클 후반부의", "datePublished": "2026-12-05T09:00:00+09:00", "dateModified": "2026-12-05T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261205-c88fffe9"}, "url": "https://thevivatimes.com/posts/2026/20261205-c88fffe9", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3376, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/c88fffe9/01.jpg", "width": 1200, "height": 630}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준", "item": "https://thevivatimes.com/posts/2026/20261205-c88fffe9"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261205-c88fffe9</p><h1>코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 05일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9&amp;text=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9&amp;title=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80&amp;body=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">2026년 12월 4일 코스피가 5.01% 하락한 5,241.55로 마감했다. 한국은행 기준금리가 11월 26일 3.25%로 인상된 직후여서 금리 민감도가 높은 시점에서 외국인과 개인이 동반 매도한 것이 직접 원인이다. 투자자는 단기 등락보다 금리 인상 사이클 후반부의 밸류에이션 압력, 수출 기업 실적 방어 여부, OECD가 상향 조정한 내년 성장 전망이 실제 펀더멘털로 이어지는지 세 가지를 기준으로 판단해야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">왜 오늘 코스피 5% 하락이 단순한 조정보다 무거울까</a></li><li><a href="#s2">금리 인상기 후반부에서 주가 밸류에이션은 어떻게 작동하나</a></li><li><a href="#s3">과거 금리 피크아웃 국면에서 코스피는 어떻게 움직였나</a></li><li><a href="#s4">전문기관들은 내년 한국 경제를 어떻게 보는가</a></li><li><a href="#s5">내일 장 열리기 전 투자자가 체크할 세 가지 기준</a></li><li><a href="#s6">시나리오별 향후 3개월 코스피 경로</a></li><li><a href="#s7">한국 투자자가 특히 유의할 세금·제도 포인트</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>코스피 5,241.55(-5.01%), 외국인·개인 동반 순매도, 기관만 순매수(네이버 금융 API, 2026-12-04)</li><li>한국은행 기준금리 3.25%(2026-11-26), 2022년 1.25%→3.25%로 2.0%p 상승(한국은행 홈페이지)</li><li>OECD 내년 한국 성장률 3%대 초반으로 상향, 잠재성장률 반등 전망(연합뉴스, 2026-12-04)</li><li>세계은행 실질 GDP 성장률 2025년 1%대, 2024년 2%대로 둔화 흐름(World Bank API)</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>밸류에이션 압력</b>: 금리 상승으로 미래 현금흐름의 현재가치 할인율이 높아져 주가 적정 수준이 낮아지는 현상</li><li><b>잠재성장률</b>: 자본·노동·기술 등 생산요소를 모두 활용했을 때 인플레이션 유발 없이 달성 가능한 최대 성장률</li></ul></div>
+<figure><img alt="코스피 5% 급락일, 국내 투자자가 확인해야 할 세 가지 기준" height="630" loading="lazy" src="/img/c88fffe9/01.jpg" width="1200"/></figure>
+<h2 id="s1">왜 오늘 코스피 5% 하락이 단순한 조정보다 무거울까</h2><p>2026년 12월 4일 코스피는 전장 대비 276.72포인트(5.01%) 내린 5,241.55로 장을 마쳤다. 네이버 금융 API 확정치에 따르면 외국인과 개인이 동반 순매도한 반면 기관만 순매수하며 지수 하방을 받쳤다. 장중 상승분이 오후 들어 급반전한 배경에는 오픈AI 매출 둔화 보도에 따른 글로벌 기술주 조정이 있었지만, 한국 시장의 특징은 금리 인상 사이클 후반부에 진입한 시점에서 외국인·개인 동반 이탈이 나타났다는 점이다.</p>
+<h2 id="s2">금리 인상기 후반부에서 주가 밸류에이션은 어떻게 작동하나</h2><p>주식 가치는 미래 예상 현금흐름을 현재가치로 할인해 구한다. 할인율의 기준이 되는 무위험수익률(국고채 금리·기준금리)이 오르면 분모가 커져 현재가치는 떨어진다. 한국은행 기준금리는 2022년 1월 1.25%에서 2026년 11월 3.25%까지 2.0%p 상승해 밸류에이션 멀티플(PER·PBR)을 압축시켰다.</p>
+<div class="case"><strong>현장 사례: 2022년 1월 금리 인상기 진입 당시 코스피 흐름</strong><br/>2022년 1월 기준금리 1.25%→1.50% 인상 뒤 코스피는 1월 고점에서 9월까지 28% 하락. 금리 인상 '시작'이 고점, '마무리'(2023년 1월 3.50%)가 바닥. 현재 3.25%로 마무리 근접.</div>
+<h2 id="s3">과거 금리 피크아웃 국면에서 코스피는 어떻게 움직였나</h2><p>2008년 금융위기 때 한국은행이 4개월 만에 3.0%p 인하했을 때 코스피는 추가 하락 뒤 반등했다. 2011년과 2019년 인하 사이클 때도 금리 인하 시작이 주가 바닥과 일치하지 않고 3~6개월 시차가 있었다. 지금은 인하가 아닌 인상 마무리 국면이므로 과거와 방향이 다르다.</p>
+<h2 id="s4">전문기관들은 내년 한국 경제를 어떻게 보는가</h2><p>OECD는 2026년 12월 4일 발표에서 올해 한국 성장률을 3%대 후반, 내년을 3%대 초반으로 상향 조정했다. 연합뉴스 보도에 따르면 반도체 호황과 내수 회복이 근거다. 한국은행은 성장세 확대 평가 속에서도 물가 목표 상회로 당분간 긴축 기조를 유지한다고 밝혔다. 세계은행 실적치는 2025년 1%대, 2024년 2%대로 전망치보다 낮다.</p>
+<h3>주요 기관 2026~2027년 한국 성장률 전망 비교</h3><table><tr><th>기관</th><th>발표일</th><th>전망</th></tr><tr><td>OECD</td><td>2026-12-04</td><td>올해 3%대 후반, 내년 3%대 초반</td></tr><tr><td>한국은행</td><td>2026-11-26</td><td>긴축 유지, 성장세 확대</td></tr><tr><td>세계은행(실적)</td><td>2026-11-11</td><td>2025년 1%대, 2024년 2%대</td></tr></table>
+<h2 id="s5">내일 장 열리기 전 투자자가 체크할 세 가지 기준</h2><p>단일일 등락으로 매매 결정을 내리지 않으려면 다음 세 가지를 기준 삼아 포지션을 점검한다.</p>
+<ul><li>밸류에이션 밴드 확인: 코스피 12개월 선행 PER 8배 미만이면 역사적 하단 근접, 9배 이상이면 추가 조정 여지 있음.</li><li>수출 실적 연계: 삼성전자·SK하이닉스 등 대형 수출주 4분기 영업이익 가이던스 달성 여부 확인. 환율 레벨에서 수출 마진 방어 가능한지가 핵심.</li><li>외국인 순매수 전환 신호: 단일일 이탈이 추세 전환인지, 일시적 리밸런싱인지 3거래일 연속 순매수 여부로 판단. 기관 순매수 지속 여부도 동시 확인.</li></ul>
+<h2 id="s6">시나리오별 향후 3개월 코스피 경로</h2><p>기본 시나리오: 한국은행 1분기 금리 동결 후 2분기 인하, 반도체 회복. 코스피 박스권 등락 후 2분기 상단 시도. 낙관: 미중 완화·AI 연장. 비관: 미국 경착륙·재고 조정. 진입 신호는 1월 미국 CPI, 2월 금통위, 3월 실적 가이던스다.</p>
+<h2 id="s7">한국 투자자가 특히 유의할 세금·제도 포인트</h2><p>2027년 금융투자소득세 도입 시 일정 금액 초과 수익에 20%대 세율 적용 예정. 2026년 연말까지 실현 손익 관리 중요. ISA 납입한도·비과세 한도 유지. 퇴직연금 TDF 쏠림(금감원 2026년 6월 기준) 해소 위해 금리 인하 수혜 자산 비중 점검 필요. 배당락일 전 고배당주 매수 시 배당소득세 15%대 감안해야 한다.</p>
+<div class="update"><strong>최근 소식</strong><br/>한국은행 기준금리 3.25% 동결 유지(2026-11-26 금통위), OECD 내년 성장률 3%대 초반 상향(2026-12-04 연합뉴스)</div>
+<h2 id="s8">자주 묻는 질문</h2><h3>오늘 5% 하락했으니 내일 반등 매수해도 되나?</h3><p>단일일 등락으로 매수 타이밍을 잡는 것은 승률이 낮다. 외국인 3거래일 연속 순매수, PER 8배 미만, 수출주 실적 확인 중 두 가지 이상 확인 후 분할 매수를 고려한다.</p><h3>금리가 더 오르면 주가는 더 떨어지나?</h3><p>시장 금리는 이미 3.25% 기준금리를 선반영해 3%대 중반에서 움직인다. 추가 인상 1회 선반영돼 실제 인상 시 충격 제한적이나, 인상 중단 확인 전까지 밸류에이션 확장 어렵다.</p><h3>환율 레벨에서 수출 마진을 어떻게 판단하나?</h3><p>원/달러 중립 구간은 주요 수출 업종에 중립~약간 우호. 상단 초과는 마진 압박, 하단 하회는 원화 강세로 달러 매출 감소다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>금리 인상 사이클 마무리 국면에서 개인투자자가 가장 경계해야 할 심리는 무엇인가?</li><li>OECD 전망치 상향이 실제 기업 실적 개선으로 이어지지 않을 때 나타날 수 있는 괴리는 어떻게 활용할까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200447" rel="nofollow">한국은행, 「한국은행 기준금리 추이」, 2026-11-26</a></li><li><a href="https://m.stock.naver.com/api/index/KOSPI/basic" rel="nofollow">네이버 금융 API(한국거래소 데이터), 「코스피 지수 및 투자자별 매매동향」, 2026-12-04</a></li><li><a href="https://api.worldbank.org/v2/country/KOR/indicator/NY.GDP.MKTP.KD.ZG?format=json&amp;per_page=5" rel="nofollow">세계은행, 「한국 실질 GDP 성장률 연간 추이」, 2026-11-11</a></li><li><a href="https://www.yna.co.kr/view/AKR20261204129451004" rel="nofollow">연합뉴스(OECD 보도), 「OECD, 한국 성장률 전망 올해 3.8%로 올려…내년 3.1%로 상향」, 2026-12-04</a></li></ul>
+<p class="src">최종 확인 2026-12-05. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#코스피 #기준금리 #밸류에이션 #외국인수급 #OECD전망 #반도체 #투자전략</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9&amp;text=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9&amp;title=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80&amp;body=%EC%BD%94%EC%8A%A4%ED%94%BC%205%25%20%EA%B8%89%EB%9D%BD%EC%9D%BC%2C%20%EA%B5%AD%EB%82%B4%20%ED%88%AC%EC%9E%90%EC%9E%90%EA%B0%80%20%ED%99%95%EC%9D%B8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EA%B8%B0%EC%A4%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261205-c88fffe9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250827-f1fabffa"><img src="/img/f1fabffa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아크테릭스가 끌어올린 아머스포츠, 성장주로 볼 때 따질 것<span class="rc">투자 · 2025-08-27</span></span></a></li><li><a href="/posts/2026/20261018-67def7fa"><img src="/img/67def7fa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나스닥 급락과 30년 국채 5%대, 금리는 주가를 어떻게 바꾸나<span class="rc">투자 · 2026-10-18</span></span></a></li><li><a href="/posts/2026/20261203-47ce8191"><img src="/img/47ce8191/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까<span class="rc">투자 · 2026-12-03</span></span></a></li><li><a href="/posts/2026/20261203-ada464ef"><img src="/img/ada464ef/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">엘니뇨·흑해·비료값, 2027년 곡물 가격은 얼마나 오를까<span class="rc">투자 · 2026-12-03</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
