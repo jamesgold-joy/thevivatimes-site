@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-7ddef6dd">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-7ddef6dd">
+<meta property="og:title" content="국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="국민연금을 앞당겨 받는 조기노령연금 수급자가 2026년 7월 106만 9,034명으로 1년 새 6만 8,317명 늘었습니다. 5년 앞당기면 평생 기본연금액의 70%를, 5년 미루면 136%를 받습니다. 단순 누적액으로 따지면 5년 조기수령은 75세 8개월, 5년 연기는">
+<meta property="og:description" content="국민연금을 앞당겨 받는 조기노령연금 수급자가 2026년 7월 106만 9,034명으로 1년 새 6만 8,317명 늘었습니다. 5년 앞당기면 평생 기본연금액의 70%를, 5년 미루면 136%를 받습니다. 단순 누적액으로 따지면 5년 조기수령은 75세 8개월, 5년 연기는">
+<meta property="og:image" content="https://thevivatimes.com/img/7ddef6dd/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7ddef6dd/01.jpg">
+<meta name="twitter:title" content="국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T16:00:44+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기", "description": "국민연금을 앞당겨 받는 조기노령연금 수급자가 2026년 7월 106만 9,034명으로 1년 새 6만 8,317명 늘었습니다. 5년 앞당기면 평생 기본연금액의 70%를, 5년 미루면 136%를 받습니다. 단순 누적액으로 따지면 5년 조기수령은 75세 8개월, 5년 연기는", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T16:00:44+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-7ddef6dd"}, "url": "https://thevivatimes.com/posts/2026/20261204-7ddef6dd", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3391, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7ddef6dd/01.jpg", "width": 1200, "height": 904}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "퇴직연금 가이드북 따라 읽기", "url": "https://thevivatimes.com/series/퇴직연금-가이드북-따라-읽기/"}, "position": 9}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "퇴직연금 가이드북 따라 읽기", "item": "https://thevivatimes.com/series/퇴직연금-가이드북-따라-읽기/"}, {"@type": "ListItem", "position": 4, "name": "국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기", "item": "https://thevivatimes.com/posts/2026/20261204-7ddef6dd"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › <a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a> › 국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-7ddef6dd</p><p class="series"><a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a> · 9편 / 10편</p><h1>국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 04일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd&amp;text=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd&amp;title=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0&amp;body=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">국민연금을 앞당겨 받는 조기노령연금 수급자가 2026년 7월 106만 9,034명으로 1년 새 6만 8,317명 늘었습니다. 5년 앞당기면 평생 기본연금액의 70%를, 5년 미루면 136%를 받습니다. 단순 누적액으로 따지면 5년 조기수령은 75세 8개월, 5년 연기는 82세 11개월이 손익분기입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">국민연금을 깎여도 앞당겨 받는 사람은 왜 늘까</a></li><li><a href="#s2">조기수령과 연기연금은 어떻게 계산되나</a></li><li><a href="#s3">감액률과 가산율은 어떻게 바뀌어 왔나</a></li><li><a href="#s4">전문기관 자료로 본 손익분기는 몇 살인가</a></li><li><a href="#s5">나는 언제 받는 게 유리할까, 무엇을 확인하나</a></li><li><a href="#s6">앞으로 수령 시점 선택은 어떻게 달라질까</a></li><li><a href="#s7">2025년 연금개혁으로 계산이 달라졌나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>조기노령연금은 1년 앞당길 때마다 6%씩, 최대 30% 깎인 금액을 평생 받습니다.</li><li>연기연금은 1년 미룰 때마다 7.2%씩, 최대 36%를 더 받습니다.</li><li>조기노령연금은 가입기간 10년 이상이고 월평균 소득이 A값(2026년 319만 3,511원) 이하일 때 받을 수 있습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>조기노령연금</b>: 가입기간 10년 이상인 사람이 소득이 없을 때 지급개시연령보다 최대 5년 일찍 감액된 금액으로 받는 연금입니다.</li><li><b>연기연금</b>: 노령연금 수령을 최대 5년 미루고 미룬 1년마다 7.2%를 더해 받는 제도입니다.</li><li><b>A값</b>: 연금 수급 전 3년간 전체 가입자 평균소득월액의 평균으로, 소득이 있는 업무인지 가르는 기준입니다.</li></ul></div>
+<figure><img alt="국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기" height="904" loading="lazy" src="/img/7ddef6dd/01.jpg" width="1200"/><figcaption>모래가 흘러내리는 모래시계</figcaption></figure>
+<h2 id="s1">국민연금을 깎여도 앞당겨 받는 사람은 왜 늘까</h2><p>세계일보가 2026년 11월 30일 전한 국민연금공단 자료에 따르면 1967년생 4,713명이 59세에 조기노령연금을 신청해 기본연금액의 70%를 평생 받게 됐습니다. 조기 수급자의 2026년 7월 평균 수급액은 월 75만 6,789원으로, 가입기간 20년 이상 노령연금 평균 117만 4,499원보다 적었습니다. 정년은 60세인데 연금은 64~65세에 나오는 소득 공백이 조기 신청을 부르고 있습니다.</p>
+<h2 id="s2">조기수령과 연기연금은 어떻게 계산되나</h2><p>국민연금공단 안내에 따르면 지급개시연령은 1961~64년생 63세, 1965~68년생 64세, 1969년생 이후 65세이고, 조기노령연금은 그보다 5년 이른 나이부터 신청할 수 있습니다. 1966년생이 59세에 청구하면 70%, 61세 82%, 63세 94%를 받습니다.</p><p>연기연금은 연금의 전부 또는 50~90%를 미룰 수 있고, 1년마다 7.2%(월 0.6%)를 더해 줍니다. 바뀐 비율은 평생 유지되며 연금액은 해마다 소비자물가 변동률만큼 조정됩니다.</p>
+<h2 id="s3">감액률과 가산율은 어떻게 바뀌어 왔나</h2><p>보건사회연구에 2011년 실린 논문에 따르면 1988년 도입 때 조기 감액률은 1년에 5%였고 2007년 개혁에서 6%로 높아졌으며, 연기연금도 이때 도입됐습니다. 논문은 당시 연 6%였던 연기 증액률을 7.2%로 올리자고 제안했고, 지금 공단은 7.2%를 적용합니다. 지급개시연령은 1998년 개혁 이후 5년마다 1세씩 늦춰지고 있습니다.</p>
+<h2 id="s4">전문기관 자료로 본 손익분기는 몇 살인가</h2><p>국민연금연구원 연구자가 참여한 이 논문은 보험수리적으로 공정한 조기 감액률을 6.5~5.9%, 연기 증액률을 6.5~6.1%로 계산했습니다. 감액 6%는 공정 수준에 가깝고 가산 7.2%는 조금 후한 편입니다.</p><p>64세 기준 월 100만 원을 받는 사람으로 직접 계산하면, 5년 조기수령자는 70만 원씩 60개월(4,200만 원)을 먼저 받고 이후 매달 30만 원 덜 받습니다. 140개월 뒤인 75세 8개월부터 정상 수령이 앞섭니다. 5년 연기자는 6천만 원을 포기하고 매달 36만 원을 더 받아 약 167개월 뒤인 82세 11개월에 따라잡습니다. 국가데이터처의 2024년 생명표(2025년 12월 3일)에서 60세 기대여명은 남성 23.7년, 여성 28.4년이었습니다.</p>
+<h3>64세 기준 월 100만 원일 때 수령 시점별 비교(물가 조정·이자 제외)</h3><table><tr><th>수령 시점</th><th>지급 비율</th><th>월 수령액</th><th>누적액 역전 나이</th></tr><tr><td>59세(5년 조기)</td><td>70%</td><td>70만 원</td><td>75세 8개월</td></tr><tr><td>63세(1년 조기)</td><td>94%</td><td>94만 원</td><td>79세 8개월</td></tr><tr><td>65세(1년 연기)</td><td>가산 7.2%</td><td>107만 2천 원</td><td>78세 11개월</td></tr><tr><td>69세(5년 연기)</td><td>가산 36%</td><td>136만 원</td><td>82세 11개월</td></tr></table>
+<h2 id="s5">나는 언제 받는 게 유리할까, 무엇을 확인하나</h2><p>손익분기는 평균일 뿐이고 건강, 소득 공백, 다른 노후 자금이 판단을 바꿉니다. 신청 전에 다음을 확인합니다.</p>
+<ul><li>출생연도별 지급개시연령과 가입기간 10년 충족 여부 확인(조기 신청과 연기 신청은 공단 지사·홈페이지·내 곁에 국민연금 앱에서 가능)</li><li>근로·사업소득 월평균이 A값을 넘는지 확인(넘으면 조기노령연금 지급 정지)</li><li>퇴직연금·개인연금으로 정상 수령 나이까지 생활비를 메울 수 있는지 계산</li><li>본인 건강과 가족력을 평균 기대여명과 비교</li><li>연기할 때 연금소득세·건강보험료·기초연금에 미치는 영향 확인</li></ul>
+<h2 id="s6">앞으로 수령 시점 선택은 어떻게 달라질까</h2><p>기본 시나리오는 1969년생부터 65세 지급이 굳어지고 정년이 60세에 머무는 동안 조기 수급자가 계속 느는 흐름입니다. 정년 연장 입법이 이뤄지면 소득 공백이 줄어 조기 신청 압력이 약해질 수 있습니다. 보건복지부 장관은 2026년 11월 수급개시연령 조정을 검토하지 않는다고 밝혔지만, 재정 논의에서 수령 나이가 다시 거론되는지는 지켜볼 신호입니다.</p>
+<h2 id="s7">2025년 연금개혁으로 계산이 달라졌나</h2><p>2025년 국민연금법 개정으로 2026년 1월부터 보험료율이 9%에서 9.5%로 올랐고 2033년 13%까지 해마다 0.5%포인트씩 오릅니다. 소득대체율 43%는 2026년 이후 가입기간에만 적용되고, 이미 받는 연금은 그대로입니다. 감액 6%와 가산 7.2%는 바뀌지 않아 위 계산법을 그대로 쓸 수 있습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>조기노령연금을 받다가 다시 취업하면 어떻게 되나요?</h3><p>월평균 소득이 A값을 넘으면 그 기간 지급이 멈춥니다. 스스로 지급정지를 신청하면 보험료를 다시 내고 늘어난 가입기간으로 연금을 다시 계산받을 수 있습니다.</p><h3>이자까지 따지면 손익분기는 어떻게 되나요?</h3><p>위 계산은 이자를 빼고 누적액만 비교했습니다. 먼저 받은 돈을 굴리는 수익을 감안하면 두 손익분기 나이 모두 더 늦어집니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 건강과 가족력을 보면 손익분기 나이보다 오래 살 가능성은 어느 정도입니까?</li><li>정년 뒤 국민연금이 나올 때까지의 소득 공백을 무엇으로 메우겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.segye.com/newsView/20261130510094" rel="nofollow">세계일보, 「1년 앞당길 때마다 6%씩, 최대 30% 깎인 연금 평생 받아」, 2026-11-30</a></li><li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" rel="nofollow">국민연금공단, 「노령연금 안내(노령연금의 종류·수급요건·청구방법)」, 2026-12-04</a></li><li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?tab=tab2" rel="nofollow">국민연금공단, 「급여의 특징과 급여액 산정」, 2026-12-04</a></li><li><a href="https://mohw.go.kr/menu.es?mid=a10716020000" rel="nofollow">보건복지부, 「국민연금 제도 개선」, 2026-12-04</a></li><li><a href="https://www.korea.kr/news/reporterView.do?newsId=148959850" rel="nofollow">정책브리핑(정책기자단), 「노후를 위한 국민연금, 올해부터 더 두터워집니다」, 2026-02-27</a></li><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156732935" rel="nofollow">정책브리핑(국가데이터처), 「2024년 생명표」, 2025-12-03</a></li><li><a href="https://www.kihasa.re.kr/hswr/assets/pdf/579/journal-31-1-62.pdf" rel="nofollow">한국보건사회연구원 보건사회연구(김원섭·한정림·정해식), 「국민연금 조기노령연금제도와 연기연금제도의 개선방안에 관한 연구」, 2011-03-31</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#국민연금조기수령 #연기연금 #조기노령연금 #국민연금 #노후준비 #퇴직연금 #퇴직연금가이드북</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd&amp;text=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd&amp;title=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0&amp;body=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%20%EC%A1%B0%EA%B8%B0%EC%88%98%EB%A0%B9%20vs%20%EC%97%B0%EA%B8%B0%EC%97%B0%EA%B8%88%2C%20%EA%B0%90%EC%95%A1%2030%25%EC%99%80%20%EA%B0%80%EC%82%B0%2036%25%EC%9D%98%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-7ddef6dd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261204-66e87c61" rel="prev">← 퇴직금 연금 수령 시 퇴직소득세 30~50% 감면, 5억 원 </a><a href="/posts/2026/20261204-4b2b8962" rel="next">퇴직연금 사외적립 의무화와 기금형, 2028년부터 무엇이 바뀌 →</a></div><aside class="series-box"><strong><a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a></strong> 전체 10편 중 9편<ol class="eps" start="7"><li><a href="/posts/2026/20261204-ef44ad49">7편 · 급락장에 퇴직연금 전부 팔면 생기는 일, 흔한 투자 실수 대처법</a></li><li><a href="/posts/2026/20261204-66e87c61">8편 · 퇴직금 연금 수령 시 퇴직소득세 30~50% 감면, 5억 원 사례로 계산</a></li><li><strong><a href="/posts/2026/20261204-7ddef6dd">9편 · 국민연금 조기수령 vs 연기연금, 감액 30%와 가산 36%의 손익분기</a></strong></li><li><a href="/posts/2026/20261204-4b2b8962">10편 · 퇴직연금 사외적립 의무화와 기금형, 2028년부터 무엇이 바뀌나</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/퇴직연금-가이드북-따라-읽기/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261204-0647a52e"><img src="/img/0647a52e/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">내 퇴직연금 준비 몇 점일까, 금감원 가이드북 18문항 자가진단<span class="rc">투자 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261204-c7fa86bd"><img src="/img/c7fa86bd/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">퇴직연금 DB형과 DC형, 무엇이 유리할까 임금상승률로 따지는 법<span class="rc">투자 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261127-1d89b657"><img src="/img/1d89b657/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">종부세 1주택자 53% 급증, 내 집도 해당될까<span class="rc">투자 · 2026-11-27</span></span></a></li><li><a href="/posts/2026/20261201-b9ff409e"><img src="/img/b9ff409e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리<span class="rc">투자 · 2026-12-01</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

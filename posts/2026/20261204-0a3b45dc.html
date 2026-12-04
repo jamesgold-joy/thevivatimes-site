@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-0a3b45dc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-0a3b45dc">
+<meta property="og:title" content="디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="고용노동부가 2026년 10월 31일 디폴트옵션 3분기 공시를 냈지만, 직전 6월 말 집계에서 적립금 55조 8,743억 원의 82.5%는 예금·보험으로만 짜인 안정형에 머물렀습니다. 같은 시점 1년 수익률은 안정형 2.37%, 적극투자형 32.66%로 크게 벌어졌습니">
+<meta property="og:description" content="고용노동부가 2026년 10월 31일 디폴트옵션 3분기 공시를 냈지만, 직전 6월 말 집계에서 적립금 55조 8,743억 원의 82.5%는 예금·보험으로만 짜인 안정형에 머물렀습니다. 같은 시점 1년 수익률은 안정형 2.37%, 적극투자형 32.66%로 크게 벌어졌습니">
+<meta property="og:image" content="https://thevivatimes.com/img/0a3b45dc/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/0a3b45dc/01.jpg">
+<meta name="twitter:title" content="디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T15:57:50+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까", "description": "고용노동부가 2026년 10월 31일 디폴트옵션 3분기 공시를 냈지만, 직전 6월 말 집계에서 적립금 55조 8,743억 원의 82.5%는 예금·보험으로만 짜인 안정형에 머물렀습니다. 같은 시점 1년 수익률은 안정형 2.37%, 적극투자형 32.66%로 크게 벌어졌습니", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T15:57:50+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-0a3b45dc"}, "url": "https://thevivatimes.com/posts/2026/20261204-0a3b45dc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3676, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/0a3b45dc/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "퇴직연금 가이드북 따라 읽기", "url": "https://thevivatimes.com/series/퇴직연금-가이드북-따라-읽기/"}, "position": 5}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "퇴직연금 가이드북 따라 읽기", "item": "https://thevivatimes.com/series/퇴직연금-가이드북-따라-읽기/"}, {"@type": "ListItem", "position": 4, "name": "디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까", "item": "https://thevivatimes.com/posts/2026/20261204-0a3b45dc"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › <a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a> › 디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-0a3b45dc</p><p class="series"><a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a> · 5편 / 10편</p><h1>디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 04일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc&amp;text=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc&amp;title=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C&amp;body=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">고용노동부가 2026년 10월 31일 디폴트옵션 3분기 공시를 냈지만, 직전 6월 말 집계에서 적립금 55조 8,743억 원의 82.5%는 예금·보험으로만 짜인 안정형에 머물렀습니다. 같은 시점 1년 수익률은 안정형 2.37%, 적극투자형 32.66%로 크게 벌어졌습니다(한경머니 분석). 은퇴까지 시간이 남았다면 투자성향 진단과 분기 공시를 보고 등급을 다시 정하는 것이 제도의 취지에 맞습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">디폴트옵션 3분기 공시에서 무엇을 봐야 하나</a></li><li><a href="#s2">디폴트옵션은 어떻게 작동하나</a></li><li><a href="#s3">도입 전후 안정형 쏠림은 어떻게 변했나</a></li><li><a href="#s4">전문기관은 안정형 쏠림을 어떻게 보나</a></li><li><a href="#s5">내 디폴트옵션은 어떻게 확인하고 바꿀까</a></li><li><a href="#s6">디폴트옵션 제도는 앞으로 어떻게 바뀔까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>디폴트옵션은 DC·IRP 가입자가 운용지시를 하지 않을 때 미리 지정한 상품으로 적립금을 굴리는 제도로, 2023년 7월 12일 본격 시행됐습니다.</li><li>상품은 4개 위험등급이며, 가장 낮은 안정형만 원리금보장상품으로 구성됩니다.</li><li>2025년 연간 수익률은 적극투자형 14.93%, 안정형 2.63%였고 적립금의 85.4%가 안정형에 있었습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>디폴트옵션(사전지정운용제도)</b>: 운용지시가 없을 때 미리 지정한 포트폴리오로 적립금을 자동 운용하는 제도입니다.</li><li><b>옵트인과 옵트아웃</b>: 옵트인은 직접 골라야 제도에 들어가는 방식, 옵트아웃은 기본 편입 뒤 원할 때 빠지는 방식입니다.</li><li><b>원리금보장형</b>: 정기예금이나 이율보증형 보험처럼 원금과 약정 이자 지급을 금융회사가 약속한 상품입니다.</li></ul></div>
+<figure><img alt="디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까" height="900" loading="lazy" src="/img/0a3b45dc/01.jpg" width="1200"/><figcaption>동물 모양의 도자기 저금통</figcaption></figure>
+<h2 id="s1">디폴트옵션 3분기 공시에서 무엇을 봐야 하나</h2><p>고용노동부는 2026년 10월 31일 근로자퇴직급여 보장법에 따라 9월 말 기준 사전지정운용방법(디폴트옵션) 현황을 상품별로 공시했습니다. 공시는 분기마다 나오고 통합연금포털에서도 볼 수 있습니다.</p><p>숫자가 보여 주는 문제는 쏠림입니다. 한경머니가 2026년 9월 10일 보도한 공시 분석에 따르면 6월 말 안정형 적립금은 46조 1,028억 원, 적극투자형은 2조 110억 원(3.6%)이었습니다. 금융감독원은 2027년 2분기 점검 대상으로 디폴트옵션 미지정 가입자를 정했습니다.</p>
+<h2 id="s2">디폴트옵션은 어떻게 작동하나</h2><p>디폴트옵션은 DC형과 IRP 적립금이 방치되는 것을 막는 장치입니다. 기존 상품 만기 뒤 4주간 운용지시가 없으면 금융회사가 알리고, 다시 2주 안에도 지시가 없으면 미리 지정한 상품으로 운용이 시작됩니다.</p><p>상품은 안정형(초저위험), 안정투자형(저위험), 중립투자형(중위험), 적극투자형(고위험) 4등급입니다. 안정형은 정기예금과 이율보증형 보험으로만, 나머지는 TDF·자산배분펀드와 예금을 섞어 구성합니다. 고용노동부 승인 상품이라 일반 상품의 위험자산 70% 한도와 달리 적립금 전액을 담을 수 있습니다.</p>
+<h2 id="s3">도입 전후 안정형 쏠림은 어떻게 변했나</h2><p>금융위원회는 2022년 5월 16일 도입 준비 자료에서 적립금의 약 90%가 원리금보장상품에 머물고 2017~2021년 평균 수익률이 1.94%에 그쳤다고 설명했습니다. 미국(2006년)·영국(2012년)·호주(2013년)의 제도를 본뜬 것입니다.</p><p>그러나 2023년 6월 말 지정 가입자의 88.5%가 초저위험 상품을 골랐습니다(자본시장연구원). 2025년 말에는 적립금 53.3조 원의 85.4%, 2026년 6월 말에는 82.5%가 안정형이었습니다. 비중은 조금씩 줄었지만 쏠림 구조는 그대로입니다.</p>
+<h2 id="s4">전문기관은 안정형 쏠림을 어떻게 보나</h2><p>고용노동부와 금융감독원은 2026년 5월 20일 퇴직연금 투자 백서에서 2025년 디폴트옵션 수익률(3.7%)이 낮은 원인으로 예금 위주 안정형의 과중한 비중을 꼽았습니다. 같은 해 중립투자형은 10.81%, TDF는 13.7%였습니다.</p><p>자본시장연구원 남재우 연구위원은 2023년 10월 보고서에서 가입자가 직접 골라야 들어가는 옵트인 구조라 무관심이 원리금보장형 선택으로 이어진다고 분석했습니다. 미국의 적격 디폴트 상품(QDIA)에는 원리금보장상품이 없으며, 뱅가드(Vanguard) 2026년 보고서에서 QDIA를 지정한 플랜의 98%가 TDF를 골랐습니다.</p>
+<h3>디폴트옵션 위험등급별 연간 수익률과 적립금 비중(2025년 말)</h3><table><tr><th>등급</th><th>주요 구성</th><th>연간 수익률</th><th>적립금 비중</th></tr><tr><td>안정형(초저위험)</td><td>정기예금·이율보증형 보험</td><td>2.63%</td><td>85.4%</td></tr><tr><td>안정투자형(저위험)</td><td>예금·펀드 혼합</td><td>7.47%</td><td>7.3%</td></tr><tr><td>중립투자형(중위험)</td><td>펀드 비중을 높인 혼합</td><td>10.81%</td><td>4.7%</td></tr><tr><td>적극투자형(고위험)</td><td>TDF·자산배분펀드 중심</td><td>14.93%</td><td>2.6%</td></tr><tr><td>전체</td><td>적립금 53.3조 원</td><td>3.69%</td><td>100%</td></tr></table>
+<h2 id="s5">내 디폴트옵션은 어떻게 확인하고 바꿀까</h2><p>금융감독원 퇴직연금 가이드북(2026년 11월)에 따르면 먼저 투자성향 진단을 받고, 결과와 같거나 낮은 위험등급 상품 1개를 지정합니다. 점검 순서는 다음과 같습니다.</p>
+<ul><li>금융회사 앱이나 통합연금포털에서 DC·IRP 계좌별 디폴트옵션 지정 여부와 상품을 확인합니다.</li><li>DC형은 회사 규약에 오른 상품 안에서, IRP는 금융회사의 승인 상품 전체에서 고릅니다.</li><li>분기 공시에서 같은 등급 상품의 1년·3년 수익률과 총보수를 함께 비교합니다.</li><li>은퇴까지 남은 기간과 감당할 수 있는 손실로 등급을 정하고, 한 분기 순위만 보지 않습니다.</li><li>바꾸려면 다른 상품으로 운용지시를 하면 되고, 예금 만기 뒤 대기자금이 남았는지 분기마다 봅니다.</li></ul>
+<h2 id="s6">디폴트옵션 제도는 앞으로 어떻게 바뀔까</h2><p>정부는 2026년 10월 29일 퇴직연금 기능강화 방안에서 질 낮은 디폴트옵션 상품을 퇴출하고 적용 시점과 범위를 넓혀 대기성 운용기간을 줄이겠다고 밝혔습니다. 기본 시나리오는 공시와 점검 강화로 안정형 비중이 천천히 낮아지는 경로입니다. 낙관 시나리오는 자본시장연구원 권고대로 원리금보장상품을 적격상품에서 빼는 법 개정입니다. 비관 시나리오는 주가 급락 뒤 가입자가 안정형으로 되돌아가는 경우이며, 분기 공시의 적극투자형 적립금 감소가 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>디폴트옵션 안정형을 고르면 원금은 보장되나요?</h3><p>안정형은 정기예금과 이율보증형 보험으로만 구성돼 원금과 약정 이자를 금융회사가 지급합니다. 다만 2025년 수익률이 2.63%였듯 기대수익률이 낮습니다.</p><h3>디폴트옵션으로 운용하다가 다른 상품으로 바꿀 수 있나요?</h3><p>언제든 바꿀 수 있습니다. 디폴트옵션 상품을 팔거나 다른 상품으로 운용지시를 하면 그것이 옵트아웃이며 별도 해지 신청은 없습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 은퇴까지 남은 기간을 생각하면 지금 지정한 디폴트옵션 등급은 알맞습니까?</li><li>한 분기 수익률과 3년 수익률 가운데 무엇을 기준으로 상품을 비교하겠습니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.moel.go.kr/local/gumi/info/policydata/view.do?bbs_seq=20261001078" rel="nofollow">고용노동부, 「26년 3분기 사전지정운용방법(디폴트옵션) 주요 현황 공시」, 2026-10-31</a></li><li><a href="https://eiec.kdi.re.kr/policy/callDownload.do?num=281323&amp;filenum=1" rel="nofollow">고용노동부·금융감독원, 「2025년 우리나라 퇴직연금 투자 백서」, 2026-05-20</a></li><li><a href="https://eiec.kdi.re.kr/policy/callDownload.do?num=289587&amp;filenum=2" rel="nofollow">금융감독원, 「퇴직연금 가이드북」, 2026-11-03</a></li><li><a href="https://eiec.kdi.re.kr/policy/callDownload.do?num=289587&amp;filenum=1" rel="nofollow">금융감독원, 「흔들리지 않는 노후 준비의 기본 원칙 「퇴직연금 가이드북」을 적극 활용하세요」, 2026-11-17</a></li><li><a href="https://www.fsc.go.kr/no010101/77801" rel="nofollow">금융위원회, 「퇴직연금감독규정 개정안 규정변경예고 및 향후 계획」, 2022-05-16</a></li><li><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20160" rel="nofollow">고용노동부, 「퇴직연금 기능강화를 위한 노사정 합의로 노동자의 든든한 노후소득 보장체계 구축」, 2026-10-29</a></li><li><a href="https://www.kcmi.re.kr/common/downloadw.php?fid=26577&amp;fgu=002002&amp;fty=004003" rel="nofollow">자본시장연구원(남재우), 「퇴직연금 사전지정운용 적격상품의 특성 및 시사점(이슈보고서 23-18)」, 2023-10-11</a></li><li><a href="https://workplace.vanguard.com/content/dam/inst/iig-transformation/has/2026/pdf/HowAmericaSaves2026.pdf" rel="nofollow">뱅가드(Vanguard), 「How America Saves 2026」, 2026-06-01</a></li><li><a href="https://magazine.hankyung.com/money/article/202608199155c" rel="nofollow">한경머니(한국경제), 「수익률 32%에도 돈이 안 온다…디폴트옵션의 역설」, 2026-09-10</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#퇴직연금 #퇴직연금가이드북 #디폴트옵션 #사전지정운용제도 #DC형퇴직연금 #IRP #통합연금포털 #노후준비</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc&amp;text=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc&amp;title=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C&amp;body=%EB%94%94%ED%8F%B4%ED%8A%B8%EC%98%B5%EC%85%98%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%EC%A0%81%EB%A6%BD%EA%B8%88%2082.5%25%EA%B0%80%20%EB%AA%B0%EB%A6%B0%20%EC%95%88%EC%A0%95%ED%98%95%EC%9D%80%20%EA%B4%9C%EC%B0%AE%EC%9D%84%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-0a3b45dc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261204-c7fa86bd" rel="prev">← 퇴직연금 DB형과 DC형, 무엇이 유리할까 임금상승률로 따지는</a><a href="/posts/2026/20261204-a663d580" rel="next">TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는  →</a></div><aside class="series-box"><strong><a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a></strong> 전체 10편 중 5편<ol class="eps" start="3"><li><a href="/posts/2026/20261204-64b83e27">3편 · IRP 수수료 10년 820만 원 차이, 가입 경로가 가른다</a></li><li><a href="/posts/2026/20261204-c7fa86bd">4편 · 퇴직연금 DB형과 DC형, 무엇이 유리할까 임금상승률로 따지는 법</a></li><li><strong><a href="/posts/2026/20261204-0a3b45dc">5편 · 디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까</a></strong></li><li><a href="/posts/2026/20261204-a663d580">6편 · TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유</a></li><li><a href="/posts/2026/20261204-ef44ad49">7편 · 급락장에 퇴직연금 전부 팔면 생기는 일, 흔한 투자 실수 대처법</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/퇴직연금-가이드북-따라-읽기/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261204-ef44ad49"><img src="/img/ef44ad49/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">급락장에 퇴직연금 전부 팔면 생기는 일, 흔한 투자 실수 대처법<span class="rc">투자 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261204-64b83e27"><img src="/img/64b83e27/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">IRP 수수료 10년 820만 원 차이, 가입 경로가 가른다<span class="rc">투자 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261018-67def7fa"><img src="/img/67def7fa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나스닥 급락과 30년 국채 5%대, 금리는 주가를 어떻게 바꾸나<span class="rc">투자 · 2026-10-18</span></span></a></li><li><a href="/posts/2025/20250827-f1fabffa"><img src="/img/f1fabffa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아크테릭스가 끌어올린 아머스포츠, 성장주로 볼 때 따질 것<span class="rc">투자 · 2025-08-27</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

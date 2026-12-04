@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-a663d580">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-a663d580">
+<meta property="og:title" content="TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="금융감독원은 2027년 상반기 통합연금포털에 TDF 빈티지별 수익률 메뉴를 만들겠다고 2026년 11월 17일 밝혔습니다. TDF는 은퇴 연도에 맞춰 주식 비중을 자동으로 줄이는 펀드지만, 2025년 같은 2055년형 안에서도 수익률이 최고 31.6%, 최저 7.1%로">
+<meta property="og:description" content="금융감독원은 2027년 상반기 통합연금포털에 TDF 빈티지별 수익률 메뉴를 만들겠다고 2026년 11월 17일 밝혔습니다. TDF는 은퇴 연도에 맞춰 주식 비중을 자동으로 줄이는 펀드지만, 2025년 같은 2055년형 안에서도 수익률이 최고 31.6%, 최저 7.1%로">
+<meta property="og:image" content="https://thevivatimes.com/img/a663d580/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/a663d580/01.jpg">
+<meta name="twitter:title" content="TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T15:58:38+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유", "description": "금융감독원은 2027년 상반기 통합연금포털에 TDF 빈티지별 수익률 메뉴를 만들겠다고 2026년 11월 17일 밝혔습니다. TDF는 은퇴 연도에 맞춰 주식 비중을 자동으로 줄이는 펀드지만, 2025년 같은 2055년형 안에서도 수익률이 최고 31.6%, 최저 7.1%로", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T15:58:38+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-a663d580"}, "url": "https://thevivatimes.com/posts/2026/20261204-a663d580", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3633, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/a663d580/01.jpg", "width": 1280, "height": 851}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "퇴직연금 가이드북 따라 읽기", "url": "https://thevivatimes.com/series/퇴직연금-가이드북-따라-읽기/"}, "position": 6}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "퇴직연금 가이드북 따라 읽기", "item": "https://thevivatimes.com/series/퇴직연금-가이드북-따라-읽기/"}, {"@type": "ListItem", "position": 4, "name": "TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유", "item": "https://thevivatimes.com/posts/2026/20261204-a663d580"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › <a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a> › TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-a663d580</p><p class="series"><a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a> · 6편 / 10편</p><h1>TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 04일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580&amp;text=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580&amp;title=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0&amp;body=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">금융감독원은 2027년 상반기 통합연금포털에 TDF 빈티지별 수익률 메뉴를 만들겠다고 2026년 11월 17일 밝혔습니다. TDF는 은퇴 연도에 맞춰 주식 비중을 자동으로 줄이는 펀드지만, 2025년 같은 2055년형 안에서도 수익률이 최고 31.6%, 최저 7.1%로 갈렸습니다. 그래서 은퇴 연도로 빈티지를 정한 뒤 위험자산 경로, 국가 비중, 총보수를 함께 비교해야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">금융감독원은 왜 TDF 빈티지별 수익률을 공개하나</a></li><li><a href="#s2">TDF 글라이드패스는 어떻게 작동하나</a></li><li><a href="#s3">미국 TDF는 2008년 금융위기에서 무엇을 배웠나</a></li><li><a href="#s4">전문기관은 TDF의 성과와 비용을 어떻게 보나</a></li><li><a href="#s5">내게 맞는 TDF는 어떻게 고를까</a></li><li><a href="#s6">TDF 시장은 앞으로 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>TDF 이름 뒤 숫자(빈티지)는 목표 은퇴 연도이며, 목표가 멀수록 주식 비중이 높습니다.</li><li>적격 TDF는 퇴직연금 위험자산 70% 한도가 면제돼 적립금 전액을 담을 수 있습니다.</li><li>2026년 4월 1일부터 TDF의 특정 해외 국가 투자는 80% 이내로 제한되고, 5년 단위 위험자산 목표 비중을 공시합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>빈티지</b>: TDF 이름 뒤에 붙는 2030, 2050 같은 숫자로, 투자자의 예상 은퇴 연도를 뜻합니다.</li><li><b>글라이드패스</b>: 은퇴가 가까워질수록 주식 비중을 줄이고 채권 비중을 늘려 가도록 미리 정한 자산배분 경로입니다.</li><li><b>적격 TDF</b>: 목표 시점 전 안전자산 20% 이상, 이후 60% 이상 등 요건을 갖춰 퇴직연금 적립금 전액을 담을 수 있는 TDF입니다.</li></ul></div>
+<figure><img alt="TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유" height="851" loading="lazy" src="/img/a663d580/01.jpg" width="1280"/><figcaption>착륙 직전 바퀴를 내린 여객기</figcaption></figure>
+<h2 id="s1">금융감독원은 왜 TDF 빈티지별 수익률을 공개하나</h2><p>금융감독원은 2026년 11월 17일 퇴직연금 가이드북 보도자료에서 2027년 상반기 통합연금포털에 TDF 빈티지별 수익률 메뉴를 도입하겠다고 밝혔습니다. 앞서 4월 1일부터는 TDF의 특정 해외 국가 투자를 80% 이내로 묶고 5년 단위 위험자산 목표 비중을 공시하게 했습니다.</p><p>배경은 빠른 성장과 큰 편차입니다. 2025년 말 TDF 순자산은 25.6조 원으로 1년 새 55.2% 늘었고, 83.8%가 퇴직연금 돈이었습니다. 그런데 같은 2055년형끼리도 2025년 수익률 차이가 24.5%p에 이르렀습니다.</p>
+<h2 id="s2">TDF 글라이드패스는 어떻게 작동하나</h2><p>TDF(Target Date Fund)는 목표 은퇴 연도에 맞춰 주식과 채권 비중을 자동으로 조절하는 펀드입니다. 금융감독원 설명에 따르면 젊을 때는 앞으로 벌 소득을 믿고 변동성을 감내하고, 은퇴가 다가올수록 안전자산을 늘려 하락 위험을 줄입니다.</p><p>그래서 상승장에서는 목표가 먼 빈티지가 앞섭니다. 2025년 수익률은 2030년형 11.9%, 2040년형 14.8%, 2050년형 16.1%였습니다. 주식과 채권이 함께 떨어진 2022년에는 반대로 2025년형이 -14.0%, 2045년형이 -16.8%였습니다(자본시장연구원).</p>
+<h2 id="s3">미국 TDF는 2008년 금융위기에서 무엇을 배웠나</h2><p>미국은 2006년 연금보호법(Pension Protection Act)으로 TDF를 적격 디폴트 상품(QDIA)으로 인정했고, TDF를 메뉴에 둔 DC 플랜은 2005년 28%에서 2019년 94%로 늘었습니다(자본시장연구원 인용).</p><p>시험대는 2008년 금융위기였습니다. 미국 증권거래위원회(SEC)가 2010년 6월 23일 낸 규칙안에 따르면 2010년 목표 TDF의 2008년 손실은 평균 24%에 가까웠고, 펀드별로 약 9%에서 41%까지 갈렸습니다. 한국은 2018년 9월 적격 TDF 제도를 만들어 퇴직연금 적립금 전액 투자를 허용했습니다.</p>
+<h2 id="s4">전문기관은 TDF의 성과와 비용을 어떻게 보나</h2><p>금융감독원은 2026년 3월 31일 자료에서 2025년 TDF 수익률 13.7%가 퇴직연금 전체(6.5%)의 2배, 디폴트옵션(3.7%)의 4배라고 밝혔습니다. 다만 미국 투자 비중이 평균 43.0%, 최대 80.1%까지 쏠린 점을 위험으로 보고 국가 한도를 뒀습니다.</p><p>자본시장연구원 홍원구 연구위원은 2026년 3월 5일 보고서에서 같은 빈티지 안에서도 총보수 차이가 최대 0.80%p라고 분석했습니다. 다만 보수 상위 그룹이 비용을 뺀 뒤에도 수익률이 높아, 비용 대비 성과를 보자고 했습니다. 뱅가드(Vanguard) 2026년 보고서에서는 미국 DC 플랜의 96%가 TDF를 제공했습니다.</p>
+<h3>빈티지별 TDF 수익률과 총보수</h3><table><tr><th>빈티지</th><th>2025년 평균 수익률</th><th>2025년 최고·최저</th><th>평균 총보수(2024년 말)</th></tr><tr><td>2030년형</td><td>11.9%</td><td>16.2% · 7.9%</td><td>0.47%</td></tr><tr><td>2040년형</td><td>14.8%</td><td>18.2% · 7.9%</td><td>0.59%</td></tr><tr><td>2045년형</td><td>15.8%</td><td>19.7% · 12.0%</td><td>0.68%</td></tr><tr><td>2050년형</td><td>16.1%</td><td>22.6% · 12.1%</td><td>0.71%</td></tr><tr><td>2055년형</td><td>15.3%</td><td>31.6% · 7.1%</td><td>0.71%</td></tr></table>
+<h2 id="s5">내게 맞는 TDF는 어떻게 고를까</h2><p>금융감독원 퇴직연금 가이드북(2026년 11월)은 출생 연도에 예상 은퇴 나이를 더해 가장 가까운 빈티지를 기본으로 삼고, 투자성향과 소득 안정성에 따라 조정하라고 안내합니다. 1970년생이 60세 은퇴를 예상하면 2030년형이 출발점입니다.</p>
+<ul><li>손실을 견디기 어렵거나 소득이 불안정하면 숫자가 작은 빈티지를 검토합니다.</li><li>투자설명서 투자전략 항목에서 5년 단위 위험자산 목표 비중을 확인합니다.</li><li>상품명에 '적격'이 붙었는지, 국가별 비중과 환헤지 여부는 어떤지 봅니다.</li><li>같은 빈티지끼리 총보수와 3년 이상 수익률을 함께 비교합니다.</li><li>은퇴가 5년 이내라면 인출기 상품인 TIF도 함께 살펴봅니다.</li></ul>
+<h2 id="s6">TDF 시장은 앞으로 어떻게 달라질까</h2><p>기본 시나리오는 2027년 상반기 빈티지별 수익률 메뉴로 비교가 쉬워지고 운용사 간 보수·전략 경쟁이 커지는 경로입니다. 낙관 시나리오는 디폴트옵션 개편으로 TDF가 기본 상품 자리를 넓히는 경우인데, 자본시장연구원은 지금의 디폴트옵션이 TDF 성장에 큰 도움이 되지 못했다고 봤습니다. 비관 시나리오는 2022년처럼 주식과 채권이 함께 떨어지는 경우이며, 같은 빈티지 안의 수익률 격차와 미국 쏠림이 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>TDF는 원금이 보장되나요?</h3><p>보장되지 않습니다. TDF는 주식과 채권에 투자하는 실적배당형 펀드여서 2022년처럼 시장이 함께 떨어지면 은퇴가 가까운 빈티지도 손실이 납니다.</p><h3>빈티지를 꼭 내 은퇴 연도와 맞춰야 하나요?</h3><p>기본은 은퇴 연도에 가까운 빈티지지만, 금융감독원 가이드북은 투자성향과 소득 안정성에 따라 더 앞이나 뒤의 빈티지를 고를 수 있다고 설명합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 출생 연도와 예상 은퇴 나이로 계산하면 기준 빈티지는 몇 년형입니까?</li><li>보수가 조금 높더라도 운용 전략이 마음에 드는 TDF를 고르겠습니까, 아니면 보수를 먼저 보겠습니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://eiec.kdi.re.kr/policy/callDownload.do?num=289587&amp;filenum=1" rel="nofollow">금융감독원, 「흔들리지 않는 노후 준비의 기본 원칙 「퇴직연금 가이드북」을 적극 활용하세요」, 2026-11-17</a></li><li><a href="https://eiec.kdi.re.kr/policy/callDownload.do?num=278764&amp;filenum=1" rel="nofollow">금융감독원, 「퇴직연금·개인연금 투자자의 중장기 자산배분투자를 위해 생애주기펀드(TDF)의 안정적 운용 환경을 조성합니다」, 2026-03-31</a></li><li><a href="https://eiec.kdi.re.kr/policy/callDownload.do?num=289587&amp;filenum=2" rel="nofollow">금융감독원, 「퇴직연금 가이드북」, 2026-11-03</a></li><li><a href="https://www.kcmi.re.kr/kcmifile/report_data/2265/reportpdf_2265_1.pdf" rel="nofollow">자본시장연구원(홍원구), 「TDF의 동향과 개선 과제(이슈보고서 26-08)」, 2026-03-05</a></li><li><a href="https://www.govinfo.gov/link/fr/75/35927" rel="nofollow">미국 증권거래위원회(SEC), 「Investment Company Advertising: Target Date Retirement Fund Names and Marketing (75 FR 35920)」, 2010-06-23</a></li><li><a href="https://workplace.vanguard.com/content/dam/inst/iig-transformation/has/2026/pdf/HowAmericaSaves2026.pdf" rel="nofollow">뱅가드(Vanguard), 「How America Saves 2026」, 2026-06-01</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#퇴직연금 #퇴직연금가이드북 #TDF #타깃데이트펀드 #글라이드패스 #적격TDF #IRP #노후준비</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580&amp;text=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580&amp;title=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0&amp;body=TDF%EB%9E%80%20%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%2C%20%EA%B0%99%EC%9D%80%20%EB%B9%88%ED%8B%B0%EC%A7%80%EB%8F%84%20%EC%88%98%EC%9D%B5%EB%A5%A0%2024.5%25p%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-a663d580">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261204-0a3b45dc" rel="prev">← 디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮</a><a href="/posts/2026/20261204-ef44ad49" rel="next">급락장에 퇴직연금 전부 팔면 생기는 일, 흔한 투자 실수 대처 →</a></div><aside class="series-box"><strong><a href="/series/퇴직연금-가이드북-따라-읽기/">퇴직연금 가이드북 따라 읽기</a></strong> 전체 10편 중 6편<ol class="eps" start="4"><li><a href="/posts/2026/20261204-c7fa86bd">4편 · 퇴직연금 DB형과 DC형, 무엇이 유리할까 임금상승률로 따지는 법</a></li><li><a href="/posts/2026/20261204-0a3b45dc">5편 · 디폴트옵션 고르는 법, 적립금 82.5%가 몰린 안정형은 괜찮을까</a></li><li><strong><a href="/posts/2026/20261204-a663d580">6편 · TDF란 무엇인가, 같은 빈티지도 수익률 24.5%p 갈리는 이유</a></strong></li><li><a href="/posts/2026/20261204-ef44ad49">7편 · 급락장에 퇴직연금 전부 팔면 생기는 일, 흔한 투자 실수 대처법</a></li><li><a href="/posts/2026/20261204-66e87c61">8편 · 퇴직금 연금 수령 시 퇴직소득세 30~50% 감면, 5억 원 사례로 계산</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/퇴직연금-가이드북-따라-읽기/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261204-c7fa86bd"><img src="/img/c7fa86bd/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">퇴직연금 DB형과 DC형, 무엇이 유리할까 임금상승률로 따지는 법<span class="rc">투자 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261204-0647a52e"><img src="/img/0647a52e/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">내 퇴직연금 준비 몇 점일까, 금감원 가이드북 18문항 자가진단<span class="rc">투자 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20260731-3b278846"><img src="/img/3b278846/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">퀀트 투자, 수학 모델은 왜 위기 때 함께 무너지나<span class="rc">투자 · 2026-07-31</span></span></a></li><li><a href="/posts/2025/20250827-f1fabffa"><img src="/img/f1fabffa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아크테릭스가 끌어올린 아머스포츠, 성장주로 볼 때 따질 것<span class="rc">투자 · 2025-08-27</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
