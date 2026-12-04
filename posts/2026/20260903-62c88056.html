@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260903-62c88056">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260903-62c88056">
+<meta property="og:title" content="운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="노르웨이 대학생 1만여 명을 1년간 추적한 연구가 2026년 8월 PLOS One에 실려, 운동을 드물게 하는 학생일수록 1년 뒤 우울증과 불안장애 위험이 높았다고 보고했습니다. 운동은 뇌의 엔도카나비노이드·오피오이드 신호와 BDNF를 움직이고, 몸에 대한 자기 인식을">
+<meta property="og:description" content="노르웨이 대학생 1만여 명을 1년간 추적한 연구가 2026년 8월 PLOS One에 실려, 운동을 드물게 하는 학생일수록 1년 뒤 우울증과 불안장애 위험이 높았다고 보고했습니다. 운동은 뇌의 엔도카나비노이드·오피오이드 신호와 BDNF를 움직이고, 몸에 대한 자기 인식을">
+<meta property="og:image" content="https://thevivatimes.com/img/62c88056/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/62c88056/photo.jpg">
+<meta name="twitter:title" content="운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이">
+<meta property="article:published_time" content="2026-09-03T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T03:10:42+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이", "description": "노르웨이 대학생 1만여 명을 1년간 추적한 연구가 2026년 8월 PLOS One에 실려, 운동을 드물게 하는 학생일수록 1년 뒤 우울증과 불안장애 위험이 높았다고 보고했습니다. 운동은 뇌의 엔도카나비노이드·오피오이드 신호와 BDNF를 움직이고, 몸에 대한 자기 인식을", "datePublished": "2026-09-03T09:00:00+09:00", "dateModified": "2026-12-03T03:10:42+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260903-62c88056"}, "url": "https://thevivatimes.com/posts/2026/20260903-62c88056", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4348, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/62c88056/photo.jpg", "width": 1200, "height": 791}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이", "item": "https://thevivatimes.com/posts/2026/20260903-62c88056"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260903-62c88056</p><h1>운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 09월 03일 · 수정 2026년 12월 03일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056&amp;text=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056&amp;title=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4&amp;body=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="강변 길을 달리는 조깅객" height="791" src="/img/62c88056/photo.jpg" width="1200"/><figcaption>강변 길을 달리는 조깅객<br/>사진: Neil Theasby · <a href="https://commons.wikimedia.org/wiki/File:Jogger_running_alongside_Clifton_Ings_-_geograph.org.uk_-_7427630.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="nofollow noopener" target="_blank">CC BY-SA 2.0</a></figcaption></figure>
+<p class="lead">노르웨이 대학생 1만여 명을 1년간 추적한 연구가 2026년 8월 PLOS One에 실려, 운동을 드물게 하는 학생일수록 1년 뒤 우울증과 불안장애 위험이 높았다고 보고했습니다. 운동은 뇌의 엔도카나비노이드·오피오이드 신호와 BDNF를 움직이고, 몸에 대한 자기 인식을 바꿔 자존감을 높이는 것으로 연구됩니다. 다만 관련성을 보여 주는 연구가 많아 치료를 대신하는 것으로 보면 안 됩니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">운동을 자주 하면 우울과 불안 위험이 낮아질까</a></li><li><a href="#s2">운동하면 뇌에서는 어떤 물질이 움직이나</a></li><li><a href="#s3">러너스 하이의 설명은 어떻게 바뀌어 왔나</a></li><li><a href="#s4">전문 연구는 운동의 효과를 얼마나 크게 보나</a></li><li><a href="#s5">운동의 기분 효과를 꾸준히 누리려면 어떻게 할까</a></li><li><a href="#s6">앞으로 연구는 무엇을 밝혀야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>노르웨이 대학생 10,460명 연구에서 운동 빈도가 이후 정신건강과 가장 일관되게 연결됐습니다.</li><li>생쥐 실험에서 달리기 뒤 불안 감소는 카나비노이드 수용체를 통해 일어났습니다.</li><li>2023년 종합 검토에서 신체활동은 우울과 불안에 중간 크기의 효과를 보였습니다.</li><li>세계보건기구는 성인에게 주당 150~300분의 중강도 유산소 활동을 권고합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>엔도카나비노이드</b>: 몸이 스스로 만드는 대마 유사 물질로, 아난다마이드가 대표적이며 불안과 통증 조절에 관여합니다.</li><li><b>BDNF(뇌유래신경영양인자)</b>: 신경세포의 생존과 연결 형성을 돕는 단백질로, 학습과 기분에 관련해 연구됩니다.</li><li><b>효과크기</b>: 두 집단의 차이를 표준편차 단위로 바꾼 값으로, 클수록 효과가 크다는 뜻입니다.</li></ul></div>
+<h2 id="s1">운동을 자주 하면 우울과 불안 위험이 낮아질까</h2><p>노르웨이 서부응용과학대학의 마이클 그라스달스모엔(Michael Grasdalsmoen) 연구팀은 2026년 8월 19일 PLOS One에 전국 대학생 건강조사(SHoT) 자료를 분석한 논문을 냈습니다. 18~35세 학생 10,460명의 운동 빈도·강도·시간을 조사하고, 1년 뒤 표준화된 진단 도구로 우울증과 범불안장애를 평가했습니다.</p><p>매일 운동하는 학생에 비해 거의 운동하지 않는 학생의 상대위험은 여성 1.15배, 남성 1.33배였습니다. 주당 운동 시간이 10시간까지 늘수록 위험은 낮아졌고, 연구팀은 높은 강도보다 꾸준한 습관이 중요할 수 있다고 봤습니다. 사이언스데일리는 2026년 11월 20일 이 연구를 소개하며 인과관계는 증명하지 못했다고 전했습니다.</p>
+<h2 id="s2">운동하면 뇌에서는 어떤 물질이 움직이나</h2><p>달리기는 혈중 베타엔도르핀과 아난다마이드를 함께 높입니다. 독일 하이델베르크대 연구팀이 2015년 미국국립과학원회보(PNAS)에 낸 생쥐 실험에서는 달리기 뒤의 불안 감소와 통증 완화가 카나비노이드 수용체를 통해 일어났고, 불안 감소는 앞뇌 신경세포의 CB1 수용체가 있어야 나타났습니다.</p><p>BDNF는 또 다른 경로입니다. 미국 보스턴대 연구팀이 29개 연구(1,111명)를 묶은 메타분석에서 한 번의 운동 뒤 BDNF가 중간 정도로 늘었고(효과크기 0.46), 규칙적으로 운동해 온 사람에게서 증가 폭이 더 컸습니다. 다만 여성이 많은 연구일수록 변화가 작았습니다.</p>
+<h2 id="s3">러너스 하이의 설명은 어떻게 바뀌어 왔나</h2><p>오래 달린 뒤 찾아오는 행복감, 이른바 러너스 하이는 오랫동안 엔도르핀 때문이라고 설명됐습니다. 2008년 독일 연구팀은 양전자단층촬영(PET)으로 운동선수 10명을 2시간 달리기 전후에 촬영해, 감정을 처리하는 전두엽과 변연계에서 오피오이드 수용체 결합이 줄었고 행복감이 클수록 그 변화가 컸다고 보고했습니다.</p><p>2015년 생쥐 실험은 불안 감소와 진통에서는 엔도카나비노이드가 핵심이라는 결과를 내놓았습니다. 이제는 여러 신호 체계가 함께 작동한다고 보는 시각이 힘을 얻고 있지만, 생쥐로는 행복감 자체를 연구할 수 없다는 한계를 저자들도 밝혔습니다.</p>
+<h2 id="s4">전문 연구는 운동의 효과를 얼마나 크게 보나</h2><p>호주 사우스오스트레일리아대 연구팀이 2023년 영국스포츠의학저널(BJSM)에 낸 종합 검토는 메타분석 97편, 시험 1,039건을 모았습니다. 신체활동은 일반 치료에 비해 우울(효과크기 -0.43)과 불안(-0.42)에 중간 크기의 효과를 보였고, 강도가 높을수록 개선 폭이 컸습니다.</p><p>2024년 BMJ 네트워크 메타분석은 주요우울증 환자 대상 218개 연구에서 걷기·조깅, 요가, 근력운동의 증상 감소를 확인했지만, 비뚤림 위험이 낮은 연구가 1건뿐이어서 근거 확신도는 낮게 평가됐습니다. 청소년 연구를 모은 2016년 소아과학(Pediatrics) 검토에서는 운동 뒤 몸에 대한 자기 인식과 자존감이 함께 좋아진다는 근거가 가장 강했습니다.</p>
+<h3>운동과 정신건강 주요 연구 비교</h3><table><tr><th>연구</th><th>발표</th><th>핵심 결과</th></tr><tr><td>PLOS One 노르웨이 대학생 추적</td><td>2026년 8월</td><td>운동이 드문 학생 상대위험 여성 1.15배, 남성 1.33배</td></tr><tr><td>BJSM 종합 검토</td><td>2023년</td><td>우울 -0.43, 불안 -0.42의 중간 효과</td></tr><tr><td>BMJ 네트워크 메타분석</td><td>2024년</td><td>걷기·요가·근력운동 효과, 근거 확신도 낮음</td></tr><tr><td>보스턴대 BDNF 메타분석</td><td>2015년</td><td>한 번의 운동 뒤 BDNF 증가(0.46)</td></tr></table>
+<h2 id="s5">운동의 기분 효과를 꾸준히 누리려면 어떻게 할까</h2><p>연구 결과를 생활에 옮길 때는 강도보다 빈도를 먼저 챙기는 것이 실용적입니다. 세계보건기구(WHO)는 성인에게 주당 150~300분의 중강도 유산소 활동과 주 2일 이상의 근력운동을 권고하지만, 전 세계 성인의 31%가 이에 못 미칩니다.</p>
+<ul><li>짧더라도 일주일에 여러 번 운동하는 날을 정해 둔다</li><li>걷기, 요가, 근력운동처럼 오래 이어 갈 수 있는 종류를 고른다</li><li>운동 전후의 기분과 수면을 간단히 기록해 변화를 확인한다</li><li>우울감이나 불안이 오래가면 운동만으로 버티지 말고 전문가와 상담한다</li></ul>
+<h2 id="s6">앞으로 연구는 무엇을 밝혀야 하나</h2><p>지금 근거의 약점은 관찰연구가 많고, 기대 효과를 배제하기 어렵다는 점입니다. BMJ 연구진도 참가자와 연구진을 가리는 설계를 제안했습니다. 사람에게서 엔도카나비노이드와 BDNF가 기분 변화를 실제로 매개하는지 밝히는 무작위 시험이 다음 과제이며, WHO는 다음 신체활동 지침을 2030년에 낼 예정입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>운동 직후 기분이 좋아지는 것은 엔도르핀 때문인가요?</h3><p>오피오이드도 관여하지만, 동물 실험에서는 불안 감소와 진통에 엔도카나비노이드가 핵심 역할을 했습니다. 사람에서는 여러 신호가 함께 작동한다고 봅니다.</p><h3>강하게 운동해야 정신건강에 도움이 되나요?</h3><p>종합 검토에서는 강도가 높을수록 개선 폭이 컸지만, 노르웨이 대학생 연구에서는 빈도가 가장 일관된 요인이었습니다. 꾸준히 할 수 있는 수준이 출발점입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나는 운동의 강도와 빈도 가운데 무엇을 더 쉽게 지킬 수 있습니까?</li><li>운동 뒤 달라지는 기분을 어떻게 기록해 보겠습니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0353787" rel="nofollow">PLOS One(Grasdalsmoen 외), 「Physical exercise and risk of common mental disorders among higher education students: A national prospective study」, 2026-08-19</a></li><li><a href="https://www.sciencedaily.com/releases/2026/11/261119194601.htm" rel="nofollow">사이언스데일리(PLOS 보도자료), 「For better mental health, how often you exercise may matter more than how hard」, 2026-11-20</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=26438875&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PNAS(Fuss 외), PubMed, 「A runner's high depends on cannabinoid receptors in mice」, 2015-10-05</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=18296435&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Cerebral Cortex(Boecker 외), PubMed, 「The runner's high: opioidergic mechanisms in the human brain」, 2008-02-21</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25455510&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Psychiatric Research(Szuhany 외), PubMed, 「A meta-analytic review of the effects of exercise on brain-derived neurotrophic factor」, 2014-10-12</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=36796860&amp;rettype=abstract&amp;retmode=text" rel="nofollow">British Journal of Sports Medicine(Singh 외), PubMed, 「Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews」, 2023-02-16</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=38355154&amp;rettype=abstract&amp;retmode=text" rel="nofollow">BMJ(Noetel 외), PubMed, 「Effect of exercise for depression: systematic review and network meta-analysis of randomised controlled trials」, 2024-02-14</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=27542849&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Pediatrics(Lubans 외), PubMed, 「Physical Activity for Cognitive and Mental Health in Youth: A Systematic Review of Mechanisms」, 2016-08-19</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" rel="nofollow">세계보건기구(WHO), 「Physical activity (Fact sheet)」, 2026-11-04</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#운동과뇌 #운동효과 #러너스하이 #엔도카나비노이드 #BDNF #정신건강 #자존감</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056&amp;text=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056&amp;title=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4&amp;body=%EC%9A%B4%EB%8F%99%20%EB%92%A4%20%EC%9D%98%EC%9A%95%EA%B3%BC%20%EC%9E%90%EC%8B%A0%EA%B0%90%EC%9D%B4%20%EC%83%9D%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%2C%20%EB%87%8C%EC%97%90%EC%84%9C%EB%8A%94%20%EB%AC%B4%EC%8A%A8%20%EC%9D%BC%EC%9D%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260903-62c88056">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250304-49505a29"><img src="/img/49505a29/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">중년 남성의 잠, 근력 운동은 얼마나 도움이 되나<span class="rc">건강과 의학 · 2025-03-04</span></span></a></li><li><a href="/posts/2026/20260102-d618d8ba"><img src="/img/d618d8ba/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">기분을 지키는 생활 습관, 연구가 확인한 것과 한계는<span class="rc">건강과 의학 · 2026-01-02</span></span></a></li><li><a href="/posts/2026/20260907-5a523227"><img src="/img/5a523227/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">운동·커피·사탕의 상쾌함은 어떻게 다를까, 연구가 말하는 차이<span class="rc">건강과 의학 · 2026-09-07</span></span></a></li><li><a href="/posts/2026/20260323-d9bc7a2c"><img src="/img/d9bc7a2c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">맨몸 코어·균형 운동, 집과 회사에서 무엇을 얼마나 할까<span class="rc">건강과 의학 · 2026-03-23</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260110-520fdce9">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260110-520fdce9">
+<meta property="og:title" content="미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 7월 미국 이민세관집행국(ICE) 요원들이 차량을 세우던 중 잇달아 총격 사망 사건이 나자, 당국은 급하지 않은 차량 단속을 멈췄습니다. 미국에서 경찰 총격이 잦은 배경으로 연구자들은 총기가 흔한 환경과 짧은 순간에 생사를 판단해야 하는 단속 구조를 꼽습니다">
+<meta property="og:description" content="2026년 7월 미국 이민세관집행국(ICE) 요원들이 차량을 세우던 중 잇달아 총격 사망 사건이 나자, 당국은 급하지 않은 차량 단속을 멈췄습니다. 미국에서 경찰 총격이 잦은 배경으로 연구자들은 총기가 흔한 환경과 짧은 순간에 생사를 판단해야 하는 단속 구조를 꼽습니다">
+<meta property="og:image" content="https://thevivatimes.com/img/520fdce9/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/520fdce9/photo.jpg">
+<meta name="twitter:title" content="미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙">
+<meta property="article:published_time" content="2026-01-10T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T04:46:12+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙", "description": "2026년 7월 미국 이민세관집행국(ICE) 요원들이 차량을 세우던 중 잇달아 총격 사망 사건이 나자, 당국은 급하지 않은 차량 단속을 멈췄습니다. 미국에서 경찰 총격이 잦은 배경으로 연구자들은 총기가 흔한 환경과 짧은 순간에 생사를 판단해야 하는 단속 구조를 꼽습니다", "datePublished": "2026-01-10T09:00:00+09:00", "dateModified": "2026-12-03T04:46:12+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260110-520fdce9"}, "url": "https://thevivatimes.com/posts/2026/20260110-520fdce9", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 4044, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/520fdce9/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙", "item": "https://thevivatimes.com/posts/2026/20260110-520fdce9"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260110-520fdce9</p><h1>미국 경찰 총격은 왜 잦나, 교통 단속 때 지킬 안전 수칙</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 01월 10일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9&amp;text=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9&amp;title=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99&amp;body=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="라스베이거스 경찰관의 교통 단속 현장" height="800" src="/img/520fdce9/photo.jpg" width="1200"/><figcaption>라스베이거스 경찰관의 교통 단속 현장<br/>사진: Noah Wulf · <a href="https://commons.wikimedia.org/wiki/File:LVMPD_Officer_Talking_to_Motorist_During_Traffic_Stop.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">2026년 7월 미국 이민세관집행국(ICE) 요원들이 차량을 세우던 중 잇달아 총격 사망 사건이 나자, 당국은 급하지 않은 차량 단속을 멈췄습니다. 미국에서 경찰 총격이 잦은 배경으로 연구자들은 총기가 흔한 환경과 짧은 순간에 생사를 판단해야 하는 단속 구조를 꼽습니다. 단속을 받는 운전자는 손을 보이게 두고 지시에 따르며, 이의는 말과 사후 절차로 제기하는 것이 공식 안내의 핵심입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 여름 차량 단속에서 무슨 일이 있었나</a></li><li><a href="#s2">미국 경찰은 왜 총을 쏘는 순간이 많을까</a></li><li><a href="#s3">미국 법원은 경찰 총격을 어떻게 판단해 왔나</a></li><li><a href="#s4">공식 통계와 연구는 무엇을 말하나</a></li><li><a href="#s5">단속에 걸렸을 때 어떻게 행동해야 안전할까</a></li><li><a href="#s6">앞으로 무엇이 달라질 수 있나</a></li><li><a href="#s7">한국 여행자가 알아 둘 권리는 무엇인가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>비영리 데이터 단체 집계로 2025년 미국 경찰에 의해 숨진 사람은 최소 1,314명으로 6년 만에 줄었습니다.</li><li>FBI 집계로 2025년 범죄로 숨진 경찰관은 53명이고, 경찰관 폭행 비율은 100명당 13.8건으로 10년 사이 가장 높았습니다.</li><li>연방대법원은 2025년 5월 15일 경찰 총격의 적법성을 총격 직전 몇 초가 아니라 상황 전체로 판단해야 한다고 판결했습니다.</li><li>주 차량관리국 안내는 차를 안전하게 세우고 손을 보이게 두며, 서류를 꺼내기 전에 위치를 먼저 말하라고 권합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>LEOKA</b>: 미국 연방수사국(FBI)이 해마다 내는 경찰관 순직·피습 통계 보고서입니다.</li><li><b>객관적 합리성</b>: 경찰의 물리력 사용이 현장의 합리적인 경찰관 관점에서 정당했는지를 따지는 미국 판례의 기준입니다.</li><li><b>위협 순간 원칙</b>: 총격 직전 위협만 보고 적법성을 판단하던 일부 하급심의 방식으로, 2025년 연방대법원이 받아들이지 않았습니다.</li></ul></div>
+<h2 id="s1">2026년 여름 차량 단속에서 무슨 일이 있었나</h2><p>NPR 보도에 따르면 2026년 7월 13일 메인주 비드퍼드에서 ICE 요원들이 26세 콜롬비아 국적 남성의 차를 세우려다 총을 쐈고, 남성은 숨졌습니다. 그 일주일 전 텍사스주 휴스턴에서도 차량을 세우던 요원이 운전자를 쐈습니다.</p><p>국토안보부는 차량이 달아나며 공공의 안전을 위협했다고 밝혔지만, 요원들은 보디캠을 달지 않아 영상 증거가 없었습니다. ICE는 급하지 않은 차량 단속을 일단 멈추기로 했습니다(NPR, 2026년 7월 14일).</p>
+<h2 id="s2">미국 경찰은 왜 총을 쏘는 순간이 많을까</h2><p>하버드대 연구진은 2019년 학술지 논문에서 미국 경찰이 해마다 약 1,000명의 민간인을 숨지게 하고 그 대부분이 총격이라고 정리했습니다. 주별로 비교하면 강력범죄율 등을 고려한 뒤에도 가정의 총기 보유율이 높을수록 경찰 총격 사망률이 높았습니다.</p><p>총기가 흔한 사회에서 경찰은 상대가 무장했을 가능성을 늘 전제합니다. 연방 판례는 물리력이 객관적으로 합리적이어야 한다고 요구하지만, 그 판단은 몇 초 안에 이뤄집니다.</p>
+<h2 id="s3">미국 법원은 경찰 총격을 어떻게 판단해 왔나</h2><p>연방대법원은 1985년 테네시 대 가너 판결과 1989년 그레이엄 대 코너 판결에서 경찰 물리력의 합리성을 상황 전체로 따져야 한다는 틀을 세웠습니다.</p><p>2025년 5월 15일 바니스 대 펠릭스 판결은 통행료 위반으로 세운 차가 출발하자 경찰관이 문틀에 올라 총을 쏜 사건을 다뤘습니다. 하급심은 위협이 있던 마지막 2초만 봤지만, 대법원은 만장일치로 단속 이유와 앞선 경위까지 함께 보라고 했습니다.</p>
+<h2 id="s4">공식 통계와 연구는 무엇을 말하나</h2><p>경찰 쪽 위험도 큽니다. FBI가 2026년 5월 낸 LEOKA 보고서에 따르면 2025년 범죄로 숨진 경찰관은 53명으로 2024년 64명보다 줄었지만, 이 가운데 43명이 총에 맞았고 5명은 교통 단속 중이었습니다. 신고된 경찰관 폭행은 9만 178건이었습니다.</p><p>민권 단체 쪽은 숨진 시민에 주목합니다. 매핑 폴리스 바이올런스는 2025년 최소 1,314명이 경찰에 의해 숨져 2024년보다 5% 줄었다고 집계했습니다. 2021년 랜싯 논문은 1980~2018년 경찰 폭력 사망의 절반 넘게 정부 사망 통계에서 빠졌다고 추정했습니다.</p>
+<h3>경찰 총격을 보는 공식 통계와 연구</h3><table><tr><th>기관·연구</th><th>발표</th><th>핵심 내용</th></tr><tr><td>FBI LEOKA</td><td>2026년 5월</td><td>2025년 경찰관 53명 피살, 폭행 100명당 13.8건</td></tr><tr><td>법무부 사법통계국(BJS)</td><td>2024년 10월</td><td>2022년 16세 이상 19%가 경찰과 접촉</td></tr><tr><td>매핑 폴리스 바이올런스</td><td>2025년 연말 보고서</td><td>2025년 최소 1,314명 사망, 5% 감소</td></tr><tr><td>PNAS 논문</td><td>2019년 8월</td><td>흑인 남성 평생 위험 약 1,000명당 1명</td></tr></table>
+<h2 id="s5">단속에 걸렸을 때 어떻게 행동해야 안전할까</h2><p>조지아주 운전면허청이 소개하는 미국 자동차행정협회 지침과 캘리포니아 차량관리국 안내서를 정리하면 다음과 같습니다. 렌터카를 모는 여행자도 똑같이 적용됩니다.</p>
+<ul><li>경광등이 보이면 방향지시등을 켜고 안전한 곳에 차를 세운 뒤 시동을 끕니다.</li><li>지시가 없으면 차 안에 머물고, 밤에는 실내등을 켭니다.</li><li>운전자와 동승자 모두 손을 운전대 위나 잘 보이는 곳에 둡니다.</li><li>면허증·보험·등록증을 꺼내기 전에 위치를 말하고 경찰관의 확인을 기다립니다.</li><li>부당하다고 느껴도 몸으로 저항하지 말고 말로 이의를 밝힌 뒤 나중에 민원을 냅니다.</li></ul>
+<h2 id="s6">앞으로 무엇이 달라질 수 있나</h2><p>낙관적으로 보면 보디캠 의무화와 대법원의 상황 전체 판단 기준이 책임 규명을 쉽게 만들 수 있습니다. 비관적으로 보면 차량 추격 제한을 푼 지역이 늘면서 사망이 다시 늘 수 있다고 매핑 폴리스 바이올런스는 경고합니다. 연방 요원 보디캠 보급과 해마다 나오는 FBI·민간 집계의 방향이 신호입니다.</p>
+<h2 id="s7">한국 여행자가 알아 둘 권리는 무엇인가</h2><p>캘리포니아 안내서에 따르면 경찰관은 질문 전에 단속 이유를 알려야 하고, 운전자는 차량 수색 요청을 거절할 수 있지만 경찰관이 수색을 강행하면 막아서는 안 됩니다. 공개적으로 알리고 하는 녹음은 대체로 보호됩니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>미국 경찰과 마주치는 일은 얼마나 흔한가요?</h3><p>법무부 사법통계국 조사에서 2022년 16세 이상 주민의 19%인 약 4,920만 명이 경찰과 접촉했고, 운전 중 단속을 받은 사람은 5.2%였습니다. 경찰과 접촉한 사람 가운데 물리력 위협이나 사용을 겪은 비율은 1.5%였습니다.</p><h3>단속 중 휴대전화로 녹화해도 되나요?</h3><p>캘리포니아 안내서는 공공장소에서 경찰과의 대화를 녹음할 권리가 대체로 보호된다고 설명합니다. 다만 녹음 사실을 분명히 알리고 경찰의 직무를 방해하지 말아야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>총기 보유율과 경찰 총격의 관계는 한국 사회와 어떻게 다를까요?</li><li>보디캠 영상 공개는 경찰과 시민 모두에게 어떤 영향을 줄까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.npr.org/2026/07/14/nx-s1-5893456/ice-vehicle-biddeford-houston" rel="nofollow">NPR, 「In the aftermath of deadly shootings, ICE pauses most traffic stops」, 2026-07-14</a></li><li><a href="https://cde.ucr.cjis.gov/LATEST/resources/reports/Officers%20Killed%20and%20Assaulted%20in%20the%20Line%20of%20Duty%2C%202025.pdf" rel="nofollow">미국 연방수사국(FBI) UCR, 「Officers Killed and Assaulted in the Line of Duty, 2025」, 2026-05-01</a></li><li><a href="https://bjs.ojp.gov/document/cbpp22.pdf" rel="nofollow">미국 법무부 사법통계국(BJS), 「Contacts Between Police and the Public, 2022」, 2024-10-01</a></li><li><a href="https://www.supremecourt.gov/opinions/24pdf/23-1239_onjq.pdf" rel="nofollow">미국 연방대법원, 「Barnes v. Felix, No. 23-1239」, 2025-05-15</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=30311055&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Urban Health(헤멘웨이 외), 「Variation in Rates of Fatal Police Shootings across US States: the Role of Firearm Availability」, 2019-02-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=34600625&amp;rettype=abstract&amp;retmode=text" rel="nofollow">The Lancet(GBD 2019 공동연구진), 「Fatal police violence by race and state in the USA, 1980-2019: a network meta-regression」, 2021-10-02</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=31383756&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PNAS(에드워즈 외), 「Risk of being killed by police use of force in the United States by age, race-ethnicity, and sex」, 2019-08-20</a></li><li><a href="https://www.mappingpoliceviolence.org/files/mpv-year-end-report-2025.pdf" rel="nofollow">매핑 폴리스 바이올런스(Campaign Zero), 「U.S. Police Violence in 2025: Year-end Report」, 2026-01-01</a></li><li><a href="https://dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads-cont1/" rel="nofollow">캘리포니아 차량관리국(DMV), 「California Driver's Handbook: Navigating the Roads」, 2026-12-03</a></li><li><a href="https://dds.georgia.gov/aamva" rel="nofollow">조지아주 운전면허청(DDS), 「AAMVA: What to do when stopped by law enforcement」, 2026-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#미국경찰 #경찰총격 #교통단속 #미국여행안전 #보디캠 #공권력</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9&amp;text=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9&amp;title=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99&amp;body=%EB%AF%B8%EA%B5%AD%20%EA%B2%BD%EC%B0%B0%20%EC%B4%9D%EA%B2%A9%EC%9D%80%20%EC%99%9C%20%EC%9E%A6%EB%82%98%2C%20%EA%B5%90%ED%86%B5%20%EB%8B%A8%EC%86%8D%20%EB%95%8C%20%EC%A7%80%ED%82%AC%20%EC%95%88%EC%A0%84%20%EC%88%98%EC%B9%99%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260110-520fdce9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250807-e4a90fc8"><img src="/img/e4a90fc8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">기자와 PD를 꿈꾼다면, 취재 현장의 현실을 어떻게 미리 알아볼까<span class="rc">시사와 공부(AI·IT) · 2025-08-07</span></span></a></li><li><a href="/posts/2025/20250903-7666c90f"><img src="/img/7666c90f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">케데헌 &#x27;골든&#x27;의 성장 서사는 왜 세계를 움직였나<span class="rc">시사와 공부(AI·IT) · 2025-09-03</span></span></a></li><li><a href="/posts/2026/20261019-19c8703f"><img src="/img/19c8703f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앤트로픽 사내 보고서로 본 AI 에이전트와 신입 채용, 어디까지 믿을까<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2026/20260323-cf6537b3"><img src="/img/cf6537b3/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">뱅크시 정체 보도가 던진 질문, 익명 예술은 무엇을 지키나<span class="rc">시사와 공부(AI·IT) · 2026-03-23</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

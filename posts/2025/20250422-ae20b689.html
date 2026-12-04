@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>브라이언 니콜은 어떻게 스타벅스를 다시 성장시켰나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250422-ae20b689">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250422-ae20b689">
+<meta property="og:title" content="브라이언 니콜은 어떻게 스타벅스를 다시 성장시켰나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="스타벅스가 2026년 10월 29일 발표한 2026 회계연도 4분기 실적에서 세계 동일 매장 매출이 7.2% 늘며 다섯 분기 연속 성장했습니다. 이 반등을 이끈 사람은 타코벨과 치폴레를 되살린 뒤 2024년 9월 스타벅스를 맡은 브라이언 니콜(Brian Niccol)입">
+<meta property="og:description" content="스타벅스가 2026년 10월 29일 발표한 2026 회계연도 4분기 실적에서 세계 동일 매장 매출이 7.2% 늘며 다섯 분기 연속 성장했습니다. 이 반등을 이끈 사람은 타코벨과 치폴레를 되살린 뒤 2024년 9월 스타벅스를 맡은 브라이언 니콜(Brian Niccol)입">
+<meta property="og:image" content="https://thevivatimes.com/img/ae20b689/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/ae20b689/photo.jpg">
+<meta name="twitter:title" content="브라이언 니콜은 어떻게 스타벅스를 다시 성장시켰나">
+<meta property="article:published_time" content="2025-04-22T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T17:48:50+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "브라이언 니콜은 어떻게 스타벅스를 다시 성장시켰나", "description": "스타벅스가 2026년 10월 29일 발표한 2026 회계연도 4분기 실적에서 세계 동일 매장 매출이 7.2% 늘며 다섯 분기 연속 성장했습니다. 이 반등을 이끈 사람은 타코벨과 치폴레를 되살린 뒤 2024년 9월 스타벅스를 맡은 브라이언 니콜(Brian Niccol)입", "datePublished": "2025-04-22T09:00:00+09:00", "dateModified": "2026-12-02T17:48:50+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250422-ae20b689"}, "url": "https://thevivatimes.com/posts/2025/20250422-ae20b689", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 3608, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/ae20b689/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "브라이언 니콜은 어떻게 스타벅스를 다시 성장시켰나", "item": "https://thevivatimes.com/posts/2025/20250422-ae20b689"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 브라이언 니콜은 어떻게 스타벅스를 다시 성장시켰나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20250422-ae20b689</p><h1>브라이언 니콜은 어떻게 스타벅스를 다시 성장시켰나</h1><p class="meta"><a href="/people/">인물</a> · 2025년 04월 22일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689&amp;text=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689&amp;title=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98&amp;body=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="스타벅스 최고경영자 브라이언 니콜" height="800" src="/img/ae20b689/photo.jpg" width="1200"/><figcaption>스타벅스 최고경영자 브라이언 니콜<br/>사진: Phi Delta Theta · <a href="https://commons.wikimedia.org/wiki/File:Brian_Niccol_(uncropped).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">스타벅스가 2026년 10월 29일 발표한 2026 회계연도 4분기 실적에서 세계 동일 매장 매출이 7.2% 늘며 다섯 분기 연속 성장했습니다. 이 반등을 이끈 사람은 타코벨과 치폴레를 되살린 뒤 2024년 9월 스타벅스를 맡은 브라이언 니콜(Brian Niccol)입니다. 그의 방식은 할인 대신 품질과 매장 경험, 주문 속도를 고치는 데 집중하는 것입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">스타벅스 실적 반등, 무엇이 달라졌나</a></li><li><a href="#s2">외식 기업의 턴어라운드는 어떻게 작동하나</a></li><li><a href="#s3">니콜은 치폴레를 어떻게 되살렸나</a></li><li><a href="#s4">전문가들은 니콜의 리더십을 어떻게 평가하나</a></li><li><a href="#s5">니콜의 방식에서 무엇을 배울 수 있나</a></li><li><a href="#s6">스타벅스의 다음 과제는 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>스타벅스의 2026 회계연도 매출은 2% 늘어 원화로 약 50조 원 규모였습니다(2026년 12월 1일 유럽중앙은행 기준환율 환산).</li><li>니콜이 치폴레를 이끈 2018년 3월부터 2024년 8월까지 치폴레 주가는 776% 올랐습니다.</li><li>치폴레의 디지털 매출 비중은 2년 만에 5% 미만에서 18% 이상으로 커졌습니다.</li><li>니콜은 회복 계획이던 '백 투 스타벅스'를 이제 성장 계획이라고 부릅니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>턴어라운드(turnaround)</b>: 실적이 나빠진 기업이 전략과 운영을 바꿔 다시 성장 궤도로 돌아오는 과정입니다.</li><li><b>동일 매장 매출</b>: 일정 기간 이상 영업한 기존 매장만 비교한 매출 증감률로, 새 매장 효과를 뺀 실력을 보여 줍니다.</li><li><b>객단가</b>: 손님 한 명이 한 번 주문할 때 내는 평균 금액입니다.</li></ul></div>
+<h2 id="s1">스타벅스 실적 반등, 무엇이 달라졌나</h2><p>스타벅스는 2026년 10월 29일 9월 27일로 끝난 2026 회계연도 4분기 실적을 발표했습니다. 세계 동일 매장 매출은 7.2%, 미국은 7.7% 늘었고, 일회성 항목을 뺀 주당순이익은 80센트로 54% 증가했습니다. 매출은 중국 사업을 합작 법인 방식으로 바꾼 영향으로 4% 줄어든 91억 달러(약 12조 원)였습니다.</p><p>니콜 회장 겸 최고경영자는 백 투 스타벅스가 회복 계획에서 출발해 이제 성장 계획이 됐다고 밝혔습니다. 그가 외식업의 대표적인 턴어라운드 경영자로 꼽히는 이유를 경력에서 살펴봅니다.</p>
+<h2 id="s2">외식 기업의 턴어라운드는 어떻게 작동하나</h2><p>외식 기업의 매출은 방문 거래 수와 객단가가 함께 움직입니다. 2026 회계연도 4분기 스타벅스의 세계 매출 증가는 객단가 5.2% 상승과 거래 1.8% 증가가 만든 결과입니다.</p><p>할인은 짧은 기간 방문을 늘리지만 브랜드 가치를 낮출 수 있습니다. 예일대 경영대학원 제프리 소넨펠드(Jeffrey Sonnenfeld) 교수 등은 2024년 8월 19일 글에서 니콜의 방식을 할인 대신 고급화와 성장 중심 마케팅으로 요약했습니다.</p>
+<h2 id="s3">니콜은 치폴레를 어떻게 되살렸나</h2><p>니콜은 프록터앤드갬블(P&amp;G)과 얌브랜즈(Yum! Brands)를 거쳐 타코벨 최고경영자를 지냈고, 2003년 시카고대 부스 경영대학원에서 MBA를 받았습니다. 2018년 3월 그가 맡은 치폴레는 2015년부터 이어진 식품 안전 사고로 1,100명 넘게 병을 앓은 뒤였습니다. 최악이던 2016년 동일 매장 매출은 20% 줄었고 영업이익은 거의 93% 감소했습니다(CNBC).</p><p>니콜은 첫 실적 발표에서 매출 성장, 디지털 접근성, 메뉴 혁신, 운영 효율, 조직 문화의 다섯 가지 전략을 내놓았습니다. 온라인 주문 전용 조리 라인과 픽업 선반을 늘리자 2018년 2분기 디지털 매출이 33% 뛰었습니다. 2019년 인터뷰에서 그는 디지털 비중이 2년 전 5% 미만에서 18% 이상이 됐다고 말했습니다(시카고대 부스 매거진). 재임 기간 치폴레 주가는 776% 올라 같은 기간 S&amp;P500 상승률 약 110%를 크게 앞섰습니다.</p>
+<h2 id="s4">전문가들은 니콜의 리더십을 어떻게 평가하나</h2><p>예일대 소넨펠드 교수 등은 니콜 이전 스타벅스가 할인 위주 전략으로 방문객 감소를 막지 못했다고 봤습니다. 이들은 치폴레에서 보인 고급화와 운영 개선이 스타벅스에 맞는다고 평가하면서도, 약 3,500개 매장에서 약 40,000개 매장으로 규모가 커지는 점을 과제로 꼽았습니다.</p><p>TD증권 애널리스트 앤드루 찰스(Andrew Charles)는 2025년 7월 CNBC 인터뷰에서 치폴레는 식품 안전이라는 큰 문제 하나였지만 스타벅스는 모바일 주문 대기, 노사 갈등, 중국 경쟁 같은 중간 크기 문제가 여럿이라고 분석했습니다. 2024년 8월 13일 니콜 영입 발표 날 스타벅스 주가는 24.5% 올랐습니다.</p>
+<h3>브라이언 니콜 경영 연표</h3><table><tr><th>연도</th><th>사건</th><th>결과</th></tr><tr><td>2003</td><td>시카고대 부스 경영대학원 MBA</td><td>데이터 기반 토론 방식 체득</td></tr><tr><td>2012</td><td>타코벨 사장으로 식품 안전 사고 대응</td><td>위기 관리 경험 축적</td></tr><tr><td>2018</td><td>치폴레 최고경영자 취임</td><td>그해 주가 약 40% 상승</td></tr><tr><td>2024</td><td>스타벅스 최고경영자 영입 발표</td><td>발표일 주가 24.5% 상승</td></tr><tr><td>2026</td><td>회계연도 4분기 실적 발표</td><td>세계 동일 매장 매출 7.2% 증가</td></tr></table>
+<h2 id="s5">니콜의 방식에서 무엇을 배울 수 있나</h2><p>니콜의 턴어라운드에는 공통된 판단 순서가 있습니다. 조직이나 가게를 되살리려는 사람은 다음을 점검해 볼 수 있습니다.</p>
+<ul><li>문제가 큰 원인 하나인지, 작은 원인 여럿인지 먼저 가린다</li><li>할인보다 품질과 고객 경험을 알리는 메시지를 앞세운다</li><li>매장 손님과 온라인 주문 손님의 동선을 나눠 서로 기다리지 않게 한다</li><li>현장 직원의 불편을 먼저 듣고 교육과 임금에 투자한다</li><li>결정을 빨리 내리고 그 결과에 대한 피드백을 받아들인다</li></ul>
+<h2 id="s6">스타벅스의 다음 과제는 무엇인가</h2><p>스타벅스는 2027 회계연도 일회성 항목을 뺀 주당순이익을 3.15~3.25달러, 북미 동일 매장 매출 증가율을 4%로 제시했습니다(CNBC, 2026년 10월 29일). 낙관 시나리오는 미국 매장 개선이 이어지고 해외 사업까지 회복되는 경우입니다. 비관 시나리오는 4분기 0.9% 증가에 그친 해외 매출과 커피 가격 하락이 성장을 누르는 경우입니다. 미국·캐나다 매장 1,700곳 넘게 진행한 개선 공사의 효과가 이어지는지가 판단 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>브라이언 니콜은 언제 스타벅스 최고경영자가 됐나요?</h3><p>스타벅스는 2024년 8월 13일 니콜 영입을 발표했고, 그는 그해 9월부터 회장 겸 최고경영자로 회사를 이끌고 있습니다.</p><h3>치폴레 시절 가장 큰 성과는 무엇인가요?</h3><p>식품 안전 사고로 무너진 신뢰를 되찾고 디지털 주문을 키운 것입니다. 디지털 매출 비중은 2년 만에 5% 미만에서 18% 이상으로 늘었습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 속한 조직의 문제는 큰 원인 하나입니까, 작은 원인 여럿입니까?</li><li>할인 없이 손님을 다시 부르려면 무엇을 먼저 바꿔야 할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://finviz.com/news/412111/starbucks-reports-q4-and-full-fiscal-year-2026-results" rel="nofollow">스타벅스(Business Wire 배포, Finviz 게재), 「Starbucks Reports Q4 and Full Fiscal Year 2026 Results」, 2026-10-29</a></li><li><a href="https://www.cnbc.com/2026/10/29/starbucks-sbux-q4-2026-earnings.html" rel="nofollow">CNBC, 「Starbucks (SBUX) Q4 2026 earnings」, 2026-10-29</a></li><li><a href="https://www.cnbc.com/investingclub/2025/07/28/brian-niccols-quick-success-at-chipotle-has-not-made-fixing-starbucks-any-easier.html" rel="nofollow">CNBC, 「Brian Niccol's quick success at Chipotle has not made fixing Starbucks any easier」, 2025-07-28</a></li><li><a href="https://www.chicagobooth.edu/magazine/2019/fall/chipotle-ceo-brian-niccol" rel="nofollow">시카고대 부스 경영대학원(Chicago Booth Magazine), 「Chipotle CEO Brian Niccol (Fall 2019)」, 2019-09-01</a></li><li><a href="https://insights.som.yale.edu/insights/has-starbucks-finally-found-the-right-leader" rel="nofollow">예일대 경영대학원(Yale Insights), 「Has Starbucks Finally Found the Right Leader?」, 2024-08-19</a></li><li><a href="https://data-api.ecb.europa.eu/service/data/EXR/D.KRW+USD.EUR.SP00.A?startPeriod=2026-12-01&amp;endPeriod=2026-12-01&amp;format=jsondata" rel="nofollow">유럽중앙은행(ECB), 「Euro foreign exchange reference rates, KRW and USD」, 2026-12-01</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#브라이언니콜 #스타벅스 #치폴레 #턴어라운드 #외식업경영 #백투스타벅스</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689&amp;text=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689&amp;title=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98&amp;body=%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B8%20%EB%8B%88%EC%BD%9C%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%84%B1%EC%9E%A5%EC%8B%9C%EC%BC%B0%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250422-ae20b689">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250807-c37959dc"><img src="/img/c37959dc/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김병훈 에이피알 대표, 자본금 5천만 원 창업을 K뷰티 시총 1위로 키운 방식<span class="rc">인물 · 2025-08-07</span></span></a></li><li><a href="/posts/2024/20241121-b9ec89cd"><img src="/img/b9ec89cd/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미셸 강, 헬스케어 IT 창업자는 어떻게 여자축구 판을 바꾸나<span class="rc">인물 · 2024-11-21</span></span></a></li><li><a href="/posts/2025/20251021-d9d071c6"><img src="/img/d9d071c6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">피터 틸, 페이팔 공동 창업자에서 팔란티어와 미국 정치의 큰손으로<span class="rc">인물 · 2025-10-21</span></span></a></li><li><a href="/posts/2026/20261010-5907ba0d"><img src="/img/5907ba0d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">장이밍, 틱톡 창업자는 어떻게 중국 최고 부자가 됐나<span class="rc">인물 · 2026-10-10</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

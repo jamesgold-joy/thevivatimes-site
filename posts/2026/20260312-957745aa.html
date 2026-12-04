@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260312-957745aa">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260312-957745aa">
+<meta property="og:title" content="F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미 공군은 2026년 8~9월 2025년 이란 핵시설 공습을 호위한 F-22 조종사 7명에게 수훈비행십자훈장을 수여했습니다. F-22의 임무는 폭격기와 지원기가 안전하게 움직일 수 있도록 하늘을 먼저 장악하는 제공 임무입니다. 그 바탕은 레이더에 덜 잡히는 스텔스 설계">
+<meta property="og:description" content="미 공군은 2026년 8~9월 2025년 이란 핵시설 공습을 호위한 F-22 조종사 7명에게 수훈비행십자훈장을 수여했습니다. F-22의 임무는 폭격기와 지원기가 안전하게 움직일 수 있도록 하늘을 먼저 장악하는 제공 임무입니다. 그 바탕은 레이더에 덜 잡히는 스텔스 설계">
+<meta property="og:image" content="https://thevivatimes.com/img/957745aa/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/957745aa/photo.jpg">
+<meta name="twitter:title" content="F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전">
+<meta property="article:published_time" content="2026-03-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T06:17:30+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전", "description": "미 공군은 2026년 8~9월 2025년 이란 핵시설 공습을 호위한 F-22 조종사 7명에게 수훈비행십자훈장을 수여했습니다. F-22의 임무는 폭격기와 지원기가 안전하게 움직일 수 있도록 하늘을 먼저 장악하는 제공 임무입니다. 그 바탕은 레이더에 덜 잡히는 스텔스 설계", "datePublished": "2026-03-12T09:00:00+09:00", "dateModified": "2026-12-03T06:17:30+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260312-957745aa"}, "url": "https://thevivatimes.com/posts/2026/20260312-957745aa", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3638, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/957745aa/photo.jpg", "width": 1200, "height": 799}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전", "item": "https://thevivatimes.com/posts/2026/20260312-957745aa"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260312-957745aa</p><h1>F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 03월 12일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa&amp;text=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa&amp;title=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84&amp;body=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="일본 가데나 기지 상공의 F-22 랩터" height="799" src="/img/957745aa/photo.jpg" width="1200"/><figcaption>일본 가데나 기지 상공의 F-22 랩터<br/>사진: Master Sgt. Andy Dunaway, U.S. Air Force · <a href="https://commons.wikimedia.org/wiki/File:F-22_Raptor_edit1.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">미 공군은 2026년 8~9월 2025년 이란 핵시설 공습을 호위한 F-22 조종사 7명에게 수훈비행십자훈장을 수여했습니다. F-22의 임무는 폭격기와 지원기가 안전하게 움직일 수 있도록 하늘을 먼저 장악하는 제공 임무입니다. 그 바탕은 레이더에 덜 잡히는 스텔스 설계지만, 스텔스는 투명 망토가 아니라 신호를 줄이는 기술이라는 점을 함께 알아야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">F-22 조종사들은 왜 2026년에 훈장을 받았나</a></li><li><a href="#s2">스텔스는 어떻게 레이더를 피하나</a></li><li><a href="#s3">스텔스 전투기는 어떤 길을 걸어왔나</a></li><li><a href="#s4">전문기관은 F-22의 가치와 한계를 어떻게 보나</a></li><li><a href="#s5">스텔스기 작전 뉴스는 무엇을 확인하며 읽어야 할까</a></li><li><a href="#s6">F-22는 앞으로 어떤 역할을 맡게 될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>F-22 조종사 7명은 2025년 6월 '미드나잇 해머' 작전에서 B-2 폭격기를 호위한 공로로 훈장을 받았습니다.</li><li>스텔스는 기체 모양과 전파 흡수 소재로 레이더 반사 면적을 줄이는 신호 관리 기술입니다.</li><li>미 국방장관은 2009년 4월 F-22 생산을 187대에서 멈추겠다고 발표했고, 의회는 수출도 막았습니다.</li><li>랜드연구소는 2011년 보고서에서 F-22 75대를 더 만들 경우 약 137억 달러가 든다고 추산했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>제공(공중우세)</b>: 아군 항공기가 적의 방해 없이 작전할 수 있도록 일정한 시간과 공간의 하늘을 장악한 상태를 말합니다.</li><li><b>레이더 반사 면적(RCS)</b>: 물체가 레이더 전파를 얼마나 되돌려 보내는지 나타내는 값으로, 작을수록 레이더에 늦게 잡힙니다.</li><li><b>초음속 순항</b>: 엔진의 애프터버너를 켜지 않고도 음속보다 빠르게 오래 비행하는 능력을 말합니다.</li></ul></div>
+<h2 id="s1">F-22 조종사들은 왜 2026년에 훈장을 받았나</h2><p>미국 공군 전문지 에어앤드스페이스포시스(Air &amp; Space Forces Magazine)는 2026년 10월 2일, F-22 조종사 7명이 수훈비행십자훈장(DFC)을 받았다고 전했습니다. 6명은 8월 31일 랭글리 기지에서, 나머지 1명은 9월 22일 독일에서 받았습니다.</p><p>이들은 2025년 6월 B-2 폭격기 7대가 이란 포르도·나탄즈 핵시설을 공격할 때 호위를 맡았고, 작전에는 약 125대의 항공기가 참여했습니다. 공군 전투사령관 에이드리언 스페인 대장은 이들의 임무가 공중우세 확보였다고 설명했습니다. F-22는 2026년 2월 처음으로 이스라엘에도 배치됐다는 보도가 나왔고(서울신문), 이후 대이란 작전을 지원한 뒤 귀환했습니다.</p>
+<h2 id="s2">스텔스는 어떻게 레이더를 피하나</h2><p>미국 전략국제문제연구소(CSIS)는 스텔스를 투명 망토가 아닌 신호 관리로 정의합니다. 수단은 두 가지로, 전파를 흡수하는 소재(RAM)와 전파를 엉뚱한 방향으로 흩어 보내는 기체 모양입니다. CSIS에 따르면 B-2의 레이더 반사 면적은 크기가 비슷한 B-52보다 1,000배 작습니다.</p><p>버지니아공대 항공우주공학 강의 자료는 레이더 신호 세기가 반사 면적에 비례하고 거리의 네제곱에 반비례한다고 설명합니다. 그래서 탐지 거리를 의미 있게 줄이려면 반사 면적을 아주 크게 줄여야 합니다. F-22는 애프터버너 없이 초음속을 내는 초음속 순항으로 열 신호도 줄입니다.</p>
+<h2 id="s3">스텔스 전투기는 어떤 길을 걸어왔나</h2><p>각진 면으로 전파를 흩어 보낸 F-117A가 1980년대에 등장했고, 미국은 1989년 처음 스텔스기를 실전에 썼습니다(CSIS). 1999년에는 세르비아에서 F-117 한 대가 격추됐는데, 버지니아공대 자료는 같은 비행 경로를 되풀이한 것이 빌미가 됐다고 설명합니다.</p><p>F-22는 1980년대 후반 개발된 첫 5세대 전투기로 2005년 12월 초기 작전 능력을 갖췄습니다. 원래 공군의 유일한 제공 전투기가 될 계획이었지만 비용 초과로 생산이 줄었고, 2009년 4월 국방장관이 187대에서 생산을 멈춘다고 발표했습니다. 마지막 기체는 2012년 초 인도될 예정이었습니다(랜드연구소).</p>
+<h2 id="s4">전문기관은 F-22의 가치와 한계를 어떻게 보나</h2><p>랜드연구소(RAND)는 2011년 의회 요구에 따라 낸 보고서에서 생산 중단 없이 75대를 더 만들면 약 137억 달러, 공백 뒤 재개하면 약 167억 달러가 든다고 추산했습니다. 생산 설비를 모두 보관하는 데는 1,700만 달러의 일회성 추가 비용이면 된다고 봤고, 정부 소유 설비 가치는 약 16억 달러로 제시했습니다.</p><p>CSIS는 F-22를 매우 기동성이 좋고 스텔스 성능이 뛰어난 기체로 평가하며 대당 가격을 1억 4,300만 달러로 적었습니다. 동시에 대부분의 스텔스 설계는 L~X 대역 레이더에 맞춰져 있어 모든 주파수에서 숨는 것은 아니라고 짚었습니다.</p>
+<h3>스텔스 전투기와 F-22 연표</h3><table><tr><th>시기</th><th>사건</th><th>의미</th></tr><tr><td>1980년대</td><td>F-117A 등장</td><td>각진 면으로 전파를 흩는 첫 스텔스기</td></tr><tr><td>1999년</td><td>세르비아에서 F-117 격추</td><td>반복 경로 등 운용 방식의 중요성</td></tr><tr><td>2005년 12월</td><td>F-22 초기 작전 능력 확보</td><td>첫 5세대 제공 전투기</td></tr><tr><td>2009년 4월</td><td>187대 생산 종료 발표</td><td>비용 부담과 수출 금지</td></tr><tr><td>2025년 6월</td><td>미드나잇 해머 작전 호위</td><td>폭격기 패키지의 공중우세 확보</td></tr></table>
+<h2 id="s5">스텔스기 작전 뉴스는 무엇을 확인하며 읽어야 할까</h2><p>전투기 성능과 작전 성과에 관한 보도는 출처와 조건을 나눠 읽어야 합니다. 다음 기준이 도움이 됩니다.</p>
+<ul><li>공식 발표인지, 익명 관계자의 말인지 구분합니다.</li><li>'탐지되지 않았다'는 주장은 어떤 레이더와 각도에서인지 살핍니다.</li><li>제공 임무는 급유기·전자전기와 함께하는 패키지 성과임을 기억합니다.</li><li>보유 대수와 실제 출격 가능한 대수를 구분합니다.</li><li>비용 수치는 몇 년도 달러 기준인지 확인합니다.</li></ul>
+<h2 id="s6">F-22는 앞으로 어떤 역할을 맡게 될까</h2><p>기본 시나리오는 후속 차세대 전투기가 배치될 때까지 F-22가 미 공군 제공 임무의 중심을 지키는 것입니다. 낙관 시나리오는 성능 개량으로 적의 새 레이더에 대응하는 경우이고, 비관 시나리오는 적은 보유 대수와 노후화로 가용 기체가 부족해지는 경우입니다. 의회의 퇴역 제한과 개량 예산, 후속기 개발 일정이 판단 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>스텔스기는 레이더에 전혀 보이지 않나요?</h3><p>아닙니다. CSIS는 스텔스를 투명 망토가 아니라 탐지와 추적을 어렵게 하는 신호 관리 기술로 설명하며, 주파수와 각도에 따라 성능이 달라집니다.</p><h3>F-22를 다시 생산할 수는 없나요?</h3><p>랜드연구소는 2011년 생산 설비를 보관하면 재개가 가능하다고 보면서도 75대에 약 137억 달러 이상이 든다고 추산했습니다. 미국 정부는 생산을 재개하지 않았습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>스텔스 성능과 운용 전술 가운데 작전 성공에 더 중요한 것은 무엇일까요?</li><li>적은 수의 고가 전투기와 많은 수의 저가 전투기 가운데 어느 쪽이 공중우세에 유리할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.airandspaceforces.com/f-22-pilots-distinguished-flying-cross-middle-east-midnight-hammer/" rel="nofollow">Air &amp; Space Forces Magazine, 「F-22 Pilots Awarded Distinguished Flying Cross for Actions During Midnight Hammer」, 2026-10-02</a></li><li><a href="https://nownews.seoul.co.kr/news/newsView.php?id=20260226601020" rel="nofollow">서울신문 나우뉴스, 「美, 이스라엘에 F-22 최초 배치…'이란 벙커버스터 폭격' 재연 준비?」, 2026-02-26</a></li><li><a href="https://aerospace.csis.org/aerospace101/stealth-aircraft-101/" rel="nofollow">미국 전략국제문제연구소(CSIS) Aerospace Security, 「Stealth Aircraft 101」, 2026-12-03</a></li><li><a href="https://aerospace.csis.org/aerospace101/u-s-air-force-fighter-attack-aircraft-101/" rel="nofollow">미국 전략국제문제연구소(CSIS) Aerospace Security, 「U.S. Air Force Fighter/Attack Aircraft 101」, 2026-12-03</a></li><li><a href="https://archive.aoe.vt.edu/mason/Mason_f/StealthS03.pdf" rel="nofollow">버지니아공대 항공우주해양공학과(AOE 4124), 「Stealth (course presentation)」, 2003-03-17</a></li><li><a href="https://www.rand.org/content/dam/rand/pubs/technical_reports/2011/RAND_TR831.pdf" rel="nofollow">랜드연구소(RAND Corporation), 「Retaining F-22A Tooling: Options and Costs (TR-831-AF)」, 2011-12</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#F22 #랩터 #스텔스 #제공전투기 #공중우세 #미드나잇해머 #레이더반사면적</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa&amp;text=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa&amp;title=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84&amp;body=F-22%20%EB%9E%A9%ED%84%B0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%98%EB%8A%98%EC%9D%84%20%EC%9E%A5%EC%95%85%ED%95%98%EB%82%98%2C%20%EC%8A%A4%ED%85%94%EC%8A%A4%20%EC%9B%90%EB%A6%AC%EC%99%80%20%EC%9D%B4%EB%9E%80%20%EC%9E%91%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260312-957745aa">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260107-32901289"><img src="/img/32901289/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">EA-18G 그라울러는 어떻게 적의 레이더를 무력화하나<span class="rc">시사와 공부(AI·IT) · 2026-01-07</span></span></a></li><li><a href="/posts/2025/20250831-22a6f34b"><img src="/img/22a6f34b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하늘을 나는 전기차, 상용화 목표가 2028년으로 밀린 이유는<span class="rc">시사와 공부(AI·IT) · 2025-08-31</span></span></a></li><li><a href="/posts/2025/20251014-70b74b35"><img src="/img/70b74b35/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가<span class="rc">시사와 공부(AI·IT) · 2025-10-14</span></span></a></li><li><a href="/posts/2025/20251228-49bdccac"><img src="/img/49bdccac/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">접이식 아이폰부터 로보택시까지, 2026년 기술 예고는 얼마나 현실이 됐나<span class="rc">시사와 공부(AI·IT) · 2025-12-28</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

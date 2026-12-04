@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>샤를 드골, 320분 영화가 다시 불러낸 프랑스의 지도자 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260819-385427fe">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260819-385427fe">
+<meta property="og:title" content="샤를 드골, 320분 영화가 다시 불러낸 프랑스의 지도자">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 여름 프랑스에서 샤를 드골의 전쟁 시기를 다룬 두 편짜리 영화 &#x27;라 바타유 드 골(La Bataille de Gaulle)&#x27;이 상영 시간 합계 320분에도 400만 장이 팔리며 흥행했습니다. 드골은 1940년 항복을 거부하고 런던에서 항전을 호소했고, 195">
+<meta property="og:description" content="2026년 여름 프랑스에서 샤를 드골의 전쟁 시기를 다룬 두 편짜리 영화 &#x27;라 바타유 드 골(La Bataille de Gaulle)&#x27;이 상영 시간 합계 320분에도 400만 장이 팔리며 흥행했습니다. 드골은 1940년 항복을 거부하고 런던에서 항전을 호소했고, 195">
+<meta property="og:image" content="https://thevivatimes.com/img/385427fe/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/385427fe/photo.jpg">
+<meta name="twitter:title" content="샤를 드골, 320분 영화가 다시 불러낸 프랑스의 지도자">
+<meta property="article:published_time" content="2026-08-19T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T05:37:24+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "샤를 드골, 320분 영화가 다시 불러낸 프랑스의 지도자", "description": "2026년 여름 프랑스에서 샤를 드골의 전쟁 시기를 다룬 두 편짜리 영화 '라 바타유 드 골(La Bataille de Gaulle)'이 상영 시간 합계 320분에도 400만 장이 팔리며 흥행했습니다. 드골은 1940년 항복을 거부하고 런던에서 항전을 호소했고, 195", "datePublished": "2026-08-19T09:00:00+09:00", "dateModified": "2026-12-03T05:37:24+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260819-385427fe"}, "url": "https://thevivatimes.com/posts/2026/20260819-385427fe", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 3578, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/385427fe/photo.jpg", "width": 797, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "샤를 드골, 320분 영화가 다시 불러낸 프랑스의 지도자", "item": "https://thevivatimes.com/posts/2026/20260819-385427fe"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 샤를 드골, 320분 영화가 다시 불러낸 프랑스의 지도자</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260819-385427fe</p><h1>샤를 드골, 320분 영화가 다시 불러낸 프랑스의 지도자</h1><p class="meta"><a href="/people/">인물</a> · 2026년 08월 19일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe&amp;text=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe&amp;title=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90&amp;body=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="자유 프랑스 시절 샤를 드골" height="1200" src="/img/385427fe/photo.jpg" width="797"/><figcaption>자유 프랑스 시절 샤를 드골<br/>사진: Office of War Information, Overseas Picture Division · <a href="https://commons.wikimedia.org/wiki/File:De_Gaulle-OWI_(cropped)-(c).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">2026년 여름 프랑스에서 샤를 드골의 전쟁 시기를 다룬 두 편짜리 영화 '라 바타유 드 골(La Bataille de Gaulle)'이 상영 시간 합계 320분에도 400만 장이 팔리며 흥행했습니다. 드골은 1940년 항복을 거부하고 런던에서 항전을 호소했고, 1958년 제5공화국 헌법으로 강한 대통령제의 틀을 세웠습니다. 다만 알제리 전쟁을 둘러싼 평가는 지금도 엇갈립니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">드골 영화는 왜 프랑스에서 흥행했나</a></li><li><a href="#s2">드골이 세운 제5공화국은 어떻게 작동하나</a></li><li><a href="#s3">드골의 생애는 어떻게 전개됐나</a></li><li><a href="#s4">역사가들은 드골을 어떻게 평가하나</a></li><li><a href="#s5">드골의 생애에서 무엇을 배울 수 있나</a></li><li><a href="#s6">드골은 앞으로 어떻게 기억될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>영화 라 바타유 드 골은 합계 320분 분량으로, 2026년 8월까지 프랑스에서 400만 장이 팔렸습니다.</li><li>드골은 1940년 6월 18일 BBC 프랑스어 방송으로 항전을 호소해 자유 프랑스군을 이끌었습니다.</li><li>1958년 9월 28일 국민투표에서 압도적 찬성으로 제5공화국 헌법이 채택됐습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>자유 프랑스</b>: 1940년 프랑스 항복 뒤 드골이 런던에서 이끈 망명 저항 세력으로, 이후 임시정부의 모태가 됐습니다.</li><li><b>제5공화국</b>: 1958년 국민투표로 채택된 헌법에 따른 현재 프랑스의 정치 체제로, 대통령 권한이 강한 것이 특징입니다.</li><li><b>피에누아르(pieds-noirs)</b>: 프랑스 식민 통치 시기 알제리에 정착해 살던 유럽계 주민을 가리키는 말입니다.</li></ul></div>
+<h2 id="s1">드골 영화는 왜 프랑스에서 흥행했나</h2><p>앙토냉 보드리(Antonin Baudry) 감독의 두 편짜리 영화 '라 바타유 드 골'은 상영 시간이 합계 320분에 이르지만 2026년 8월 말까지 프랑스에서 400만 장이 팔렸습니다. 블룸버그 칼럼니스트 리오넬 로랑(Lionel Laurent)은 코리아타임스에 실린 글에서 입소문과 관객을 냉방된 극장으로 이끈 폭염, 대선을 1년 앞둔 정치 분위기를 흥행 요인으로 꼽았습니다.</p><p>영화는 1940년 항복을 거부한 드골의 망명 투쟁을 그리며, 전투 장면의 무대는 덩케르크가 아니라 리비아와 튀니지입니다.</p>
+<h2 id="s2">드골이 세운 제5공화국은 어떻게 작동하나</h2><p>드골 정치의 축은 강한 행정부와 국가의 독립이었습니다. 엘리제궁 연표에 따르면 그는 1946년 6월 16일 바이외 연설에서 강한 행정부를 갖춘 헌법 구상을 밝혔고, 이것이 제5공화국 헌법의 씨앗이 됐습니다. 1965년 처음 치러진 대통령 직선에서 드골은 결선 끝에 프랑수아 미테랑을 이겼습니다.</p><p>외교에서는 손이 자유로운 정책을 내세웠습니다. 미국의 영향에서 벗어나려고 1966년 북대서양조약기구(NATO)의 통합 군사기구에서 프랑스를 빼면서도 동맹에는 남았고, 1964년 서방 정상 가운데 일찍 중화인민공화국을 승인했습니다.</p>
+<h2 id="s3">드골의 생애는 어떻게 전개됐나</h2><p>드골은 1890년 11월 22일 릴에서 태어나 1908년 생시르 사관학교에 들어갔습니다. 1차 세계대전 중인 1916년 3월 독일군 포로가 돼 다섯 차례 탈출을 시도했고, 1934년 저서 '직업 군대를 향하여'에서 기갑부대 활용을 주장했습니다.</p><p>1940년 6월 16일 휴전 요청 소식을 들은 그는 런던으로 건너가 6월 18일 BBC 방송으로 항전을 호소했습니다. 이 첫 호소는 녹음이 남지 않았고 6월 22일 방송분이 보존돼 있습니다. 1944년 8월 25일 파리 시청에서 해방을 선언한 그는 1946년 1월 임시정부 수반에서 물러났다가 1958년 알제리 위기 속에 복귀했고, 1970년 11월 9일 숨졌습니다.</p>
+<h2 id="s4">역사가들은 드골을 어떻게 평가하나</h2><p>평가는 엇갈립니다. 로랑의 칼럼은 헨리 키신저가 2022년 저서 '리더십'에서 드골을 오만하고 차갑고 거칠며 옹졸할 수 있었지만 국정 운영에서는 탁월했다고 평가한 대목을 소개했습니다.</p><p>가장 큰 논쟁은 알제리입니다. 미국 오하이오주립대 역사 매체 오리진스(Origins)는 1954년 시작된 독립전쟁에서 프랑스군의 고문과 대규모 수용, 민간인 보복이 알제리 무슬림 사회를 황폐하게 했다고 정리합니다. 드골은 1961년 1월 자결권 국민투표를 거쳐 협상에 나서 1962년 3월 18일 에비앙 협정으로 휴전을 이끌었지만, 피에누아르와 강경파는 이를 배신으로 여겼고 1961년 4월 장군들의 쿠데타 시도와 비밀군사조직(OAS)의 테러가 이어졌습니다.</p><p>1962년 7월 1일 알제리 주민 5,975,581명이 독립에 찬성했고, 미국 국무부 기록에 따르면 드골은 7월 3일 독립을 공식 승인했습니다. 오리진스는 이 전쟁으로 알제리인 30만 명 이상이 숨지고 프랑스 군인 150만 명 가까이가 동원됐다고 전합니다.</p>
+<h3>샤를 드골 생애 연표</h3><table><tr><th>연도</th><th>사건</th><th>결과</th></tr><tr><td>1890</td><td>릴에서 출생</td><td>1908년 생시르 사관학교 입학</td></tr><tr><td>1940</td><td>6월 18일 BBC 항전 호소</td><td>자유 프랑스군 지도자</td></tr><tr><td>1944</td><td>8월 25일 파리 시청 연설</td><td>임시정부 수반</td></tr><tr><td>1958</td><td>알제리 위기 속 복귀</td><td>헌법 국민투표 압도적 찬성</td></tr><tr><td>1962</td><td>에비앙 협정, 알제리 독립</td><td>피에누아르 80만 명 이주</td></tr><tr><td>1968</td><td>5월 학생·노동자 시위</td><td>의회 해산 뒤 총선 승리</td></tr><tr><td>1969</td><td>지방 개혁 국민투표 부결</td><td>다음 날 사임</td></tr></table>
+<h2 id="s5">드골의 생애에서 무엇을 배울 수 있나</h2><p>드골의 생애는 지도자의 결단과 그 대가를 함께 보여 줍니다. 그의 기록에서 읽을 수 있는 판단 기준은 다음과 같습니다.</p>
+<ul><li>다수가 체념할 때도 원칙을 분명히 밝히는 결단(1940년 6월 호소)</li><li>제도를 바꿀 때 국민투표로 정당성을 묻는 방식(1958년, 1961년)</li><li>약속한 대로 물러나는 책임(1969년 국민투표 부결 다음 날 사임)</li><li>결단 과정에서 생긴 폭력과 희생을 함께 기록하고 기억하는 태도</li></ul>
+<h2 id="s6">드골은 앞으로 어떻게 기억될까</h2><p>제5공화국 헌법은 지금도 프랑스 정치의 틀입니다. 로랑의 칼럼은 영화의 흥행을 극우 집권 가능성이 거론되는 프랑스에서 드골의 공화국이 시험대에 오를 수 있다는 불안과 연결했습니다. 오리진스는 알제리 전쟁의 기억을 둘러싼 싸움이 지중해 양쪽에서 계속된다고 지적합니다. 영화가 영국 등 해외로 개봉을 넓히면서 저항의 영웅과 식민 전쟁의 지도자라는 두 얼굴을 함께 보는 논의도 이어질 것으로 보입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>영화 라 바타유 드 골은 드골의 일생을 모두 다루나요?</h3><p>아닙니다. 영화는 1940년 항복을 거부한 뒤 망명지에서 싸운 전쟁 시기에 집중하며, 전투 장면은 리비아와 튀니지 등 북아프리카를 무대로 합니다.</p><h3>드골은 왜 1969년에 물러났나요?</h3><p>지방 행정 개편과 상원 개혁을 묻는 1969년 4월 27일 국민투표가 부결되자, 미리 약속한 대로 다음 날 사임했습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>위기 속 결단의 공과를 함께 평가하려면 어떤 기준이 필요할까요?</li><li>한 나라가 국부로 기억하는 인물의 어두운 역사는 어떻게 다뤄야 할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.koreatimes.co.kr/path/A2026082509200005047" rel="nofollow">코리아타임스(블룸버그 칼럼), 「Nolan's 'Odyssey' has a worthy French competitor」, 2026-08-25</a></li><li><a href="https://www.elysee.fr/charles-de-gaulle" rel="nofollow">프랑스 대통령실(Élysée), 「Charles de Gaulle (chronologie, source Fondation Charles de Gaulle)」, 2022-12-14</a></li><li><a href="https://origins.osu.edu/milestones/march-2017-evian-accords-uncertain-peace" rel="nofollow">오하이오주립대 오리진스(Origins, Ohio State University), 「The Evian Accords: An Uncertain Peace」, 2017-03-01</a></li><li><a href="https://history.state.gov/historicaldocuments/frus1961-63v21/d67" rel="nofollow">미국 국무부 역사실(Office of the Historian), 「Foreign Relations of the United States, 1961–1963, Volume XXI, Africa, Document 67」, 1962-07-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#샤를드골 #드골영화 #제5공화국 #알제리전쟁 #프랑스현대사 #자유프랑스</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe&amp;text=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe&amp;title=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90&amp;body=%EC%83%A4%EB%A5%BC%20%EB%93%9C%EA%B3%A8%2C%20320%EB%B6%84%20%EC%98%81%ED%99%94%EA%B0%80%20%EB%8B%A4%EC%8B%9C%20%EB%B6%88%EB%9F%AC%EB%82%B8%20%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%A7%80%EB%8F%84%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260819-385427fe">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2024/20241121-7451b402"><img src="/img/7451b402/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나<span class="rc">인물 · 2024-11-21</span></span></a></li><li><a href="/posts/2026/20260309-10c4b593"><img src="/img/10c4b593/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">모즈타바 하메네이는 어떻게 그림자 실세에서 이란 최고지도자가 됐나<span class="rc">인물 · 2026-03-09</span></span></a></li><li><a href="/posts/2024/20241121-b9ec89cd"><img src="/img/b9ec89cd/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미셸 강, 헬스케어 IT 창업자는 어떻게 여자축구 판을 바꾸나<span class="rc">인물 · 2024-11-21</span></span></a></li><li><a href="/posts/2026/20260729-fbdb0e38"><img src="/img/fbdb0e38/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나<span class="rc">인물 · 2026-07-29</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

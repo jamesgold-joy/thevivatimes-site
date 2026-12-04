@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260729-ac2ecb11">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260729-ac2ecb11">
+<meta property="og:title" content="땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="해남군은 2026년 10월 방문분부터 생활관광 상품 &#x27;땅끝마실&#x27;의 숙박비 지원을 예약할 때 할인된 금액으로 결제하는 방식으로 바꿨고, 12월 31일에는 땅끝마을에서 해넘이해맞이 축제가 열립니다. 땅끝에서 일주일을 머무는 가장 확실한 공식 경로는 6박 7일 땅끝마실 상품">
+<meta property="og:description" content="해남군은 2026년 10월 방문분부터 생활관광 상품 &#x27;땅끝마실&#x27;의 숙박비 지원을 예약할 때 할인된 금액으로 결제하는 방식으로 바꿨고, 12월 31일에는 땅끝마을에서 해넘이해맞이 축제가 열립니다. 땅끝에서 일주일을 머무는 가장 확실한 공식 경로는 6박 7일 땅끝마실 상품">
+<meta property="og:image" content="https://thevivatimes.com/img/ac2ecb11/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/ac2ecb11/photo.jpg">
+<meta name="twitter:title" content="땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나">
+<meta property="article:published_time" content="2026-07-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T10:48:12+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나", "description": "해남군은 2026년 10월 방문분부터 생활관광 상품 '땅끝마실'의 숙박비 지원을 예약할 때 할인된 금액으로 결제하는 방식으로 바꿨고, 12월 31일에는 땅끝마을에서 해넘이해맞이 축제가 열립니다. 땅끝에서 일주일을 머무는 가장 확실한 공식 경로는 6박 7일 땅끝마실 상품", "datePublished": "2026-07-29T09:00:00+09:00", "dateModified": "2026-12-03T10:48:12+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260729-ac2ecb11"}, "url": "https://thevivatimes.com/posts/2026/20260729-ac2ecb11", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3507, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/ac2ecb11/photo.jpg", "width": 900, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나", "item": "https://thevivatimes.com/posts/2026/20260729-ac2ecb11"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260729-ac2ecb11</p><h1>땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 07월 29일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11&amp;text=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11&amp;title=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98&amp;body=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="해남 땅끝 사자봉과 땅끝전망대" height="1200" src="/img/ac2ecb11/photo.jpg" width="900"/><figcaption>해남 땅끝 사자봉과 땅끝전망대<br/>사진: Matt and Nayoung Wilson · <a href="https://commons.wikimedia.org/wiki/File:Korea-Ttangkkeut-01.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">해남군은 2026년 10월 방문분부터 생활관광 상품 '땅끝마실'의 숙박비 지원을 예약할 때 할인된 금액으로 결제하는 방식으로 바꿨고, 12월 31일에는 땅끝마을에서 해넘이해맞이 축제가 열립니다. 땅끝에서 일주일을 머무는 가장 확실한 공식 경로는 6박 7일 땅끝마실 상품이며 객실당 12만 원의 숙박비 지원이 붙습니다. 정부의 반값여행과 농촌에서 살아보기는 목적과 조건이 달라 쓰임새에 맞게 골라야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">땅끝 일주일 살기에 무엇이 달라졌나</a></li><li><a href="#s2">땅끝마실은 어떻게 운영되나</a></li><li><a href="#s3">체류형 여행 지원은 어떻게 생겨났나</a></li><li><a href="#s4">정부 평가는 무엇을 보여 주나</a></li><li><a href="#s5">땅끝 일주일 살기는 어떻게 준비하나</a></li><li><a href="#s6">앞으로 지원 제도는 어떻게 바뀔까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>땅끝마실은 1박 2일, 2박 3일, 6박 7일 세 일정만 운영하며 체험 참가가 필수입니다.</li><li>6박 7일 상품은 객실당 12만 원의 숙박비와 조식 2회, 체험 1회를 지원합니다.</li><li>해남군은 2026년 상반기 정부 반값여행 시범사업 16개 지역 가운데 한 곳이었습니다.</li><li>농촌에서 살아보기는 귀농·귀촌 희망자가 최장 6개월 농촌에 머무는 별도 사업입니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>생활관광</b>: 관광지를 훑고 떠나는 대신 지역민처럼 머물며 일상과 체험을 경험하는 여행 방식입니다.</li><li><b>반값여행</b>: 농어촌 인구감소지역 여행 경비의 절반을 모바일 지역사랑상품권으로 돌려주는 정부의 지역사랑 휴가지원 사업입니다.</li><li><b>농촌에서 살아보기</b>: 귀농·귀촌 희망 도시민이 농촌 마을에 머물며 일자리와 생활을 미리 체험하는 농림축산식품부 사업입니다.</li></ul></div>
+<h2 id="s1">땅끝 일주일 살기에 무엇이 달라졌나</h2><p>해남군 문화관광 누리집에 따르면 땅끝마실 숙박비 지원은 2026년 10월 방문 건부터 숙박객에게 직접 지원하던 방식에서 예약할 때 할인된 금액으로 결제하는 방식으로 바뀌었습니다. 여행 뒤 정산을 기다릴 필요가 줄어든 셈입니다.</p><p>땅끝마을에서는 2026년 12월 31일부터 2027년 1월 1일까지 제28회 땅끝해남 해넘이해맞이 축제가 열려 땅끝음악회와 불꽃쇼, 새해다짐쓰기 등이 진행됩니다. 연말연시는 체류 수요가 몰리므로 일정을 일찍 정해야 합니다.</p>
+<h2 id="s2">땅끝마실은 어떻게 운영되나</h2><p>땅끝마실은 해남에서 지역민처럼 살아보며 머물고 체험하는 생활관광 프로그램으로, 숙박과 체험, 조식이 묶인 상품입니다. 1박 2일, 2박 3일, 6박 7일로만 운영되고 3박 4일 같은 다른 일정은 예약할 수 없습니다.</p><p>지원은 일정이 길수록 커집니다. 객실당 숙박비 지원은 1박 2일 2만 원, 2박 3일 4만 원, 6박 7일 12만 원이고 조식은 1~2회, 체험은 1회 무료입니다. 환불 규정과 반려견 동반 기준은 숙박업체마다 다르고 일부 체험은 별도 요금이 듭니다.</p>
+<h2 id="s3">체류형 여행 지원은 어떻게 생겨났나</h2><p>농림축산식품부는 2021년 3월 '농촌에서 살아보기'를 도입했습니다. 참가비 없이 최장 6개월의 주거와 연수 프로그램을 주고, 월 15일간 성실히 참여하면 30만 원의 연수비를 지급했습니다. 운영 마을은 첫해 88개 시군 104곳에서 2023년 100개 시군 126곳으로 늘었습니다.</p><p>여행 분야에서는 정부가 2026년 '지역사랑 휴가지원(반값여행)' 시범사업을 처음 편성했습니다. 84개 농어촌 인구감소지역 공모를 거쳐 상반기 16곳이 뽑혔고, 해남군도 강진·고흥·완도 등과 함께 4월부터 참여했습니다(문화체육관광부, 2026년 2월 27일).</p>
+<h2 id="s4">정부 평가는 무엇을 보여 주나</h2><p>문화체육관광부가 2026년 8월 27일 낸 분석에 따르면 상반기 반값여행에 환급 예산 52억 원이 들어갔고 지역 내 소비는 최소 162억 원으로 환급액의 3.1배였습니다. 소비는 식음료 45.5%, 숙박 32.2% 순으로 고르게 퍼졌고, 이용자의 56.3%는 그 지역을 처음 찾았습니다.</p><p>장기 체류의 효과는 더 긴 시간이 필요합니다. 농식품부 발표(2023년 11월)에서 농촌에서 살아보기 참가자 804가구 1,042명 가운데 112가구(14%)가 농촌으로 전입했습니다. 2024년 귀농·귀촌 실태조사에서 귀농 준비기간은 평균 30.1개월, 귀촌은 17.9개월이었습니다. 일주일 살기는 이주 결정이 아니라 탐색의 첫 단계로 보는 것이 맞습니다.</p>
+<h3>목적별 체류 지원 제도 비교</h3><table><tr><th>제도</th><th>운영 주체·대상</th><th>핵심 조건</th></tr><tr><td>땅끝마실</td><td>해남군·해남문화관광재단, 여행객</td><td>1박 2일·2박 3일·6박 7일, 6박 7일은 객실당 12만 원 지원</td></tr><tr><td>반값여행(지역사랑 휴가지원)</td><td>문체부·한국관광공사·참여 지자체, 18세 이상</td><td>사전 신청 후 경비 50% 상품권 환급, 개인 최대 10만 원(청년 14만 원)</td></tr><tr><td>농촌에서 살아보기</td><td>농식품부·운영 마을, 귀농·귀촌 희망자</td><td>최장 6개월 주거·연수, 2023년 기준 월 15일 참여 시 연수비 월 30만 원</td></tr></table>
+<h2 id="s5">땅끝 일주일 살기는 어떻게 준비하나</h2><p>먼저 목적을 정합니다. 땅끝 마을의 일상을 느긋하게 경험하려면 땅끝마실 6박 7일, 경비 환급을 받으며 짧게 다니려면 반값여행 참여 지역, 이주를 고민한다면 농촌에서 살아보기가 맞습니다.</p>
+<ul><li>땅끝마실 일정과 체험은 해남문화관광재단 관광사업팀(061-535-6273)에 확인합니다.</li><li>반값여행은 여행 전에 해당 지자체에 계획을 신청해 승인받고, 지출 증빙을 내야 환급됩니다.</li><li>환급받은 지역사랑상품권은 그해 안에 해당 지역 가맹점 등에서 써야 합니다.</li><li>땅끝관광지는 해발 156.2m 사자봉의 땅끝전망대와 땅끝탑, 땅끝길 같은 도보길이 이어져 걷는 일정이 중심이 됩니다.</li><li>반려견 동반과 취소·환불은 숙박업체에 직접 묻습니다.</li></ul>
+<h2 id="s6">앞으로 지원 제도는 어떻게 바뀔까</h2><p>문체부는 시범사업 결과를 검토해 2027년부터 대상 지역을 점진적으로 넓힐 계획이라고 밝혔습니다. 기본 시나리오는 반값여행 지역이 조금씩 늘고 땅끝마실 같은 지역 체류 상품이 이어지는 경로입니다. 두 제도를 함께 쓸 수 있게 되면 낙관 시나리오, 예산 사정으로 지원이 줄거나 해마다 조건이 바뀌면 비관 시나리오입니다. 2026년 하반기에는 상반기 16곳 가운데 밀양·거창·완도·영광 등 일부만 사업을 연장했으므로, 해남의 2027년 참여 여부는 공고로 확인해야 합니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>땅끝마실을 3박 4일로 예약할 수 있나요?</h3><p>아닙니다. 땅끝마실은 1박 2일, 2박 3일, 6박 7일로만 운영되며 다른 일정 상품은 예약할 수 없습니다.</p><h3>반값여행 환급은 현금으로 받나요?</h3><p>아닙니다. 여행 경비의 50%를 모바일 지역사랑상품권으로 받으며, 2026년 시범사업 기준 개인은 최대 10만 원, 2인 이상 단체는 최대 20만 원까지입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>일주일 살기에서 얻고 싶은 것은 휴식입니까, 이주를 위한 정보입니까?</li><li>환급형 지원과 체류 상품 할인 가운데 내 여행에 더 맞는 방식은 무엇입니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="http://www.haenam.go.kr/tour/index.9is?contentUid=18e3368f7b8c63bd017c29d7dc807ff6" rel="nofollow">해남군 문화관광, 「땅끝마실」, 2026-12-03</a></li><li><a href="http://www.haenam.go.kr/tour/index.9is?contentUid=18e3368f85a01bc30185b931bf6d5e82" rel="nofollow">해남군 문화관광, 「땅끝해넘이해맞이축제」, 2026-12-03</a></li><li><a href="http://www.haenam.go.kr/tour/index.9is?contentUid=18e3368f68230ef80168982cb6712d81" rel="nofollow">해남군 문화관광, 「땅끝관광지」, 2026-12-03</a></li><li><a href="https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=%5B0227%5D%EB%AC%B8%EC%B2%B4%EB%B6%80+%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C-%EC%A7%80%EC%97%AD%EC%82%AC%EB%9E%91+%ED%9C%B4%EA%B0%80%EC%A7%80%EC%9B%90+%EC%8B%9C%EB%B2%94%EC%82%AC%EC%97%85+%EC%B6%94%EC%A7%84.pdf&amp;pRealName=20260227074545222567849717_PRESS20260227074545944181.pdf&amp;pPath=0302000000&amp;pFlag=" rel="nofollow">문화체육관광부, 「'반값 여행'으로 지역에 활력, 4월부터 여행경비 반값 돌려받으세요」, 2026-02-27</a></li><li><a href="https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=%5B0827%5D%EB%AC%B8%EC%B2%B4%EB%B6%80%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD+%EB%B0%98%EA%B0%92%EC%97%AC%ED%96%89+%ED%95%98%EB%B0%98%EA%B8%B0+%EC%82%AC%EC%97%85+%EC%B6%94%EC%A7%84.pdf&amp;pRealName=20260827080147862949733518_PRESS20260827080147341486.pdf&amp;pPath=0302000000&amp;pFlag=" rel="nofollow">문화체육관광부, 「'대한민국 반값 여행'은 가을에도 계속」, 2026-08-27</a></li><li><a href="https://mafra.go.kr/bbs/mafra/68/326674/artclView.do" rel="nofollow">농림축산식품부, 「'농촌에서 살아보기' 본격 시행, 3월 19일부터 참가자 모집」, 2021-03-18</a></li><li><a href="https://www.mafra.go.kr/bbs/home/792/573150/download.do" rel="nofollow">농림축산식품부, 「농촌에서 살아보고, 귀농·귀촌까지」, 2023-11-22</a></li><li><a href="https://www.mafra.go.kr/bbs/home/792/585900/download.do" rel="nofollow">농림축산식품부, 「2024년 귀농·귀촌 실태조사 결과(청년들은 농업의 미래를 보고 귀농 선택)」, 2025-03-04</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#해남 #땅끝마을 #땅끝마실 #일주일살기 #반값여행 #농촌에서살아보기 #생활관광</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11&amp;text=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11&amp;title=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98&amp;body=%EB%95%85%EB%81%9D%20%ED%95%B4%EB%82%A8%20%EC%9D%BC%EC%A3%BC%EC%9D%BC%20%EC%82%B4%EA%B8%B0%2C%20%EC%A7%80%EC%9B%90%20%EC%A0%9C%EB%8F%84%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9E%91%EB%8F%99%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-ac2ecb11">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250918-3b07433b"><img src="/img/3b07433b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법<span class="rc">여행과 미식 · 2025-09-18</span></span></a></li><li><a href="/posts/2025/20250901-1e466a01"><img src="/img/1e466a01/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">부산 2박 3일, 바다와 원도심을 어떻게 나눠 돌까<span class="rc">여행과 미식 · 2025-09-01</span></span></a></li><li><a href="/posts/2025/20250815-f9797ddf"><img src="/img/f9797ddf/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">크로아티아 로빈, 베네치아 항구 도시는 어떻게 여행할까<span class="rc">여행과 미식 · 2025-08-15</span></span></a></li><li><a href="/posts/2025/20250908-c2257b92"><img src="/img/c2257b92/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">발리 사누르 한 달 살기, 비자와 비용은 어떻게 준비하나<span class="rc">여행과 미식 · 2025-09-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

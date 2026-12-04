@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261201-b9ff409e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261201-b9ff409e">
+<meta property="og:title" content="연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 연말 배당 시즌을 앞두고 배당을 늘린 상장사가 많아졌지만, 코스피 배당기업의 절반 이상은 이미 배당기준일을 12월 말이 아닌 이듬해로 옮겼습니다. 배당은 기준일에 주주명부에 이름이 있어야 받으며, 주식은 산 날부터 2영업일 뒤에 결제되므로 결제가 기준일까지 ">
+<meta property="og:description" content="2026년 연말 배당 시즌을 앞두고 배당을 늘린 상장사가 많아졌지만, 코스피 배당기업의 절반 이상은 이미 배당기준일을 12월 말이 아닌 이듬해로 옮겼습니다. 배당은 기준일에 주주명부에 이름이 있어야 받으며, 주식은 산 날부터 2영업일 뒤에 결제되므로 결제가 기준일까지 ">
+<meta property="og:image" content="https://thevivatimes.com/img/b9ff409e/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/b9ff409e/photo.jpg">
+<meta name="twitter:title" content="연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리">
+<meta property="article:published_time" content="2026-12-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T20:50:28+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리", "description": "2026년 연말 배당 시즌을 앞두고 배당을 늘린 상장사가 많아졌지만, 코스피 배당기업의 절반 이상은 이미 배당기준일을 12월 말이 아닌 이듬해로 옮겼습니다. 배당은 기준일에 주주명부에 이름이 있어야 받으며, 주식은 산 날부터 2영업일 뒤에 결제되므로 결제가 기준일까지 ", "datePublished": "2026-12-01T09:00:00+09:00", "dateModified": "2026-12-02T20:50:28+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261201-b9ff409e"}, "url": "https://thevivatimes.com/posts/2026/20261201-b9ff409e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3697, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/b9ff409e/photo.jpg", "width": 675, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리", "item": "https://thevivatimes.com/posts/2026/20261201-b9ff409e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261201-b9ff409e</p><h1>연말 배당은 언제 사야 받나, 배당기준일과 배당락의 원리</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 01일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e&amp;text=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e&amp;title=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC&amp;body=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="서울 여의도의 한국거래소 서울사무소" height="1200" src="/img/b9ff409e/photo.jpg" width="675"/><figcaption>서울 여의도의 한국거래소 서울사무소<br/>사진: Narubaru7 · <a href="https://commons.wikimedia.org/wiki/File:%ED%95%9C%EA%B5%AD%EA%B1%B0%EB%9E%98%EC%86%8C_2025.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener" target="_blank">CC BY 4.0</a></figcaption></figure>
+<p class="lead">2026년 연말 배당 시즌을 앞두고 배당을 늘린 상장사가 많아졌지만, 코스피 배당기업의 절반 이상은 이미 배당기준일을 12월 말이 아닌 이듬해로 옮겼습니다. 배당은 기준일에 주주명부에 이름이 있어야 받으며, 주식은 산 날부터 2영업일 뒤에 결제되므로 결제가 기준일까지 끝나도록 미리 사야 합니다. 그래서 종목마다 기준일 공시를 먼저 확인하고, 배당의 지속 가능성을 함께 따져야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 연말 배당 시즌은 무엇이 달라졌나</a></li><li><a href="#s2">배당을 받으려면 왜 기준일 2영업일 전까지 사야 하나</a></li><li><a href="#s3">배당락과 배당 절차는 어떻게 연구되고 바뀌어 왔나</a></li><li><a href="#s4">전문기관은 좋은 배당주를 어떻게 가려내나</a></li><li><a href="#s5">연말 배당주를 볼 때 무엇을 확인해야 하나</a></li><li><a href="#s6">배당 기준일과 배당 문화는 앞으로 어떻게 될까</a></li><li><a href="#s7">배당소득 분리과세는 세금을 얼마나 바꾸나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2025년 결산 기준 코스피 배당기업 가운데 288곳(50.6%)이 배당기준일을 결산기 말일 이후로 옮겼습니다.</li><li>주식은 매수 후 2영업일 뒤 결제되며, 연말처럼 기준일이 휴장일이면 마지막 매수일이 하루 더 앞당겨집니다.</li><li>고배당기업 배당소득 분리과세는 2026년 1월 1일 이후 지급되는 배당부터 3년 동안 적용됩니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>배당기준일</b>: 배당을 받을 주주를 확정하는 날로, 이날 주주명부에 이름이 있는 사람이 배당을 받습니다.</li><li><b>배당락일</b>: 배당을 받는 마지막 매수일의 다음 거래일로, 그날부터 산 사람은 이번 배당을 받지 못합니다.</li><li><b>배당성향</b>: 회사가 번 순이익 가운데 배당으로 나눠 준 돈의 비율입니다.</li></ul></div>
+<h2 id="s1">2026년 연말 배당 시즌은 무엇이 달라졌나</h2><p>전자신문이 2026년 11월 18일 한국거래소 공시를 분석한 결과, 2026년 4월부터 11월 10일까지 분기·중간배당을 결정한 상장사는 190곳으로 1년 전 151곳보다 늘었습니다. 한국예탁결제원 자료에 따르면 2025년 결산배당 총액도 37조7519억원으로 16.9% 늘었습니다.</p><p>같은 기사는 한국상장회사협의회를 인용해 2025년 결산 기준 코스피 배당기업 가운데 288곳(50.6%)이 기준일을 결산기 말일 이후로 바꿨다고 전했습니다.</p>
+<h2 id="s2">배당을 받으려면 왜 기준일 2영업일 전까지 사야 하나</h2><p>한국 주식은 매매가 체결된 날부터 2영업일 뒤에 결제되고, 그때 비로소 주주명부에 오릅니다. 결제는 영업일에만 이뤄지므로 연말처럼 기준일인 12월 31일이 휴장일이면 그 전 영업일까지 결제가 끝나야 합니다. 그래서 한국거래소는 2025년 12월 31일을 휴장일로 정하면서 결산법인의 배당락일을 12월 29일로, 마지막 매수일을 12월 26일로 안내했습니다(아시아경제, 2025년 12월 18일).</p><p>배당락일에는 회사 자산 일부가 주주에게 빠져나가므로 이론적으로 주가가 배당만큼 낮아집니다.</p>
+<h2 id="s3">배당락과 배당 절차는 어떻게 연구되고 바뀌어 왔나</h2><p>미국 뉴욕대의 엘턴(Edwin Elton)과 그루버(Martin Gruber)는 1970년 연구에서 배당이 시세차익보다 무겁게 과세되면 배당락일 주가 하락폭이 배당보다 작아야 한다고 보였습니다. 2002년 후속 논문은 그 뒤 100편이 넘는 논문이 이를 지지하거나 반박했고, 일부는 세금이 아닌 단기 매매나 시장 구조로 설명한다고 정리했습니다.</p><p>한국은 오랫동안 연말에 배당받을 주주를 먼저 정하고 이듬해 봄 주주총회에서 배당금을 정했습니다. 금융위원회는 2023년 1월 31일 이를 해외 투자자들이 깜깜이 투자라고 부른다며, 배당액을 보고 투자하도록 절차를 바꾸겠다고 발표했습니다.</p>
+<h2 id="s4">전문기관은 좋은 배당주를 어떻게 가려내나</h2><p>금융위원회 자료에 따르면 2022년 한국 기업의 배당성향은 20.1%로 미국 40.5%, 영국 45.7%보다 낮았고 주가수익비율(PER)도 8.9배에 머물렀습니다. 지수회사 MSCI는 2025년 8월 고배당 지수 방법론에서 배당수익률이 모지수의 1.3배 이상인 종목만 담되, 배당성향이 0 이하이거나 상위 5%로 지나치게 높은 종목은 배당 삭감 위험이 크다며 뺍니다.</p><p>MSCI는 5년 주당배당금 증가율이 마이너스인 종목, 자기자본이익률·이익 변동성·부채비율로 본 질이 낮은 종목도 제외합니다. 미래에셋증권은 2026년 1월 보고서에서 지배구조보고서 주주환원 평가가 긍정적인 202개 기업 가운데 95%가 배당했고 평균 배당성향 28%, 배당증가율 15%에 변동성이 낮았다고 분석했습니다.</p>
+<h3>기관별 견해와 근거</h3><table><tr><th>기관</th><th>발표일</th><th>견해·근거</th></tr><tr><td>금융위원회</td><td>2023-01-31</td><td>배당액을 보고 투자하도록 절차 개선</td></tr><tr><td>MSCI</td><td>2025-08</td><td>과도한 배당성향·배당 감소 종목 제외</td></tr><tr><td>미래에셋증권</td><td>2026-01-12</td><td>주주환원 평가 우수 기업, 배당 안정적</td></tr><tr><td>한국상장회사협의회</td><td>2026-11-18 보도</td><td>코스피 배당기업 50.6% 기준일 이동</td></tr></table>
+<h2 id="s5">연말 배당주를 볼 때 무엇을 확인해야 하나</h2><p>배당락일에 주가가 배당만큼 내려가는 원리를 생각하면 배당만 노린 단기 거래는 세금만큼 불리하게 출발합니다. 배당주를 판단할 때는 수익률 숫자보다 다음 조건을 차례로 확인합니다.</p>
+<ul><li>현금·현물배당결정 공시에서 올해 배당기준일이 언제인지 확인합니다.</li><li>결제가 기준일까지 끝나도록 마지막 매수일과 휴장일을 달력에서 확인합니다.</li><li>배당성향이 적자이거나 지나치게 높아 배당이 줄어들 위험은 없는지 봅니다.</li><li>최근 5년 주당배당금이 줄지 않고 유지되거나 늘었는지 봅니다.</li><li>자기자본이익률, 이익 변동성, 부채비율로 이익의 질을 점검합니다.</li></ul>
+<h2 id="s6">배당 기준일과 배당 문화는 앞으로 어떻게 될까</h2><p>기본 시나리오는 기준일을 주주총회 뒤로 옮기는 기업이 계속 늘어 연말 배당락에 몰리던 거래가 이듬해 봄으로 흩어지는 것입니다. 낙관 시나리오는 분리과세 혜택을 노린 기업들이 배당성향을 높이는 경우입니다. 비관 시나리오는 3년 한시 특례가 끝난 뒤 배당 확대가 멈추는 경우이며, 특례 연장 논의가 신호가 됩니다.</p>
+<h2 id="s7">배당소득 분리과세는 세금을 얼마나 바꾸나</h2><p>미래에셋증권 보고서에 따르면 배당성향 40% 이상이거나 25% 이상이면서 배당을 10% 이상 늘린 상장사의 현금배당은 분리과세 대상입니다. 배당소득 2,000만 원 이하는 14%, 2,000만 원 초과 3억 원 이하는 20%, 3억 원 초과 50억 원 이하는 25%, 그 위는 30%가 적용되며, 종전에는 2,000만 원을 넘으면 최고 49.5%의 종합소득세율을 적용받았습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>12월 마지막 매수일에 사면 무조건 연말 배당을 받나요?</h3><p>아닙니다. 배당기준일을 이듬해 2~3월로 옮긴 회사가 많아, 해당 회사의 배당기준일 공시를 먼저 확인해야 합니다.</p><h3>배당락일에 주가가 떨어지면 손해인가요?</h3><p>배당락일 하락은 배당이 회사 밖으로 나간 몫을 반영합니다. 다만 배당 직후 팔면 세금 때문에 손해가 날 수 있습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>배당수익률이 높은 종목과 배당이 꾸준히 늘어 온 종목 가운데 무엇을 더 중시하겠습니까?</li><li>배당기준일이 회사마다 달라진 변화는 투자자에게 득일까요, 실일까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.etnews.com/20261118000392" rel="nofollow">전자신문, 「연말 배당 시즌 다가온다…배당 더 주는 기업 늘었다」, 2026-11-18</a></li><li><a href="https://www.fsc.go.kr/no010101/79358" rel="nofollow">금융위원회, 「배당액을 보고 투자할 수 있도록 배당절차를 개선하겠습니다」, 2023-01-31</a></li><li><a href="https://securities.miraeasset.com/bbs/maildownload/20260112144217593_154" rel="nofollow">미래에셋증권 리서치센터, 「배당소득 분리과세, 대형주가 결국 대세」, 2026-01-12</a></li><li><a href="https://www.msci.com/indexes/documents/methodology/3_MSCI_High_Dividend_Yield_Indexes_Methodology_20250829.pdf" rel="nofollow">MSCI, 「MSCI High Dividend Yield Indexes Methodology」, 2025-08-29</a></li><li><a href="https://archive.nyu.edu/bitstream/2451/26491/2/02-47.pdf" rel="nofollow">뉴욕대 스턴경영대학원(NYU Stern), 「Marginal Stockholder Tax Effects and Ex-Dividend Day Behavior - Thirty-Two Years Later」, 2002-10-01</a></li><li><a href="https://www.asiae.co.kr/en/article/2025121810433063463" rel="nofollow">아시아경제, 「Regular Trading to Start at 10 a.m. on January 2... Market Closed on December 31」, 2025-12-18</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#배당기준일 #배당락 #배당주 #배당성향 #분리과세 #연말배당</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e&amp;text=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e&amp;title=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC&amp;body=%EC%97%B0%EB%A7%90%20%EB%B0%B0%EB%8B%B9%EC%9D%80%20%EC%96%B8%EC%A0%9C%20%EC%82%AC%EC%95%BC%20%EB%B0%9B%EB%82%98%2C%20%EB%B0%B0%EB%8B%B9%EA%B8%B0%EC%A4%80%EC%9D%BC%EA%B3%BC%20%EB%B0%B0%EB%8B%B9%EB%9D%BD%EC%9D%98%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261201-b9ff409e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250827-f1fabffa"><img src="/img/f1fabffa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아크테릭스가 끌어올린 아머스포츠, 성장주로 볼 때 따질 것<span class="rc">투자 · 2025-08-27</span></span></a></li><li><a href="/posts/2026/20261128-71df608f"><img src="/img/71df608f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">삼성전자·SK하이닉스 44조 원 배당, 소비와 환율은 어떻게 움직이나<span class="rc">투자 · 2026-11-28</span></span></a></li><li><a href="/posts/2026/20260927-afc7d75e"><img src="/img/afc7d75e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">가민은 어떻게 돈을 버나, 다섯 사업과 실적으로 읽는 기업 분석<span class="rc">투자 · 2026-09-27</span></span></a></li><li><a href="/posts/2026/20261018-67def7fa"><img src="/img/67def7fa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나스닥 급락과 30년 국채 5%대, 금리는 주가를 어떻게 바꾸나<span class="rc">투자 · 2026-10-18</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

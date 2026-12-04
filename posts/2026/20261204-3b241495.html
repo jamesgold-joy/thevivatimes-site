@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-3b241495">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-3b241495">
+<meta property="og:title" content="알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="한국소비자원은 2026년 6월 숙박 계약 피해의 72.8%가 온라인 숙박 플랫폼에서 생긴다며 피해예방주의보를 냈습니다. 올마이투어의 어썸 멤버십은 월 1,900원을 내면 플랫폼 수수료를 뺀 공급가로 세계 숙소를 예약하게 해 주는 회원제 서비스입니다. 숙소를 자주 예약하">
+<meta property="og:description" content="한국소비자원은 2026년 6월 숙박 계약 피해의 72.8%가 온라인 숙박 플랫폼에서 생긴다며 피해예방주의보를 냈습니다. 올마이투어의 어썸 멤버십은 월 1,900원을 내면 플랫폼 수수료를 뺀 공급가로 세계 숙소를 예약하게 해 주는 회원제 서비스입니다. 숙소를 자주 예약하">
+<meta property="og:image" content="https://thevivatimes.com/img/3b241495/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3b241495/01.jpg">
+<meta name="twitter:title" content="알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T15:44:48+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어", "description": "한국소비자원은 2026년 6월 숙박 계약 피해의 72.8%가 온라인 숙박 플랫폼에서 생긴다며 피해예방주의보를 냈습니다. 올마이투어의 어썸 멤버십은 월 1,900원을 내면 플랫폼 수수료를 뺀 공급가로 세계 숙소를 예약하게 해 주는 회원제 서비스입니다. 숙소를 자주 예약하", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T15:44:48+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-3b241495"}, "url": "https://thevivatimes.com/posts/2026/20261204-3b241495", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3389, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3b241495/01.jpg", "width": 1200, "height": 630}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어", "item": "https://thevivatimes.com/posts/2026/20261204-3b241495"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-3b241495</p><h1>알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 04일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495&amp;text=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495&amp;title=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4&amp;body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">한국소비자원은 2026년 6월 숙박 계약 피해의 72.8%가 온라인 숙박 플랫폼에서 생긴다며 피해예방주의보를 냈습니다. 올마이투어의 어썸 멤버십은 월 1,900원을 내면 플랫폼 수수료를 뺀 공급가로 세계 숙소를 예약하게 해 주는 회원제 서비스입니다. 숙소를 자주 예약하는 사람에게 유리하지만, 가격 비교와 환불 조건 확인은 여전히 이용자의 몫입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">숙소 예약 피해는 왜 온라인 플랫폼에서 많이 생기나</a></li><li><a href="#s2">같은 호텔 방값은 왜 사이트마다 다를까</a></li><li><a href="#s3">조종사와 여행사 사장은 어떻게 베드뱅크를 만들었나</a></li><li><a href="#s4">공정한 숙소 가격에 대해 법원과 소비자기관은 무엇을 말했나</a></li><li><a href="#s5">어썸 멤버십은 어떻게 가입하고 무엇을 확인해야 하나</a></li><li><a href="#s6">숙소 가격 경쟁은 앞으로 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>어썸 멤버십 요금은 공식 안내 기준 월 1,900원이며, 동아일보는 연간 구독료를 1만 9,000원으로 전했습니다.</li><li>회사는 공급가에 붙는 봉사료 및 세금 명목의 플랫폼 수수료를 회원에게 면제한다고 설명합니다.</li><li>2023~2025년 한국소비자원에 접수된 숙박 계약 피해구제 신청은 6,224건이었습니다.</li><li>유럽연합 사법재판소는 2024년 9월 숙박 플랫폼의 가격 동등성 조항에 제동을 걸었습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>베드뱅크(Bedbank)</b>: 호텔 객실을 도매로 확보해 여행사·온라인 여행사·항공사 등에 시스템으로 유통하는 숙박 도매업자입니다.</li><li><b>온라인 여행사(OTA)</b>: 숙소와 항공권 예약을 인터넷에서 중개하고 그 대가로 수수료를 받는 여행 플랫폼입니다.</li><li><b>가격 동등성 조항</b>: 숙소가 자기 홈페이지 같은 다른 판매 경로에서 플랫폼보다 싸게 팔지 못하게 막는 계약 조항입니다.</li></ul></div>
+<figure><img alt="알짜 스타트업 ② 월 1,900원으로 호텔 방을 도매가에 예약하기, 올마이투어" height="630" loading="lazy" src="/img/3b241495/01.jpg" width="1200"/></figure>
+<h2 id="s1">숙소 예약 피해는 왜 온라인 플랫폼에서 많이 생기나</h2><p>한국소비자원이 2026년 6월 발령한 온라인 숙박 예약 피해예방주의보에 따르면 2023~2025년 접수된 숙박 계약 피해구제 신청은 6,224건이었고, 2025년에는 전년보다 38.7% 늘어난 2,662건이었습니다. 이 가운데 72.8%가 온라인 숙박 플랫폼과 관련됐습니다.</p><p>같은 방을 어디서 얼마에 사느냐가 여행 경비를 좌우합니다. 동아일보 「허진석의 톡톡 스타트업」이 2026년 5월 소개한 올마이투어는 이 가격 구조를 바꾸겠다는 회사입니다.</p>
+<h2 id="s2">같은 호텔 방값은 왜 사이트마다 다를까</h2><p>숙소 가격은 호텔이 정한 공급가에 유통 단계의 몫이 더해져 만들어집니다. 올마이투어는 공식 안내에서 숙소 원가를 봉사료 및 세금으로 표시되는 사이트 수수료를 뺀 금액이라고 설명하고, 글로벌 OTA는 플랫폼 수수료 20%를 얹어 판다고 주장합니다.</p><p>그 뒤에는 베드뱅크라는 도매 시장이 있습니다. 베드뱅크는 지역별로 객실을 확보해 서로 도매가로 교환하고 여행사와 OTA에 공급합니다. 올마이투어는 글로벌 베드뱅크 25곳과 시스템을 연동해 이 도매 객실 일부를 구독 회원에게 열어 두었습니다.</p>
+<h2 id="s3">조종사와 여행사 사장은 어떻게 베드뱅크를 만들었나</h2><p>석영규 대표는 대한항공 자카르타 지점 부지점장이던 2014년, 현지에서 동남아발 한국 단체 관광을 다루던 정현일 대표를 만났습니다. 석 대표는 2018년 이스타항공 부기장이 됐지만 2020년 코로나19로 항공과 단체 관광이 함께 멈추자, 두 사람은 여행업의 디지털 전환을 내걸고 그해 10월 올마이투어를 세웠습니다.</p><p>2021년 초 베드뱅크 솔루션을 내놓은 뒤 거래액은 2021년 47억 원에서 2025년 499억 원으로 커졌고, 회사는 2026년 들어 흑자 기조라고 밝혔습니다.</p>
+<h2 id="s4">공정한 숙소 가격에 대해 법원과 소비자기관은 무엇을 말했나</h2><p>유럽연합 사법재판소(Court of Justice of the European Union)는 2024년 9월 19일 부킹닷컴 사건에서, 숙소가 자기 판매 경로에서 더 싸게 팔지 못하게 하는 가격 동등성 조항이 플랫폼 운영에 객관적으로 필요하다고 보기 어렵다고 판단했습니다. 넓은 범위의 조항은 작은 플랫폼과 새 사업자를 밀어낼 위험이 있다고도 지적했습니다.</p><p>한국소비자원은 계약해제·해지 분쟁 4,079건 가운데 44.3%가 환불 불가 상품 관련이었다고 밝혔습니다. 전자상거래법상 7일 이내 청약철회 권리가 있는데도 약관을 이유로 거절되는 일이 많다는 것입니다.</p>
+<h3>숙소 예약 경로별 비교</h3><table><tr><th>구분</th><th>가격 구성</th><th>확인할 점</th></tr><tr><td>일반 OTA</td><td>공급가에 플랫폼 수수료 포함</td><td>환불 불가 여부와 세금·봉사료 표시</td></tr><tr><td>어썸 멤버십 회원</td><td>수수료를 뺀 공급가와 월 1,900원 구독료</td><td>자동 결제와 부분 환불 불가</td></tr><tr><td>얼리버드 바우처</td><td>날짜를 정하지 않고 먼저 결제</td><td>14일 안에 투숙일 지정</td></tr><tr><td>호텔 직접 예약</td><td>호텔이 정한 가격</td><td>회원 혜택과 취소 규정 비교</td></tr></table>
+<h2 id="s5">어썸 멤버십은 어떻게 가입하고 무엇을 확인해야 하나</h2><p>올마이투어닷컴 웹이나 앱에서 회원으로 가입한 뒤 어썸 멤버십을 구독하고, 여행지와 날짜, 인원을 넣어 검색하면 회원가가 표시됩니다. 공식 안내에 따르면 회원 전용 시크릿 특가가 있고, 캐시백 전용 상품은 최대 15%를 어썸 캐시로 적립합니다. 날짜를 정하지 않고 먼저 결제한 뒤 14일 안에 투숙일을 지정하는 얼리버드 바우처도 있습니다.</p>
+<ul><li>월간 멤버십은 매달 자동 결제되고 중도 해지해도 부분 환불이 되지 않습니다.</li><li>연간 멤버십은 첫 가입 7일 안에 청약 철회가 되지만 그 사이 예약하면 철회할 수 없습니다.</li><li>1박 평균 2만 9,000원 저렴하다는 수치는 회사 측 비교이므로 같은 숙소를 다른 사이트와 직접 비교합니다.</li><li>환불 불가 상품인지, 취소 마감일이 언제인지 결제 전에 확인하고 예약 확정서를 보관합니다.</li></ul>
+<h2 id="s6">숙소 가격 경쟁은 앞으로 어떻게 달라질까</h2><p>유럽에서 가격 동등성 조항이 힘을 잃으면서 호텔이 판매 경로마다 다른 가격을 낼 여지가 커졌습니다. 올마이투어는 7개 국어·30개 통화를 지원하는 글로벌 버전을 순차 출시하고, 2028년 구독 회원 100만 명과 매출 3,000억 원을 달성하겠다는 목표를 밝혔습니다. 이는 회사의 목표치이므로, 회원 수 증가가 실제 가격 혜택으로 이어지는지는 예약할 때마다 확인해야 합니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>월 1,900원 구독료를 내면 손해는 없나요?</h3><p>숙소를 예약하지 않는 달에도 요금이 나가고 월간 멤버십은 부분 환불이 되지 않습니다. 예약이 드물다면 필요한 달에만 구독하는 편이 낫습니다.</p><h3>환불 불가 상품도 7일 안에는 취소할 수 있나요?</h3><p>전자상거래법은 계약 체결일로부터 7일 이내 청약철회를 인정하지만, 한국소비자원은 사업자가 환불 불가 약관을 이유로 거절하는 경우가 많다고 밝혔습니다. 결제 전에 환불 조항을 확인해야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>1년에 숙소를 몇 번 예약해야 구독료보다 아끼는 돈이 커질까요?</li><li>싼 가격과 자유로운 취소 가운데 내 여행에서 더 중요한 것은 무엇입니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.kca.go.kr/home/sub.do?menukey=4005&amp;mode=view&amp;no=1004481539" rel="nofollow">한국소비자원, 「온라인 숙박 예약 시 환불 불가 상품 신중하게 선택해야(피해예방주의보)」, 2026-06-19</a></li><li><a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240145en.pdf" rel="nofollow">유럽연합 사법재판소(Court of Justice of the European Union), 「Press Release No 145/24, Judgment in Case C-264/23 Booking.com」, 2024-09-19</a></li><li><a href="https://www.donga.com/news/Economy/article/all/20260529/134018699/2" rel="nofollow">동아일보(허진석의 톡톡 스타트업), 「호텔 객실의 세계 여행 시장 유통을 혁신한 올마이투어」, 2026-05-30</a></li><li><a href="https://www.allmytour.com/awesome" rel="nofollow">올마이투어닷컴, 「어썸 멤버십 안내」, 2026-12-04</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#톡톡스타트업 #알짜스타트업 #올마이투어 #호텔예약 #베드뱅크 #숙소원가 #여행구독 #어썸멤버십 #숙박피해예방</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495&amp;text=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495&amp;title=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4&amp;body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%A1%20%EC%9B%94%201%2C900%EC%9B%90%EC%9C%BC%EB%A1%9C%20%ED%98%B8%ED%85%94%20%EB%B0%A9%EC%9D%84%20%EB%8F%84%EB%A7%A4%EA%B0%80%EC%97%90%20%EC%98%88%EC%95%BD%ED%95%98%EA%B8%B0%2C%20%EC%98%AC%EB%A7%88%EC%9D%B4%ED%88%AC%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3b241495">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260401-3970fcb4"><img src="/img/3970fcb4/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">태국 은퇴비자 O-A로 1년에 두 번 석 달씩 머물 수 있을까<span class="rc">여행과 미식 · 2026-04-01</span></span></a></li><li><a href="/posts/2025/20250814-aaff9707"><img src="/img/aaff9707/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">대중교통이 무료인 룩셈부르크, 여행자는 어떻게 이용할까<span class="rc">여행과 미식 · 2025-08-14</span></span></a></li><li><a href="/posts/2025/20251014-94162972"><img src="/img/94162972/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">카보베르데 공항세 인상, 크리올 섬나라 입국과 여행 준비<span class="rc">여행과 미식 · 2025-10-14</span></span></a></li><li><a href="/posts/2026/20260729-ac2ecb11"><img src="/img/ac2ecb11/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나<span class="rc">여행과 미식 · 2026-07-29</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

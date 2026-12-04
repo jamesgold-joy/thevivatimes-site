@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>그린란드 방위협정 비준, 흔들린 나토 동맹은 어떻게 봉합됐나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260106-6fb5a383">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260106-6fb5a383">
+<meta property="og:title" content="그린란드 방위협정 비준, 흔들린 나토 동맹은 어떻게 봉합됐나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="덴마크 의회가 2026년 11월 19일 미국·그린란드와 맺은 방위협정을 출석 의원 109명 전원 찬성으로 비준했습니다. 협정은 그린란드에 대한 덴마크의 주권을 재확인하는 대신 미군 기지 확대와 비나토 국가의 군사시설 금지를 담았습니다. 2026년 초 관세 위협까지 오가">
+<meta property="og:description" content="덴마크 의회가 2026년 11월 19일 미국·그린란드와 맺은 방위협정을 출석 의원 109명 전원 찬성으로 비준했습니다. 협정은 그린란드에 대한 덴마크의 주권을 재확인하는 대신 미군 기지 확대와 비나토 국가의 군사시설 금지를 담았습니다. 2026년 초 관세 위협까지 오가">
+<meta property="og:image" content="https://thevivatimes.com/img/6fb5a383/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/6fb5a383/photo.jpg">
+<meta name="twitter:title" content="그린란드 방위협정 비준, 흔들린 나토 동맹은 어떻게 봉합됐나">
+<meta property="article:published_time" content="2026-01-06T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T04:07:20+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "그린란드 방위협정 비준, 흔들린 나토 동맹은 어떻게 봉합됐나", "description": "덴마크 의회가 2026년 11월 19일 미국·그린란드와 맺은 방위협정을 출석 의원 109명 전원 찬성으로 비준했습니다. 협정은 그린란드에 대한 덴마크의 주권을 재확인하는 대신 미군 기지 확대와 비나토 국가의 군사시설 금지를 담았습니다. 2026년 초 관세 위협까지 오가", "datePublished": "2026-01-06T09:00:00+09:00", "dateModified": "2026-12-03T04:07:20+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260106-6fb5a383"}, "url": "https://thevivatimes.com/posts/2026/20260106-6fb5a383", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3759, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/6fb5a383/photo.jpg", "width": 1200, "height": 400}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "그린란드 방위협정 비준, 흔들린 나토 동맹은 어떻게 봉합됐나", "item": "https://thevivatimes.com/posts/2026/20260106-6fb5a383"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 그린란드 방위협정 비준, 흔들린 나토 동맹은 어떻게 봉합됐나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260106-6fb5a383</p><h1>그린란드 방위협정 비준, 흔들린 나토 동맹은 어떻게 봉합됐나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 01월 06일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383&amp;text=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383&amp;title=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98&amp;body=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="그린란드 북서부의 피투피크 우주기지" height="400" src="/img/6fb5a383/photo.jpg" width="1200"/><figcaption>그린란드 북서부의 피투피크 우주기지<br/>사진: U.S. Space Force image by Paul Honnick · <a href="https://commons.wikimedia.org/wiki/File:Thule_Air_Base_-_Space_Superiority_from_the_Top_of_the_World_(220816-X-BV344-1004).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">덴마크 의회가 2026년 11월 19일 미국·그린란드와 맺은 방위협정을 출석 의원 109명 전원 찬성으로 비준했습니다. 협정은 그린란드에 대한 덴마크의 주권을 재확인하는 대신 미군 기지 확대와 비나토 국가의 군사시설 금지를 담았습니다. 2026년 초 관세 위협까지 오가며 흔들렸던 동맹 갈등은 영토 이전이 아닌 1951년 방위협정을 고쳐 쓰는 방식으로 일단 봉합됐습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">덴마크 의회는 무엇을 비준했나</a></li><li><a href="#s2">나토 집단방위는 왜 동맹끼리의 갈등에 약한가</a></li><li><a href="#s3">그린란드의 미군 주둔은 어떻게 이어져 왔나</a></li><li><a href="#s4">전문기관은 이번 협정을 어떻게 평가하나</a></li><li><a href="#s5">동맹 갈등 뉴스를 읽을 때 무엇을 확인해야 하나</a></li><li><a href="#s6">앞으로 남은 쟁점은 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>협정은 2026년 9월 22일 뉴욕에서 서명됐고, 덴마크가 외교 공한으로 절차 완료를 알리는 날 발효됩니다.</li><li>미국은 피투피크 우주기지를 현대화하고 나르사르수아크와 메스테르스비그에 방위구역을 둘 수 있습니다.</li><li>협정에는 종료일이 없고, 그린란드가 독립해도 나토 잔류와 협정 승계를 보장하도록 했습니다.</li><li>나토는 2026년 2월 북극 감시 활동 '북극 파수꾼(Arctic Sentry)'을 시작했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>북대서양조약 제5조</b>: 유럽이나 북미의 한 회원국에 대한 무력 공격을 모든 회원국에 대한 공격으로 보는 나토의 집단방위 조항입니다.</li><li><b>방위구역(Defense Area)</b>: 1951년 협정에 따라 미국이 그린란드에서 군사기지를 세우거나 운영하는 지역을 말합니다.</li><li><b>외교 공한</b>: 정부가 다른 정부에 공식 입장이나 절차 완료를 알리는 문서로, 이번 협정의 발효 시점을 정합니다.</li></ul></div>
+<h2 id="s1">덴마크 의회는 무엇을 비준했나</h2><p>덴마크 의회(Folketing)는 2026년 11월 19일 179석 가운데 출석한 109명 전원의 찬성으로 미국·그린란드와의 안보 협정을 비준했습니다. 그린란드 의회는 11월 초 찬성 16표, 기권 7표로 먼저 통과시켰습니다(알자지라, 2026년 11월 19일).</p><p>이 협정은 미국 상원 표결 대상이 아닌 행정협정입니다. 인구 약 5만 7천 명의 섬을 두고 1년 가까이 이어진 동맹 간 긴장이 법적 절차로 정리되는 단계에 들어섰습니다.</p>
+<h2 id="s2">나토 집단방위는 왜 동맹끼리의 갈등에 약한가</h2><p>북대서양조약 제5조는 회원국에 대한 무력 공격을 모두에 대한 공격으로 보고, 제4조는 영토 보전이 위협받을 때 협의하도록 정합니다. 이 장치는 외부의 적을 전제로 설계됐기 때문에, 회원국끼리 영토를 두고 맞설 때 쓸 수 있는 규칙은 사실상 없습니다.</p><p>나토에 따르면 북극권 8개국 가운데 7개국이 회원국입니다. 그래서 그린란드 문제는 미국과 덴마크 두 나라를 넘어 동맹 전체의 신뢰 문제로 번졌습니다.</p>
+<h2 id="s3">그린란드의 미군 주둔은 어떻게 이어져 왔나</h2><p>미국과 덴마크는 1951년 4월 27일 그린란드 방위협정을 맺었고, 2004년 8월 6일 이갈리쿠 협정으로 그린란드 자치정부를 당사자로 넣었습니다. 2009년 6월 12일 제정된 자치법 제21조는 그린란드가 독립을 택할 수 있는 절차를 정해 두었습니다.</p><p>2026년 1월에는 트럼프 대통령이 그린란드 매입에 동의하지 않는 유럽 8개국에 관세를 매기겠다고 위협했습니다. 1월 21일 다보스에서 마크 뤼터(Mark Rutte) 나토 사무총장을 만난 뒤에야 미래 합의의 틀을 만들었다며 2월 1일 관세 계획을 거두고 무력은 쓰지 않겠다고 밝혔습니다(NPR, 2026년 1월 21일).</p>
+<h2 id="s4">전문기관은 이번 협정을 어떻게 평가하나</h2><p>피터슨국제경제연구소(PIIE)의 제이컵 펑크 키르케고르는 기지 확대가 1951년 협정에서도 가능했던 만큼 이번 합의는 현상 유지를 굳힌 것이라고 평가했습니다. 다만 옛 협정은 두 나라가 나토 회원국인 동안만 기지 사용권을 보장했는데, 새 협정은 독립 이후까지 묶어 사실상 영구화했다고 봤습니다.</p><p>카네기유럽의 마크 피에리니는 2026년 9월 23일 이 합의가 당시로서는 최선이었을 것이라면서도, 동맹국의 압박이 남긴 상처는 오래간다고 지적했습니다. 덴마크 지질조사소 자료를 인용해 그린란드에 유럽연합이 지정한 핵심 광물 34종 가운데 25종이 있다며 자원 접근이 이행의 최대 난제가 될 것으로 봤습니다.</p>
+<h3>주요 당사자의 입장 비교</h3><table><tr><th>주체</th><th>발표 시점</th><th>입장</th></tr><tr><td>미국 정부</td><td>2026-09-22 협정문</td><td>기지 확대·비나토 국가 군사시설 금지, 종료일 없음</td></tr><tr><td>덴마크·그린란드 총리</td><td>2026-09 서명 직후</td><td>당사국과 나토 전체의 안보 이익에 기여하는 협정</td></tr><tr><td>나토</td><td>2026-02 북극 파수꾼 출범</td><td>북극 내 동맹 활동을 하나의 작전 틀로 통합</td></tr><tr><td>PIIE</td><td>2026-09-24</td><td>실질은 현상 유지, 기지 사용권은 사실상 영구화</td></tr><tr><td>카네기유럽</td><td>2026-09-23</td><td>당시 최선의 타협, 자원 접근이 이행의 난제</td></tr></table>
+<h2 id="s5">동맹 갈등 뉴스를 읽을 때 무엇을 확인해야 하나</h2><p>정상의 발언과 서명된 문서는 다를 수 있습니다. 트럼프 대통령은 협정이 그린란드 안보에 대한 영구적 통제권을 준다고 주장했지만, 협정문 서문은 덴마크의 주권과 그린란드 주민의 자결권을 재확인합니다. 다음을 차례로 보면 과장과 사실을 가를 수 있습니다.</p>
+<ul><li>협정문 원문이 공개됐는가, 주권 조항은 어떻게 쓰였는가</li><li>의회 비준과 발효 조건이 무엇인가</li><li>세부 사항을 나중에 합의하기로 남긴 조항이 있는가</li><li>나토 같은 다자기구가 공식 입장을 냈는가</li><li>당사국 정상들이 각각 무엇을 성과로 내세우는가</li></ul>
+<h2 id="s6">앞으로 남은 쟁점은 무엇인가</h2><p>기본 시나리오는 덴마크의 외교 공한으로 협정이 발효되고, 두 신규 방위구역의 세부 조건을 상설위원회에서 협의하는 경로입니다. 새 방위구역 제안에 90일 안에 합의하지 못하면 차관급, 장관급으로 협의를 올리게 돼 있어 이 단계가 첫 시험대입니다. 낙관적으로는 나토의 북극 활동이 늘며 갈등이 동맹 강화로 이어지고, 비관적으로는 투자 심사를 다룬 제10조와 자원 개발을 두고 미국의 요구가 다시 커질 수 있습니다.</p>
+<div class="update"><strong>최근 소식</strong><br/>덴마크 의회가 2026년 11월 19일 협정을 만장일치로 비준해, 덴마크 외교부의 외교 공한만 남았습니다(알자지라, 2026년 11월 19일).</div>
+<h2 id="s7">자주 묻는 질문</h2><h3>이번 협정으로 그린란드가 미국 땅이 되나요?</h3><p>아닙니다. 협정문은 덴마크 왕국의 주권과 영토 보전을 재확인하고, 그린란드 주민을 자결권을 가진 민족으로 인정합니다.</p><h3>중국이나 러시아는 그린란드에 투자할 수 없나요?</h3><p>협정 제10조는 나토 회원국이나 협력국, 유럽연합 회원국이 아닌 나라와 그 투자자가 민감 분야를 통제하거나 큰 영향력을 갖지 못하게 했습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>동맹국끼리의 영토 갈등을 막을 장치가 나토 조약에 따로 필요할까요?</li><li>독립 이후까지 묶는 조항은 그린란드 주민의 자결권과 어떻게 양립할 수 있을까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.aljazeera.com/news/2026/11/19/denmark-parliament-approves-security-deal-with-greenland-and-us" rel="nofollow">알자지라(AFP·로이터), 「Denmark parliament approves security deal with Greenland and US」, 2026-11-19</a></li><li><a href="https://www.whitehouse.gov/briefings-statements/2026/09/agreement-between-the-government-of-the-united-states-of-america-and-the-government-of-the-kingdom-of-denmark-together-with-the-government-of-greenland-to-amend-and-supplement-the-agreement-of-27-apri/" rel="nofollow">미국 백악관(The White House), 「Agreement between the United States, the Kingdom of Denmark and Greenland to amend and supplement the 1951 Defense Agreement」, 2026-09-22</a></li><li><a href="https://nato.int/en/what-we-do/deterrence-and-defence/arctic-security" rel="nofollow">북대서양조약기구(NATO), 「Arctic security」, 2026-12-01</a></li><li><a href="https://www.nato.int/cps/en/natolive/official_texts_17120.htm" rel="nofollow">북대서양조약기구(NATO), 「The North Atlantic Treaty」, 1949-04-04</a></li><li><a href="https://www.piie.com/blogs/realtime-economics/2026/trumps-greenland-deal-preserves-status-quo-making-islands" rel="nofollow">피터슨국제경제연구소(PIIE), 「Trump's Greenland deal preserves status quo」, 2026-09-24</a></li><li><a href="https://carnegieendowment.org/europe/posts/2026/09/the-denmark-greenland-us-agreement-needs-to-stand-the-test-of-time" rel="nofollow">카네기유럽(Carnegie Europe), 「The Denmark-Greenland-U.S. Agreement Needs to Stand the Test of Time」, 2026-09-23</a></li><li><a href="https://www.npr.org/2026/01/21/nx-s1-5683078/trump-davos-speech-tariffs-greenland" rel="nofollow">NPR, 「Trump backs off tariff threats and hails 'framework of a future deal' on Greenland」, 2026-01-21</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#그린란드 #나토 #덴마크 #북극안보 #방위협정 #집단방위</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383&amp;text=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383&amp;title=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98&amp;body=%EA%B7%B8%EB%A6%B0%EB%9E%80%EB%93%9C%20%EB%B0%A9%EC%9C%84%ED%98%91%EC%A0%95%20%EB%B9%84%EC%A4%80%2C%20%ED%9D%94%EB%93%A4%EB%A6%B0%20%EB%82%98%ED%86%A0%20%EB%8F%99%EB%A7%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B4%89%ED%95%A9%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260106-6fb5a383">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260108-51e1b24b"><img src="/img/51e1b24b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">그린란드 1951년 방위협정, 미국은 왜 주권 대신 기지를 얻었나<span class="rc">시사와 공부(AI·IT) · 2026-01-08</span></span></a></li><li><a href="/posts/2026/20261121-38e8cf34"><img src="/img/38e8cf34/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2026-11-21</span></span></a></li><li><a href="/posts/2025/20250818-986face9"><img src="/img/986face9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">유엔이 권고한 이퀄 어스 지도, 아프리카는 왜 세계지도를 바꾸자 했나<span class="rc">시사와 공부(AI·IT) · 2025-08-18</span></span></a></li><li><a href="/posts/2026/20260107-32901289"><img src="/img/32901289/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">EA-18G 그라울러는 어떻게 적의 레이더를 무력화하나<span class="rc">시사와 공부(AI·IT) · 2026-01-07</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

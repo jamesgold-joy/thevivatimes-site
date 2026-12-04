@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>한국 비만 기준 BMI 25, 27로 올려야 할까 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2024/20241112-b093bc8b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2024/20241112-b093bc8b">
+<meta property="og:title" content="한국 비만 기준 BMI 25, 27로 올려야 할까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="아시아 연구진이 2026년 10월호 네이처 리뷰 내분비학에 BMI 숫자보다 체지방과 장기 기능으로 비만을 진단하자는 제안을 실으면서 한국 비만 기준 논쟁이 다시 주목받고 있습니다. 건강보험연구원은 847만 명 추적 결과를 근거로 기준을 BMI 27로 올리자고 했지만, ">
+<meta property="og:description" content="아시아 연구진이 2026년 10월호 네이처 리뷰 내분비학에 BMI 숫자보다 체지방과 장기 기능으로 비만을 진단하자는 제안을 실으면서 한국 비만 기준 논쟁이 다시 주목받고 있습니다. 건강보험연구원은 847만 명 추적 결과를 근거로 기준을 BMI 27로 올리자고 했지만, ">
+<meta property="og:image" content="https://thevivatimes.com/img/b093bc8b/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/b093bc8b/photo.jpg">
+<meta name="twitter:title" content="한국 비만 기준 BMI 25, 27로 올려야 할까">
+<meta property="article:published_time" content="2024-11-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T17:40:40+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "한국 비만 기준 BMI 25, 27로 올려야 할까", "description": "아시아 연구진이 2026년 10월호 네이처 리뷰 내분비학에 BMI 숫자보다 체지방과 장기 기능으로 비만을 진단하자는 제안을 실으면서 한국 비만 기준 논쟁이 다시 주목받고 있습니다. 건강보험연구원은 847만 명 추적 결과를 근거로 기준을 BMI 27로 올리자고 했지만, ", "datePublished": "2024-11-12T09:00:00+09:00", "dateModified": "2026-12-02T17:40:40+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2024/20241112-b093bc8b"}, "url": "https://thevivatimes.com/posts/2024/20241112-b093bc8b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4022, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/b093bc8b/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "한국 비만 기준 BMI 25, 27로 올려야 할까", "item": "https://thevivatimes.com/posts/2024/20241112-b093bc8b"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 한국 비만 기준 BMI 25, 27로 올려야 할까</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2024/20241112-b093bc8b</p><h1>한국 비만 기준 BMI 25, 27로 올려야 할까</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2024년 11월 12일 · 수정 2026년 12월 02일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b&amp;text=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b&amp;title=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C&amp;body=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="체중을 재는 디지털 체중계" height="800" src="/img/b093bc8b/photo.jpg" width="1200"/><figcaption>체중을 재는 디지털 체중계<br/>사진: franchise opportunities · <a href="https://commons.wikimedia.org/wiki/File:Fitness_digital_scale_weight_loss_(33837094584).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="nofollow noopener" target="_blank">CC BY-SA 2.0</a></figcaption></figure>
+<p class="lead">아시아 연구진이 2026년 10월호 네이처 리뷰 내분비학에 BMI 숫자보다 체지방과 장기 기능으로 비만을 진단하자는 제안을 실으면서 한국 비만 기준 논쟁이 다시 주목받고 있습니다. 건강보험연구원은 847만 명 추적 결과를 근거로 기준을 BMI 27로 올리자고 했지만, 대한비만학회는 합병증 예방을 위해 25가 타당하다는 입장입니다. 어느 쪽이든 BMI 하나로 개인의 건강을 판단할 수 없다는 데는 의견이 모입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">아시아인 비만 진단, 무엇이 새로 제안됐나</a></li><li><a href="#s2">BMI는 무엇을 재고, 무엇을 놓치나</a></li><li><a href="#s3">아시아 비만 기준은 어떻게 만들어졌나</a></li><li><a href="#s4">건강보험연구원과 비만학회는 왜 판단이 다른가</a></li><li><a href="#s5">내 BMI가 25 안팎이라면 무엇을 확인할까</a></li><li><a href="#s6">한국 비만 기준은 앞으로 어떻게 바뀔까</a></li><li><a href="#s7">한국 성인 비만은 얼마나 늘었나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>건강보험연구원 분석에서 사망 위험은 BMI 25 구간에서 가장 낮은 U자 형태였습니다.</li><li>2022년 한국 성인 비만 유병률은 38.4%로, 남성 49.6%, 여성 27.7%였습니다.</li><li>랜싯 위원회는 BMI를 개인 진단이 아닌 인구 집단의 위험 지표로 쓰라고 권고했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>체질량지수(BMI)</b>: 몸무게(kg)를 키(m)의 제곱으로 나눈 값으로, 체지방을 간접적으로 추정하는 지표입니다.</li><li><b>임상적 비만</b>: 과도한 체지방 때문에 장기·조직의 기능이 떨어지거나 일상생활이 제한된 상태를 말합니다.</li><li><b>U자형 관계</b>: 지표가 너무 낮거나 높을 때 위험이 커지고 중간 구간에서 가장 낮아지는 관계입니다.</li></ul></div>
+<h2 id="s1">아시아인 비만 진단, 무엇이 새로 제안됐나</h2><p>분당서울대병원 임수 교수가 중국·싱가포르·인도·일본 연구자들과 쓴 논문이 2026년 10월호 네이처 리뷰 내분비학(Nature Reviews Endocrinology)에 실렸습니다. 연구진은 아시아인이 낮은 BMI에서도 내장지방이 쌓여 심혈관·대사 위험이 커진다며, BMI 중심 정의를 넘어 체지방과 장기 기능을 함께 보는 진단 틀을 제안했습니다.</p><p>뉴시스는 BMI가 정상 범위(18.5~22.9)인 한국 성인의 32%가 대사질환 위험을 갖고 있다는 보고를 함께 전했습니다(2026년 7월 28일). 기준을 올리자는 국내 제안과는 반대 방향의 문제 제기입니다.</p>
+<h2 id="s2">BMI는 무엇을 재고, 무엇을 놓치나</h2><p>세계보건기구(WHO)는 성인 BMI 25 이상을 과체중, 30 이상을 비만으로 정의합니다. BMI는 계산이 쉬워 대규모 인구를 비교하기 좋지만, 근육과 지방을 구분하지 못하고 지방이 어디에 쌓였는지도 알려 주지 않습니다.</p><p>대한비만학회의 2022년 개정 진료지침은 비만 관련 질환이 뚜렷이 늘어나는 지점을 근거로 BMI 23 이상을 과체중, 25 이상을 비만으로 정의했습니다. 허리둘레 남성 90cm, 여성 85cm 이상은 복부비만으로 봅니다.</p>
+<h2 id="s3">아시아 비만 기준은 어떻게 만들어졌나</h2><p>WHO 전문가 자문단은 2004년 아시아인은 BMI 25 미만에서도 제2형 당뇨병과 심혈관질환 고위험군이 상당하다고 결론지었습니다. 위험이 관찰되는 지점이 나라에 따라 22에서 25, 고위험 지점은 26에서 31로 달라 단일 기준을 정하지 않았고, 대신 23.0과 27.5 등을 공중보건 조치 지점으로 제시했습니다.</p><p>한국은 WHO 서태평양지역 기준을 따라 BMI 25를 비만 기준으로 써 왔습니다. 동국대일산병원 오상우 교수는 20년 전 분석에서 사망 위험이 가장 낮은 지점이 BMI 23이었다고 설명했습니다.</p>
+<h2 id="s4">건강보험연구원과 비만학회는 왜 판단이 다른가</h2><p>건강보험연구원은 2002~2003년 건강검진을 받은 성인 최대 847만 명을 21년간 추적한 결과를 2024년 11월 학술대회에서 발표했습니다. 사망 위험은 BMI 25 구간에서 가장 낮았고 29 구간에서 증가 폭이 이전 구간의 2배로 커졌습니다. 고혈압·당뇨병·이상지질혈증은 27 구간에서 위험 증가 폭이 커져, 연구원은 기준을 최소 27 이상으로 올리자고 했습니다(메디게이트뉴스).</p><p>그러나 같은 분석에서 질병 위험은 BMI가 오를수록 전반적으로 늘었습니다. 대한비만학회는 비만 진단의 목적이 합병증을 일찍 찾아 예방하는 데 있다며 기준 상향에 신중해야 한다는 입장이라고 코메디닷컴이 전했습니다. 랜싯 위원회는 2025년 1월 58명의 전문가 합의로 BMI는 집단의 위험을 보는 대리 지표로 쓰고, 개인은 허리둘레 같은 측정을 더해 판단하라고 권고했습니다.</p>
+<h3>비만 기준을 둘러싼 기관별 견해</h3><table><tr><th>기관</th><th>기준</th><th>근거</th></tr><tr><td>WHO 국제 분류</td><td>BMI 25 과체중, 30 비만</td><td>국제 비교용 분류</td></tr><tr><td>WHO 전문가 자문(2004년)</td><td>23.0·27.5 조치 지점 제시</td><td>아시아인은 낮은 BMI에서 위험 증가</td></tr><tr><td>대한비만학회(2022년 개정)</td><td>23 과체중, 25 비만</td><td>비만 관련 질환 증가 지점</td></tr><tr><td>건강보험연구원(2024년)</td><td>최소 27 이상 제안</td><td>847만 명 21년 추적</td></tr><tr><td>랜싯 위원회(2025년)</td><td>BMI에 허리둘레 등 추가</td><td>장기 기능으로 임상적 비만 진단</td></tr></table>
+<h2 id="s5">내 BMI가 25 안팎이라면 무엇을 확인할까</h2><p>BMI가 기준선 근처라면 숫자 하나보다 다음 항목을 함께 보는 것이 진료지침과 랜싯 위원회 권고에 맞습니다.</p>
+<ul><li>허리둘레가 남성 90cm, 여성 85cm 이상인지 잽니다.</li><li>건강검진의 혈압·공복혈당·콜레스테롤 수치를 함께 봅니다.</li><li>BMI가 정상이어도 뱃살이 늘고 검사 수치가 나빠지면 의사와 상담합니다.</li><li>해마다 BMI와 허리둘레를 기록해 변화 추세를 봅니다.</li></ul>
+<h2 id="s6">한국 비만 기준은 앞으로 어떻게 바뀔까</h2><p>정부와 학계는 비만기준협의체에서 기준 조정을 논의하고 있다고 전해집니다. 기준을 27로 올리면 통계상 비만 인구는 줄지만 조기 관리가 필요한 사람이 빠질 수 있다는 우려가 있습니다. 25를 유지하면 관리 대상은 넓지만 위험이 낮은 사람까지 비만으로 분류됩니다. 세 번째 길은 BMI를 선별에만 쓰고 허리둘레와 장기 기능으로 진단하는 방식입니다.</p>
+<h2 id="s7">한국 성인 비만은 얼마나 늘었나</h2><p>대한비만학회의 2024 비만 팩트시트에 따르면 2022년 한국 성인 비만 유병률은 38.4%, 복부비만은 24.5%였습니다. 2013년보다 2단계 비만은 1.6배, 3단계 비만은 2.6배 늘었고, 체지방률로 정의한 비만은 41.5%였습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>BMI 25면 비만인가요?</h3><p>현행 대한비만학회 기준으로는 25 이상이 비만입니다. 기준을 27로 올리자는 제안은 아직 확정되지 않았습니다.</p><h3>BMI가 정상이면 안심해도 되나요?</h3><p>그렇지 않습니다. BMI가 정상 범위인 한국 성인의 32%가 대사질환 위험을 갖고 있다는 보고가 있어 허리둘레와 혈압·혈당을 함께 확인하는 것이 좋습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 건강을 판단할 때 BMI 말고 어떤 숫자를 함께 보고 있습니까?</li><li>비만 기준이 바뀌면 건강검진 결과를 다르게 받아들이겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://mobile.newsis.com/view/NISX20260728_0003725813" rel="nofollow">뉴시스, 「아·태 지역 성인 5명 중 2명 과체중·비만」, 2026-07-28</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42045672&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Nature Reviews Endocrinology(PubMed), 「Clinical obesity in Asian people: bridging the gap between adiposity and disease」, 2026-04-27</a></li><li><a href="https://medigatenews.com/news/203538239" rel="nofollow">메디게이트뉴스, 「20년 전 정한 비만 기준, 바꿀 때 됐다…건보공단 BMI 25 이상→27 이상 상향해야」, 2024-11-11</a></li><li><a href="https://kormedi.com/2821253/" rel="nofollow">코메디닷컴, 「4명 중 1명은 비만 체질량지수 정상이어도 안심 금물…뜨거운 BMI 기준 논쟁」, 2026-06-03</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" rel="nofollow">세계보건기구(WHO), 「Obesity and overweight (Fact sheet)」, 2026-12-02</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=14726171&amp;rettype=abstract&amp;retmode=text" rel="nofollow">The Lancet(PubMed), 「Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies」, 2004-01-10</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=39824205&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Lancet Diabetes &amp; Endocrinology(PubMed), 「Definition and diagnostic criteria of clinical obesity」, 2025-01-14</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=37386771&amp;rettype=abstract&amp;retmode=text" rel="nofollow">대한비만학회지 JOMES(PubMed), 「Diagnosis of Obesity: 2022 Update of Clinical Practice Guidelines for Obesity by the Korean Society for the Study of Obesity」, 2023-06-30</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=40785387&amp;rettype=abstract&amp;retmode=text" rel="nofollow">대한비만학회지 JOMES(PubMed), 「2024 Obesity Fact Sheet in Korea」, 2025-08-11</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#비만기준 #BMI #체질량지수 #복부비만 #임상적비만 #대한비만학회 #건강보험연구원</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b&amp;text=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b&amp;title=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C&amp;body=%ED%95%9C%EA%B5%AD%20%EB%B9%84%EB%A7%8C%20%EA%B8%B0%EC%A4%80%20BMI%2025%2C%2027%EB%A1%9C%20%EC%98%AC%EB%A0%A4%EC%95%BC%20%ED%95%A0%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241112-b093bc8b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260812-4e9bc20e"><img src="/img/4e9bc20e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">치매 환자 100만 명 시대, 무엇을 바꾸면 위험이 줄어들까<span class="rc">건강과 의학 · 2026-08-12</span></span></a></li><li><a href="/posts/2026/20260722-9a3c59f7"><img src="/img/9a3c59f7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">50·60대 근력 운동, 근감소증을 막으려면 집에서 무엇부터 할까<span class="rc">건강과 의학 · 2026-07-22</span></span></a></li><li><a href="/posts/2025/20250904-66f370e9"><img src="/img/66f370e9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">일본 100세 인구 10만 명 돌파, 인간 수명의 한계는 몇 살인가<span class="rc">건강과 의학 · 2025-09-04</span></span></a></li><li><a href="/posts/2026/20260101-ad40b854"><img src="/img/ad40b854/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미니-EAT 아홉 문항으로 내 식단의 질을 가늠할 수 있을까<span class="rc">건강과 의학 · 2026-01-01</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

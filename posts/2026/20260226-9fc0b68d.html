@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>알래스카 멘덴홀 빙하, 빙하 홍수의 계절에 안전하게 걷는 법 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260226-9fc0b68d">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260226-9fc0b68d">
+<meta property="og:title" content="알래스카 멘덴홀 빙하, 빙하 홍수의 계절에 안전하게 걷는 법">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="알래스카 주노의 멘덴홀 빙하 옆 수어사이드 분지(Suicide Basin)는 2026년 8월과 10월 두 차례 물을 쏟아냈고, 미국 기상청(NWS)은 8월 홍수 보고서를 몇 달 안에 내겠다고 밝혔습니다. 멘덴홀 빙하는 도로로 닿는 빙하지만, 빙하가 얇아지면서 해마다 늦">
+<meta property="og:description" content="알래스카 주노의 멘덴홀 빙하 옆 수어사이드 분지(Suicide Basin)는 2026년 8월과 10월 두 차례 물을 쏟아냈고, 미국 기상청(NWS)은 8월 홍수 보고서를 몇 달 안에 내겠다고 밝혔습니다. 멘덴홀 빙하는 도로로 닿는 빙하지만, 빙하가 얇아지면서 해마다 늦">
+<meta property="og:image" content="https://thevivatimes.com/img/9fc0b68d/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/9fc0b68d/photo.jpg">
+<meta name="twitter:title" content="알래스카 멘덴홀 빙하, 빙하 홍수의 계절에 안전하게 걷는 법">
+<meta property="article:published_time" content="2026-02-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T09:27:12+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "알래스카 멘덴홀 빙하, 빙하 홍수의 계절에 안전하게 걷는 법", "description": "알래스카 주노의 멘덴홀 빙하 옆 수어사이드 분지(Suicide Basin)는 2026년 8월과 10월 두 차례 물을 쏟아냈고, 미국 기상청(NWS)은 8월 홍수 보고서를 몇 달 안에 내겠다고 밝혔습니다. 멘덴홀 빙하는 도로로 닿는 빙하지만, 빙하가 얇아지면서 해마다 늦", "datePublished": "2026-02-26T09:00:00+09:00", "dateModified": "2026-12-03T09:27:12+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260226-9fc0b68d"}, "url": "https://thevivatimes.com/posts/2026/20260226-9fc0b68d", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 4003, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/9fc0b68d/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "알래스카 멘덴홀 빙하, 빙하 홍수의 계절에 안전하게 걷는 법", "item": "https://thevivatimes.com/posts/2026/20260226-9fc0b68d"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 알래스카 멘덴홀 빙하, 빙하 홍수의 계절에 안전하게 걷는 법</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260226-9fc0b68d</p><h1>알래스카 멘덴홀 빙하, 빙하 홍수의 계절에 안전하게 걷는 법</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 02월 26일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d&amp;text=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d&amp;title=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95&amp;body=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="멘덴홀 빙하와 너깃 폭포" height="800" src="/img/9fc0b68d/photo.jpg" width="1200"/><figcaption>멘덴홀 빙하와 너깃 폭포<br/>사진: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Glaciar_Mendenhall_y_cascada_Nugget,_Juneau,_Alaska,_Estados_Unidos,_2017-08-17,_DD_10.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">알래스카 주노의 멘덴홀 빙하 옆 수어사이드 분지(Suicide Basin)는 2026년 8월과 10월 두 차례 물을 쏟아냈고, 미국 기상청(NWS)은 8월 홍수 보고서를 몇 달 안에 내겠다고 밝혔습니다. 멘덴홀 빙하는 도로로 닿는 빙하지만, 빙하가 얇아지면서 해마다 늦여름에 빙하호 홍수가 되풀이되는 곳이 됐습니다. 여름에 찾는다면 NWS의 분지 상황 페이지를 확인하고, 곰과 물가 안전 수칙을 함께 지키는 것이 기본입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 멘덴홀 빙하에는 무슨 일이 있었나</a></li><li><a href="#s2">빙하가 막은 호수는 어떻게 터지나</a></li><li><a href="#s3">빙하 홍수는 언제부터 되풀이됐나</a></li><li><a href="#s4">전문기관은 빙하의 미래를 어떻게 보나</a></li><li><a href="#s5">여름에 멘덴홀 빙하를 찾는다면 무엇을 챙길까</a></li><li><a href="#s6">앞으로 멘덴홀 빙하 여행은 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2026년 8월 13일 홍수는 14.7피트로 정점에 올라 예보치 15.8~16.3피트보다 낮았습니다.</li><li>10월 2일 두 번째 방류 때 멘덴홀 호수는 10.18피트로 중간 홍수 단계를 조금 넘었습니다.</li><li>역대 최고 수위는 2025년 8월의 16.65피트로, 강물이 초당 51,000세제곱피트까지 불었습니다.</li><li>주노 빙원의 얼음 손실은 2010~2020년 연평균 5.91세제곱킬로미터로 그 전보다 크게 빨라졌습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>빙하호 홍수(GLOF)</b>: 빙하가 막아 둔 호수의 물이 얼음 밑 통로로 한꺼번에 빠져나오며 생기는 홍수입니다.</li><li><b>빙원</b>: 산 위 넓은 고원을 덮은 얼음 덩어리로, 여기서 여러 골짜기 빙하가 흘러내립니다.</li><li><b>평형선 고도</b>: 한 해 동안 쌓이는 눈과 녹는 얼음이 같아지는 높이로, 이 선이 오르면 빙하가 줄어듭니다.</li></ul></div>
+<h2 id="s1">2026년 멘덴홀 빙하에는 무슨 일이 있었나</h2><p>주노시(CBJ)는 2026년 8월 11일 수어사이드 분지가 가득 차 넘치기 시작했다며 통합지휘본부를 꾸리고 대피 준비에 들어갔습니다. 알래스카주 재난관리국 상황보고에 따르면 홍수는 8월 13일 14.7피트로 정점에 올라 예보보다 낮았고, 기상청은 그날 저녁 홍수 경보를 해제했습니다.</p><p>NWS는 10월 13일 갱신한 안내에서 분지가 10월 2일 두 번째로 물을 쏟아 멘덴홀 호수가 10.18피트까지 올랐다고 밝혔습니다. 올해 추가 방류는 예상하지 않으며, 8월 홍수 분석 보고서를 몇 달 안에 내겠다고 했습니다.</p>
+<h2 id="s2">빙하가 막은 호수는 어떻게 터지나</h2><p>NWS 2025년 보고서에 따르면 수어사이드 분지는 빙하 끝에서 1마일도 안 되는 상류의 곁가지 골짜기입니다. 예전에는 수어사이드 빙하의 얼음이 채웠지만, 그 빙하가 물러난 뒤 해마다 눈 녹은 물과 빗물이 고입니다. 물이 차오르면 수압이 멘덴홀 빙하라는 '댐'을 들어 올리고, 얼음 밑으로 통로를 깎으며 한꺼번에 빠져나갑니다.</p><p>미국 지질조사국(USGS)은 2026년 8월 12일, 위성 카메라 두 대와 레이저로 분지의 물과 얼음 높이를 재고 멘덴홀 호수의 수온과 수위를 15분마다 기록한다고 밝혔습니다. 수온이 내려가면서 수위가 오르면 빗물이 아니라 분지에서 온 물이라는 신호입니다.</p>
+<h2 id="s3">빙하 홍수는 언제부터 되풀이됐나</h2><p>USGS는 1965년부터 멘덴홀강 수위를 재 왔지만 2011년 7월 이전에는 빙하호 홍수 기록이 없었고, 최대 유량은 1995년 9월 폭우 때 초당 16,000세제곱피트였습니다. 2011년 이후 분지는 약 48차례 물을 쏟았고, 2023년 8월 전까지는 모두 일부만 빠지는 방류였습니다.</p><p>그 뒤 최고 수위는 2023년 14.97피트, 2024년 15.99피트, 2025년 16.65피트로 해마다 기록을 바꿨습니다. USGS에 따르면 2024년 홍수는 300채가 넘는 집에 피해를 줬고, 주노시는 강을 따라 홍수 방벽을 세웠습니다.</p>
+<h2 id="s4">전문기관은 빙하의 미래를 어떻게 보나</h2><p>USGS 연구진이 참여해 2024년 7월 2일 학술지 네이처 커뮤니케이션스에 낸 논문은 주노 빙원의 얼음 손실이 2005년 이후 빨라졌다고 밝혔습니다. 연평균 손실량은 1770~1979년 0.65~1.01세제곱킬로미터에서 2010~2020년 5.91세제곱킬로미터가 됐고, 2015~2019년 면적 감소 속도는 1979~1990년의 5배였습니다.</p><p>연구진은 평형선 고도가 오르며 녹는 속도를 키우는 되먹임이 생겨, 빙하가 다시 자라기 어려운 임계점을 넘을 수 있다고 경고했습니다. 같은 논문에 따르면 소빙기인 1770~1850년에 멘덴홀 빙하는 골짜기 밖 평지까지 넓게 퍼져 있었고, 1770년부터 2019년 사이 주노 빙원에서 빙하 108개가 사라졌습니다.</p>
+<h3>최근 멘덴홀 빙하호 홍수의 정점 수위</h3><table><tr><th>시기</th><th>정점 수위(피트)</th><th>비고</th></tr><tr><td>2023년 8월</td><td>14.97</td><td>처음으로 분지 전체가 빠진 방류</td></tr><tr><td>2024년 8월</td><td>15.99</td><td>300채 넘는 집 피해</td></tr><tr><td>2025년 8월</td><td>16.65</td><td>역대 최고, 초당 51,000세제곱피트</td></tr><tr><td>2026년 8월</td><td>14.7</td><td>예보 15.8~16.3피트보다 낮음</td></tr><tr><td>2026년 10월</td><td>10.18</td><td>멘덴홀 호수 두 번째 방류</td></tr></table>
+<h2 id="s5">여름에 멘덴홀 빙하를 찾는다면 무엇을 챙길까</h2><p>멘덴홀 계곡은 주노 시내에서 북서쪽으로 약 10마일(16km) 떨어져 있습니다. 2016년 NPR 보도에 따르면 해마다 50만 명이 넘게 찾지만, 빙하 앞면에 닿으려면 차갑고 탁한 물을 건너거나 몇 시간 산길을 걸어야 합니다. 다음을 확인하면 하루 일정이 안전해집니다.</p>
+<ul><li>7~10월에는 NWS 수어사이드 분지 페이지에서 방류 예보 확인하기</li><li>홍수 경보 중에는 멘덴홀강 둑과 통제된 다리 근처에 가지 않기</li><li>곰이 사는 숲에서는 여럿이 함께 다니며 조용히 말소리 내기</li><li>곰을 만나면 뛰지 말고 음식을 내주지 않기</li><li>빙하 가까이는 허가받은 가이드 투어로만 가기</li></ul>
+<h2 id="s6">앞으로 멘덴홀 빙하 여행은 어떻게 달라질까</h2><p>기본 시나리오는 늦여름 홍수가 해마다 이어지되 예보와 방벽 덕분에 피해가 줄어드는 경로입니다. USGS와 미 육군 공병단은 다리에 설치한 센서로 침수 모델과 방벽 효과를 검증하고 있습니다. 비관 시나리오는 폭우와 방류가 겹친 2025년 같은 기록 홍수의 재현이며, 분지 수위와 대기천 예보가 경고 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>빙하 홍수가 나면 방문자 센터에도 못 가나요?</h3><p>홍수 피해는 주로 빙하 아래쪽 멘덴홀강 주변 주택가와 다리에 집중됐습니다. 다만 경보 기간에는 도로와 다리가 통제될 수 있어 공지를 확인해야 합니다.</p><h3>멘덴홀 빙하는 언제까지 볼 수 있나요?</h3><p>정확한 시점은 알 수 없지만 주노 빙원의 얼음 손실은 2010년 이후 두 배 가까이 빨라졌습니다. 연구진은 빙하가 다시 자라기 어려운 임계점에 가까워질 수 있다고 봅니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>빙하가 물러나며 생기는 새로운 위험에 관광지는 어떻게 대비해야 할까요?</li><li>빙하를 보러 가는 여행이 기후 변화를 배우는 기회가 되려면 무엇이 필요할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.weather.gov/ajk/SuicideBasin" rel="nofollow">미국 기상청(NWS) 주노 예보소, 「Suicide Basin」, 2026-10-13</a></li><li><a href="https://www.weather.gov/media/ajk/suicideBasin/20250810_MendenhallFloodReport.pdf" rel="nofollow">미국 기상청(NWS), 「Juneau/Mendenhall River Flooding: Suicide Basin Glacier Dammed Lake Release」, 2025-09-05</a></li><li><a href="https://ready.alaska.gov/Documents/Sitrep/Archive//2026/DHS&amp;EM%20Situation%20Report%2026-226%20or%20August%2014,%202026.pdf" rel="nofollow">알래스카주 국토안보·재난관리국(DHS&amp;EM), 「Daily Situation Report 26-226」, 2026-08-14</a></li><li><a href="https://juneau.org/newsroom-item/2026-juneau-glof-unified-command-responds-to-imminent-glacial-outburst" rel="nofollow">주노시(City and Borough of Juneau), 「2026 Juneau GLOF Unified Command Responds to Imminent Glacial Outburst」, 2026-08-11</a></li><li><a href="https://www.usgs.gov/centers/alaska-science-center/news/science-spotlight-usgs-monitoring-glacial-outburst-flood-juneau" rel="nofollow">미국 지질조사국(USGS), 「Science Spotlight: USGS Monitoring of Glacial Outburst Flood in Juneau Alaska」, 2026-08-12</a></li><li><a href="https://pubs.usgs.gov/publication/70255855" rel="nofollow">미국 지질조사국(USGS), 「Accelerating glacier volume loss on Juneau Icefield driven by hypsometry and melt-accelerating feedbacks」, 2024-07-02</a></li><li><a href="https://www.nature.com/articles/s41467-024-49269-y" rel="nofollow">Nature Communications, 「Accelerating glacier volume loss on Juneau Icefield driven by hypsometry and melt-accelerating feedbacks」, 2024-07-02</a></li><li><a href="https://www.nps.gov/subjects/bears/safety.htm" rel="nofollow">미국 국립공원관리청(NPS), 「Staying Safe Around Bears」, 2026-12-03</a></li><li><a href="https://www.npr.org/2016/07/27/485601554/visitors-to-a-shrinking-alaskan-glacier-get-a-lesson-on-climate-change" rel="nofollow">NPR, 「Visitors To A Shrinking Alaskan Glacier Get A Lesson On Climate Change」, 2016-07-27</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#멘덴홀빙하 #주노 #알래스카여행 #빙하홍수 #수어사이드분지 #기후변화 #빙하</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d&amp;text=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d&amp;title=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95&amp;body=%EC%95%8C%EB%9E%98%EC%8A%A4%EC%B9%B4%20%EB%A9%98%EB%8D%B4%ED%99%80%20%EB%B9%99%ED%95%98%2C%20%EB%B9%99%ED%95%98%20%ED%99%8D%EC%88%98%EC%9D%98%20%EA%B3%84%EC%A0%88%EC%97%90%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EA%B1%B7%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-9fc0b68d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260526-9509d704"><img src="/img/9509d704/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">케나이 피오르드 국립공원, 물러나는 빙하를 3박 4일로 보는 법<span class="rc">여행과 미식 · 2026-05-26</span></span></a></li><li><a href="/posts/2025/20250819-a3ef65f7"><img src="/img/a3ef65f7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">파타고니아 빙하 여행, 페리토 모레노는 어떻게 볼까<span class="rc">여행과 미식 · 2025-08-19</span></span></a></li><li><a href="/posts/2026/20260819-d9d7b5b5"><img src="/img/d9d7b5b5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">타지키스탄 하프트쿨 일곱 호수, 산사태가 만든 계곡 여행법<span class="rc">여행과 미식 · 2026-08-19</span></span></a></li><li><a href="/posts/2025/20251012-eece3c39"><img src="/img/eece3c39/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아이슬란드 후나플로이 물개 관찰, 거리와 도로 안전 지키는 법<span class="rc">여행과 미식 · 2025-10-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

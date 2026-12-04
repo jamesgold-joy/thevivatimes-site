@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>명품 가품은 왜 끊이지 않고, 어떻게 가려낼 수 있나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250912-971a2344">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250912-971a2344">
+<meta property="og:title" content="명품 가품은 왜 끊이지 않고, 어떻게 가려낼 수 있나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="관세청은 2026년 10월 14일 두 달 동안의 집중단속에서 위조상품 280,733점을 통관 단계에서 막았다고 발표했고, 이 가운데 46.2%는 특송·우편으로 들어왔습니다. 가품이 끊이지 않는 이유는 정품과의 큰 가격 차이, 소량 택배로 쪼개지는 해외직구 유통, 소비자">
+<meta property="og:description" content="관세청은 2026년 10월 14일 두 달 동안의 집중단속에서 위조상품 280,733점을 통관 단계에서 막았다고 발표했고, 이 가운데 46.2%는 특송·우편으로 들어왔습니다. 가품이 끊이지 않는 이유는 정품과의 큰 가격 차이, 소량 택배로 쪼개지는 해외직구 유통, 소비자">
+<meta property="og:image" content="https://thevivatimes.com/img/971a2344/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/971a2344/photo.jpg">
+<meta name="twitter:title" content="명품 가품은 왜 끊이지 않고, 어떻게 가려낼 수 있나">
+<meta property="article:published_time" content="2025-09-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T19:28:44+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "명품 가품은 왜 끊이지 않고, 어떻게 가려낼 수 있나", "description": "관세청은 2026년 10월 14일 두 달 동안의 집중단속에서 위조상품 280,733점을 통관 단계에서 막았다고 발표했고, 이 가운데 46.2%는 특송·우편으로 들어왔습니다. 가품이 끊이지 않는 이유는 정품과의 큰 가격 차이, 소량 택배로 쪼개지는 해외직구 유통, 소비자", "datePublished": "2025-09-12T09:00:00+09:00", "dateModified": "2026-12-02T19:28:44+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250912-971a2344"}, "url": "https://thevivatimes.com/posts/2025/20250912-971a2344", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3452, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/971a2344/photo.jpg", "width": 1200, "height": 805}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "명품 가품은 왜 끊이지 않고, 어떻게 가려낼 수 있나", "item": "https://thevivatimes.com/posts/2025/20250912-971a2344"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 명품 가품은 왜 끊이지 않고, 어떻게 가려낼 수 있나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20250912-971a2344</p><h1>명품 가품은 왜 끊이지 않고, 어떻게 가려낼 수 있나</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2025년 09월 12일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344&amp;text=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344&amp;title=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98&amp;body=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="미국 마이애미항 세관이 압수한 위조 명품 가방" height="805" src="/img/971a2344/photo.jpg" width="1200"/><figcaption>미국 마이애미항 세관이 압수한 위조 명품 가방<br/>사진: U.S. Customs and Border Protection · <a href="https://commons.wikimedia.org/wiki/File:CBP_Seizes_10,000_Counterfeit_Designer_Handbags_at_Miami_Seaport_(20102102469).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">관세청은 2026년 10월 14일 두 달 동안의 집중단속에서 위조상품 280,733점을 통관 단계에서 막았다고 발표했고, 이 가운데 46.2%는 특송·우편으로 들어왔습니다. 가품이 끊이지 않는 이유는 정품과의 큰 가격 차이, 소량 택배로 쪼개지는 해외직구 유통, 소비자가 진위를 직접 가리기 어려운 정보 격차에 있습니다. 가장 확실한 예방책은 공식 판매처 구매와 지나치게 싼 가격에 대한 의심입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">최근 위조상품은 얼마나 적발됐나</a></li><li><a href="#s2">가품은 왜 끊이지 않을까</a></li><li><a href="#s3">가품 유통은 어떻게 바뀌어 왔나</a></li><li><a href="#s4">정부와 국제기구는 가품 문제를 어떻게 보나</a></li><li><a href="#s5">가품을 피하려면 무엇을 확인해야 하나</a></li><li><a href="#s6">가품 단속은 앞으로 어떻게 달라질까</a></li><li><a href="#s7">한국 소비자에게 특히 중요한 점은</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2026년 8~9월 관세청 단속에서 적발된 위조상품의 96.6%는 해외 브랜드였습니다.</li><li>유럽연합 지식재산청과 OECD는 2021년 세계 위조품 교역을 세계 교역의 2.3%로 추정했습니다.</li><li>한국소비자원 조사에서 가품 구매자의 49.0%는 정품 여부를 확인하지 않았습니다.</li><li>위조상품 판매·유통이 의심되면 관세청 밀수 신고센터 125로 신고할 수 있습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>위조상품</b>: 다른 사람의 등록 상표와 같거나 비슷한 표시를 허락 없이 붙여 진품처럼 보이게 만든 상품입니다.</li><li><b>지식재산권 침해물품</b>: 상표권·디자인권·저작권 등 남의 지식재산권을 침해해 만들거나 유통하는 물품으로, 세관이 통관을 막을 수 있습니다.</li><li><b>정품급</b>: 가품 판매자가 진품과 구별하기 어렵다는 뜻으로 쓰는 표현으로, 사실상 가품임을 암시하는 말입니다.</li></ul></div>
+<h2 id="s1">최근 위조상품은 얼마나 적발됐나</h2><p>관세청은 2026년 10월 14일 전국 세관의 지식재산권 침해물품 집중단속 결과 위조상품 280,733점을 통관 단계에서 적발했다고 밝혔습니다. 2025년 한 해 적발량의 약 4분의 1에 해당하는 규모입니다. 경로별로는 일반 수입화물이 52.1%, 특송·우편이 46.2%였습니다.</p><p>앞선 5~6월 특별단속에서는 수사로 진품 시가 1,530억 원 상당의 위조상품을 적발했습니다. 국내 브랜드 침해물품도 9,571점으로 직전 단속의 두 배를 넘었습니다.</p>
+<h2 id="s2">가품은 왜 끊이지 않을까</h2><p>명품은 상표가 지닌 신뢰와 희소성 때문에 원가보다 훨씬 비싸게 팔립니다. 위조업자는 그 상표만 베껴 큰 가격 차이를 이익으로 챙기고, 소비자는 겉모습만으로 진위를 가리기 어렵습니다.</p><p>온라인 거래는 이 틈을 넓혔습니다. 한국소비자원이 알리익스프레스와 테무에서 조사한 40개 상품 가운데 72.5%가 공식가의 약 20% 수준에 팔렸고, SNS 게시글 절반가량은 '정품급' 같은 표현을 쓰거나 비공개 채널로 거래를 유도했습니다(한국소비자원, 2025년 8월 19일).</p>
+<h2 id="s3">가품 유통은 어떻게 바뀌어 왔나</h2><p>1995년 출범한 세계무역기구(WTO)의 무역관련 지식재산권협정(TRIPS)은 회원국이 상업적 규모의 고의적 상표 위조에 형사 절차와 처벌을 두도록 했습니다. 이후 세관 단속이 각국에 자리 잡았지만, 유통 경로는 컨테이너에서 소포로 옮겨 갔습니다.</p><p>유럽연합 집행위원회에 따르면 2025년 역내에서 압수된 위조품은 약 1억 9600만 점으로 집계 이래 최대 가치를 기록했고, 국경 압수 사건 대부분이 특송과 우편에서 나왔습니다. 국내에서도 지식재산처가 2026년 상반기 위조상품 4만 4,482점(정품가액 619.8억 원)을 압수했습니다.</p>
+<h2 id="s4">정부와 국제기구는 가품 문제를 어떻게 보나</h2><p>유럽연합 지식재산청(EUIPO)과 OECD는 2025년 5월 7일 보고서에서 2021년 세계 위조품 교역이 세계 교역의 2.3%, 유럽연합 수입의 4.7%라고 추정했습니다. 의류·신발·핸드백이 가장 많았지만 50여 개 품목에서 가품이 나왔습니다.</p><p>관세청은 위조상품이 안전성 검증을 거치지 않아 납·카드뮴 같은 유해물질이나 화재·감전 위험이 있다고 경고했습니다. 한국소비자원은 가품을 산 뒤에도 58.6%가 환급을 요청하지 않았고, 알고 산 소비자의 68.4%는 법적 문제를 인식하지 못했다고 밝혔습니다.</p>
+<h3>기관별 위조상품 실태 비교</h3><table><tr><th>기관</th><th>발표일</th><th>주요 내용</th></tr><tr><td>관세청</td><td>2026-10-14</td><td>두 달간 280,733점 적발, 특송·우편 46.2%</td></tr><tr><td>지식재산처</td><td>2026-09-03</td><td>상반기 위조상품 4만 4,482점 압수, 송치 32% 증가</td></tr><tr><td>유럽연합 집행위원회</td><td>2026-10-22</td><td>2025년 역내 압수 약 1억 9600만 점, 역대 최대 가치</td></tr><tr><td>EUIPO·OECD</td><td>2025-05-07</td><td>2021년 위조품 교역 세계 교역의 2.3%</td></tr><tr><td>한국소비자원</td><td>2025-08-19</td><td>구매자 49.0% 정품 확인 안 함, 58.6% 환급 미요청</td></tr></table>
+<h2 id="s5">가품을 피하려면 무엇을 확인해야 하나</h2><p>관세청과 한국소비자원의 안내를 정리하면 구매 전후로 다음을 확인하는 것이 좋습니다.</p>
+<ul><li>공식가보다 지나치게 싸면 먼저 위조를 의심하기</li><li>브랜드 공식 누리집이나 공식 판매처에서 사기</li><li>'정품급' 같은 표현이나 비공개 채널 거래 피하기</li><li>판매자 정보와 환불 절차를 미리 확인하기</li><li>의심되면 관세청 밀수 신고센터 125에 신고하기</li></ul>
+<h2 id="s6">가품 단속은 앞으로 어떻게 달라질까</h2><p>낙관적으로 보면 플랫폼이 가품 의심 표현을 걸러 내고 세관 단속이 특송 화물에 집중되면서 유입이 줄 수 있습니다. 기본 시나리오는 단속과 우회가 반복되는 현재 흐름입니다. 비관적으로는 국내 브랜드와 의약품까지 위조 대상이 넓어지는 경우이며, 관세청 단속에서 국내 브랜드 침해물품이 계속 늘어나는 것이 경고 신호입니다.</p>
+<h2 id="s7">한국 소비자에게 특히 중요한 점은</h2><p>가품 상담은 최근 3년 동안 1,572건이었고 품목별로는 가방이 21.0%로 가장 많았습니다. 해외직구가 늘수록 소비자가 판매처를 스스로 확인하는 습관이 가장 중요한 방어 수단입니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>가격만 보고 가품인지 알 수 있나요?</h3><p>가격이 낮다고 모두 가품은 아니지만, 공식가와 차이가 지나치게 크면 판매자와 판매처를 먼저 확인하는 것이 좋습니다.</p><h3>가품을 샀다는 것을 알게 되면 어떻게 하나요?</h3><p>판매 플랫폼에 환급을 요청하고, 판매·유통이 의심되면 관세청 밀수 신고센터 125에 신고할 수 있습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>싼 가격과 안전 가운데 나는 무엇을 먼저 따지고 있습니까?</li><li>플랫폼은 가품 판매에 어디까지 책임을 져야 할까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=288090" rel="nofollow">관세청(KDI 경제교육·정보센터 게재), 「두 달 새 짝퉁 28만 점 국경에서 막았다」, 2026-10-14</a></li><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=284845" rel="nofollow">관세청(KDI 경제교육·정보센터 게재), 「지식재산권 침해물품 특별단속으로 위조상품 410만여 점 차단·적발」, 2026-07-29</a></li><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=286247" rel="nofollow">지식재산처(KDI 경제교육·정보센터 게재), 「기술유출·탈취, 짝퉁 대응 강화…침해사범 송치 32% 증가」, 2026-09-03</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974502" rel="nofollow">대한민국 정책브리핑, 「해외 명품부터 K-뷰티까지…국경 없는 위조상품 주의보」, 2026-10-31</a></li><li><a href="https://news.seoul.go.kr/economy/?p=568279" rel="nofollow">서울특별시(한국소비자원 보도자료 게재), 「가품 피해 소비자 58.6%는 환급 절차 복잡해 신고 꺼려」, 2025-08-20</a></li><li><a href="https://www.euipo.europa.eu/en/publications/mapping-global-trade-in-fakes-2025" rel="nofollow">유럽연합 지식재산청(EUIPO), 「Mapping Global Trade in Fakes 2025」, 2025-05-07</a></li><li><a href="https://taxation-customs.ec.europa.eu/customs/prohibitions-restrictions/counterfeit-piracy-other-ipr-violations/ipr-facts-and-figures_en" rel="nofollow">유럽연합 집행위원회 조세관세총국, 「IPR facts and figures」, 2026-10-22</a></li><li><a href="https://www.wto.org/english/docs_e/legal_e/27-trips_05_e.htm" rel="nofollow">세계무역기구(WTO), 「TRIPS Part III: Enforcement of Intellectual Property Rights」, 2026-12-02</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#명품가품 #위조상품 #관세청 #해외직구 #소비자주의 #짝퉁</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344&amp;text=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344&amp;title=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98&amp;body=%EB%AA%85%ED%92%88%20%EA%B0%80%ED%92%88%EC%9D%80%20%EC%99%9C%20%EB%81%8A%EC%9D%B4%EC%A7%80%20%EC%95%8A%EA%B3%A0%2C%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B0%80%EB%A0%A4%EB%82%BC%20%EC%88%98%20%EC%9E%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250912-971a2344">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251205-f1208b95"><img src="/img/f1208b95/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">악성 앱은 어떻게 휴대폰을 장악해 돈을 빼 가나<span class="rc">생활정보·비교순위 · 2025-12-05</span></span></a></li><li><a href="/posts/2025/20250829-36726b35"><img src="/img/36726b35/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">피싱 링크, 누르기 전 확인법과 눌렀을 때 대처 순서<span class="rc">생활정보·비교순위 · 2025-08-29</span></span></a></li><li><a href="/posts/2025/20250919-909f7560"><img src="/img/909f7560/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">보이스피싱·스미싱·파밍·큐싱, 무엇이 다르고 어떻게 막나<span class="rc">생활정보·비교순위 · 2025-09-19</span></span></a></li><li><a href="/posts/2025/20250828-48f07ac4"><img src="/img/48f07ac4/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">화장실 불법촬영, 어떻게 확인하고 어디에 신고하나<span class="rc">생활정보·비교순위 · 2025-08-28</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

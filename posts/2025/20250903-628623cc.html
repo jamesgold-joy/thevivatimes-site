@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250903-628623cc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250903-628623cc">
+<meta property="og:title" content="경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2025년 APEC 정상회의 1년을 맞은 경주에는 2026년 1~9월 외국인 약 116만 명이 찾아 1년 전보다 19.6% 늘었습니다. 경주의 신라 유산은 시내의 월성·대릉원 권역과 남산, 동쪽 토함산의 불국사·석굴암에 흩어져 있고, 보문호는 시내에서 토함산으로 가는 ">
+<meta property="og:description" content="2025년 APEC 정상회의 1년을 맞은 경주에는 2026년 1~9월 외국인 약 116만 명이 찾아 1년 전보다 19.6% 늘었습니다. 경주의 신라 유산은 시내의 월성·대릉원 권역과 남산, 동쪽 토함산의 불국사·석굴암에 흩어져 있고, 보문호는 시내에서 토함산으로 가는 ">
+<meta property="og:image" content="https://thevivatimes.com/img/628623cc/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/628623cc/photo.jpg">
+<meta name="twitter:title" content="경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까">
+<meta property="article:published_time" content="2025-09-03T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T01:28:26+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까", "description": "2025년 APEC 정상회의 1년을 맞은 경주에는 2026년 1~9월 외국인 약 116만 명이 찾아 1년 전보다 19.6% 늘었습니다. 경주의 신라 유산은 시내의 월성·대릉원 권역과 남산, 동쪽 토함산의 불국사·석굴암에 흩어져 있고, 보문호는 시내에서 토함산으로 가는 ", "datePublished": "2025-09-03T09:00:00+09:00", "dateModified": "2026-12-03T01:28:26+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250903-628623cc"}, "url": "https://thevivatimes.com/posts/2025/20250903-628623cc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3762, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/628623cc/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까", "item": "https://thevivatimes.com/posts/2025/20250903-628623cc"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20250903-628623cc</p><h1>경주 신라 유산과 보문호, 하루 이틀에 어떻게 함께 돌아볼까</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2025년 09월 03일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc&amp;text=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc&amp;title=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C&amp;body=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="경주월드 관람차에서 내려다본 보문호" height="900" src="/img/628623cc/photo.jpg" width="1200"/><figcaption>경주월드 관람차에서 내려다본 보문호<br/>사진: Christophe95 · <a href="https://commons.wikimedia.org/wiki/File:Bomun_Lake_from_Gyeongju_World.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">2025년 APEC 정상회의 1년을 맞은 경주에는 2026년 1~9월 외국인 약 116만 명이 찾아 1년 전보다 19.6% 늘었습니다. 경주의 신라 유산은 시내의 월성·대릉원 권역과 남산, 동쪽 토함산의 불국사·석굴암에 흩어져 있고, 보문호는 시내에서 토함산으로 가는 길목에 있습니다. 낮에는 유적을 권역별로 묶어 걷고, 해 질 녘 이후 보문호 야경을 더하는 동선이 효율적입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">APEC 1년, 경주 여행은 무엇이 달라졌나</a></li><li><a href="#s2">경주의 볼거리는 어떻게 나뉘어 있나</a></li><li><a href="#s3">신라 유산과 보문호 관광단지는 어떻게 만들어졌나</a></li><li><a href="#s4">국제기구와 공식 자료는 경주를 어떻게 평가하나</a></li><li><a href="#s5">하루 이틀 동선은 어떻게 짜면 좋을까</a></li><li><a href="#s6">경주 관광은 앞으로 어떻게 바뀔까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>경북문화관광공사 분석에 따르면 2026년 1~9월 경주를 찾은 외국인은 1년 전보다 19.6% 늘었습니다.</li><li>유네스코 자문기구는 경주역사유적지구를 남산·월성·대릉원 권역과 황룡사·산성으로 나눠 평가했습니다.</li><li>보문관광단지는 1973년 세계은행 차관으로 개발이 시작돼 1979년 4월 1단계가 문을 열었습니다.</li><li>보문호 둘레 9.5km 산책로는 야간 관광 코스로 정비되고 있습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>세계유산</b>: 유네스코가 인류 전체가 함께 보존할 가치가 있다고 인정해 목록에 올린 유산입니다.</li><li><b>관광단지</b>: 숙박·휴양·오락 시설을 한곳에 모아 계획적으로 개발한 관광 거점 구역입니다.</li><li><b>동궁과 월지</b>: 통일신라 태자가 머문 별궁 터와 연못으로, 조선 시대 기록부터 안압지라고도 불렸습니다.</li></ul></div>
+<h2 id="s1">APEC 1년, 경주 여행은 무엇이 달라졌나</h2><p>경북문화관광공사가 한국관광데이터랩 자료를 분석한 결과, 2026년 1~9월 경주를 찾은 외국인은 약 116만 명으로 1년 전보다 19.6% 늘었습니다(파이낸셜뉴스, 2026년 11월 1일). 10월 31일에는 경주엑스포대공원이 경주APEC기념공원으로 이름을 바꾸고 정상회의 기념관을 열었습니다.</p><p>경주시는 12월 여행 안내에서 보문호반광장의 높이 15m 알 모양 APEC 상징 조형물과 미디어아트를 겨울밤 추천 코스로 소개했습니다. 공사는 보문호 둘레 9.5km 산책로에 야간 탐방로도 더할 계획입니다.</p>
+<h2 id="s2">경주의 볼거리는 어떻게 나뉘어 있나</h2><p>국제기념물유적협의회(ICOMOS)의 평가서는 경주역사유적지구를 남산, 월성, 대릉원(고분공원) 세 권역과 황룡사, 산성으로 나눕니다. 남산은 2,650ha에 절터 122곳, 석불 53구, 탑 64기가 흩어진 산 전체의 박물관입니다. 월성 권역에는 월성, 계림, 동궁과 월지, 첨성대가 가까이 모여 있어 걸어서 잇기 좋습니다.</p><p>보문관광단지는 시내에서 동쪽 토함산 지구로 가는 길목의 보문호를 중심으로 조성됐습니다. 세계은행 보고서에 따르면 불국사 지구는 보문에서 남쪽으로 약 10km 떨어져 있어, 보문이 시내와 토함산을 잇는 숙박 거점 역할을 합니다.</p>
+<h2 id="s3">신라 유산과 보문호 관광단지는 어떻게 만들어졌나</h2><p>신라는 기원전 57년부터 935년까지 이어졌습니다. 『삼국사기』는 674년 궁 안에 연못을 팠다고 기록했고, 석굴암은 751년 김대성이 짓기 시작해 774년 완성됐습니다. 첨성대는 7세기 중엽 화강암 365개로 쌓았습니다.</p><p>1973년 세계은행은 보문호 국제관광단지 개발에 2500만 달러 차관을 승인했습니다. 1972년 경주 방문객은 내국인 약 120만 명, 외국인 76,000명 남짓이었고, 계획은 호텔 8곳 3,000실이었습니다. 단지는 1979년 4월 문을 열었지만 1985년 세계은행 감사 때 호텔은 2곳뿐이었고, 개장 4년째 외국인 숙박객은 예측 367,000명에 못 미치는 93,000명이었습니다.</p>
+<h2 id="s4">국제기구와 공식 자료는 경주를 어떻게 평가하나</h2><p>ICOMOS는 1995년 석굴암을 동아시아 불교미술의 걸작으로 평가하며, 752년 세운 불국사를 함께 묶어 세계유산 등재를 권고했습니다. 2000년에는 신라가 천 년 가까이 다스린 문화적 성취를 근거로 경주역사유적지구 등재를 권고했습니다.</p><p>세계은행 감사 보고서는 보문 단지의 경제적 수익률을 계획한 18.5%보다 크게 낮은 5% 정도로 추정했습니다. 외국인 관광객이 예상만큼 오지 않았고, 일본 관광객은 골프·하이킹 같은 활동을 원한다는 분석도 실렸습니다. 유적만이나 리조트만으로는 부족하고 둘을 엮어야 머무는 관광이 된다는 교훈입니다.</p>
+<h3>경주 유산과 보문호 관광 연표</h3><table><tr><th>시기</th><th>사건</th><th>의미</th></tr><tr><td>674년</td><td>궁 안 연못 조성(삼국사기)</td><td>동궁과 월지의 출발</td></tr><tr><td>751~774년</td><td>석굴암 조성</td><td>동아시아 불교미술 걸작 평가</td></tr><tr><td>1973년</td><td>세계은행 보문호 차관 승인</td><td>국제관광단지 개발 시작</td></tr><tr><td>1979년 4월</td><td>보문관광단지 1단계 개장</td><td>1985년 감사 때 호텔 2곳뿐</td></tr><tr><td>1995·2000년</td><td>ICOMOS 세계유산 등재 권고</td><td>석굴암·불국사, 경주역사유적지구</td></tr><tr><td>2026-10-31</td><td>경주APEC기념공원 개명</td><td>정상회의 유산의 관광 자원화</td></tr></table>
+<h2 id="s5">하루 이틀 동선은 어떻게 짜면 좋을까</h2><p>권역을 섞지 않고 하루에 한두 권역씩 묶으면 이동 시간이 줄어듭니다. 다음은 공식 자료로 확인한 정보를 바탕으로 한 동선입니다.</p>
+<ul><li>첫날 오전에는 대릉원, 첨성대, 계림, 월성을 걸어서 잇는다</li><li>오후에는 동쪽 보문호로 옮겨 호숫가 산책로를 걷는다</li><li>해가 지면 보문호반광장 미디어아트(18:30~22:00, 30분 간격 약 8분)와 문보트(12:00~20:00, 금~일 22:00까지)를 본다</li><li>둘째 날 아침에는 보문에서 남쪽 불국사와 토함산 석굴암으로 간다</li><li>원성왕릉·성덕왕릉은 상시 무료이며, 운영 시간은 날씨에 따라 바뀔 수 있어 출발 전 경주시 관광 누리집을 확인한다</li></ul>
+<h2 id="s6">경주 관광은 앞으로 어떻게 바뀔까</h2><p>낙관 시나리오는 APEC 기념공원과 보문호 야간 코스, 10개 기업과의 민간투자 협약이 맞물려 외국인 체류가 늘어나는 경우입니다. 기본 시나리오는 외국인 증가세가 이어지되 당일 관광 비중이 크게 바뀌지 않는 경로입니다.</p><p>비관 시나리오는 1980년대처럼 시설이 수요를 앞서 숙박 시설이 비는 경우입니다. 분기별 외국인 방문객 통계와 보문 단지 숙박객 수가 이를 알려 줄 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>보문호와 불국사는 얼마나 떨어져 있나요?</h3><p>세계은행 1985년 보고서는 불국사 지구가 보문에서 남쪽으로 약 10km 떨어져 있다고 적었습니다. 보문에 묵으면 시내와 토함산을 하루씩 나눠 돌아보기 좋습니다.</p><h3>경주 왕릉은 입장료를 내야 하나요?</h3><p>경주시는 원성왕릉과 성덕왕릉을 상시 무료 관람으로 안내합니다. 다른 유적의 요금과 운영 시간은 방문 전 경주시 관광 누리집에서 확인하는 것이 좋습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>유적 관광과 휴양 관광을 함께 즐기려면 어디에 묵는 것이 좋을까요?</li><li>1970년대 보문 개발의 교훈은 지금의 관광 개발에 어떤 시사점을 줄까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://en.fnnews.com/news/202611011445296151" rel="nofollow">파이낸셜뉴스, 「Gyeongju's Bomun Tourist Complex goes all out to become a global K-tourism hub」, 2026-11-01</a></li><li><a href="https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4376" rel="nofollow">경주시, 「12월 경주, 빛나는 순간들(이달의 추천여행지)」, 2026-12-03</a></li><li><a href="https://whc.unesco.org/archive/advisory_body_evaluation/976.pdf" rel="nofollow">유네스코 세계유산센터(ICOMOS 평가서), 「Kyongju Historic Areas, Advisory Body Evaluation No 976」, 2000-09-01</a></li><li><a href="https://whc.unesco.org/archive/advisory_body_evaluation/736.pdf" rel="nofollow">유네스코 세계유산센터(ICOMOS 평가서), 「Sokkuram Grotto, Advisory Body Evaluation No 736」, 1995-09-01</a></li><li><a href="https://documents.worldbank.org/curated/en/099318508122222906/pdf/IDU0c47e913d0221e04cfe0a9bf0e8adb5bb6560.pdf" rel="nofollow">세계은행(World Bank), 「$25 million loan to Korea for a tourism project (Press Release No. 73/80)」, 1973-12-13</a></li><li><a href="https://documents.worldbank.org/curated/en/750341468914146112/pdf/multi0page.pdf" rel="nofollow">세계은행(World Bank), 「Project Performance Audit Report: Korea Kyongju Tourism Project (Loan 953-KO)」, 1985-06-06</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0023333" rel="nofollow">한국학중앙연구원 한국민족문화대백과사전, 「보문관광단지」, 2024-06-11</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0002916" rel="nofollow">한국학중앙연구원 한국민족문화대백과사전, 「경주 동궁과 월지」, 2026-10-01</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#경주여행 #보문호 #보문관광단지 #경주역사유적지구 #불국사 #첨성대 #경주야경</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc&amp;text=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc&amp;title=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C&amp;body=%EA%B2%BD%EC%A3%BC%20%EC%8B%A0%EB%9D%BC%20%EC%9C%A0%EC%82%B0%EA%B3%BC%20%EB%B3%B4%EB%AC%B8%ED%98%B8%2C%20%ED%95%98%EB%A3%A8%20%EC%9D%B4%ED%8B%80%EC%97%90%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A8%EA%BB%98%20%EB%8F%8C%EC%95%84%EB%B3%BC%EA%B9%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250903-628623cc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260301-e6803954"><img src="/img/e6803954/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">강진 뒤 파나마시티, 3박 4일은 어떻게 돌아봐야 할까<span class="rc">여행과 미식 · 2026-03-01</span></span></a></li><li><a href="/posts/2025/20251205-8c3f3a66"><img src="/img/8c3f3a66/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">슈농소 성, 강 위의 회랑과 여인들의 정원을 하루에 보는 법<span class="rc">여행과 미식 · 2025-12-05</span></span></a></li><li><a href="/posts/2026/20260527-ee920b0e"><img src="/img/ee920b0e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">구마노고도 나카헤치, 1,200년 순례길을 2박 3일로 걷는 법<span class="rc">여행과 미식 · 2026-05-27</span></span></a></li><li><a href="/posts/2025/20250823-9284696c"><img src="/img/9284696c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">구이린 리강과 양숴, 뗏목과 서가를 어떻게 여행할까<span class="rc">여행과 미식 · 2025-08-23</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

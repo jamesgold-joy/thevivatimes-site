@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>제프리 힌턴은 왜 AI 개발 경쟁을 경고하나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2024/20241203-7b61c2b6">
+<meta property="og:url" content="https://thevivatimes.com/posts/2024/20241203-7b61c2b6">
+<meta property="og:title" content="제프리 힌턴은 왜 AI 개발 경쟁을 경고하나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="제프리 힌턴 토론토대 명예교수는 2026년 11월 3일 영국 가디언 인터뷰에서 올해나 내년에 AI로 전력·금융 시스템이 마비되는 &#x27;체르노빌급 사고&#x27;가 날 수 있다고 경고했습니다. 그가 걱정하는 핵심은 기업과 국가가 서로 뒤처지지 않으려고 속도를 높이면서 안전 점검이 뒤">
+<meta property="og:description" content="제프리 힌턴 토론토대 명예교수는 2026년 11월 3일 영국 가디언 인터뷰에서 올해나 내년에 AI로 전력·금융 시스템이 마비되는 &#x27;체르노빌급 사고&#x27;가 날 수 있다고 경고했습니다. 그가 걱정하는 핵심은 기업과 국가가 서로 뒤처지지 않으려고 속도를 높이면서 안전 점검이 뒤">
+<meta property="og:image" content="https://thevivatimes.com/img/7b61c2b6/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7b61c2b6/photo.jpg">
+<meta name="twitter:title" content="제프리 힌턴은 왜 AI 개발 경쟁을 경고하나">
+<meta property="article:published_time" content="2024-12-03T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T20:18:00+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "제프리 힌턴은 왜 AI 개발 경쟁을 경고하나", "description": "제프리 힌턴 토론토대 명예교수는 2026년 11월 3일 영국 가디언 인터뷰에서 올해나 내년에 AI로 전력·금융 시스템이 마비되는 '체르노빌급 사고'가 날 수 있다고 경고했습니다. 그가 걱정하는 핵심은 기업과 국가가 서로 뒤처지지 않으려고 속도를 높이면서 안전 점검이 뒤", "datePublished": "2024-12-03T09:00:00+09:00", "dateModified": "2026-12-02T20:18:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2024/20241203-7b61c2b6"}, "url": "https://thevivatimes.com/posts/2024/20241203-7b61c2b6", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3507, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7b61c2b6/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "제프리 힌턴은 왜 AI 개발 경쟁을 경고하나", "item": "https://thevivatimes.com/posts/2024/20241203-7b61c2b6"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 제프리 힌턴은 왜 AI 개발 경쟁을 경고하나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2024/20241203-7b61c2b6</p><h1>제프리 힌턴은 왜 AI 개발 경쟁을 경고하나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2024년 12월 03일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6&amp;text=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6&amp;title=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98&amp;body=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="노벨 강연에 나선 제프리 힌턴" height="800" src="/img/7b61c2b6/photo.jpg" width="1200"/><figcaption>노벨 강연에 나선 제프리 힌턴<br/>사진: Jay Dixit · <a href="https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_at_the_2024_Nobel_Lectures.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">제프리 힌턴 토론토대 명예교수는 2026년 11월 3일 영국 가디언 인터뷰에서 올해나 내년에 AI로 전력·금융 시스템이 마비되는 '체르노빌급 사고'가 날 수 있다고 경고했습니다. 그가 걱정하는 핵심은 기업과 국가가 서로 뒤처지지 않으려고 속도를 높이면서 안전 점검이 뒤로 밀리는 경쟁 구조입니다. 국제 과학자 보고서도 개발 속도가 위험 관리보다 속도를 앞세우게 하는 압력을 만든다고 진단했습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">힌턴은 2026년 11월 무엇을 경고했나</a></li><li><a href="#s2">왜 경쟁이 AI를 더 위험하게 만드나</a></li><li><a href="#s3">인류는 위험한 기술 경쟁을 어떻게 다뤄 왔나</a></li><li><a href="#s4">전문기관은 AI 경쟁의 현재를 어떻게 진단하나</a></li><li><a href="#s5">AI 경쟁 시대에 시민은 무엇을 확인해야 하나</a></li><li><a href="#s6">AI 경쟁은 앞으로 어떻게 흘러갈까</a></li><li><a href="#s7">한국의 인공지능기본법은 무엇을 정했나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>힌턴은 인류가 AI 위험을 관리할 수 있을지가 향후 10년 안에 판가름 난다고 봤습니다.</li><li>스탠퍼드대 AI 인덱스 2026에 따르면 2025년 미국의 AI 민간 투자는 2위 중국의 23.1배였습니다.</li><li>주요 AI 기업의 투명성 지수 평균은 58점에서 40점으로 떨어졌습니다.</li><li>한국은 2026년 1월 22일 인공지능기본법을 시행해 생성형 AI 결과물 표시를 의무화했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>군비경쟁</b>: 상대가 앞설까 두려워 서로 투자와 개발 속도를 끝없이 높이는 경쟁 상태를 말합니다.</li><li><b>증거의 딜레마</b>: 위험의 증거를 기다리면 늦고, 너무 일찍 규제하면 효과 없는 규제가 될 수 있는 정책 결정의 어려움입니다.</li><li><b>범용 AI</b>: 글쓰기·번역·코딩처럼 여러 종류의 일을 하나의 모델로 처리하는 인공지능입니다.</li></ul></div>
+<h2 id="s1">힌턴은 2026년 11월 무엇을 경고했나</h2><p>연합뉴스에 따르면 힌턴 교수는 2026년 11월 3일 가디언 인터뷰에서 AI를 이용한 공격으로 전력 시스템이 대규모로 멈추거나 금융 시스템이 일주일가량 마비되는 사고를 예로 들었습니다. 그는 인류가 그런 사고에서 회복하겠지만 그때야 세계 지도자들이 주목할 것이라고 말했습니다.</p><p>그는 오픈AI·메타·테슬라 경영진이 위험을 이해하면서도 돈을 더 원한다고 비판했습니다. 다만 AI가 멋진 미래를 가져올 수도 있다며 자신은 비관론자가 아니라고 강조했습니다.</p>
+<h2 id="s2">왜 경쟁이 AI를 더 위험하게 만드나</h2><p>경쟁의 위험은 누구도 먼저 속도를 늦추기 어렵다는 데 있습니다. 내가 안전 점검에 시간을 쓰는 동안 경쟁자가 앞서면 시장과 인재를 잃기 때문입니다.</p><p>2026년 2월 나온 국제 AI 안전 보고서(International AI Safety Report)는 개발 속도가 위험 관리보다 속도를 우선하게 만드는 압력을 낳고, 기업에는 중요한 정보를 비공개로 둘 유인이 있다고 지적했습니다. 경쟁이 심할수록 정보가 닫히고, 정보가 닫힐수록 외부 점검은 어려워집니다.</p>
+<h2 id="s3">인류는 위험한 기술 경쟁을 어떻게 다뤄 왔나</h2><p>가장 많이 비교되는 사례는 핵무기입니다. 유엔 군축사무국에 따르면 핵확산금지조약(NPT)은 1968년 서명을 시작해 1970년 발효됐고, 1995년 5월 11일 무기한 연장됐습니다. 지금은 191개국이 가입해 있습니다.</p><p>AI에서는 2023년 영국 블레츨리 파크 AI 안전 정상회의가 출발점이었습니다. 이 회의를 계기로 30여 개국과 국제기구가 추천한 전문가들이 참여한 국제 AI 안전 보고서가 2025년 1월 처음 나왔습니다. 힌턴은 구글에서 10년을 일한 뒤 회사를 떠나 위험을 경고해 왔고, 2024년 노벨 물리학상을 받았습니다.</p>
+<h2 id="s4">전문기관은 AI 경쟁의 현재를 어떻게 진단하나</h2><p>스탠퍼드대 인간중심AI연구소(HAI)의 AI 인덱스 2026은 2025년 세계 기업 AI 투자가 전년보다 130% 늘었고, 미국의 민간 투자가 2위 중국의 23.1배였다고 집계했습니다. 2026년 3월 기준 미국과 중국 최고 모델의 성능 차이는 2.7%에 불과했고, 주요 AI 기업의 투명성 지수 평균은 58점에서 40점으로 내려갔습니다.</p><p>국제 AI 안전 보고서는 한 대회에서 AI 에이전트가 실제 소프트웨어 취약점의 77%를 찾아냈고, 사람들이 AI가 만든 음성을 80%의 경우 진짜로 착각했다고 소개했습니다. 동시에 너무 이르게 규제하면 효과 없는 정책이 될 수 있다는 증거의 딜레마도 제시했습니다.</p>
+<h3>AI 경쟁과 안전에 대한 기관별 진단</h3><table><tr><th>기관</th><th>발표</th><th>핵심 내용</th></tr><tr><td>제프리 힌턴(가디언 인터뷰)</td><td>2026-11-03</td><td>올해나 내년 전력·금융 마비 사고 가능</td></tr><tr><td>국제 AI 안전 보고서</td><td>2026-02</td><td>개발 속도가 위험 관리를 밀어내는 압력</td></tr><tr><td>스탠퍼드대 HAI AI 인덱스</td><td>2026-04-13</td><td>미국 민간 투자 중국의 23.1배, 투명성 하락</td></tr><tr><td>과학기술정보통신부</td><td>2026-01-21</td><td>인공지능기본법 시행, 결과물 표시 의무</td></tr></table>
+<h2 id="s5">AI 경쟁 시대에 시민은 무엇을 확인해야 하나</h2><p>경쟁의 위험은 거대 기업만의 문제가 아닙니다. 가짜 음성·영상과 AI를 이용한 해킹은 개인의 일상에도 닿습니다. 다음 기준으로 정보와 서비스를 살펴볼 수 있습니다.</p>
+<ul><li>AI가 만든 콘텐츠라는 표시가 있는지 확인하기</li><li>가족 목소리로 돈을 요구하는 전화는 다른 경로로 다시 확인하기</li><li>AI 서비스가 위험 정보와 안전 조치를 공개하는지 살펴보기</li><li>중요한 결정에 사람이 최종 판단하는 절차가 있는지 묻기</li></ul>
+<h2 id="s6">AI 경쟁은 앞으로 어떻게 흘러갈까</h2><p>낙관 시나리오는 주요국이 핵 비확산처럼 최소한의 공동 규칙과 검증 체계에 합의하는 경우입니다. 기본 시나리오는 나라마다 규제를 따로 만들며 경쟁이 이어지는 경로입니다. 비관 시나리오는 힌턴의 경고처럼 대형 사고가 난 뒤에야 규제가 급하게 만들어지는 경우입니다. 기업의 정보 공개 수준과 국제 보고서의 사고 기록이 어느 쪽인지 알려 주는 신호입니다.</p>
+<h2 id="s7">한국의 인공지능기본법은 무엇을 정했나</h2><p>과학기술정보통신부에 따르면 인공지능기본법은 2024년 12월 국회를 통과해 2026년 1월 22일 시행됐으며, 세계에서 두 번째로 제정된 AI 기본법입니다. 생성형 AI 결과물과 딥페이크에는 표시 의무가 생겼고, 학습 연산량이 10의 26승 FLOPs 이상인 최첨단 AI 등에는 안전성 확보 의무가 붙습니다. 정부는 최소 1년 이상 규제를 유예합니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>힌턴은 AI 개발을 멈추자고 주장하나요?</h3><p>아닙니다. 그는 자신이 비관론자가 아니라고 밝혔고, 위험 관리에 성공하면 AI가 엄청난 생산성과 풍요를 가져올 수 있다고 봤습니다.</p><h3>인공지능기본법을 어기면 바로 처벌받나요?</h3><p>정부는 최소 1년 이상 규제를 유예하고 과태료 계도기간을 운영합니다. 사실조사는 인명사고 같은 극히 예외적인 경우에만 실시할 예정입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>한 나라만 AI 규제를 강화하면 경쟁에서 어떤 일이 생길까요?</li><li>AI 기업의 정보 공개를 늘리려면 어떤 장치가 필요할까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.yna.co.kr/view/AKR20261104113100009" rel="nofollow">연합뉴스, 「"올해나 내년 체르노빌급 사고 가능"…전력·금융시스템 마비 경고」, 2026-11-04</a></li><li><a href="https://arxiv.org/pdf/2602.21012" rel="nofollow">International AI Safety Report (arXiv), 「International AI Safety Report 2026」, 2026-02-24</a></li><li><a href="https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report" rel="nofollow">스탠퍼드대 인간중심AI연구소(Stanford HAI), 「Inside the AI Index: 12 Takeaways from the 2026 Report」, 2026-04-13</a></li><li><a href="https://korea.kr/news/policyNewsView.do?newsId=148958380" rel="nofollow">과학기술정보통신부(정책브리핑), 「'인공지능기본법' 22일 시행…생성형 AI 결과물 '워터마크' 표시 의무」, 2026-01-21</a></li><li><a href="https://disarmament.unoda.org/wmd/nuclear/npt/" rel="nofollow">유엔 군축사무국(UNODA), 「Treaty on the Non-Proliferation of Nuclear Weapons (NPT)」, 2026-12-02</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#제프리힌턴 #AI경쟁 #AI안전 #국제AI안전보고서 #인공지능기본법 #AI규제</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6&amp;text=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6&amp;title=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98&amp;body=%EC%A0%9C%ED%94%84%EB%A6%AC%20%ED%9E%8C%ED%84%B4%EC%9D%80%20%EC%99%9C%20AI%20%EA%B0%9C%EB%B0%9C%20%EA%B2%BD%EC%9F%81%EC%9D%84%20%EA%B2%BD%EA%B3%A0%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2024%2F20241203-7b61c2b6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261010-c7bf6f94"><img src="/img/c7bf6f94/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">추론 모델은 기존 언어 모델과 무엇이 다른가<span class="rc">시사와 공부(AI·IT) · 2026-10-10</span></span></a></li><li><a href="/posts/2026/20260413-a7ab6a1e"><img src="/img/a7ab6a1e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI가 보안 취약점을 찾는 시대, 패치 물결에 어떻게 대비하나<span class="rc">시사와 공부(AI·IT) · 2026-04-13</span></span></a></li><li><a href="/posts/2024/20241115-412668ff"><img src="/img/412668ff/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">직장인 66.5%가 쓰는 AI, 분야 지도와 읽을 책은<span class="rc">시사와 공부(AI·IT) · 2024-11-15</span></span></a></li><li><a href="/posts/2025/20251219-d6d59755"><img src="/img/d6d59755/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 자판기는 왜 속았나, 긴 맥락에서 흔들리는 AI 에이전트<span class="rc">시사와 공부(AI·IT) · 2025-12-19</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

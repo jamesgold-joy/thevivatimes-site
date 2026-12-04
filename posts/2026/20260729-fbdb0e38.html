@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260729-fbdb0e38">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260729-fbdb0e38">
+<meta property="og:title" content="히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="일본 추리소설가 히가시노 게이고가 2026년 7월 23일 대장암으로 68세에 세상을 떠났고, 마지막 장편은 사후인 8월 5일 나왔습니다. 그는 전기공학을 공부한 엔지니어로 일하며 습작을 이어 가 1985년 세 번째 도전 만에 에도가와 란포상을 받았습니다. 데뷔 뒤 10">
+<meta property="og:description" content="일본 추리소설가 히가시노 게이고가 2026년 7월 23일 대장암으로 68세에 세상을 떠났고, 마지막 장편은 사후인 8월 5일 나왔습니다. 그는 전기공학을 공부한 엔지니어로 일하며 습작을 이어 가 1985년 세 번째 도전 만에 에도가와 란포상을 받았습니다. 데뷔 뒤 10">
+<meta property="og:image" content="https://thevivatimes.com/img/fbdb0e38/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/fbdb0e38/photo.jpg">
+<meta name="twitter:title" content="히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나">
+<meta property="article:published_time" content="2026-07-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T04:30:18+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나", "description": "일본 추리소설가 히가시노 게이고가 2026년 7월 23일 대장암으로 68세에 세상을 떠났고, 마지막 장편은 사후인 8월 5일 나왔습니다. 그는 전기공학을 공부한 엔지니어로 일하며 습작을 이어 가 1985년 세 번째 도전 만에 에도가와 란포상을 받았습니다. 데뷔 뒤 10", "datePublished": "2026-07-29T09:00:00+09:00", "dateModified": "2026-12-03T04:30:18+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260729-fbdb0e38"}, "url": "https://thevivatimes.com/posts/2026/20260729-fbdb0e38", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 3318, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/fbdb0e38/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나", "item": "https://thevivatimes.com/posts/2026/20260729-fbdb0e38"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260729-fbdb0e38</p><h1>히가시노 게이고는 어떻게 엔지니어에서 추리소설의 거장이 됐나</h1><p class="meta"><a href="/people/">인물</a> · 2026년 07월 29일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38&amp;text=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38&amp;title=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98&amp;body=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="히가시노 게이고가 졸업한 옛 오사카부립대학 캠퍼스" height="900" src="/img/fbdb0e38/photo.jpg" width="1200"/><figcaption>히가시노 게이고가 졸업한 옛 오사카부립대학 캠퍼스<br/>사진: L26 · <a href="https://commons.wikimedia.org/wiki/File:OPU_Nakamozu_campus.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">일본 추리소설가 히가시노 게이고가 2026년 7월 23일 대장암으로 68세에 세상을 떠났고, 마지막 장편은 사후인 8월 5일 나왔습니다. 그는 전기공학을 공부한 엔지니어로 일하며 습작을 이어 가 1985년 세 번째 도전 만에 에도가와 란포상을 받았습니다. 데뷔 뒤 10년 넘게 큰 히트작이 없었지만 과학적 논리와 인간의 동기를 함께 그리는 방식으로 장르의 규칙을 넓혀 106권의 책을 남겼습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">히가시노 게이고의 마지막 소식은 무엇이었나</a></li><li><a href="#s2">히가시노는 추리소설의 규칙을 어떻게 바꿨나</a></li><li><a href="#s3">엔지니어 히가시노는 어떻게 작가가 됐나</a></li><li><a href="#s4">문단과 연구자들은 그를 어떻게 평가하나</a></li><li><a href="#s5">히가시노의 이력에서 무엇을 배울 수 있나</a></li><li><a href="#s6">그가 남긴 작품은 앞으로 어떻게 읽힐까</a></li><li><a href="#s7">한국 독자는 그를 얼마나 읽었나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>고단샤는 2026년 7월 27일 히가시노 게이고가 7월 23일 대장암으로 별세했다고 알렸습니다.</li><li>공저를 뺀 저서는 1985년 데뷔작 방과 후부터 2026년 영원한 기억까지 106권입니다.</li><li>1999년 일본추리작가협회상, 2006년 나오키상을 받았고 미국 에드거상과 영국 대거상 후보에 모두 오른 첫 일본인입니다.</li><li>교보문고 집계에서 2016년부터 10년 동안 가장 많이 팔린 외국 소설가였습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>에도가와 란포상</b>: 신인 작가의 장편 추리소설에 주는 일본의 문학상으로, 추리작가의 대표적 등용문입니다.</li><li><b>나오키상</b>: 일본에서 대중문학 작가에게 주는 가장 권위 있는 문학상 가운데 하나로, 해마다 두 차례 시상합니다.</li><li><b>본격 미스터리</b>: 독자에게 단서를 공정하게 보여 주고 논리적 추리로 범인과 트릭을 밝히는 데 중심을 두는 추리소설입니다.</li></ul></div>
+<h2 id="s1">히가시노 게이고의 마지막 소식은 무엇이었나</h2><p>일본 출판사 고단샤(講談社)는 2026년 7월 27일 작가 히가시노 게이고(東野圭吾)가 7월 23일 새벽 대장암으로 별세했다고 발표했습니다. 향년 68세였고 장례는 가족장으로 치렀습니다.</p><p>고단샤에 따르면 그의 책은 일본 안에서 약 1억 900만 부가 팔렸고 41개 나라와 지역에서 출판됐습니다. 갈릴레오 시리즈의 새 장편 영원한 기억(永遠の記憶)은 세상을 떠난 뒤인 8월 5일 나왔습니다. 한국에서도 교보문고가 7월 29일 그를 지난 10년간 가장 많이 팔린 외국 소설가로 집계했습니다.</p>
+<h2 id="s2">히가시노는 추리소설의 규칙을 어떻게 바꿨나</h2><p>고전 추리소설에는 작가가 지켜야 할 규칙이 있었습니다. 영국 작가 로널드 녹스(1888~1957)는 독자가 이해하기 어려운 첨단 과학으로 범죄를 꾸미지 말고 연애 요소도 넣지 말라고 주장했습니다.</p><p>히로시마대학 마쓰모토 마이 연구자는 2024년 논문에서 히가시노가 이런 규칙을 깨며 새로운 추리소설을 추구했다고 분석했습니다. 그의 소설에서는 과학자가 범인이 되기도 하고, 사건에 얽힌 인물들이 범인을 찾는 과정에서 나는 누구인가를 묻게 됩니다. 트릭을 푸는 재미와 범행 동기의 무게를 한 작품 안에 함께 담은 것입니다.</p>
+<h2 id="s3">엔지니어 히가시노는 어떻게 작가가 됐나</h2><p>히가시노는 1958년 2월 4일 오사카부에서 태어나 오사카부립대학 전기공학과를 졸업했습니다. 엔지니어로 일하며 에도가와 란포상에 응모했고, 세 번째 도전인 1985년 방과 후(放課後)로 제31회 수상자가 됐습니다.</p><p>도치기현립도서관의 추모 자료에 따르면 그는 이듬해 도쿄로 옮겨 전업 작가가 됐지만 오랫동안 큰 히트작을 내지 못했습니다. 전환점은 1998년 비밀(秘密)이었고, 같은 해 물리학자 유가와 마나부가 등장하는 탐정 갈릴레오가 나왔습니다. 2006년에는 용의자 X의 헌신으로 나오키상과 본격미스터리대상을 함께 받았습니다.</p>
+<h2 id="s4">문단과 연구자들은 그를 어떻게 평가하나</h2><p>고단샤가 정리한 수상 이력은 그가 대중성과 문학적 평가를 함께 얻었음을 보여 줍니다. 2012년 용의자 X의 헌신 영어판이 미국 에드거상 최우수 장편 후보 5편에 들었고, 2019년 신참자가 영국추리작가협회 인터내셔널 대거상 후보에 올랐습니다. 2023년에는 일본 정부의 자수포장을 받았고, 2009년부터 2013년까지 일본추리작가협회 이사장을 지냈습니다.</p><p>오사카부립대학의 호리에 다마키 연구자는 2015년 논문에서 갈릴레오 시리즈의 유가와 마나부가 영상화로 강한 인상을 남겼으며 작가 자신의 이상적인 이공계 인물상으로 보인다고 평가했습니다.</p>
+<h3>히가시노 게이고 생애 연표</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>1958</td><td>오사카부 출생</td><td>뒤에 오사카부립대학 전기공학과 졸업</td></tr><tr><td>1985</td><td>방과 후로 에도가와 란포상</td><td>엔지니어 생활 중 데뷔</td></tr><tr><td>1998</td><td>비밀, 탐정 갈릴레오 출간</td><td>오랜 무명기를 끝낸 전환점</td></tr><tr><td>2006</td><td>용의자 X의 헌신으로 나오키상</td><td>본격미스터리대상과 동시 수상</td></tr><tr><td>2023</td><td>자수포장, 저서 100권 돌파</td><td>일본 내 누적 1억 부 돌파</td></tr><tr><td>2026</td><td>7월 23일 별세</td><td>8월 5일 마지막 장편 출간</td></tr></table>
+<h2 id="s5">히가시노의 이력에서 무엇을 배울 수 있나</h2><p>그의 길은 재능 하나로 설명되지 않습니다. 기록으로 확인되는 특징은 다음과 같습니다.</p>
+<ul><li>직장을 다니며 습작을 이어 갔고 두 번 떨어진 뒤 세 번째에 상을 받았습니다.</li><li>데뷔 뒤 10년 넘게 큰 성공이 없었지만 꾸준히 작품을 내며 106권을 쌓았습니다.</li><li>공학도의 논리를 트릭에 살리되 인물의 동기와 감정을 함께 설계했습니다.</li><li>살인 사건이 없는 나미야 잡화점의 기적처럼 장르 밖으로도 시야를 넓혔습니다.</li></ul>
+<h2 id="s6">그가 남긴 작품은 앞으로 어떻게 읽힐까</h2><p>작가는 떠났지만 106권의 작품과 41개 나라와 지역의 번역본은 계속 읽힐 기반입니다. 연구자들이 과학과 정체성, 여성 인물 같은 주제로 그의 작품을 분석해 온 만큼 학술적 재평가도 이어질 것으로 보입니다. 다만 새 작품이 더는 나오지 않으므로 앞으로는 영상화와 번역, 재출간이 그의 이름을 이어 가는 통로가 될 가능성이 큽니다.</p>
+<h2 id="s7">한국 독자는 그를 얼마나 읽었나</h2><p>교보문고가 2016년 7월 27일부터 2026년 7월 26일까지 소설 판매를 분석한 결과 전체 1위는 한강, 2위가 히가시노였고 외국 작가 가운데서는 압도적 1위였습니다. 독자는 30~50대 여성이 59.7%를 차지했고 연령별로는 30대가 30.0%로 가장 많았습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>히가시노 게이고는 처음부터 인기 작가였나요?</h3><p>아닙니다. 1985년 데뷔 뒤 오랫동안 큰 히트작이 없었고, 1998년 비밀이 성공하면서 널리 알려졌습니다.</p><h3>히가시노 게이고의 마지막 작품은 무엇인가요?</h3><p>갈릴레오 시리즈 장편 영원한 기억으로, 그가 세상을 떠난 뒤인 2026년 8월 5일 일본에서 출간됐습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>오랜 무명기를 버티게 한 힘은 무엇이었다고 생각합니까?</li><li>트릭의 재미와 인물의 동기 가운데 추리소설에서 더 중요한 것은 무엇일까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.kodansha.co.jp/notices/721" rel="nofollow">고단샤(講談社), 「東野圭吾さん ご逝去のお知らせ」, 2026-07-27</a></li><li><a href="https://www.lib.pref.tochigi.lg.jp/exhibit/2026/HigashinoKeigo/list.pdf" rel="nofollow">도치기현립도서관(栃木県立図書館), 「追悼 東野圭吾氏 展示資料リスト」, 2026-07</a></li><li><a href="https://ir.lib.hiroshima-u.ac.jp/00055145" rel="nofollow">히로시마대학 학술정보 저장소, 「失われた自己を求めて : 東野圭吾の推理小説と禁断の科学」, 2024-04-17</a></li><li><a href="https://omu.repo.nii.ac.jp/record/6050/files/2015000008.pdf" rel="nofollow">오사카공립대학 학술정보 저장소, 「東野圭吾の描く女性たち」, 2015-04-15</a></li><li><a href="https://www.newsis.com/view/NISX20260729_0003727718" rel="nofollow">뉴시스, 「히가시노 게이고, 10년간 교보문고 해외소설 판매 1위」, 2026-07-29</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#히가시노게이고 #추리소설 #일본문학 #용의자X의헌신 #나미야잡화점의기적 #갈릴레오시리즈</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38&amp;text=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38&amp;title=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98&amp;body=%ED%9E%88%EA%B0%80%EC%8B%9C%EB%85%B8%20%EA%B2%8C%EC%9D%B4%EA%B3%A0%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EC%97%90%EC%84%9C%20%EC%B6%94%EB%A6%AC%EC%86%8C%EC%84%A4%EC%9D%98%20%EA%B1%B0%EC%9E%A5%EC%9D%B4%20%EB%90%90%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260729-fbdb0e38">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250915-a6bb125e"><img src="/img/a6bb125e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">애거사 크리스티, 20억 부 팔린 추리 여왕은 어떻게 만들어졌나<span class="rc">인물 · 2025-09-15</span></span></a></li><li><a href="/posts/2025/20250831-9183695e"><img src="/img/9183695e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">박천휴는 어떻게 한국인 최초 토니상 작가가 됐나<span class="rc">인물 · 2025-08-31</span></span></a></li><li><a href="/posts/2024/20241121-7451b402"><img src="/img/7451b402/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">마야 안젤루는 어떻게 침묵을 미국의 목소리로 바꿨나<span class="rc">인물 · 2024-11-21</span></span></a></li><li><a href="/posts/2026/20260102-41798be9"><img src="/img/41798be9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">성우 송도순은 &#x27;톰과 제리&#x27; 해설로 무엇을 남겼나<span class="rc">인물 · 2026-01-02</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

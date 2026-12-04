@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260828-bb3185bb">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260828-bb3185bb">
+<meta property="og:title" content="빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="국제 연구진이 2026년 9월 2일 네이처(Nature)에 최대 114만 명의 유전 정보를 분석해 빅 파이브 성격 특성과 관련된 유전 변이 1,260개를 찾았다고 발표했습니다. 그러나 흔한 유전 변이가 설명한 몫은 특성마다 4.8~9.3%에 그쳤습니다. 성격 점수는 타">
+<meta property="og:description" content="국제 연구진이 2026년 9월 2일 네이처(Nature)에 최대 114만 명의 유전 정보를 분석해 빅 파이브 성격 특성과 관련된 유전 변이 1,260개를 찾았다고 발표했습니다. 그러나 흔한 유전 변이가 설명한 몫은 특성마다 4.8~9.3%에 그쳤습니다. 성격 점수는 타">
+<meta property="og:image" content="https://thevivatimes.com/img/bb3185bb/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/bb3185bb/photo.jpg">
+<meta name="twitter:title" content="빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나">
+<meta property="article:published_time" content="2026-08-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T07:25:08+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나", "description": "국제 연구진이 2026년 9월 2일 네이처(Nature)에 최대 114만 명의 유전 정보를 분석해 빅 파이브 성격 특성과 관련된 유전 변이 1,260개를 찾았다고 발표했습니다. 그러나 흔한 유전 변이가 설명한 몫은 특성마다 4.8~9.3%에 그쳤습니다. 성격 점수는 타", "datePublished": "2026-08-28T09:00:00+09:00", "dateModified": "2026-12-03T07:25:08+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260828-bb3185bb"}, "url": "https://thevivatimes.com/posts/2026/20260828-bb3185bb", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 4328, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/bb3185bb/photo.jpg", "width": 1200, "height": 1168}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나", "item": "https://thevivatimes.com/posts/2026/20260828-bb3185bb"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260828-bb3185bb</p><h1>빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 08월 28일 · 수정 2026년 12월 03일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb&amp;text=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb&amp;title=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98&amp;body=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="빅 파이브 성격 모형의 다섯 특성 도식" height="1168" src="/img/bb3185bb/photo.jpg" width="1200"/><figcaption>빅 파이브 성격 모형의 다섯 특성 도식<br/>사진: Anna Tunikova for peats.de and wikipedia · <a href="https://commons.wikimedia.org/wiki/File:Wiki-grafik_peats-de_big_five_ENG.png" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener" target="_blank">CC BY 4.0</a></figcaption></figure>
+<p class="lead">국제 연구진이 2026년 9월 2일 네이처(Nature)에 최대 114만 명의 유전 정보를 분석해 빅 파이브 성격 특성과 관련된 유전 변이 1,260개를 찾았다고 발표했습니다. 그러나 흔한 유전 변이가 설명한 몫은 특성마다 4.8~9.3%에 그쳤습니다. 성격 점수는 타고난 판정이 아니라 비교 집단 안의 상대 위치로, 검사의 정확도와 나이에 따른 변화를 함께 놓고 읽어야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">네이처의 성격 유전 연구는 무엇을 밝혔나</a></li><li><a href="#s2">빅 파이브 점수는 무엇을 재고 어떻게 읽나</a></li><li><a href="#s3">다섯 요인은 어떻게 찾았고 점수는 평생 같을까</a></li><li><a href="#s4">연구는 성격 점수가 무엇을 예측한다고 보나</a></li><li><a href="#s5">내 성격 검사 결과지는 어떻게 확인할까</a></li><li><a href="#s6">성격 점수 연구는 앞으로 어디로 가나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>빅 파이브는 외향성·우호성·성실성·신경증·개방성 다섯 특성을 연속된 점수로 잽니다.</li><li>평균에서 표준편차 절반 안쪽을 보통으로 읽으면 약 38%가 보통, 31%씩이 낮음과 높음에 속합니다.</li><li>성격과 삶의 결과를 잇는 연구 78건을 다시 해 보니 87%가 재현됐지만 효과는 원래의 77% 수준이었습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>백분위(percentile)</b>: 비교 집단에서 내 점수보다 낮은 사람이 차지하는 비율로 나타낸 상대 위치입니다.</li><li><b>내적 일관성</b>: 같은 특성을 재는 문항들이 서로 얼마나 일관되게 응답되는지를 나타내는 신뢰도 지표입니다.</li><li><b>순위 안정성(rank-order stability)</b>: 시간이 지나도 집단 안에서 사람들의 상대적 순서가 유지되는 정도로, 두 시점 점수의 상관으로 잽니다.</li></ul></div>
+<h2 id="s1">네이처의 성격 유전 연구는 무엇을 밝혔나</h2><p>미국 미시간주립대 테드 슈워바(Ted Schwaba) 등 국제 연구진은 2026년 9월 2일 네이처에 46개 집단, 61만 1,037명에서 114만 명에 이르는 참가자의 유전체 연관 분석을 실었습니다. 연구진은 성격과 관련된 유전 변이 1,260개를 찾았고, 그 가운데 824개는 처음 보고된 것이었습니다.</p><p>흔한 유전 변이가 설명한 몫은 특성마다 4.8~9.3%였습니다. 성격 차이의 대부분은 이 변이들로 설명되지 않으며, 그래서 내 점수를 어떻게 읽을지가 여전히 중요합니다.</p>
+<h2 id="s2">빅 파이브 점수는 무엇을 재고 어떻게 읽나</h2><p>네이처 논문의 정의에 따르면 외향성은 사교성·주장성·활력, 우호성은 연민·존중·신뢰, 성실성은 조직력·생산성·책임감, 신경증은 불안·우울·감정 기복, 개방성은 상상력·호기심·미적 감수성을 아우릅니다. 점수는 사람을 유형으로 나누는 꼬리표가 아니라 연속선 위의 위치입니다.</p><p>원점수에는 기준이 없어서 비교 집단이 필요합니다. 국제 성격 문항 풀(IPIP)은 같은 성별·비슷한 나이 집단의 평균에서 표준편차 절반 안쪽을 보통으로 읽는 방법을 제시합니다. 점수가 정규분포를 따르면 약 38%가 보통, 31%씩이 낮음과 높음입니다. 다섯 등분해 하위 20%와 상위 20%에 이름을 붙이는 방법도 있습니다.</p>
+<h2 id="s3">다섯 요인은 어떻게 찾았고 점수는 평생 같을까</h2><p>다섯 요인 모형은 성격을 나타내는 일상 낱말을 분석하는 어휘 연구에서 나왔습니다. 루이스 골드버그(Lewis Goldberg)는 1990년 논문에서 형용사 1,431개를 75개 묶음으로 나눠 분석했고, 서로 다른 10가지 분석 방법에서 거의 같은 다섯 요인이 나왔다고 보고했습니다. 여섯 번째 이후 요인은 표본을 넘어 일반화되지 않았습니다.</p><p>점수가 평생 같은지는 메타분석이 답합니다. 152개 종단 연구를 모은 2000년 분석에서 순위 안정성(상관계수)은 어린 시절 .31, 대학 시절 .54, 30세 .64였고 50~70세에 .74 안팎에서 멈췄습니다. 2022년 후속 분석은 25세 이후 안정성이 더 높아진다는 증거는 적다고 봤고, 정서적 안정성은 생애에 걸쳐 꾸준히 높아진다고 보고했습니다.</p>
+<h2 id="s4">연구는 성격 점수가 무엇을 예측한다고 보나</h2><p>콜비대 크리스토퍼 소토(Christopher Soto)는 2019년 성격과 삶의 결과를 잇는 기존 연구 78건을 사전 등록 방식으로 다시 검증했습니다. 87%가 예상한 방향으로 통계적으로 유의했지만 효과 크기는 대체로 원래 연구의 77% 수준으로 작아졌습니다.</p><p>마이클 윌멋(Michael Wilmot)과 데니즈 원스(Deniz Ones)는 2019년 미국국립과학원회보(PNAS)에 92개 메타분석, 110만 명 넘는 자료를 종합해 성실성이 직업 관련 변수 175개의 98%에서 바람직한 방향의 관계를 보였다고 밝혔습니다. 다만 복잡도가 높은 직업에서는 그 관계가 약해졌습니다. 이는 집단의 경향이지 한 사람의 미래에 대한 판정이 아닙니다.</p>
+<h3>빅 파이브 점수 해석에 쓰이는 주요 연구</h3><table><tr><th>연구</th><th>발표</th><th>핵심 결과</th></tr><tr><td>골드버그 어휘 연구</td><td>1990년</td><td>형용사 1,431개에서 다섯 요인 확인</td></tr><tr><td>로버츠·델베키오 메타분석</td><td>2000년</td><td>순위 안정성 .31에서 .74까지 상승</td></tr><tr><td>소토 재현 프로젝트</td><td>2019년</td><td>78건 중 87% 재현, 효과는 77% 수준</td></tr><tr><td>슈워바 등 네이처 연구</td><td>2026년</td><td>유전 변이 1,260개, 설명 몫 4.8~9.3%</td></tr></table>
+<h2 id="s5">내 성격 검사 결과지는 어떻게 확인할까</h2><p>결과지를 받으면 점수 하나보다 그 점수가 만들어진 조건을 먼저 봅니다. IPIP는 점수로 사람을 범주에 넣지 말라고 권합니다.</p>
+<ul><li>비교 집단이 누구인지 확인합니다. IPIP는 기성 규준보다 자기 집단의 평균과 표준편차를 쓰라고 권합니다.</li><li>문항 수를 봅니다. 특성당 네 문항인 20문항 미니 IPIP는 내적 일관성이 .60 이상으로 보고돼 긴 검사보다 오차가 큽니다.</li><li>보통 범위 근처의 작은 점수 차이는 크게 해석하지 않습니다.</li><li>성실성과 정서적 안정성은 특히 20~40세에 평균적으로 높아진다는 점을 고려합니다.</li><li>점수를 진단이나 채용 결정의 단독 근거로 쓰지 않습니다.</li></ul>
+<h2 id="s6">성격 점수 연구는 앞으로 어디로 가나</h2><p>네이처 연구진은 성격과 유전의 연관이 지역, 응답자(본인과 가까운 사람), 연령, 검사 도구가 달라도 매우 일관되지만 똑같지는 않다고 밝혔습니다. 측정 신뢰도가 전형적인 도구에서는 설명 몫이 9.3~13.3%로 커져, 검사의 정확도가 결과를 좌우한다는 점도 드러났습니다. 분석이 유럽계와 아프리카계 유전체에 머문 만큼 다른 집단으로의 확장이 과제로 남습니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>빅 파이브 점수는 높으면 좋고 낮으면 나쁜가요?</h3><p>아닙니다. 점수는 비교 집단 안에서의 상대 위치입니다. 외향성이 낮다는 것은 결함이 아니라 조용한 쪽에 가깝다는 뜻입니다.</p><h3>성격 점수는 나이가 들면 바뀌나요?</h3><p>사람들 사이의 순위는 나이가 들수록 안정되지만 평균 수준은 바뀝니다. 메타분석에서 사람들은 특히 20~40세에 성실성과 정서적 안정성이 높아졌습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 점수를 비교한 집단은 나와 얼마나 비슷한 사람들입니까?</li><li>성격 점수를 나를 설명하는 말로 쓸 때와 나를 가두는 말로 쓸 때는 어떻게 다릅니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.nature.com/articles/s41586-026-10992-9" rel="nofollow">네이처(Nature), Schwaba 외, 「Robust inference and correlates from genetic associations with personality」, 2026-09-02</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=10668348&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Psychological Bulletin, Roberts·DelVecchio (PubMed), 「The rank-order consistency of personality traits from childhood to old age」, 2000-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=16435954&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Psychological Bulletin, Roberts·Walton·Viechtbauer (PubMed), 「Patterns of mean-level change in personality traits across the life course」, 2006-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=35834197&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Psychological Bulletin, Bleidorn 외 (PubMed), 「Personality stability and change: A meta-analysis of longitudinal studies」, 2022-07-14</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=2283588&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Personality and Social Psychology, Goldberg (PubMed), 「An alternative description of personality: the big-five factor structure」, 1990-12-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=30950321&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Psychological Science, Soto (PubMed), 「How Replicable Are Links Between Personality Traits and Consequential Life Outcomes?」, 2019-04-05</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=31666330&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PNAS, Wilmot·Ones (PubMed), 「A century of research on conscientiousness at work」, 2019-10-30</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=16768595&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Psychological Assessment, Donnellan 외 (PubMed), 「The mini-IPIP scales: tiny-yet-effective measures of the Big Five factors of personality」, 2006-06-01</a></li><li><a href="https://ipip.ori.org/InterpretingIndividualIPIPScaleScores.htm" rel="nofollow">국제 성격 문항 풀(IPIP), 오리건 연구소, 「Interpreting Individual IPIP Scale Scores」, 2026-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#빅파이브 #성격검사 #IPIP #성격심리학 #성실성 #신경증 #성격유전학</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb&amp;text=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb&amp;title=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98&amp;body=%EB%B9%85%20%ED%8C%8C%EC%9D%B4%EB%B8%8C%20%EC%84%B1%EA%B2%A9%20%EA%B2%80%EC%82%AC%20%EC%A0%90%EC%88%98%2C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%A7%90%ED%95%98%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EB%A7%90%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260828-bb3185bb">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260827-f34e55ac"><img src="/img/f34e55ac/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">성격 분류법 7가지, 과학적 근거가 있는 것은 무엇인가<span class="rc">시사와 공부(AI·IT) · 2026-08-27</span></span></a></li><li><a href="/posts/2025/20250829-63f71ed9"><img src="/img/63f71ed9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">MBTI 네 가지 선호, 어디까지 믿을 수 있나<span class="rc">시사와 공부(AI·IT) · 2025-08-29</span></span></a></li><li><a href="/posts/2025/20251227-4998b882"><img src="/img/4998b882/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">&#x27;여성 80%가 상위 20% 남성만 원한다&#x27;는 통계, 자료는 무엇을 말하나<span class="rc">시사와 공부(AI·IT) · 2025-12-27</span></span></a></li><li><a href="/posts/2026/20260904-1124dd77"><img src="/img/1124dd77/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">메타인지, 관계 갈등 앞에서 &#x27;생각에 대한 생각&#x27;은 무엇을 바꾸나<span class="rc">시사와 공부(AI·IT) · 2026-09-04</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

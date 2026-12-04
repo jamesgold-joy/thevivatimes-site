@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-4f76c64e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-4f76c64e">
+<meta property="og:title" content="[배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 3편 같은 열두 살 아이를 두고 어떤 코치는 &quot;지금 기술을 완성할 때&quot;라 하고, 어떤 코치는 &quot;지금은 여러 종목을 맛볼 때&quot;라고 합니다. 둘 다 근거가 있습니다. 서로 다른 지도를 보고 있을 뿐입니다. 세계배드민턴연맹">
+<meta property="og:description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 3편 같은 열두 살 아이를 두고 어떤 코치는 &quot;지금 기술을 완성할 때&quot;라 하고, 어떤 코치는 &quot;지금은 여러 종목을 맛볼 때&quot;라고 합니다. 둘 다 근거가 있습니다. 서로 다른 지도를 보고 있을 뿐입니다. 세계배드민턴연맹">
+<meta property="og:image" content="https://thevivatimes.com/img/4f76c64e/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/4f76c64e/01.jpg">
+<meta name="twitter:title" content="[배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P">
+<meta property="article:published_time" content="2026-11-25T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:43:18.982804+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P", "description": "코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 3편 같은 열두 살 아이를 두고 어떤 코치는 \"지금 기술을 완성할 때\"라 하고, 어떤 코치는 \"지금은 여러 종목을 맛볼 때\"라고 합니다. 둘 다 근거가 있습니다. 서로 다른 지도를 보고 있을 뿐입니다. 세계배드민턴연맹", "datePublished": "2026-11-25T09:00:00+09:00", "dateModified": "2026-11-26T11:43:18.982804+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-4f76c64e"}, "url": "https://thevivatimes.com/posts/2026/20261125-4f76c64e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 3843, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/4f76c64e/01.jpg", "width": 1032, "height": 774}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 고급 연재", "url": "https://thevivatimes.com/badminton/level3/"}, "position": 3}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 고급 연재", "item": "https://thevivatimes.com/badminton/level3/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P", "item": "https://thevivatimes.com/posts/2026/20261125-4f76c64e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level3/">배드민턴 고급 연재</a> › [배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261125-4f76c64e</p><p class="series"><a href="/badminton/level3/">배드민턴 고급 연재</a> · 3편 / 14편</p><h1>[배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e&amp;text=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e&amp;title=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P&amp;body=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="series">코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 3편</p>
+<p><strong>같은 열두 살 아이를 두고 어떤 코치는 "지금 기술을 완성할 때"라 하고, 어떤 코치는 "지금은 여러 종목을 맛볼 때"라고 합니다. 둘 다 근거가 있습니다. 서로 다른 지도를 보고 있을 뿐입니다.</strong> 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 세 번째 모듈은 재능 육성을 설명하는 네 가지 이론 모델을 나란히 놓고 각각의 강점과 약점을 보게 합니다. 코치가 자기도 모르게 어떤 모델의 눈으로 아이를 보고 있는지 알아차리는 것이 이 모듈의 목적입니다. 부모에게도 그대로 적용됩니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">모델 1: 블룸의 세 단계, 멘토가 바뀐다</a></li><li><a href="#s2">모델 2: 장기 선수 육성(LTAD), 여섯 단계와 성장 급등기</a></li><li><a href="#s3">모델 3: 좋은 환경의 조건을 묻는 모델</a></li><li><a href="#s4">모델 4: 개인 발달·참여·성과의 세 갈래</a></li><li><a href="#s5">네 모델 비교표</a></li><li><a href="#s6">어떤 눈으로 아이를 보고 있나</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, 환경 모델, 3P" height="774" loading="lazy" src="/img/4f76c64e/01.jpg" width="1032"/>
+<figcaption>세계 주니어 무대에 선 선수들은 저마다 다른 지도를 따라 여기까지 왔다. 사진: Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+</figure>
+<h2 id="s1">모델 1: 블룸의 세 단계, 멘토가 바뀐다</h2>
+<p>교육학자 벤저민 블룸은 수영과 테니스뿐 아니라 음악, 미술, 수학에서 정상에 오른 사람들을 연구해 세 단계를 찾았습니다. <strong>입문기</strong>의 아이는 즐겁고 놀이 같고 "특별한 아이"로 느껴지며, 이때의 선생은 과정 중심이고 친절하며 아이의 재능성을 알아봅니다. <strong>발전기</strong>의 선수는 빠져들고 진지해지며, 선생은 뛰어난 기술 지식과 강한 인격을 가진 전문가로 바뀝니다. <strong>완성기</strong>의 선수는 종목이 삶을 지배하고 스스로 책임지며, 선생은 최고 수준의 경험을 가진 사람이 됩니다. 이 모델의 통찰은 하나입니다. <strong>단계마다 다른 선생이 필요하다.</strong> 입문기의 친절한 코치가 완성기까지 데려가려 하거나, 완성기형 코치가 여덟 살을 가르치는 것이 흔한 실패입니다.</p>
+<h2 id="s2">모델 2: 장기 선수 육성(LTAD), 여섯 단계와 성장 급등기</h2>
+<p>중급 2편에서 짧게 본 LTAD는 출생부터 은퇴까지 여섯 단계로 나눕니다. 기본 움직임(남 6~9, 여 6~8), 훈련을 배우기(9~12), 훈련을 위한 훈련(남 12~16, 여 11~15, 성장 급등기), 경쟁을 위한 훈련, 이기기 위한 훈련, 그리고 은퇴와 유지. 핵심 개념은 키가 가장 빨리 크는 시점인 <strong>성장 급등기</strong>와, 특정 체력이 특정 시기에 더 잘 길러진다는 <strong>훈련 가능 창</strong>입니다. 매뉴얼은 이 모델이 장기 계획의 필요성을 알린 공로를 인정하면서, 원래 재능 육성용으로 만든 것이 아닌데 그렇게 쓰이고 있고, 훈련 가능 창의 근거가 도전받고 있으며, 나이는 넓은 안내선일 뿐임을 분명히 합니다. 실무에 남는 것은 "후기 전문화"라는 원칙입니다. 배드민턴은 한 종목에 일찍 몰두할 종목이 아닙니다.</p>
+<h2 id="s3">모델 3: 좋은 환경의 조건을 묻는 모델</h2>
+<p>마틴데일과 동료들은 단계를 나누는 대신 "효과적인 재능 육성 환경은 어떤 특징을 갖는가"를 물었습니다. 답은 네 묶음입니다. <strong>장기적 목표와 방법</strong>(비전, 체계적 계획, 여러 층위에서의 일관된 강화), <strong>넓고 일관된 메시지와 지원</strong>(부모·학교·또래·코치에게 같은 철학을 교육, 역할 모델, 장기 지원망, 솔직한 소통의 장), <strong>조기 성공이 아닌 적절한 발달의 강조</strong>(발달 단계에서 "이기는 것=성공"을 낮추기, 분명한 기대와 역할), 그리고 <strong>개인화된 발달</strong>. 이 모델은 코치 한 사람이 아니라 시스템 전체를 평가하는 체크리스트로 쓰입니다. 부모가 아이의 소속 팀을 고를 때도 이 네 묶음이 그대로 질문이 됩니다. "이 팀은 열두 살의 우승을 얼마나 중요하게 여기나요?"</p>
+<div class="case"><strong>현장 사례</strong><br/>
+배드민턴 전통이 약한 스페인에서 카롤리나 마린은 마드리드의 국가 훈련 거점(호아킨 블루메 레지던스)에서 코치 페르난도 리바스를 만났고, 리바스는 그가 15세 때부터 상대와 본인의 영상 분석을 시작했습니다. 결과는 2014년 코펜하겐 세계선수권 우승과 2016년 리우 올림픽 금메달. 선수 풀이 큰 나라가 아니었기에 환경 모델이 말하는 장기 계획, 일관된 지원, 개인화된 발달이 한 선수 둘레에 집중적으로 지어졌습니다. 재능을 기르는 것은 인구가 아니라 환경이라는 가장 분명한 증거입니다.</div>
+<h2 id="s4">모델 4: 개인 발달·참여·성과의 세 갈래</h2>
+<p>코테와 핸콕의 스포츠 참여 발달 모델은 청소년 스포츠가 세 가지 목표를 동시에 추구한다고 봅니다. <strong>개인 발달</strong>(안전, 소속감, 가치, 관계), <strong>참여</strong>(많은 아이가 오래 하는 것), <strong>성과</strong>(높은 기술 수준). 문제는 하나가 다른 둘을 잡아먹을 때 생깁니다. 자유 놀이만 강조하면 참여는 늘지만 기술과 협동은 자라지 않고, 성과만 강조하면 참여가 무너집니다. 더 무서운 지적은 "한 목표에 대한 잘못된 접근은 그 목표 자체를 해친다"는 것입니다. 조기 전문화와 조기 성적 강조는 성인기의 성과를 <strong>높이는 것이 아니라 낮춥니다.</strong> 열 살에 우승하게 만드는 훈련이 스무 살의 우승을 막는다는 뜻입니다.</p>
+<h2 id="s5">네 모델 비교표</h2>
+<table>
+<tr><th>모델</th><th>무엇을 나누나</th><th>가장 쓸모 있는 때</th><th>조심할 점</th></tr>
+<tr><td>블룸</td><td>단계별 선수 행동과 멘토 특성</td><td>코치 배치, 코치 교체 시점</td><td>종목 특유 내용이 없음</td></tr>
+<tr><td>LTAD</td><td>연령·성장 단계별 훈련 내용</td><td>장기 계획의 큰 틀, 성장 급등기 인식</td><td>나이 숫자를 규칙으로 쓰지 말 것, 훈련 가능 창의 근거 논쟁</td></tr>
+<tr><td>마틴데일 환경 모델</td><td>효과적 환경의 특징</td><td>팀·클럽·시스템 점검</td><td>무엇을 언제 가르칠지는 말하지 않음</td></tr>
+<tr><td>3P(개인 발달·참여·성과)</td><td>청소년 스포츠의 세 목표 균형</td><td>프로그램 철학 정하기, 조기 전문화 경계</td><td>엘리트 단계의 세부는 약함</td></tr>
+</table>
+<h2 id="s6">어떤 눈으로 아이를 보고 있나</h2>
+<p>매뉴얼이 네 모델을 나란히 놓는 이유는 하나를 고르게 하려는 것이 아닙니다. 코치의 재능 육성관이 훈련과 상호작용을 결정하므로, <strong>자신이 어떤 관점을 갖고 있는지 의식하라</strong>는 것입니다. 열두 살에게 기술 완성을 요구하는 코치는 LTAD의 "훈련을 위한 훈련"을 좁게 읽고 있을 수 있고, 모든 대회를 경험으로만 여기는 코치는 3P의 참여에 치우쳐 있을 수 있습니다. 네 모델이 합의하는 지점은 분명합니다. 장기적으로 볼 것, 조기 성적을 성공으로 보지 않을 것, 단계마다 다른 것을 줄 것, 그리고 개인차를 전제로 할 것.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+주니어반 학부모 상담에서 자주 생기는 충돌입니다. 부모는 "이번 대회에서 왜 졌는지"를 묻고, 코치는 "지금은 수영이나 축구도 같이 시키라"고 답합니다. 부모는 코치가 무성의하다고 느끼고, 코치는 부모가 조급하다고 느낍니다. 둘 다 틀린 것이 아니라 부모는 성과의 눈, 코치는 샘플링과 참여의 눈으로 같은 아이를 보고 있는 것입니다. 상담 첫머리에 "우리 팀은 열두 살의 우승을 성공으로 세지 않습니다"라는 한 문장을 먼저 꺼낸 팀에서는 이 충돌이 거의 사라집니다. 지도가 다르다는 것을 서로 알면 싸울 일이 줄어듭니다.</div>
+<div class="drill"><strong>이번 주 과제: 내 팀의 3P 점수</strong><br/>
+자신이 속한 팀이나 동호회를 개인 발달, 참여, 성과 세 항목으로 10점 만점에 점수를 매겨 보세요. 세 숫자의 차이가 4 이상이면 하나가 다른 둘을 잡아먹고 있을 가능성이 큽니다. 가장 낮은 항목을 올릴 수 있는 작은 변화 하나를 적습니다. 예: 성과만 높다면 "월 1회 성적과 무관한 경기 날".</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>블룸 모델이 코치 배치에 주는 시사점은 무엇일까요?</li>
+<li>LTAD에 대해 매뉴얼이 유보하는 점 두 가지는?</li>
+<li>조기 전문화가 성인기의 성과를 낮춘다는 지적은 어느 모델에서 나오나요?</li>
+</ol></div>
+<p>다음 편은 "열두 살은 몇 살인가"입니다. 생활 연령과 발달 연령, 훈련 연령이라는 세 개의 나이를 구분합니다.</p>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 3 코치 교육 매뉴얼(디지털판)의 교육 체계와 순서를 참고해 새로 쓴 글입니다. 매뉴얼의 문장, 표, 그림, 양식은 사용하지 않았습니다. 네 모델은 공개된 학술 문헌(Bloom 1985, Balyi &amp; Hamilton 2004, Martindale 외 2005, Côté &amp; Hancock 2014)의 개념입니다.</p>
+<p class="tags">#배드민턴 #재능육성 #블룸모델 #LTAD #장기선수육성 #유소년코칭 #BWF</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e&amp;text=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e&amp;title=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P&amp;body=%EC%9E%AC%EB%8A%A5%EC%9D%84%20%EA%B8%B0%EB%A5%B4%EB%8A%94%20%EB%84%A4%20%EA%B0%80%EC%A7%80%20%EC%A7%80%EB%8F%84%3A%20%EB%B8%94%EB%A3%B8%2C%20LTAD%2C%20%ED%99%98%EA%B2%BD%20%EB%AA%A8%EB%8D%B8%2C%203P%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-4f76c64e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261125-b15bb313" rel="prev">← [배드민턴 고급 2편] 재능은 타고나나 길러지나: 탐지와 발굴</a><a href="/posts/2026/20261125-62d64aed" rel="next">[배드민턴 고급 4편] 열두 살은 몇 살인가: 생활 연령, 발 →</a></div><aside class="series-box"><strong><a href="/badminton/level3/">배드민턴 고급 연재</a></strong> 전체 14편 중 3편<ol class="eps" start="1"><li><a href="/posts/2026/20261125-61629815">1편 · [배드민턴 고급 1편] 입문에서 시상대까지: 선수 경로란 무엇인가</a></li><li><a href="/posts/2026/20261125-b15bb313">2편 · [배드민턴 고급 2편] 재능은 타고나나 길러지나: 탐지와 발굴의 함정</a></li><li><strong><a href="/posts/2026/20261125-4f76c64e">3편 · [배드민턴 고급 3편] 재능을 기르는 네 가지 지도: 블룸, LTAD, </a></strong></li><li><a href="/posts/2026/20261125-62d64aed">4편 · [배드민턴 고급 4편] 열두 살은 몇 살인가: 생활 연령, 발달 연령, </a></li><li><a href="/posts/2026/20261125-e389f0b8">5편 · [배드민턴 고급 5편] 샘플링, 전문화, 투자: 단계별 목표와 대회·부모</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level3/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-25d4b09f"><img src="/img/25d4b09f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 6편] 시스템이 선수를 만든다: 네 나라 연구와 효과적인 육성 환경<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-61629815"><img src="/img/61629815/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 1편] 입문에서 시상대까지: 선수 경로란 무엇인가<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-db1afe08"><img src="/img/db1afe08/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 2편] 나이에 맞는 배드민턴: 6세부터 성인까지 언제 무엇을 배우나<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-c018dd07"><img src="/img/c018dd07/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 5편] 아이와 어른은 다르게 배운다: 성장 단계와 실력이 만들어지는 여<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

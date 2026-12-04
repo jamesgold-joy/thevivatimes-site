@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>메타 8250억 달러 약정, AI 투자는 빚으로 지어지나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261023-d2eb65d2">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261023-d2eb65d2">
+<meta property="og:title" content="메타 8250억 달러 약정, AI 투자는 빚으로 지어지나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="메타는 2026년 10월 3분기 실적에서 잉여현금흐름이 마이너스 21억2000만 달러로 돌아섰고, 아직 시작되지 않은 임대와 구매 약정을 합친 부담은 약 8250억 달러로 집계됐습니다. 광고로 버는 현금만으로 AI 설비투자를 감당하기 어려워지면서 회사채, 장부 밖 임대">
+<meta property="og:description" content="메타는 2026년 10월 3분기 실적에서 잉여현금흐름이 마이너스 21억2000만 달러로 돌아섰고, 아직 시작되지 않은 임대와 구매 약정을 합친 부담은 약 8250억 달러로 집계됐습니다. 광고로 버는 현금만으로 AI 설비투자를 감당하기 어려워지면서 회사채, 장부 밖 임대">
+<meta property="og:image" content="https://thevivatimes.com/img/d2eb65d2/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/d2eb65d2/photo.jpg">
+<meta name="twitter:title" content="메타 8250억 달러 약정, AI 투자는 빚으로 지어지나">
+<meta property="article:published_time" content="2026-10-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T19:53:48+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "메타 8250억 달러 약정, AI 투자는 빚으로 지어지나", "description": "메타는 2026년 10월 3분기 실적에서 잉여현금흐름이 마이너스 21억2000만 달러로 돌아섰고, 아직 시작되지 않은 임대와 구매 약정을 합친 부담은 약 8250억 달러로 집계됐습니다. 광고로 버는 현금만으로 AI 설비투자를 감당하기 어려워지면서 회사채, 장부 밖 임대", "datePublished": "2026-10-23T09:00:00+09:00", "dateModified": "2026-12-02T19:53:48+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261023-d2eb65d2"}, "url": "https://thevivatimes.com/posts/2026/20261023-d2eb65d2", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3711, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/d2eb65d2/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "메타 8250억 달러 약정, AI 투자는 빚으로 지어지나", "item": "https://thevivatimes.com/posts/2026/20261023-d2eb65d2"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 메타 8250억 달러 약정, AI 투자는 빚으로 지어지나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261023-d2eb65d2</p><h1>메타 8250억 달러 약정, AI 투자는 빚으로 지어지나</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 10월 23일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2&amp;text=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2&amp;title=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98&amp;body=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="미국 멘로파크의 메타 본사 입구" height="800" src="/img/d2eb65d2/photo.jpg" width="1200"/><figcaption>미국 멘로파크의 메타 본사 입구<br/>사진: LPS.1 · <a href="https://commons.wikimedia.org/wiki/File:Meta_Platforms_Headquarters_Menlo_Park_California.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure>
+<p class="lead">메타는 2026년 10월 3분기 실적에서 잉여현금흐름이 마이너스 21억2000만 달러로 돌아섰고, 아직 시작되지 않은 임대와 구매 약정을 합친 부담은 약 8250억 달러로 집계됐습니다. 광고로 버는 현금만으로 AI 설비투자를 감당하기 어려워지면서 회사채, 장부 밖 임대 구조, 새 주식이 조달 수단으로 떠올랐습니다. 국제결제은행(BIS)은 이런 차입의 시장 파급이 아직 작지만 지금 속도가 이어지면 장기 금리에 부담이 될 수 있다고 봅니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">메타 3분기 실적에서 시장은 무엇을 걱정했나</a></li><li><a href="#s2">AI 데이터센터 투자 자금은 어디서 오나</a></li><li><a href="#s3">과거 설비투자 붐은 어떻게 끝났나</a></li><li><a href="#s4">BIS와 연구자들은 AI 차입을 어떻게 보나</a></li><li><a href="#s5">AI 기업의 재무 건전성은 무엇으로 확인하나</a></li><li><a href="#s6">AI 투자 자금 조달은 어떤 시나리오로 갈까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>메타의 2026년 3분기 영업현금흐름은 327억9000만 달러였지만 설비투자가 이를 넘어 잉여현금흐름이 적자가 됐습니다.</li><li>BIS에 따르면 5대 하이퍼스케일러의 2026년 회사채 발행액은 9월까지 2천억 달러를 넘었습니다.</li><li>무디스는 대형 하이퍼스케일러의 데이터센터 임대 약정을 2026년 중반 1.2조 달러로 집계했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>잉여현금흐름</b>: 영업으로 번 현금에서 설비투자 지출을 뺀 값으로, 회사가 자유롭게 쓸 수 있는 현금을 뜻합니다.</li><li><b>신용부도스와프(CDS)</b>: 채권 발행 회사가 빚을 갚지 못할 때 손실을 보전받는 계약으로, 프리미엄이 오르면 부도 위험을 크게 본다는 뜻입니다.</li><li><b>하이퍼스케일러</b>: 아마존, 알파벳, 마이크로소프트, 메타, 오라클 같은 초대형 클라우드 기업을 말합니다.</li></ul></div>
+<h2 id="s1">메타 3분기 실적에서 시장은 무엇을 걱정했나</h2><p>메타는 2026년 10월 21일 3분기 매출이 1년 전보다 26% 늘어난 646억 달러라고 발표했지만, 다음 날 주가는 7% 가까이 떨어졌습니다. CNBC는 잉여현금흐름이 마이너스 21억2000만 달러로 돌아섰고, 메타의 5년 만기 CDS 가격이 사상 최고치를 기록했다고 전했습니다. 메타는 2026년 설비투자 전망 하단을 1350억 달러로 높였습니다.</p><p>글로벌이코노믹이 분기 보고서를 정리한 바에 따르면 시작 전 임대 계약 3557억3000만 달러, 취소할 수 없는 계약 4545억2000만 달러에 조건부 클라우드 구매 의무를 더하면 약 8250억 달러(약 1091조원)입니다. 메타는 성장 자금 조달을 위해 의결권 없는 C종 보통주를 만들겠다고 밝혔습니다.</p>
+<h2 id="s2">AI 데이터센터 투자 자금은 어디서 오나</h2><p>AI 설비투자의 재원은 영업으로 번 현금, 회사가 직접 발행하는 회사채, 장부 밖의 특수목적법인 세 가지입니다. BIS는 2026년 3월 분기 보고서에서 특수목적법인이 데이터센터를 소유해 사모 채권으로 돈을 빌리고, 하이퍼스케일러는 소수 지분만 가진 채 장기 임대를 약속하는 구조를 설명했습니다.</p><p>이 방식은 한꺼번에 드는 설비투자를 여러 해의 운영비로 바꾸고 부채 대부분을 재무상태표 밖에 둡니다. BIS는 이를 경제적으로는 빚과 비슷한 그림자 차입이라고 불렀습니다.</p>
+<h2 id="s3">과거 설비투자 붐은 어떻게 끝났나</h2><p>스테인 반 니우버뷔르흐(Stijn Van Nieuwerburgh)가 2026년 10월 낸 전미경제연구소(NBER) 논문에 따르면 미국 철도 붐(1870~1890년)의 연평균 투자는 GDP의 2.24%, 통신·광섬유 붐(1996~2003년)은 1.10%였습니다. 같은 논문은 AI 데이터센터 투자가 2025~2032년 GDP의 3.22%에 이를 것으로 추정해 과거 어느 붐보다 크다고 봤습니다.</p><p>논문은 이런 투자가 수요 부족, 조달 여건 악화, 기술 보급 속도와 부채 만기의 불일치가 겹칠 때 금융 문제로 번졌다고 정리했습니다. BIS는 좋은 신용 붐과 나쁜 신용 붐을 실시간으로 구별하기 어렵다고 지적합니다.</p>
+<h2 id="s4">BIS와 연구자들은 AI 차입을 어떻게 보나</h2><p>BIS가 2026년 10월 27일 낸 보고서는 5대 하이퍼스케일러의 설비투자가 2026년 말 8천억 달러를 넘어 미국 GDP의 약 2.5%가 될 것으로 봤습니다. 이들의 장기 회사채 발행은 2026년 미국 장기 국채 발행의 10%를 넘었습니다. AI 자금 조달 소식이 나온 18일 동안 미국 10년 국채의 기간 프리미엄은 약 1.5bp 올랐다가 이틀 안에 되돌아가 파급은 아직 작았다고 평가했습니다.</p><p>같은 보고서에 따르면 메타의 하이퍼리온(Hyperion) 데이터센터 채권은 2025년 10월 미국 국채보다 225bp 높은 금리에 발행됐지만, 2주 뒤 메타가 직접 낸 20년·30년 만기 채권은 88bp와 98bp였습니다. 장부 밖 구조가 그만큼 비싼 자금이라는 뜻입니다.</p>
+<h3>기관별 진단 비교</h3><table><tr><th>기관</th><th>발표일</th><th>핵심 진단</th></tr><tr><td>BIS 분기 보고서</td><td>2026-03</td><td>2025년 회사채 발행 1천억 달러 돌파, 그림자 차입 확대</td></tr><tr><td>무디스(BIS 인용)</td><td>2026-07-22</td><td>데이터센터 임대 약정 1.2조 달러, 장부 밖 약정이 공시 부채를 넘어섬</td></tr><tr><td>NBER 논문</td><td>2026-10</td><td>AI 투자 GDP 대비 3.22%로 과거 붐보다 큼, 하이퍼리온 부채비율 약 90%</td></tr><tr><td>BIS 보고서 140호</td><td>2026-10-27</td><td>시장 파급은 작고 짧지만 발행 속도 지속 시 장기 금리 부담</td></tr></table>
+<h2 id="s5">AI 기업의 재무 건전성은 무엇으로 확인하나</h2><p>과거 설비투자 붐에서 문제가 된 기업은 수익보다 고정 지출이 먼저 커진 곳이었습니다. AI 기업의 실적은 다음 지표와 함께 읽습니다.</p>
+<ul><li>영업현금흐름이 금융리스를 포함한 설비투자를 감당하는가</li><li>분기 보고서 주석의 시작 전 임대 약정이 얼마나 빠르게 늘어나는가</li><li>CDS 프리미엄과 회사채 가산금리가 함께 오르는가</li><li>새 주식 발행이나 장부 밖 차입처럼 조달 방식이 바뀌는가</li></ul>
+<h2 id="s6">AI 투자 자금 조달은 어떤 시나리오로 갈까</h2><p>낙관 시나리오는 AI 매출이 빠르게 늘어 잉여현금흐름이 회복되는 경우입니다. 기본 시나리오는 BIS 진단처럼 차입이 계속 늘되 금리 파급은 제한적인 경로입니다. 비관 시나리오는 수익이 기대에 못 미쳐 임대 갱신이 줄고 장부 밖 법인의 채무가 투자자 손실로 돌아오는 경우입니다. 장기 국채 기간 프리미엄과 하이퍼스케일러 CDS가 함께 오르는지가 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>임대 약정은 회사의 빚과 같은가요?</h3><p>회계상 시작 전 임대는 부채로 잡히지 않습니다. 다만 BIS는 오랫동안 갚아야 하는 고정 지출이라 경제적으로 빚과 비슷하다고 봅니다.</p><h3>잉여현금흐름이 마이너스면 회사가 위험한가요?</h3><p>곧바로 위험하다는 뜻은 아닙니다. 메타는 2026년 9월 말 현금과 시장성 유가증권 824억5000만 달러를 보유했지만, 적자가 길어지면 외부 조달 의존이 커집니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>장부 밖 임대 약정을 부채처럼 계산하면 AI 기업의 가치 평가는 어떻게 달라질까요?</li><li>AI 투자가 생산성으로 이어졌는지 확인할 수 있는 지표는 무엇입니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.cnbc.com/2026/10/22/meta-stock-q3-earnings-free-cash-flow.html" rel="nofollow">CNBC, 「Meta stock sinks nearly 7% as AI spend pushes free cash flow negative」, 2026-10-22</a></li><li><a href="https://www.g-enews.com/article/Global-Biz/2026/10/2026102521274448039a1f309431_1" rel="nofollow">글로벌이코노믹(메타 분기 보고서·디지타임스 인용), 「메타 AI 장기 약정 8250억달러 육박…현금흐름도 적자 전환」, 2026-10-26</a></li><li><a href="https://www.bis.org/publications/bulletin-140-building-ai-credit-structures-and-spillovers.pdf" rel="nofollow">국제결제은행(BIS), 「BIS Bulletin No 140: Building AI on credit: structures and spillovers」, 2026-10-27</a></li><li><a href="https://www.bis.org/publ/qtrpdf/r_qt2603u.htm" rel="nofollow">국제결제은행(BIS), 「Financing the AI infrastructure boom: on- and off-balance sheet borrowing (BIS Quarterly Review)」, 2026-03-16</a></li><li><a href="https://www.nber.org/system/files/working_papers/w35865/w35865.pdf" rel="nofollow">전미경제연구소(NBER), 「Financing the AI Buildout (Working Paper 35865)」, 2026-10-01</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#메타 #AI투자 #하이퍼스케일러 #잉여현금흐름 #회사채 #그림자차입 #BIS</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2&amp;text=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2&amp;title=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98&amp;body=%EB%A9%94%ED%83%80%208250%EC%96%B5%20%EB%8B%AC%EB%9F%AC%20%EC%95%BD%EC%A0%95%2C%20AI%20%ED%88%AC%EC%9E%90%EB%8A%94%20%EB%B9%9A%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EC%96%B4%EC%A7%80%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261023-d2eb65d2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261018-67def7fa"><img src="/img/67def7fa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나스닥 급락과 30년 국채 5%대, 금리는 주가를 어떻게 바꾸나<span class="rc">투자 · 2026-10-18</span></span></a></li><li><a href="/posts/2026/20261018-67dfcee9"><img src="/img/67dfcee9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미국 10년물 금리 6% 경고, 채권시장은 왜 주식보다 먼저 흔들리나<span class="rc">투자 · 2026-10-18</span></span></a></li><li><a href="/posts/2025/20250827-f1fabffa"><img src="/img/f1fabffa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아크테릭스가 끌어올린 아머스포츠, 성장주로 볼 때 따질 것<span class="rc">투자 · 2025-08-27</span></span></a></li><li><a href="/posts/2026/20261203-47ce8191"><img src="/img/47ce8191/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">룰라 4선 뒤 브라질 국채, 지금 관심 가져도 될까<span class="rc">투자 · 2026-12-03</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

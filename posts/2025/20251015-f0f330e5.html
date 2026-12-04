@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20251015-f0f330e5">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20251015-f0f330e5">
+<meta property="og:title" content="프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 재무부는 2026년 11월 5일 캄보디아 프린스그룹을 도운 개인 4명과 단체 41곳을 추가 제재했습니다. 사기 단지를 겨냥한 제재는 우두머리 기소, 자산 동결, 위장 회사 지정을 함께 써서 범죄 수익이 금융망에 들어오는 길을 막는 방식입니다. 천즈 회장은 2026">
+<meta property="og:description" content="미국 재무부는 2026년 11월 5일 캄보디아 프린스그룹을 도운 개인 4명과 단체 41곳을 추가 제재했습니다. 사기 단지를 겨냥한 제재는 우두머리 기소, 자산 동결, 위장 회사 지정을 함께 써서 범죄 수익이 금융망에 들어오는 길을 막는 방식입니다. 천즈 회장은 2026">
+<meta property="og:image" content="https://thevivatimes.com/img/f0f330e5/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/f0f330e5/photo.jpg">
+<meta name="twitter:title" content="프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나">
+<meta property="article:published_time" content="2025-10-15T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T02:18:40+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나", "description": "미국 재무부는 2026년 11월 5일 캄보디아 프린스그룹을 도운 개인 4명과 단체 41곳을 추가 제재했습니다. 사기 단지를 겨냥한 제재는 우두머리 기소, 자산 동결, 위장 회사 지정을 함께 써서 범죄 수익이 금융망에 들어오는 길을 막는 방식입니다. 천즈 회장은 2026", "datePublished": "2025-10-15T09:00:00+09:00", "dateModified": "2026-12-03T02:18:40+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20251015-f0f330e5"}, "url": "https://thevivatimes.com/posts/2025/20251015-f0f330e5", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 4224, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/f0f330e5/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나", "item": "https://thevivatimes.com/posts/2025/20251015-f0f330e5"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20251015-f0f330e5</p><h1>프린스그룹 3차 제재, 온라인 사기 단지는 어떻게 무너뜨리나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2025년 10월 15일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5&amp;text=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5&amp;title=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98&amp;body=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="캄보디아 시아누크빌의 진베이 카지노" height="900" src="/img/f0f330e5/photo.jpg" width="1200"/><figcaption>캄보디아 시아누크빌의 진베이 카지노<br/>사진: Christophe95 · <a href="https://commons.wikimedia.org/wiki/File:Jin_Bei_Casino.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">미국 재무부는 2026년 11월 5일 캄보디아 프린스그룹을 도운 개인 4명과 단체 41곳을 추가 제재했습니다. 사기 단지를 겨냥한 제재는 우두머리 기소, 자산 동결, 위장 회사 지정을 함께 써서 범죄 수익이 금융망에 들어오는 길을 막는 방식입니다. 천즈 회장은 2026년 1월 중국으로 송환됐고, 혐의는 아직 법정에서 확정되지 않았습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 11월 프린스그룹에 무슨 일이 있었나</a></li><li><a href="#s2">사기 단지 제재는 어떻게 작동하나</a></li><li><a href="#s3">범죄조직을 겨냥한 금융 제재는 언제 시작됐나</a></li><li><a href="#s4">각국 정부는 프린스그룹 혐의를 어떻게 설명하나</a></li><li><a href="#s5">고수익 해외 취업 제안은 어떻게 걸러야 하나</a></li><li><a href="#s6">제재로 사기 단지를 없앨 수 있을까</a></li><li><a href="#s7">한국 정부는 어떤 제재를 했나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>미국과 영국은 2025년 10월 14일 프린스그룹을 함께 제재했고, 미국은 146개 대상을 지정했습니다.</li><li>미 법무부는 같은 날 천즈를 기소하고 비트코인 약 127,271개에 대한 몰수 소송을 냈습니다.</li><li>한국 정부는 2025년 11월 27일 개인 15명과 단체 132개에 첫 독자제재를 했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>초국가범죄조직(TCO) 지정</b>: 미국 대통령령 13581호에 따라 재무부가 국경을 넘는 범죄조직을 지정해 미국 안의 자산을 동결하고 거래를 금지하는 제도입니다.</li><li><b>돼지 도살 사기</b>: 몇 달씩 친분을 쌓아 신뢰를 얻은 뒤 가짜 투자 플랫폼에 돈을 넣게 하고 빼앗아 가는 온라인 사기입니다.</li></ul></div>
+<h2 id="s1">2026년 11월 프린스그룹에 무슨 일이 있었나</h2><p>미국 재무부 해외자산통제실(OFAC)은 2026년 11월 5일 프린스그룹 초국가범죄조직을 돕던 개인 4명과 단체 41곳을 제재했습니다. 2025년 10월 14일과 2026년 6월 23일에 이은 세 번째 지정입니다(미국 재무부, 2026년 11월 5일).</p><p>새 대상은 영국령 버진아일랜드·홍콩의 위장 회사와 캄보디아 계열사들입니다. 재무부는 이들이 소유권을 숨기고 재산을 옮겨 앞선 제재를 피하도록 도왔다고 밝혔습니다. 간부 천보(Chen Bo)의 도쿄 저택이 제재 뒤 아내 명의로 넘어간 것이 그 예입니다.</p>
+<h2 id="s2">사기 단지 제재는 어떻게 작동하나</h2><p>제재의 핵심은 돈줄입니다. 초국가범죄조직으로 지정되면 미국 안의 재산이 동결되고, 미국인과 미국 금융기관은 그 대상과 거래할 수 없습니다. 달러 결제가 막히면 범죄 수익을 정상 사업처럼 꾸미기 어려워집니다.</p><p>재무부는 프린스그룹이 전 세계 100개가 넘는 위장·지주회사로 불법 수익을 부동산·은행 같은 합법 사업과 섞었다고 봅니다. 그래서 제재는 우두머리 한 명이 아니라 회사 그물 전체를 겨냥합니다.</p>
+<h2 id="s3">범죄조직을 겨냥한 금융 제재는 언제 시작됐나</h2><p>미국이 범죄조직 자체를 금융 제재 대상으로 삼은 것은 2011년 7월 25일입니다. 대통령령 13581호는 옛 소련권의 형제단(Brothers' Circle), 이탈리아 카모라, 일본 야쿠자, 멕시코 로스 세타스를 처음 지정해 그 경제력을 꺾으려 했습니다(미국 재무부 설명자료).</p><p>동남아 사기 단지는 코로나19 대유행 때 규제가 약한 국경 지대와 경제특구로 옮겨 가며 커졌습니다. 유엔 인권사무소(OHCHR)는 2023년 8월 미얀마에서 최소 12만 명, 캄보디아에서 10만 명이 강제로 온라인 사기에 동원되고 있을 수 있다고 밝혔습니다(유엔 뉴스).</p>
+<h2 id="s4">각국 정부는 프린스그룹 혐의를 어떻게 설명하나</h2><p>미 법무부는 2025년 10월 14일 천즈를 기소하면서 그가 개인 키를 갖고 있던 비트코인 약 127,271개를 상대로 법무부 역사상 가장 큰 몰수 소송을 냈습니다. 공소장은 그가 강제노동 단지에서 가상자산 투자 사기를 지휘했다고 봅니다.</p><p>재무부는 이 조직이 캄보디아에서 최소 10곳의 사기 단지를 운영하며 노동자를 인신매매하고 고문했다고 밝혔습니다. 미국인이 2024년 동남아 사기 조직에 최소 100억 달러를 잃어 전년보다 66% 늘었다는 정부 추산도 인용했습니다. 영국은 런던의 1200만 파운드 저택 등을 동결했습니다. 프린스그룹은 2025년 11월 성명에서 의혹을 단호히 부인했다고 더스타가 보도했습니다.</p>
+<h3>프린스그룹과 사기 단지 대응 연표</h3><table><tr><th>시기</th><th>조치</th><th>내용</th></tr><tr><td>2011년 7월</td><td>미국 대통령령 13581호</td><td>범죄조직 4곳을 처음 지정</td></tr><tr><td>2025년 10월</td><td>미국·영국 공동 제재, 미국 기소</td><td>146개 대상 지정, 비트코인 몰수 소송</td></tr><tr><td>2025년 11월</td><td>한국 첫 독자제재</td><td>개인 15명·단체 132개 지정</td></tr><tr><td>2026년 1월</td><td>중국 송환</td><td>캄보디아 국적 박탈 뒤 압송</td></tr><tr><td>2026년 11월</td><td>미국 3차 제재</td><td>개인 4명·단체 41곳 지정</td></tr></table>
+<h2 id="s5">고수익 해외 취업 제안은 어떻게 걸러야 하나</h2><p>사기 단지는 주로 고임금 일자리 광고로 사람을 끌어들입니다. 영국 정부는 가짜 구인 광고로 외국인을 단지로 데려가 고문 위협 속에 사기를 시킨다고 설명했습니다. 유엔 인권사무소의 2026년 2월 보고서에서 한 태국 피해자는 하루 9,500달러의 목표를 못 채우면 벌금과 폭행을 당했다고 증언했습니다. 다음을 확인합니다.</p>
+<ul><li>회사 등기와 근무지 주소를 공식 경로로 확인한다</li><li>직무에 비해 지나치게 높은 급여를 의심한다</li><li>현지에서 여권을 맡기라는 요구는 위험 신호로 본다</li><li>가족에게 일정과 현지 주소를 남긴다</li></ul>
+<h2 id="s6">제재로 사기 단지를 없앨 수 있을까</h2><p>긍정적으로 볼 점은 여러 나라가 같은 조직을 함께 겨냥한다는 것입니다. 중국 공안부는 2026년 1월 7일 천즈를 프놈펜에서 압송했고 핵심 조직원을 공개 수배하겠다고 밝혔습니다. 비판적으로 볼 점은 제재 대상이 소유권을 가족과 측근에게 넘기며 빠져나간다는 것이며, 3차 제재가 그 사례입니다. 유엔 인권사무소는 2026년 2월 사기 단지가 걸프 국가와 서아프리카까지 퍼졌다고 경고했습니다.</p>
+<h2 id="s7">한국 정부는 어떤 제재를 했나</h2><p>한국 정부는 2025년 11월 27일 외교부·기획재정부·금융위원회·법무부 공동으로 개인 15명과 단체 132개를 초국가 범죄에 대한 첫 독자제재 대상으로 지정했습니다. 프린스그룹 관련자와 자금세탁에 관여한 후이원그룹이 포함됐고, 대상자는 국내 자산 동결과 금융거래 제한, 개인은 입국 금지를 받습니다(뉴시스).</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>천즈는 유죄 판결을 받았나요?</h3><p>확정 판결은 확인되지 않았습니다. 미국에서는 2025년 10월 기소됐고, 중국에서는 2026년 1월 송환 뒤 수사 중이라고 발표됐습니다. 프린스그룹은 혐의를 부인했습니다.</p><h3>제재 대상과 거래하면 어떻게 되나요?</h3><p>미국인과 미국 금융기관은 지정 대상과 거래할 수 없습니다. 한국 독자제재 대상도 국내 자산이 동결되고 금융거래가 제한됩니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>범죄조직이 소유권을 측근에게 넘기는 방식으로 제재를 피할 때 각국은 무엇을 함께 해야 할까요?</li><li>해외 취업 제안을 받은 가족이나 친구에게 어떤 점을 확인하라고 말해 주겠습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://home.treasury.gov/news/press-releases/sb0683" rel="nofollow">미국 재무부(U.S. Department of the Treasury), 「Treasury Targets Global Scam Networks and the Corporate Infrastructure That Enables Them」, 2026-11-05</a></li><li><a href="https://home.treasury.gov/news/press-releases/sb0278" rel="nofollow">미국 재무부(U.S. Department of the Treasury), 「U.S. and U.K. Take Largest Action Ever Targeting Cybercriminal Networks in Southeast Asia」, 2025-10-14</a></li><li><a href="https://www.justice.gov/opa/pr/chairman-prince-group-indicted-operating-cambodian-forced-labor-scam-compounds-engaged" rel="nofollow">미국 법무부(U.S. Department of Justice), 「Chairman of Prince Group Indicted for Operating Cambodian Forced Labor Scam Compounds」, 2025-10-14</a></li><li><a href="https://www.gov.uk/government/news/uk-and-us-take-joint-action-to-disrupt-major-online-fraud-network" rel="nofollow">영국 외교부(FCDO), 「UK and US take joint action to disrupt major online fraud network」, 2025-10-14</a></li><li><a href="https://home.treasury.gov/news/press-releases/tg1255" rel="nofollow">미국 재무부(U.S. Department of the Treasury), 「Fact Sheet: New Executive Order Targets Significant Transnational Criminal Organizations」, 2011-07-25</a></li><li><a href="https://news.un.org/en/node/1140187" rel="nofollow">유엔 뉴스(UN News), 「Hundreds of thousands trafficked into online criminality across SE Asia」, 2023-08-29</a></li><li><a href="https://ghana.un.org/en/310408-un-report-details-grave-abuses-against-those-trafficked-scam-centres" rel="nofollow">유엔 인권사무소(OHCHR), 유엔 가나 사무소 게재, 「UN report details grave abuses against those trafficked into scam centres」, 2026-02-20</a></li><li><a href="https://www.newsis.com/view/NISX20251127_0003420088" rel="nofollow">뉴시스, 「정부, 온라인 스캠 등 동남아 범죄 첫 독자제재…프린스그룹·리광호 포함(종합)」, 2025-11-27</a></li><li><a href="https://www.newsis.com/view/NISX20260108_0003470481" rel="nofollow">뉴시스, 「사기·자금세탁 혐의로 美 기소 이후 잠적…中국적자 3명 체포해 중국 인도」, 2026-01-08</a></li><li><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2025/11/12/cambodia039s-prince-group-denies-link-to-scams-after-asset-seizures" rel="nofollow">더스타(The Star), 「Cambodia's Prince Group denies link to scams after asset seizures」, 2025-11-12</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#프린스그룹 #천즈 #온라인사기 #스캠단지 #경제제재 #돼지도살사기 #인신매매 #초국가범죄</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5&amp;text=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5&amp;title=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98&amp;body=%ED%94%84%EB%A6%B0%EC%8A%A4%EA%B7%B8%EB%A3%B9%203%EC%B0%A8%20%EC%A0%9C%EC%9E%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%82%AC%EA%B8%B0%20%EB%8B%A8%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%AC%B4%EB%84%88%EB%9C%A8%EB%A6%AC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251015-f0f330e5">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251024-fcc0a1c6"><img src="/img/fcc0a1c6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">베라 크라브초바 사건으로 본 해외 일자리 사기 단지의 함정<span class="rc">시사와 공부(AI·IT) · 2025-10-24</span></span></a></li><li><a href="/posts/2026/20260107-5548de06"><img src="/img/5548de06/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">쿠바 위기는 왜 전기·식량·의료를 한꺼번에 무너뜨렸나<span class="rc">시사와 공부(AI·IT) · 2026-01-07</span></span></a></li><li><a href="/posts/2026/20260107-32901289"><img src="/img/32901289/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">EA-18G 그라울러는 어떻게 적의 레이더를 무력화하나<span class="rc">시사와 공부(AI·IT) · 2026-01-07</span></span></a></li><li><a href="/posts/2026/20261121-50cfe56b"><img src="/img/50cfe56b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">윤석열 정부의 한일 관계 개선은 정권 교체 뒤 무엇을 남겼나<span class="rc">시사와 공부(AI·IT) · 2026-11-21</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

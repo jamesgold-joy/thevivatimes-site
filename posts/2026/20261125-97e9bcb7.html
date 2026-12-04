@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-97e9bcb7">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-97e9bcb7">
+<meta property="og:title" content="[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 13편 손잡이를 5밀리미터 움직이면 라켓 헤드는 20~25밀리미터 움직입니다. 최고 선수들이 백스윙 없이 속이는 리프트와 네트 킬을 치는 비밀은 이 지렛대 하나에 있습니다. 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 ">
+<meta property="og:description" content="코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 13편 손잡이를 5밀리미터 움직이면 라켓 헤드는 20~25밀리미터 움직입니다. 최고 선수들이 백스윙 없이 속이는 리프트와 네트 킬을 치는 비밀은 이 지렛대 하나에 있습니다. 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 ">
+<meta property="og:image" content="https://thevivatimes.com/img/97e9bcb7/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/97e9bcb7/01.jpg">
+<meta name="twitter:title" content="[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지">
+<meta property="article:published_time" content="2026-11-25T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:43:18.988810+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지", "description": "코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 13편 손잡이를 5밀리미터 움직이면 라켓 헤드는 20~25밀리미터 움직입니다. 최고 선수들이 백스윙 없이 속이는 리프트와 네트 킬을 치는 비밀은 이 지렛대 하나에 있습니다. 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 ", "datePublished": "2026-11-25T09:00:00+09:00", "dateModified": "2026-11-26T11:43:18.988810+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-97e9bcb7"}, "url": "https://thevivatimes.com/posts/2026/20261125-97e9bcb7", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 4374, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/97e9bcb7/01.jpg", "width": 800, "height": 1200}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 고급 연재", "url": "https://thevivatimes.com/badminton/level3/"}, "position": 13}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 고급 연재", "item": "https://thevivatimes.com/badminton/level3/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지", "item": "https://thevivatimes.com/posts/2026/20261125-97e9bcb7"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level3/">배드민턴 고급 연재</a> › [배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261125-97e9bcb7</p><p class="series"><a href="/badminton/level3/">배드민턴 고급 연재</a> · 13편 / 14편</p><h1>[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7&amp;text=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7&amp;title=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80&amp;body=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="series">코치의 코치, 세계연맹 레벨 3로 보는 배드민턴 · 13편</p>
+<p><strong>손잡이를 5밀리미터 움직이면 라켓 헤드는 20~25밀리미터 움직입니다. 최고 선수들이 백스윙 없이 속이는 리프트와 네트 킬을 치는 비밀은 이 지렛대 하나에 있습니다.</strong> 세계배드민턴연맹(BWF) 레벨 3 매뉴얼의 열두 번째 모듈은 생체역학입니다. 속도, 힘, 토크, 무게중심, 관성, 운동량, 임펄스 같은 용어와 뉴턴의 세 법칙을 소개한 뒤, 그것을 코트 위의 그립, 리프트, 드라이브, 오버헤드, 이동, 점프 착지, 체력 테스트에 적용합니다. 이 편은 수식 없이, 코치가 "왜 그렇게 치라고 하는지"를 설명할 수 있을 만큼만 역학을 가져왔습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">알아 둘 단어 여덟 개</a></li><li><a href="#s2">뉴턴의 세 법칙을 코트에서</a></li><li><a href="#s3">힘을 만드는 두 가지 방법: 거리와 회전</a></li><li><a href="#s4">그립의 지렛대: 느슨하게, 그리고 쥐기</a></li><li><a href="#s5">스트로크의 네 단계로 보는 역학</a></li><li><a href="#s6">이동과 착지: 안정과 재출발의 타협</a></li><li><a href="#s7">체력 테스트를 역학으로 읽기</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립, 착지" height="1200" loading="lazy" src="/img/97e9bcb7/01.jpg" width="800"/>
+<figcaption>힘은 팔에서 나오지 않는다. 바닥에서 시작해 손가락 끝에서 끝난다. 사진: Wikimedia Commons (CC BY 2.0)</figcaption>
+</figure>
+<h2 id="s1">알아 둘 단어 여덟 개</h2>
+<table>
+<tr><th>단어</th><th>뜻</th><th>배드민턴에서</th></tr>
+<tr><td>속도와 가속도</td><td>위치가 변하는 빠르기, 그 빠르기가 변하는 빠르기</td><td>셔틀콕은 떠난 직후 가장 빠르고 급격히 느려진다</td></tr>
+<tr><td>힘</td><td>물체의 운동을 바꾸는 작용. 방향별 성분으로 나눌 수 있다</td><td>바닥을 비스듬히 미는 힘의 수직 성분과 수평 성분</td></tr>
+<tr><td>토크(힘의 모멘트)</td><td>회전을 일으키는 힘 × 축까지의 거리</td><td>어깨·팔꿈치·손목의 회전</td></tr>
+<tr><td>무게중심</td><td>몸의 질량이 모인 가상의 점</td><td>런지에서 어디까지 나가도 되는가</td></tr>
+<tr><td>관성</td><td>운동 변화에 대한 저항. 질량이 클수록 크다</td><td>가벼운 선수가 적은 에너지로 움직이지만 힘을 낼 근육은 필요</td></tr>
+<tr><td>관성 모멘트</td><td>회전 변화에 대한 저항. 질량이 축에서 멀수록 크다</td><td>팔을 접으면 빨리 돌릴 수 있는 이유</td></tr>
+<tr><td>운동량</td><td>질량 × 속도</td><td>셔틀콕이 받는 것</td></tr>
+<tr><td>임펄스</td><td>힘 × 시간. 운동량의 변화와 같다</td><td>라켓이 셔틀콕에 짧게 주는 것</td></tr>
+</table>
+<h2 id="s2">뉴턴의 세 법칙을 코트에서</h2>
+<p><strong>제1법칙</strong>: 힘이 작용하지 않으면 물체는 하던 대로 한다. 서 있는 선수는 바닥을 밀지 않으면 출발하지 못하고, 달리는 선수는 바닥을 반대로 밀지 않으면 멈추지 못합니다. 중급 9편의 "출발-멈춤-방향 전환"이 모두 힘을 가하는 일입니다. <strong>제2법칙</strong>: 가속도는 힘에 비례하고 질량에 반비례한다. 같은 힘이면 가벼운 쪽이 빨리 가속하고, 같은 몸이면 더 큰 힘이 더 빠른 출발을 만듭니다. <strong>제3법칙</strong>: 모든 작용에 같은 크기의 반작용이 있다. 선수가 바닥을 아래로 밀면 바닥이 선수를 위로 밀어 점프가 되고, 비스듬히 밀면 작은 수직 성분이 발을 띄우고 큰 수평 성분이 몸을 옆으로 보냅니다. 이것이 사이드 스텝의 역학입니다. 발을 많이 띄우는 선수는 힘을 수직에 낭비하고 있는 것입니다.</p>
+<h2 id="s3">힘을 만드는 두 가지 방법: 거리와 회전</h2>
+<p>라켓 헤드가 셔틀콕에 닿는 순간의 속도가 셔틀콕의 속도를 결정합니다. 라켓은 짧은 시간 동안 힘을 주고(임펄스), 그것이 셔틀콕의 운동량이 됩니다. 라켓 헤드를 빠르게 만드는 방법은 둘입니다. 첫째, <strong>힘을 더 긴 거리에 걸쳐 가하기.</strong> 백스윙을 하는 이유입니다. 둘째, <strong>관절을 접었다 펴며 회전하기.</strong> 백스윙에서 팔을 접으면 팔의 무게중심이 회전축에 가까워져 적은 힘으로 빨리 뒤로 가져갈 수 있고(관성 모멘트가 작아짐), 포워드 스윙에서 반대 방향으로 회전하며 팔을 펴면 근육의 힘이 더 긴 거리에 작용하고 셔틀콕을 더 일찍 잡을 수 있습니다. 입문 7편의 "던지기부터 배우는 이유"가 이것입니다. 던지기는 이 두 방법을 동시에 쓰는 동작입니다.</p>
+<h2 id="s4">그립의 지렛대: 느슨하게, 그리고 쥐기</h2>
+<p>느슨한 그립이 좋은 이유는 네 가지입니다. 팔 근육의 피로가 적고, 팔뚝과 팔꿈치의 반복 사용 손상이 줄고, 접촉 순간 쥐는 동작이 라켓 헤드 속도를 더하고, 그립 전환이 쉽습니다. 세 번째가 역학의 핵심입니다. 백핸드 그립에서 손가락은 힘을 주는 점, 엄지 윗부분은 받침점, 라켓은 하중입니다. 손가락이 손잡이를 당겨 쥐면 엄지를 축으로 라켓 헤드가 움직이는데, 엄지에서 헤드까지의 거리가 엄지에서 손가락까지의 4~5배라서 손잡이의 5밀리미터 움직임이 헤드의 20~25밀리미터가 됩니다. 같은 시간에 4~5배 더 움직이니 속도도 4~5배입니다. 포핸드에서는 검지가 받침점이 되지만 손목 움직임이 더 중요합니다. 그렇다고 "헐렁하게" 잡으면 라켓을 떨어뜨리고 면 조절이 어려워지므로 "느슨하게"가 맞는 말입니다. 매뉴얼의 코칭 제안을 옮기면, 라켓이 거의 빠질 만큼 잡는 것을 0, 부술 듯 잡는 것을 10으로 하고 <strong>4를 찾아</strong> 매 타구 뒤 그 상태로 돌아오는 연습입니다. 입문 7편의 "계란을 쥐듯"이 여기서 숫자가 됩니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+레슨 첫 달에 가장 많이 나오는 장면입니다. 백핸드 리프트가 네트를 겨우 넘기자 입문자는 팔을 더 크게 휘두르고 손잡이를 더 세게 쥡니다. 결과는 더 짧아진 공과 몇 주 뒤의 팔꿈치 바깥쪽 통증입니다. 10으로 쥔 손에는 "접촉 순간에 쥘" 여지가 없으니 지렛대가 작동하지 않고, 팔 근육이 라켓을 통째로 끌고 가야 하기 때문입니다. 같은 사람에게 그립을 4로 풀고 "닿는 순간에만 손가락으로 당겨 보라"고 하면, 백스윙이 반으로 줄었는데 공은 처음으로 베이스라인까지 갑니다. 입문자 대부분이 힘이 부족한 것이 아니라 힘을 꽉 쥔 손 안에 가둬 두고 있는 것입니다.</div>
+<h2 id="s5">스트로크의 네 단계로 보는 역학</h2>
+<p>매뉴얼은 리프트, 드라이브, 오버헤드를 준비, 백스윙, 포워드 스윙, 팔로스루의 네 단계로 나눠 각 단계의 역학을 분석합니다. 공통 원리를 뽑으면 이렇습니다. 준비에서는 무게중심을 낮추고 라켓을 몸 앞에 두어 어느 방향으로든 힘을 줄 준비를 합니다. 백스윙은 짧을수록 빠르고(관성 모멘트), 길수록 강합니다(거리). 포워드 스윙은 큰 근육에서 작은 근육으로, 몸통 회전 → 어깨 → 팔꿈치 → 손목 → 손가락 순서로 힘이 전달되고, 마지막 쥐기가 더해집니다. 팔로스루는 힘을 내는 단계가 아니라 몸을 다치지 않게 멈추는 단계입니다. 오버헤드에서 라켓을 안 쥔 팔을 올리는 것은 균형과 몸통 회전의 축을 만들기 위해서입니다.</p>
+<h2 id="s6">이동과 착지: 안정과 재출발의 타협</h2>
+<p>뒤로 곧장 이동할 때 상체를 세우고 무게중심을 뒤로 보내야 하는 이유, 스플릿 스텝에서 두 발이 동시에 착지해야 하는지 한 발이 먼저여야 하는지, 높이 뛰는 스플릿과 "떨어지는" 스플릿의 장단점을 매뉴얼은 토론 과제로 던집니다. 답을 주지 않고 역학 용어로 논하게 하는 것이 레벨 3의 방식입니다. 그중 분명한 결론이 하나 있습니다. 포핸드 후위에서 점프해 친 뒤의 착지는 <strong>안정(넓은 두 발 착지)과 빠른 재출발(좁은 착지) 사이의 타협</strong>입니다. 발을 조금 모아 착지하면 무게중심이 지지면 밖으로 나가는 데 필요한 거리가 짧아져 베이스로 더 빨리 돌아갑니다. 중급 6편의 "런지의 깊이를 줄이는" 이유가 같은 원리입니다. 안정은 공짜가 아니고, 재출발의 시간으로 값을 치릅니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+동호회 상급자 복식에서 자주 보이는 그림입니다. 후위에서 멋지게 점프 스매시를 친 사람이 두 발을 넓게 벌려 "쿵" 하고 안정적으로 내려앉는데, 상대가 블록으로 짧게 떨어뜨리면 그 자리에서 한 박자 굳어 있다가 늦게 출발합니다. 반면 스매시 위력은 덜해도 발을 조금 모아 착지하는 사람은 떨어지는 공에 먼저 도착해 다음 공을 또 공격합니다. 전자는 "안정"을 샀고 그 값으로 다음 공을 냈습니다. 스매시 한 방이 끝나지 않는 랠리에서는 착지의 모양이 공격의 위력보다 득점을 더 많이 결정합니다.</div>
+<h2 id="s7">체력 테스트를 역학으로 읽기</h2>
+<p>수직 점프를 예로, 매뉴얼은 테스트가 무엇을 재는지를 역학으로 되묻습니다. 팔 스윙을 허용하면 팔의 운동량이 더해지고, 무릎을 얼마나 굽히느냐에 따라 힘을 가하는 거리가 달라집니다. 그래서 중급 11편에서 "조건을 적어 두고 똑같이 하라"고 한 것은 역학적으로 필수입니다. 조건이 다르면 다른 것을 잰 것입니다.</p>
+<div class="drill"><strong>이번 주 과제: 0에서 10, 그리고 4</strong><br/>
+라켓을 거의 떨어뜨릴 만큼 잡아 0을 느끼고, 부술 듯 잡아 10을 느낀 뒤, 4로 돌아와 짝과 가벼운 네트 랠리를 합니다. 매 타구 뒤 그립이 4로 돌아오는지 확인하고, 접촉 순간에만 손가락으로 쥐어 봅니다. 백핸드 리프트가 백스윙 거의 없이 멀리 나가기 시작하면 지렛대가 작동한 것입니다.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>라켓 헤드를 빠르게 만드는 두 가지 방법은?</li>
+<li>백핸드 그립에서 받침점은 어디이고, 손잡이 5밀리미터가 헤드에서 얼마가 되나요?</li>
+<li>점프 착지에서 발을 모으면 얻는 것과 잃는 것은?</li>
+</ol></div>
+<p>마지막 편은 운동 학습입니다. 코치의 말 한마디가 왜 많으면 해로운지, 어디에 주의를 두라고 해야 하는지, 암묵적 학습이란 무엇인지.</p>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 3 코치 교육 매뉴얼(디지털판)의 교육 체계와 순서를 참고해 새로 쓴 글입니다. 매뉴얼의 문장, 표, 그림, 양식은 사용하지 않았습니다. 역학 원리는 일반 물리학 지식입니다.</p>
+<p class="tags">#배드민턴 #생체역학 #스윙 #그립 #뉴턴법칙 #BWF</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7&amp;text=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7&amp;title=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80&amp;body=%ED%9E%98%EC%9D%80%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%82%98%3A%20%EC%83%9D%EC%B2%B4%EC%97%AD%ED%95%99%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%20%EC%8A%A4%EC%9C%99%2C%20%EA%B7%B8%EB%A6%BD%2C%20%EC%B0%A9%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-97e9bcb7">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261125-fc3c8ccc" rel="prev">← [배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호</a><a href="/posts/2026/20261125-948e3d8e" rel="next">[배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드 →</a></div><aside class="series-box"><strong><a href="/badminton/level3/">배드민턴 고급 연재</a></strong> 전체 14편 중 13편<ol class="eps" start="11"><li><a href="/posts/2026/20261125-179935a1">11편 · [배드민턴 고급 11편] 0.3초를 먼저 읽는 눈: 예측과 속임수</a></li><li><a href="/posts/2026/20261125-fc3c8ccc">12편 · [배드민턴 고급 12편] 자라는 몸의 설명서: 뼈, 근육, 호르몬과 지도</a></li><li><strong><a href="/posts/2026/20261125-97e9bcb7">13편 · [배드민턴 고급 13편] 힘은 어디서 오나: 생체역학으로 본 스윙, 그립</a></strong></li><li><a href="/posts/2026/20261125-948e3d8e">14편 · [배드민턴 고급 14편] 코치의 말 한마디: 운동 학습, 피드백, 주의 </a></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level3/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-179935a1"><img src="/img/179935a1/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 11편] 0.3초를 먼저 읽는 눈: 예측과 속임수<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-347f9a46"><img src="/img/347f9a46/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 10편] 한 팀이 되는 기술: 인정, 동료 피드백, 갈등<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-86a15f57"><img src="/img/86a15f57/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 8편] 네트 앞, 중간, 뒤: 기본 스트로크 전체 지도<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-60bc12db"><img src="/img/60bc12db/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 7편] 그립과 서브: 던지기 놀이에서 첫 서브까지<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

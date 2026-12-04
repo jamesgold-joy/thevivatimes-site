@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>나미비아 데드블레이, 죽은 나무는 정말 700년을 서 있었나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260109-64269696">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260109-64269696">
+<meta property="og:title" content="나미비아 데드블레이, 죽은 나무는 정말 700년을 서 있었나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="나미비아 데드블레이(Deadvlei)의 죽은 낙타가시나무가 700년을 서 있다는 말은 널리 퍼져 있지만, 이 나무들만 따로 측정한 연대를 담은 공개 학술 자료는 찾기 어렵습니다. 나미비아 정부가 2012년 유네스코에 낸 세계유산 신청서는 이곳을 800년 된 낙타가시나무">
+<meta property="og:description" content="나미비아 데드블레이(Deadvlei)의 죽은 낙타가시나무가 700년을 서 있다는 말은 널리 퍼져 있지만, 이 나무들만 따로 측정한 연대를 담은 공개 학술 자료는 찾기 어렵습니다. 나미비아 정부가 2012년 유네스코에 낸 세계유산 신청서는 이곳을 800년 된 낙타가시나무">
+<meta property="og:image" content="https://thevivatimes.com/img/64269696/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/64269696/photo.jpg">
+<meta name="twitter:title" content="나미비아 데드블레이, 죽은 나무는 정말 700년을 서 있었나">
+<meta property="article:published_time" content="2026-01-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T09:21:08+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "나미비아 데드블레이, 죽은 나무는 정말 700년을 서 있었나", "description": "나미비아 데드블레이(Deadvlei)의 죽은 낙타가시나무가 700년을 서 있다는 말은 널리 퍼져 있지만, 이 나무들만 따로 측정한 연대를 담은 공개 학술 자료는 찾기 어렵습니다. 나미비아 정부가 2012년 유네스코에 낸 세계유산 신청서는 이곳을 800년 된 낙타가시나무", "datePublished": "2026-01-09T09:00:00+09:00", "dateModified": "2026-12-03T09:21:08+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260109-64269696"}, "url": "https://thevivatimes.com/posts/2026/20260109-64269696", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3702, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/64269696/photo.jpg", "width": 1200, "height": 803}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "나미비아 데드블레이, 죽은 나무는 정말 700년을 서 있었나", "item": "https://thevivatimes.com/posts/2026/20260109-64269696"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 나미비아 데드블레이, 죽은 나무는 정말 700년을 서 있었나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260109-64269696</p><h1>나미비아 데드블레이, 죽은 나무는 정말 700년을 서 있었나</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 01월 09일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696&amp;text=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696&amp;title=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98&amp;body=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="데드블레이의 죽은 낙타가시나무" height="803" src="/img/64269696/photo.jpg" width="1200"/><figcaption>데드블레이의 죽은 낙타가시나무<br/>사진: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Dead_Vlei,_Sossusvlei,_Namibia,_2018-08-06,_DD_085.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">나미비아 데드블레이(Deadvlei)의 죽은 낙타가시나무가 700년을 서 있다는 말은 널리 퍼져 있지만, 이 나무들만 따로 측정한 연대를 담은 공개 학술 자료는 찾기 어렵습니다. 나미비아 정부가 2012년 유네스코에 낸 세계유산 신청서는 이곳을 800년 된 낙타가시나무 숲으로 소개했습니다. 2026년 9월 나온 나미브 사막 연구는 물길과의 높이 차이가 나무의 생사를 가른다는 점을 보여 줘, 물이 끊긴 데드블레이를 이해하는 실마리를 줍니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">데드블레이 나무에 대해 무엇이 새로 밝혀졌나</a></li><li><a href="#s2">데드블레이의 나무는 왜 죽었나</a></li><li><a href="#s3">나미브 모래바다는 어떻게 세계유산이 됐나</a></li><li><a href="#s4">700년이라는 숫자는 얼마나 믿을 만한가</a></li><li><a href="#s5">데드블레이에 가려면 무엇을 준비하나</a></li><li><a href="#s6">데드블레이는 앞으로 어떻게 될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>나미비아 정부의 2012년 세계유산 신청서는 데드블레이를 800년 된 낙타가시나무 숲으로 설명합니다.</li><li>2026년 9월 연구에 따르면 낙타가시나무의 뿌리는 최대 70m 깊이까지 내려갑니다.</li><li>2026년 4월 1일부터 외국인 성인의 나미브-나우클루프트 공원 요금은 하루 280나미비아달러입니다.</li><li>IUCN은 2013년 4월 나미브 모래바다의 세계유산 등재를 권고했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>블레이(vlei)</b>: 비가 많이 온 해에만 물이 고이는 얕은 분지로, 마르면 흰 점토 바닥이 드러납니다.</li><li><b>낙타가시나무</b>: 학명 바켈리아 에리올로바(Vachellia erioloba)로, 깊은 뿌리로 지하수를 끌어 쓰는 남부 아프리카의 아카시아류 나무입니다.</li><li><b>방사성탄소 연대 측정</b>: 생물이 죽은 뒤 줄어드는 탄소14의 양을 재서 그 생물이 언제 살았는지 추정하는 방법입니다.</li></ul></div>
+<h2 id="s1">데드블레이 나무에 대해 무엇이 새로 밝혀졌나</h2><p>독일 괴팅겐대와 나미비아 고바베브 나미브 연구소 연구진은 2026년 9월 29일 국제학술지 생태와 진화(Ecology and Evolution)에 나미브 사막 강가 나무 연구를 발표했습니다. 연구진은 2020~2025년 6년 동안 드론으로 퀴세브 강의 낙타가시나무와 알비다 아카시아를 관찰했습니다.</p><p>나무가 강바닥 가까운 낮은 곳에 모인 구역에서는 죽은 나무가 0.54%에 그쳤지만, 둑 위쪽까지 퍼진 구역에서는 12%로 늘었습니다. 연구진은 지형의 차이가 나무의 죽음을 크게 좌우할 수 있다고 결론지었습니다.</p>
+<h2 id="s2">데드블레이의 나무는 왜 죽었나</h2><p>데드블레이 옆 소서스블레이는 차우하브 강(Tsauchab)이 끝나는 곳입니다. 나미비아 정부의 신청서에 따르면 이 강의 홍수는 가끔만 끝점까지 닿고, 강이 물길을 점점 깊게 파 내려가면서 끝점의 위치도 늘 지금 자리였던 것은 아닙니다.</p><p>2026년 연구는 낙타가시나무가 최대 70m까지 뿌리를 내려 강바닥에서 조금 떨어진 곳에서도 자랄 수 있다고 설명합니다. 그래도 물길이 옮겨 가면 그 자리의 나무는 물을 잃습니다. 나무의 분해는 수분이 있을 때 곰팡이와 흰개미가 일으키므로, 비가 드문 사막에서는 죽은 나무가 오래 남습니다.</p>
+<h2 id="s3">나미브 모래바다는 어떻게 세계유산이 됐나</h2><p>나미비아는 2012년 1월 나미브 모래바다(Namib Sand Sea)를 세계유산 후보로 신청했습니다. 신청 구역은 307만 7,700ha, 완충 구역은 89만 9,500ha로 모두 나미브-나우클루프트 공원 안에 있습니다. 신청서는 차우하브 강 같은 옛 강들이 모래 아래에 최대 30m 깊이의 넓은 골짜기를 남겼다고 설명합니다.</p><p>IUCN은 2013년 4월 평가 보고서에서 등재를 권고하면서, 2011년 세스림과 소서스블레이 일대에 13만 5,000명 넘는 방문객이 몰렸고 공원 바깥에 숙소가 약 60곳 있다고 적었습니다. 이를 관리하는 공원 담당 직원은 28명뿐이었습니다.</p>
+<h2 id="s4">700년이라는 숫자는 얼마나 믿을 만한가</h2><p>700년은 여행 안내에서 흔히 쓰이는 숫자지만, 데드블레이 나무의 연대를 직접 잰 결과를 공개 학술 자료에서 확인하기는 어렵습니다. 나미비아 정부 신청서는 사진 설명에서 800년 된 숲이라고 적었을 뿐 측정 방법을 밝히지 않았습니다. 따라서 수백 년 전에 죽은 나무라는 정도가 확인 가능한 범위입니다.</p><p>IUCN은 관광이 관리 역량보다 훨씬 빠르게 늘고 있다며, 방문객을 소서스블레이 밖으로 분산하고 해설 시설을 늘리는 전략이 필요하다고 권고했습니다. 신청서에 따르면 주차장까지는 60km 포장도로가 놓였고, 강 끝 구간은 대중 사륜구동 차량이 실어 나릅니다.</p>
+<h3>자료별로 본 데드블레이</h3><table><tr><th>자료</th><th>발표 시점</th><th>내용</th></tr><tr><td>나미비아 정부 세계유산 신청서</td><td>2012-01</td><td>800년 된 낙타가시나무 숲(측정 방법 미제시)</td></tr><tr><td>IUCN 평가 보고서</td><td>2013-04</td><td>등재 권고, 2011년 방문객 13만 5,000명 이상</td></tr><tr><td>생태와 진화(Ecology and Evolution) 연구</td><td>2026-09-29</td><td>지형이 나무 고사 좌우, 뿌리 최대 70m</td></tr><tr><td>나미비아 관보 제8877호</td><td>2026-04-01</td><td>외국인 성인 하루 280나미비아달러</td></tr></table>
+<h2 id="s5">데드블레이에 가려면 무엇을 준비하나</h2><p>나미비아 환경산림관광부가 관보로 고시한 요금에 따르면 2026년 4월 1일부터 16세 이상 외국인은 나미브-나우클루프트 공원에 들어갈 때 하루 280나미비아달러를 냅니다. 입장료 140나미비아달러와 보전 부담금 140나미비아달러를 합친 금액입니다. 출발 전 다음을 확인합니다.</p>
+<ul><li>16세 이상 외국인은 하루 280나미비아달러, 9~15세는 180나미비아달러이고 8세 이하는 무료다</li><li>10인승 이하 차량은 하루 60나미비아달러를 따로 낸다</li><li>사륜구동 차량이 없으면 강 끝 구간의 대중 사륜구동 차량을 이용한다</li><li>죽은 나무에 오르거나 만지지 않는다</li></ul>
+<h2 id="s6">데드블레이는 앞으로 어떻게 될까</h2><p>낙관 시나리오는 보전 부담금 수입으로 해설 시설과 관리 인력이 늘어 방문객 증가를 감당하는 경우입니다. 기본 시나리오는 지금처럼 방문객이 소서스블레이 일대에 몰리면서 이동 수단과 탐방로를 조정하는 흐름입니다. 비관 시나리오는 관리가 관광 증가를 따라가지 못하는 경우입니다. 정부의 운영 고시와 나무 연대를 직접 잰 연구가 나오는지가 지켜볼 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>데드블레이 나무는 화석이 된 건가요?</h3><p>화석이 아니라 죽은 뒤 썩지 않고 남은 나무입니다. 분해는 수분이 있을 때 곰팡이와 흰개미가 일으키는데, 비가 드문 사막이라 그 속도가 느립니다.</p><h3>데드블레이 입장료는 얼마인가요?</h3><p>2026년 4월 1일 시행된 관보 기준으로 16세 이상 외국인은 하루 280나미비아달러이고, 10인승 이하 차량은 하루 60나미비아달러를 따로 냅니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>여행 안내에 나오는 숫자를 그대로 믿기 전에 어떤 자료를 확인하겠습니까?</li><li>인기 관광지의 보전 비용을 방문객이 얼마나 부담하는 것이 적절하다고 생각합니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42813211&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Ecology and Evolution(PubMed, Messirek·Getzin), 「Elevational Habitat Associations of Tree Species and Deadwood in Ephemeral Streams of the Namib Desert」, 2026-09-29</a></li><li><a href="https://whc.unesco.org/uploads/nominations/1430.pdf" rel="nofollow">나미비아 정부(유네스코 세계유산센터 수록), 「Namib Sand Sea World Heritage Nomination」, 2012-01-31</a></li><li><a href="https://whc.unesco.org/archive/advisory_body_evaluation/1430.pdf" rel="nofollow">IUCN(유네스코 세계유산센터 수록), 「Namib Sand Sea (Namibia) ID No. 1430, IUCN Evaluation Report」, 2013-04-30</a></li><li><a href="https://www.lac.org.na/laws/2026/8877.pdf" rel="nofollow">나미비아 관보(법률지원센터 수록), 「Government Gazette No. 8877, Government Notice No. 115 of 2026」, 2026-04-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25978429&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PLoS One(PubMed, Jacobson 등), 「Non-rainfall moisture activates fungal decomposition of surface litter in the Namib Sand Sea」, 2015-05-15</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#데드블레이 #소서스블레이 #나미비아여행 #나미브사막 #세계유산 #낙타가시나무</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696&amp;text=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696&amp;title=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98&amp;body=%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84%20%EB%8D%B0%EB%93%9C%EB%B8%94%EB%A0%88%EC%9D%B4%2C%20%EC%A3%BD%EC%9D%80%20%EB%82%98%EB%AC%B4%EB%8A%94%20%EC%A0%95%EB%A7%90%20700%EB%85%84%EC%9D%84%20%EC%84%9C%20%EC%9E%88%EC%97%88%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260109-64269696">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260511-3a4ac92d"><img src="/img/3a4ac92d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">그로서 아호른보덴 단풍 초원, 언제 어떻게 가야 할까<span class="rc">여행과 미식 · 2026-05-11</span></span></a></li><li><a href="/posts/2026/20260202-f99c4434"><img src="/img/f99c4434/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">태국 카놈의 분홍 돌고래, 방해하지 않고 바다에서 만나는 법<span class="rc">여행과 미식 · 2026-02-02</span></span></a></li><li><a href="/posts/2025/20250923-4ee61568"><img src="/img/4ee61568/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">모로코 메르주가 사하라 여행, 모래언덕과 별을 제대로 보려면<span class="rc">여행과 미식 · 2025-09-23</span></span></a></li><li><a href="/posts/2025/20251118-9752e9f2"><img src="/img/9752e9f2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">케냐 투르카나 호수 여행, 위험유산과 여행경보부터 확인할 이유<span class="rc">여행과 미식 · 2025-11-18</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>아조레스 세테 시다데스, 쌍둥이 호수 칼데라는 어떻게 여행하나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250923-7f853b7f">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250923-7f853b7f">
+<meta property="og:title" content="아조레스 세테 시다데스, 쌍둥이 호수 칼데라는 어떻게 여행하나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="아조레스 지방통계청이 2026년 11월 30일 발표한 통계에서 10월 아조레스 숙박일수는 1년 전보다 8% 넘게 줄었고, 해외 손님 숙박은 11% 감소했습니다. 관광객이 줄어든 가운데 상 미겔 섬의 세테 시다데스는 지름 약 5km 칼데라 안의 녹색 호수와 푸른 호수를 ">
+<meta property="og:description" content="아조레스 지방통계청이 2026년 11월 30일 발표한 통계에서 10월 아조레스 숙박일수는 1년 전보다 8% 넘게 줄었고, 해외 손님 숙박은 11% 감소했습니다. 관광객이 줄어든 가운데 상 미겔 섬의 세테 시다데스는 지름 약 5km 칼데라 안의 녹색 호수와 푸른 호수를 ">
+<meta property="og:image" content="https://thevivatimes.com/img/7f853b7f/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7f853b7f/photo.jpg">
+<meta name="twitter:title" content="아조레스 세테 시다데스, 쌍둥이 호수 칼데라는 어떻게 여행하나">
+<meta property="article:published_time" content="2025-09-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T03:55:34+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "아조레스 세테 시다데스, 쌍둥이 호수 칼데라는 어떻게 여행하나", "description": "아조레스 지방통계청이 2026년 11월 30일 발표한 통계에서 10월 아조레스 숙박일수는 1년 전보다 8% 넘게 줄었고, 해외 손님 숙박은 11% 감소했습니다. 관광객이 줄어든 가운데 상 미겔 섬의 세테 시다데스는 지름 약 5km 칼데라 안의 녹색 호수와 푸른 호수를 ", "datePublished": "2025-09-23T09:00:00+09:00", "dateModified": "2026-12-03T03:55:34+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250923-7f853b7f"}, "url": "https://thevivatimes.com/posts/2025/20250923-7f853b7f", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3821, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7f853b7f/photo.jpg", "width": 1200, "height": 677}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "아조레스 세테 시다데스, 쌍둥이 호수 칼데라는 어떻게 여행하나", "item": "https://thevivatimes.com/posts/2025/20250923-7f853b7f"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 아조레스 세테 시다데스, 쌍둥이 호수 칼데라는 어떻게 여행하나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20250923-7f853b7f</p><h1>아조레스 세테 시다데스, 쌍둥이 호수 칼데라는 어떻게 여행하나</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2025년 09월 23일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f&amp;text=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f&amp;title=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98&amp;body=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="비스타 두 레이 전망대에서 본 녹색 호수와 푸른 호수" height="677" src="/img/7f853b7f/photo.jpg" width="1200"/><figcaption>비스타 두 레이 전망대에서 본 녹색 호수와 푸른 호수<br/>사진: JopkeB · <a href="https://commons.wikimedia.org/wiki/File:Lagoa_das_Sete_Cidades_seen_from_Miradouro_da_Vista_do_Rei_2011.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">아조레스 지방통계청이 2026년 11월 30일 발표한 통계에서 10월 아조레스 숙박일수는 1년 전보다 8% 넘게 줄었고, 해외 손님 숙박은 11% 감소했습니다. 관광객이 줄어든 가운데 상 미겔 섬의 세테 시다데스는 지름 약 5km 칼데라 안의 녹색 호수와 푸른 호수를 전망대와 산책로로 둘러보는 여행지입니다. 비스타 두 레이 전망대 관람과 약 2시간의 공식 산책로를 묶고, 가파른 내리막과 돌아올 차편을 미리 챙기는 것이 핵심입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 아조레스 여행 흐름은 어떻게 달라졌나</a></li><li><a href="#s2">세테 시다데스의 두 호수는 어떻게 생겼나</a></li><li><a href="#s3">이 칼데라는 어떤 역사를 거쳐 왔나</a></li><li><a href="#s4">공식 기관은 세테 시다데스를 어떻게 안내하나</a></li><li><a href="#s5">하루 동선은 어떻게 짜고 무엇을 챙겨야 하나</a></li><li><a href="#s6">앞으로 세테 시다데스 여행은 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>아조레스의 2026년 10월 숙박일수는 34만 6천여 박으로 1년 전보다 8% 넘게 줄었습니다.</li><li>세테 시다데스 칼데라는 지름 약 5km로, 3만 6천 년 전부터 1만 6천 년 전 사이 세 차례 큰 폭발로 만들어졌습니다.</li><li>호수는 서로 이어진 녹색 호수와 푸른 호수 두 갈래이며 면적은 4.39제곱킬로미터입니다.</li><li>공식 산책로 PR03 SMI는 비스타 두 레이 전망대에서 마을까지 약 2시간 걸립니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>칼데라</b>: 화산이 크게 폭발한 뒤 꼭대기가 무너져 생긴 냄비 모양의 넓고 우묵한 땅입니다.</li><li><b>부영양화</b>: 질소와 인 같은 영양분이 호수에 쌓여 조류가 번성하고 물이 탁해지는 현상입니다.</li><li><b>조면암</b>: 규산이 많은 끈적한 마그마가 굳은 화산암으로, 폭발적인 분화와 관련이 깊습니다.</li></ul></div>
+<h2 id="s1">2026년 아조레스 여행 흐름은 어떻게 달라졌나</h2><p>아조레스 지방통계청(SREA)은 2026년 11월 30일 10월 관광 통계를 내놓았습니다. 호텔, 민박, 농촌 관광 숙소를 합친 숙박일수는 34만 6천여 박으로 1년 전보다 8% 넘게 줄었고, 포르투갈 국내 손님보다 해외 손님의 감소 폭(11%)이 컸습니다. 최근 13개월 동안 숙박일수 증감률은 대부분 마이너스였습니다.</p><p>관광객이 줄어든 가운데서도 상 미겔(São Miguel) 섬 서쪽의 세테 시다데스(Sete Cidades)는 섬을 대표하는 풍경입니다. 이곳에서 무엇을 보고 어떻게 걸을지 정리합니다.</p>
+<h2 id="s2">세테 시다데스의 두 호수는 어떻게 생겼나</h2><p>세테 시다데스는 거대한 화산 칼데라입니다. 2019년 학술지 프런티어스 인 어스 사이언스(Frontiers in Earth Science)에 실린 논문에 따르면 꼭대기 칼데라는 거의 원형으로 지름 약 5km, 깊이 250~350m이며 안쪽 일부를 호수가 채우고 있습니다. 중심 도시 폰타델가다(Ponta Delgada)는 칼데라에서 남동쪽으로 약 12km 떨어져 있습니다.</p><p>호수는 녹색 호수(Lagoa Verde)와 푸른 호수(Lagoa Azul) 두 갈래가 이어진 형태입니다. 아조레스대 연구진은 2020년 발표한 논문에서 전체 면적을 4.39제곱킬로미터, 푸른 호수의 최대 수심을 29.5m로 보고했고, 녹색 호수 북쪽에서 부영양화 징후가 특히 뚜렷하다고 밝혔습니다.</p>
+<h2 id="s3">이 칼데라는 어떤 역사를 거쳐 왔나</h2><p>칼데라는 약 3만 6천 년 전, 2만 9천 년 전, 1만 6천 년 전의 세 차례 큰 폭발로 단계적으로 커졌고, 마지막 폭발이 지금의 크기를 만들었습니다. 최근 5천 년 동안에도 칼데라 안에서 적어도 17번의 조면암질 폭발이 있었습니다. 연구진은 서풍이 우세한 탓에 이 화산을 상 미겔 섬 전체에 가장 위험한 화산으로 봅니다.</p><p>사람의 영향도 호수의 역사에 새겨졌습니다. 아조레스 호수의 부영양화는 1980년대부터 보고됐고, 2015년 장기 감시 자료 분석은 빗물 유입로를 돌리는 등의 대책에도 호수 안에 쌓인 인 때문에 영양 상태가 뚜렷이 나아지지 않았다고 평가했습니다.</p>
+<h2 id="s4">공식 기관은 세테 시다데스를 어떻게 안내하나</h2><p>아조레스 관광청의 공식 산책로 안내서에 따르면 PR03 SMI 비스타 두 레이(Vista do Rei)-세테 시다데스 코스는 길이 8km 가까이, 걷는 시간은 약 2시간입니다. 전망대에서 출발해 칼데라 남서쪽 능선을 따라 여러 호수와 화산 지형을 내려다보고, 마을 중심의 상 니콜라우(São Nicolau) 성당에서 끝납니다.</p><p>안내서는 Arrebentões 길로 마을에 내려가는 구간이 매우 가파르고 미끄러워 조심해야 한다고 경고합니다. 코스는 상 미겔 자연공원의 보호 지역을 지나며, 마을에서는 호숫가 정비 구역과 공원 안내소(Casa do Parque)를 들를 수 있습니다.</p>
+<h3>세테 시다데스 기본 정보</h3><table><tr><th>항목</th><th>내용</th><th>근거</th></tr><tr><td>칼데라 크기</td><td>지름 약 5km, 깊이 250~350m</td><td>프런티어스 논문(2019)</td></tr><tr><td>형성 시기</td><td>3만 6천~1만 6천 년 전 세 차례 폭발</td><td>같은 논문</td></tr><tr><td>호수 면적</td><td>4.39제곱킬로미터, 최대 수심 29.5m</td><td>아조레스대 연구(2020)</td></tr><tr><td>대표 산책로</td><td>PR03 SMI, 약 2시간</td><td>아조레스 관광청 안내서</td></tr><tr><td>2026년 10월 숙박</td><td>1년 전보다 8% 넘게 감소</td><td>아조레스 지방통계청</td></tr></table>
+<h2 id="s5">하루 동선은 어떻게 짜고 무엇을 챙겨야 하나</h2><p>폰타델가다에서 출발한다면 비스타 두 레이 전망대에서 칼데라 전체를 먼저 본 뒤, PR03 SMI를 따라 마을까지 걸어 내려가는 동선이 기본입니다. 산책로가 마을에서 끝나므로 돌아올 차편을 미리 정해 둡니다. 공식 안내서의 수칙을 바탕으로 다음을 챙깁니다.</p>
+<ul><li>출발 전 다른 사람에게 코스와 출발 시각 알리기</li><li>알맞은 장비와 충분한 물과 간식 준비하기</li><li>표시된 길을 벗어나거나 지름길로 가지 않기</li><li>지나온 목장 문은 반드시 닫기</li><li>응급 상황에는 112로 연락하기</li></ul>
+<h2 id="s6">앞으로 세테 시다데스 여행은 어떻게 달라질까</h2><p>낙관 시나리오는 10월에도 숙박이 늘어난 미국 손님이 아조레스 관광의 회복을 이끄는 경우입니다. 기본 시나리오는 해외 손님 감소가 한동안 이어지는 흐름으로, 매달 나오는 지방통계청 숙박 통계가 신호입니다. 장기적으로는 호수 수질 개선의 성과와, 꾸준한 감시가 필요한 활화산이라는 점이 이 지역 여행의 조건으로 남습니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>녹색 호수와 푸른 호수는 서로 다른 호수인가요?</h3><p>두 호수는 서로 이어진 하나의 호수 체계의 두 갈래입니다. 연구진은 녹색 호수 북쪽에서 부영양화 징후가 특히 뚜렷하다고 보고했지만, 색 차이의 원인을 하나로 단정하기는 어렵습니다.</p><h3>비스타 두 레이 산책로는 얼마나 걸리나요?</h3><p>아조레스 관광청 안내서 기준 약 2시간입니다. 마을로 내려가는 일부 구간은 가파르고 미끄러워 접지력이 좋은 신발을 신는 편이 안전합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>같은 물이 두 가지 색으로 보이는 풍경을 전설과 과학은 각각 어떻게 설명할까요?</li><li>관광객이 줄어드는 시기의 여행은 여행자와 지역 주민에게 각각 어떤 의미가 있을까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://srea.azores.gov.pt/2026/11/30/atividade-turistica-outubro-2026/" rel="nofollow">아조레스 지방통계청(SREA), 「Atividade Turística – outubro 2026」, 2026-11-30</a></li><li><a href="https://doi.org/10.3389/feart.2019.00122" rel="nofollow">Frontiers in Earth Science(DOI), 「Biased Volcanic Hazard Assessment Due to Incomplete Eruption Records on Ocean Islands: An Example of Sete Cidades Volcano, Azores」, 2019-05-28</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=33120347&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Environmental Pollution(PubMed), 「Diffuse CO2 emissions from Sete Cidades volcanic lake (São Miguel Island, Azores): Influence of eutrophication processes」, 2020-10-18</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25813970&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Science of the Total Environment(PubMed), 「Sete Cidades and Furnas lake eutrophication (São Miguel, Azores): analysis of long-term monitoring data and remediation measures」, 2015-03-24</a></li><li><a href="https://trails.visitazores.com/sites/default/files/pr_03_smi_-_vista_do_rei_nova_versao.pdf" rel="nofollow">아조레스 관광청 공식 산책로(Visit Azores Trails), 「PR03 SMI Vista do Rei - Sete Cidades」, 2026-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#아조레스 #세테시다데스 #상미겔섬 #포르투갈여행 #칼데라 #트레킹</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f&amp;text=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f&amp;title=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98&amp;body=%EC%95%84%EC%A1%B0%EB%A0%88%EC%8A%A4%20%EC%84%B8%ED%85%8C%20%EC%8B%9C%EB%8B%A4%EB%8D%B0%EC%8A%A4%2C%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%98%B8%EC%88%98%20%EC%B9%BC%EB%8D%B0%EB%9D%BC%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%97%AC%ED%96%89%ED%95%98%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250923-7f853b7f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260725-c97fb2e9"><img src="/img/c97fb2e9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">산토리니 칼데라, 지진과 혼잡을 피해 3박 4일 느리게 여행하는 법<span class="rc">여행과 미식 · 2026-07-25</span></span></a></li><li><a href="/posts/2026/20260527-ee920b0e"><img src="/img/ee920b0e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">구마노고도 나카헤치, 1,200년 순례길을 2박 3일로 걷는 법<span class="rc">여행과 미식 · 2026-05-27</span></span></a></li><li><a href="/posts/2025/20250823-a1f67275"><img src="/img/a1f67275/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">그리스 밀로스섬 사라키니코, 달 같은 해변을 지키며 여행하는 법<span class="rc">여행과 미식 · 2025-08-23</span></span></a></li><li><a href="/posts/2025/20250823-9284696c"><img src="/img/9284696c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">구이린 리강과 양숴, 뗏목과 서가를 어떻게 여행할까<span class="rc">여행과 미식 · 2025-08-23</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

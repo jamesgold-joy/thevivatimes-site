@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20251014-70b74b35">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20251014-70b74b35">
+<meta property="og:title" content="토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 해군은 2026년 8월 17일 레이시온(Raytheon)과 7년짜리 토마호크 증산 계약을 맺었습니다. 이란 전쟁에서 토마호크가 1,000발 넘게 쓰였다는 미국 전략국제문제연구소(CSIS)의 추정이 나온 뒤입니다. 토마호크는 낮게 날아 정밀하게 때리는 순항미사일이지">
+<meta property="og:description" content="미국 해군은 2026년 8월 17일 레이시온(Raytheon)과 7년짜리 토마호크 증산 계약을 맺었습니다. 이란 전쟁에서 토마호크가 1,000발 넘게 쓰였다는 미국 전략국제문제연구소(CSIS)의 추정이 나온 뒤입니다. 토마호크는 낮게 날아 정밀하게 때리는 순항미사일이지">
+<meta property="og:image" content="https://thevivatimes.com/img/70b74b35/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/70b74b35/photo.jpg">
+<meta name="twitter:title" content="토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가">
+<meta property="article:published_time" content="2025-10-14T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T02:00:18+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가", "description": "미국 해군은 2026년 8월 17일 레이시온(Raytheon)과 7년짜리 토마호크 증산 계약을 맺었습니다. 이란 전쟁에서 토마호크가 1,000발 넘게 쓰였다는 미국 전략국제문제연구소(CSIS)의 추정이 나온 뒤입니다. 토마호크는 낮게 날아 정밀하게 때리는 순항미사일이지", "datePublished": "2025-10-14T09:00:00+09:00", "dateModified": "2026-12-03T02:00:18+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20251014-70b74b35"}, "url": "https://thevivatimes.com/posts/2025/20251014-70b74b35", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3687, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/70b74b35/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가", "item": "https://thevivatimes.com/posts/2025/20251014-70b74b35"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20251014-70b74b35</p><h1>토마호크 순항미사일, 1,000발 쓴 뒤 왜 다시 채우기 어려운가</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2025년 10월 14일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35&amp;text=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35&amp;title=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80&amp;body=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="미 구축함 배리함의 토마호크 발사 장면" height="900" src="/img/70b74b35/photo.jpg" width="1200"/><figcaption>미 구축함 배리함의 토마호크 발사 장면<br/>사진: U.S. Navy photo by Interior Communications Electrician Fireman Roderick Eubanks · <a href="https://commons.wikimedia.org/wiki/File:USS_Barry_(DDG-52)_launching_a_Tomahawk_missile_in_support_of_Operation_Odyssey_Dawn.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">미국 해군은 2026년 8월 17일 레이시온(Raytheon)과 7년짜리 토마호크 증산 계약을 맺었습니다. 이란 전쟁에서 토마호크가 1,000발 넘게 쓰였다는 미국 전략국제문제연구소(CSIS)의 추정이 나온 뒤입니다. 토마호크는 낮게 날아 정밀하게 때리는 순항미사일이지만 한 해 생산량이 60발 수준이어서, 재고 회복에 몇 년이 걸린다는 것이 전문가들의 판단입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">왜 지금 토마호크 재고가 문제가 됐나</a></li><li><a href="#s2">토마호크는 어떻게 목표를 찾아가나</a></li><li><a href="#s3">토마호크는 어떤 전쟁에서 무엇을 보여 줬나</a></li><li><a href="#s4">전문기관은 재고 회복에 얼마나 걸린다고 보나</a></li><li><a href="#s5">토마호크 관련 뉴스는 무엇을 기준으로 읽어야 할까</a></li><li><a href="#s6">토마호크 증산은 앞으로 어떻게 될까</a></li><li><a href="#s7">동맹국과 한국에는 어떤 영향이 있나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>CSIS는 이란 전쟁에서 토마호크가 1,000발 넘게 발사돼 전쟁 전 재고 3,000여 발의 약 3분의 1이 쓰였다고 추정했습니다.</li><li>토마호크는 함정과 잠수함에서 쏘는 순항미사일로, 탄두 454kg에 사거리는 변형에 따라 1,250~2,500km입니다.</li><li>레이시온은 새 계약으로 연간 생산량을 60발 수준에서 1,000발 이상으로 늘리겠다고 밝혔습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>순항미사일</b>: 날개와 제트엔진으로 비행기처럼 대기 중을 날아가 목표를 때리는 유도 무기입니다.</li><li><b>다년 조달</b>: 여러 해에 걸친 물량을 한 번에 계약해 업체가 생산 설비에 투자할 수 있게 하는 구매 방식입니다.</li></ul></div>
+<h2 id="s1">왜 지금 토마호크 재고가 문제가 됐나</h2><p>미국 해군은 2026년 8월 17일 레이시온과 200억 달러가 넘는 7년 계약을 맺고 토마호크 생산을 늘리기로 했습니다(성조지, 2026년 8월 18일). 레이시온은 한 해 60발 수준인 생산량을 1,000발 이상으로 늘리겠다고 밝혔습니다.</p><p>CSIS는 이 전쟁에서 토마호크가 1,000발 넘게 발사돼 전쟁 전 재고 3,000여 발의 약 3분의 1을 썼다고 추정했습니다. 미 행정부는 재고 부족은 없다고 반박했습니다.</p>
+<h2 id="s2">토마호크는 어떻게 목표를 찾아가나</h2><p>토마호크는 함정과 잠수함에서 쏘는 아음속 중거리 순항미사일입니다. 부스터로 솟아오른 뒤 터보팬 엔진으로 낮게 날아 레이더에 잘 잡히지 않습니다. CSIS 미사일 위협 자료에 따르면 길이는 부스터를 빼고 5.55m, 지름 0.52m, 발사 중량 1,315kg입니다.</p><p>길 찾기는 여러 겹입니다. 초기형은 관성항법과 지형대조항법(TERCOM)을 썼고, 블록 III부터 GPS가 더해졌습니다. GPS 도입으로 임무 계획 시간은 80시간에서 1시간으로 줄었습니다. 최신 블록 IV는 비행 중 목표를 바꾸고 상공에서 대기할 수 있습니다.</p>
+<h2 id="s3">토마호크는 어떤 전쟁에서 무엇을 보여 줬나</h2><p>미 해군은 1972년 함정 발사 순항미사일 개발에 들어갔고, 토마호크는 1983년부터 쓰였습니다. 첫 실전인 1991년 걸프전에서는 블록 II 300여 발이 발사돼 85%의 성공률을 기록했다고 CSIS는 정리합니다. 2003년 이라크 침공 때는 800발 넘게 쓰였지만, 특징 없는 사막 지형 탓에 10발가량이 경로를 벗어나 튀르키예·사우디아라비아·이란에 떨어졌습니다.</p><p>지상 발사형도 있었습니다. 1979년 북대서양조약기구(NATO)는 1983년 12월부터 서유럽에 지상 발사 순항미사일 464기를 배치하기로 했습니다. 그러나 1987년 12월 8일 서명된 INF 조약이 사거리 500~5,500km의 지상 발사 미사일을 없애도록 해, 이 무기는 1991년까지 폐기됐습니다. 미국은 러시아의 조약 위반을 이유로 2019년 8월 2일 조약에서 탈퇴했습니다.</p>
+<h2 id="s4">전문기관은 재고 회복에 얼마나 걸린다고 보나</h2><p>CSIS는 2026년 5월 하순 보고서에서 토마호크를 포함한 핵심 탄약 4종의 전쟁 전 재고를 되찾는 데 최소 2년, 일부는 3년 넘게 걸린다고 분석했습니다(알자지라, 2026년 5월 28일). 문제는 돈이 아니라 생산 능력과 긴 조달 기간이며, 재고가 돌아올 때까지 몇 년 동안 취약한 시기가 이어진다는 진단입니다.</p><p>미 하원 세출위원회는 2026년 6월 낸 2027 회계연도 국방 세출법안 요약에서 토마호크와 PAC-3, SM-6 등 핵심 탄약에 다년 조달 권한을 주겠다고 밝혔습니다. 다만 성조지는 주문에서 완성까지 18~24개월이 걸린다는 보도를 전하며 증산 속도는 아직 불확실하다고 했습니다.</p>
+<h3>토마호크 연표</h3><table><tr><th>연도</th><th>사건</th><th>결과</th></tr><tr><td>1972년</td><td>미 해군 함정 발사 순항미사일 개발 착수</td><td>1983년부터 운용</td></tr><tr><td>1987년</td><td>INF 조약 서명</td><td>지상 발사형 1991년까지 폐기</td></tr><tr><td>1991년</td><td>걸프전 첫 실전</td><td>블록 II 300여 발, 성공률 85%</td></tr><tr><td>2003년</td><td>이라크 침공</td><td>800발 이상 발사, 일부 경로 이탈</td></tr><tr><td>2019년</td><td>미국 INF 조약 탈퇴</td><td>지상 발사 제약 해제</td></tr><tr><td>2026년</td><td>이란 전쟁과 증산 계약</td><td>1,000발 이상 소모 추정, 증산 착수</td></tr></table>
+<h2 id="s5">토마호크 관련 뉴스는 무엇을 기준으로 읽어야 할까</h2><p>토마호크 소식은 무기 이름보다 숫자와 조건을 함께 봐야 뜻이 분명해집니다.</p>
+<ul><li>사거리: 변형에 따라 1,250~2,500km로 다르며, 블록 IV는 1,600km입니다.</li><li>발사 수단: 함정·잠수함 발사형인지, 지상 발사대가 함께 가는지 확인합니다.</li><li>재고와 생산: 소모량을 한 해 생산량과 견주면 회복 기간을 가늠할 수 있습니다.</li><li>추정과 공식 입장: 1,000발 소모는 CSIS 추정이고 미 행정부는 재고 부족을 부인했습니다.</li></ul>
+<h2 id="s6">토마호크 증산은 앞으로 어떻게 될까</h2><p>낙관 시나리오는 레이시온이 계획대로 연 1,000발 이상 생산 체제를 갖춰 재고가 빠르게 회복되는 경우입니다. 기본 시나리오는 CSIS 분석처럼 2년 이상에 걸쳐 천천히 채워지는 경로입니다. 비관 시나리오는 협력업체의 부품 공급이 막히거나 새 분쟁으로 소모가 다시 늘어나는 경우이며, 실제 인도량과 다년 예산 확정이 판단 신호입니다.</p>
+<h2 id="s7">동맹국과 한국에는 어떤 영향이 있나</h2><p>CSIS는 미국이 동맹국 주문도 채워야 해 새 생산분 배분을 둘러싼 마찰이 몇 년 더 이어질 것으로 봤습니다. 알자지라는 미 해군이 탄약 확보를 이유로 대만 무기 판매를 멈췄다고 전했습니다. 미국산 정밀 무기에 기대는 한국도 인도 일정 변화를 눈여겨볼 필요가 있습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>토마호크는 탄도미사일과 무엇이 다른가요?</h3><p>토마호크는 날개와 터보팬 엔진으로 낮게 나는 아음속 미사일입니다. 속도는 느리지만 레이더에 잘 잡히지 않고, 최신형은 비행 중 목표를 바꿀 수 있습니다.</p><h3>토마호크는 지금도 핵탄두를 싣나요?</h3><p>핵탄두형(TLAM-N)은 1991년 보관 조치된 뒤 2010년 핵태세검토보고서에서 퇴역이 결정됐습니다. 현재 생산되는 블록 IV는 재래식 탄두를 씁니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>한 해 생산량과 전쟁 소모량의 차이는 억지력에 어떤 영향을 줄까요?</li><li>INF 조약이 사라진 뒤 지상 발사 순항미사일 경쟁은 아시아 안보를 어떻게 바꿀까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.stripes.com/branches/navy/2026-08-18/navy-tomahawk-production-ramp-up-22589826.html" rel="nofollow">성조지(Stars and Stripes), 「Navy Tomahawk production ramp up」, 2026-08-18</a></li><li><a href="https://missilethreat.csis.org/missile/tomahawk/" rel="nofollow">미국 전략국제문제연구소(CSIS) Missile Threat, 「Tomahawk」, 2018-06-15</a></li><li><a href="https://www.aljazeera.com/news/2026/5/28/us-weapon-stockpile-rebuilding-to-take-years-post-iran-war-says-report" rel="nofollow">알자지라(Al Jazeera), 「Rebuilding US weapons stockpile may 'take years' post-Iran war」, 2026-05-28</a></li><li><a href="https://appropriations.house.gov/sites/evo-subsites/republicans-appropriations.house.gov/files/evo-media-document/fy27-defense-bill-full-committee-summary.pdf" rel="nofollow">미 하원 세출위원회(House Appropriations Committee), 「Defense Appropriations Bill, 2027 Full Committee Summary」, 2026-06-10</a></li><li><a href="https://2009-2017.state.gov/t/avc/trty/102360.htm" rel="nofollow">미 국무부(U.S. Department of State), 「INF Treaty: Narrative and Treaty Text」, 2026-12-03</a></li><li><a href="https://2017-2021.state.gov/u-s-withdrawal-from-the-inf-treaty-on-august-2-2019/" rel="nofollow">미 국무부(U.S. Department of State), 「U.S. Withdrawal from the INF Treaty on August 2, 2019」, 2019-08-02</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#토마호크 #순항미사일 #이란전쟁 #탄약재고 #방위산업 #INF조약</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35&amp;text=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35&amp;title=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80&amp;body=%ED%86%A0%EB%A7%88%ED%98%B8%ED%81%AC%20%EC%88%9C%ED%95%AD%EB%AF%B8%EC%82%AC%EC%9D%BC%2C%201%2C000%EB%B0%9C%20%EC%93%B4%20%EB%92%A4%20%EC%99%9C%20%EB%8B%A4%EC%8B%9C%20%EC%B1%84%EC%9A%B0%EA%B8%B0%20%EC%96%B4%EB%A0%A4%EC%9A%B4%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-70b74b35">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260312-957745aa"><img src="/img/957745aa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">F-22 랩터는 어떻게 하늘을 장악하나, 스텔스 원리와 이란 작전<span class="rc">시사와 공부(AI·IT) · 2026-03-12</span></span></a></li><li><a href="/posts/2026/20260108-51e1b24b"><img src="/img/51e1b24b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">그린란드 1951년 방위협정, 미국은 왜 주권 대신 기지를 얻었나<span class="rc">시사와 공부(AI·IT) · 2026-01-08</span></span></a></li><li><a href="/posts/2025/20250914-263afd68"><img src="/img/263afd68/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">네팔 Z세대 시위 1년, 소셜미디어 차단 뒤에 쌓여 있던 문제<span class="rc">시사와 공부(AI·IT) · 2025-09-14</span></span></a></li><li><a href="/posts/2025/20250831-22a6f34b"><img src="/img/22a6f34b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하늘을 나는 전기차, 상용화 목표가 2028년으로 밀린 이유는<span class="rc">시사와 공부(AI·IT) · 2025-08-31</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

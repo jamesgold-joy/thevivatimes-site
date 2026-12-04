@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261002-ff65fd7d">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261002-ff65fd7d">
+<meta property="og:title" content="겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="산림청 국가지표가 2026년 10월 12일 갱신되면서 2025년 전국 자연휴양림 이용자가 처음으로 2천만 명을 넘은 것으로 나타났습니다. 이용자가 늘수록 국립자연휴양림은 지역과 계절에 맞춰 고르는 요령이 중요해집니다. 겨울에는 12월 1일부터 일부 야영장과 체험 프로그">
+<meta property="og:description" content="산림청 국가지표가 2026년 10월 12일 갱신되면서 2025년 전국 자연휴양림 이용자가 처음으로 2천만 명을 넘은 것으로 나타났습니다. 이용자가 늘수록 국립자연휴양림은 지역과 계절에 맞춰 고르는 요령이 중요해집니다. 겨울에는 12월 1일부터 일부 야영장과 체험 프로그">
+<meta property="og:image" content="https://thevivatimes.com/img/ff65fd7d/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/ff65fd7d/photo.jpg">
+<meta name="twitter:title" content="겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징">
+<meta property="article:published_time" content="2026-10-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T10:45:26+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징", "description": "산림청 국가지표가 2026년 10월 12일 갱신되면서 2025년 전국 자연휴양림 이용자가 처음으로 2천만 명을 넘은 것으로 나타났습니다. 이용자가 늘수록 국립자연휴양림은 지역과 계절에 맞춰 고르는 요령이 중요해집니다. 겨울에는 12월 1일부터 일부 야영장과 체험 프로그", "datePublished": "2026-10-02T09:00:00+09:00", "dateModified": "2026-12-03T10:45:26+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261002-ff65fd7d"}, "url": "https://thevivatimes.com/posts/2026/20261002-ff65fd7d", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3612, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/ff65fd7d/photo.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징", "item": "https://thevivatimes.com/posts/2026/20261002-ff65fd7d"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261002-ff65fd7d</p><h1>겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 10월 02일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d&amp;text=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d&amp;title=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95&amp;body=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="국립희리산해송자연휴양림 입구" height="675" src="/img/ff65fd7d/photo.jpg" width="1200"/><figcaption>국립희리산해송자연휴양림 입구<br/>사진: Uconhe · <a href="https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD_%ED%9D%AC%EB%A6%AC%EC%82%B0_%ED%95%B4%EC%86%A1_%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">산림청 국가지표가 2026년 10월 12일 갱신되면서 2025년 전국 자연휴양림 이용자가 처음으로 2천만 명을 넘은 것으로 나타났습니다. 이용자가 늘수록 국립자연휴양림은 지역과 계절에 맞춰 고르는 요령이 중요해집니다. 겨울에는 12월 1일부터 일부 야영장과 체험 프로그램이 문을 닫으므로, 객실 중심으로 휴양림별 폐쇄 시설과 휴무일을 먼저 확인하는 것이 핵심입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">자연휴양림 이용자는 얼마나 늘었나</a></li><li><a href="#s2">국립·공립·사립 휴양림은 어떻게 다른가</a></li><li><a href="#s3">자연휴양림은 어떻게 늘어 왔나</a></li><li><a href="#s4">산림청은 겨울 휴양림 운영을 어떻게 정하나</a></li><li><a href="#s5">겨울 휴양림은 어떻게 골라야 하나</a></li><li><a href="#s6">내년 시즌에는 무엇이 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>자연휴양림은 1988년 3곳으로 시작해 2025년 말 205곳이 조성·운영되고 있습니다.</li><li>유명산·남해편백 등 국립자연휴양림은 2026년 12월 1일부터 2027년 3월 31일까지 일부 야영시설을 닫습니다.</li><li>국립자연휴양림은 대체로 매주 화요일이 휴무이고 밤 10시부터 다음 날 오전 7시까지 매너타임을 운영합니다.</li><li>2026년 6월 강원 고성에 국립진부령자연휴양림이 새로 문을 열었습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>자연휴양림</b>: 국민의 정서 함양과 보건 휴양, 산림교육을 위해 휴양시설과 함께 조성한 산림입니다.</li><li><b>숲나들e</b>: 국립·공립·사립 자연휴양림의 숙소와 야영장을 한곳에서 예약하는 산림청 통합 예약 시스템입니다.</li><li><b>예약제외 시설물</b>: 시설 보수나 동절기 도래로 운영할 수 없어 예약을 받지 않는 휴양림 시설입니다.</li></ul></div>
+<h2 id="s1">자연휴양림 이용자는 얼마나 늘었나</h2><p>산림청이 관리하는 국가지표 '자연휴양림 운영·이용 현황'이 2026년 10월 12일 갱신됐습니다. 2025년 이용자는 처음으로 2천만 명을 넘어 2024년보다 늘었고, 휴양림 수는 2025년 말 205곳이 됐습니다.</p><p>같은 무렵 국립자연휴양림관리소는 겨울철 폭설과 결빙에 따른 안전사고와 시설 동파를 막기 위해 일부 시설을 동절기 동안 닫는다고 공지했습니다(2026년 11월). 겨울 휴양림 여행은 어디가 열려 있는지부터 확인해야 하는 이유입니다.</p>
+<h2 id="s2">국립·공립·사립 휴양림은 어떻게 다른가</h2><p>국립자연휴양림은 산림청 소속 국립자연휴양림관리소가 조성·운영하며, 시설물과 이용객의 안전관리도 직접 맡습니다. 공립은 지방자치단체가, 사립은 개인이 운영합니다.</p><p>예약은 숲나들e 한곳에서 국립·공립·사립 170여 곳을 함께 받습니다(정책브리핑, 2025년 6월). 다만 같은 화면에서 예약하더라도 휴무일, 요금, 환불 같은 규칙은 운영 주체마다 다르므로 휴양림별 안내를 따로 봐야 합니다.</p>
+<h2 id="s3">자연휴양림은 어떻게 늘어 왔나</h2><p>자연휴양림은 1988년 3곳으로 시작했습니다. 국립대관령자연휴양림은 스스로를 우리나라 최초의 자연휴양림으로 소개합니다. 휴양림 수는 1997년 58곳, 2012년 152곳, 2024년 202곳으로 늘었습니다.</p><p>산림청은 주5일 근무제 등으로 여가가 늘고 보건휴양 관심이 커진 것을 확대 배경으로 꼽습니다. 이용자는 코로나19가 번진 2020년 전년보다 3분의 1 가까이 줄었다가, 2022년 코로나19 이전 수준을 넘어섰습니다.</p>
+<h2 id="s4">산림청은 겨울 휴양림 운영을 어떻게 정하나</h2><p>국립자연휴양림관리소는 「국립자연휴양림시설의 설치·운영 및 관리에 관한 규정」 제12조에 따라 보수나 동절기 도래로 운영할 수 없는 시설을 예약에서 뺍니다. 국립유명산자연휴양림은 1·2야영장과 캠핑카 야영장, 부속 화장실을 2026년 12월 1일부터 2027년 3월 31일까지 닫고 숲해설·목공체험도 이 기간 쉽니다.</p><p>남쪽도 예외가 아닙니다. 국립남해편백자연휴양림은 숲속수련장과 야영데크를 같은 기간 닫습니다. 산불조심기간도 변수입니다. 국립방태산자연휴양림은 2026년 11월 1일부터 12월 15일까지 45일 동안 휴양림 안 등산로를 막았고, 경상남도는 이 기간을 2027년 5월 15일까지 적용합니다.</p>
+<h3>지역별 국립자연휴양림 겨울 확인 사항</h3><table><tr><th>휴양림(지역)</th><th>공식 소개·규모</th><th>겨울 확인 사항</th></tr><tr><td>대관령(강원 강릉)</td><td>우리나라 최초 자연휴양림, 숙박시설 36개</td><td>매주 화요일 휴무</td></tr><tr><td>유명산(경기 가평)</td><td>자생식물원을 품은 수도권 숲, 숙박시설 54개</td><td>야영장·체험 2027년 3월 31일까지 중단</td></tr><tr><td>덕유산(전북 무주)</td><td>주변 경관이 수려한 숲, 숙박시설 34개</td><td>매주 화요일 휴무, 산불조심기간</td></tr><tr><td>남해편백(경남 남해)</td><td>편백 향이 가득한 치유의 숲</td><td>숲속수련장·야영데크 2027년 3월 31일까지 폐쇄</td></tr><tr><td>진부령(강원 고성)</td><td>2026년 6월 19일 운영 시작, 숙박시설 17개</td><td>매주 화요일 휴무</td></tr></table>
+<h2 id="s5">겨울 휴양림은 어떻게 골라야 하나</h2><p>겨울에는 야영장보다 객실 위주로 계획하고, 휴양림 홈페이지 공지에서 폐쇄 시설과 기간을 먼저 확인합니다. 예약 경쟁 요령보다 현장 규칙을 아는 것이 실수를 줄입니다.</p>
+<ul><li>휴양림별 공지에서 동절기 폐쇄 시설물과 기간을 확인합니다.</li><li>국립자연휴양림은 대체로 매주 화요일이 휴무이므로 일정의 요일을 맞춥니다.</li><li>대관령 기준 입실은 오후 3시부터 밤 10시까지이며 밤 10시 이후에는 체크인할 수 없습니다.</li><li>밤 10시부터 다음 날 오전 7시까지 매너타임에는 음향기기 사용과 차량 공회전을 삼갑니다.</li><li>예약자와 입실자가 같아야 하고 정원을 넘기면 입실할 수 없습니다.</li><li>산불조심기간에는 등산로가 막힐 수 있으니 산행 계획을 따로 확인합니다.</li></ul>
+<h2 id="s6">내년 시즌에는 무엇이 달라질까</h2><p>기본 시나리오는 이용 증가가 이어지는 것이고, 새 휴양림 개장이 수요를 나누는 신호입니다. 2026년 6월 문을 연 국립진부령자연휴양림은 4년간 106억 원을 들여 숲속의 집 18동을 갖췄고 연간 6만 명이 이용할 수 있는 규모입니다(뉴스1, 2026년 6월 11일). 신규 시설과 리모델링이 늘어 예약 부담이 줄면 낙관 시나리오, 폭설·산불 같은 재해로 폐쇄 기간이 길어지면 비관 시나리오입니다. 유명산은 체험 프로그램을 2027년 4월 다시 운영할 예정입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>겨울에도 국립자연휴양림 객실을 이용할 수 있나요?</h3><p>객실은 대부분 운영하지만 유명산·남해편백처럼 야영장과 일부 시설을 2026년 12월 1일부터 2027년 3월 31일까지 닫는 곳이 있습니다. 휴양림별 공지를 먼저 확인하세요.</p><h3>공립·사립 휴양림도 국립과 규칙이 같나요?</h3><p>숲나들e에서 함께 예약하지만 공립은 지방자치단체, 사립은 개인이 운영하므로 휴무일과 환불 규칙이 다를 수 있습니다. 해당 휴양림 안내를 따로 확인해야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>겨울 숲 여행에서 야영 대신 객실을 고르면 무엇을 얻고 무엇을 잃습니까?</li><li>이용자가 2천만 명을 넘은 휴양림을 덜 붐비게 즐기려면 어떤 요일과 지역을 고르겠습니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.index.go.kr/unify/idx-info.do?idxCd=1308" rel="nofollow">산림청(e-나라지표), 「자연휴양림 운영·이용 현황」, 2026-10-12</a></li><li><a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=0101" rel="nofollow">산림청 국립유명산자연휴양림(숲나들e), 「2026년 국립자연휴양림 동절기 폐쇄 시설물 안내」, 2026-11-01</a></li><li><a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=0192" rel="nofollow">산림청 국립남해편백자연휴양림(숲나들e), 「국립남해편백자연휴양림 동절기 폐쇄 시설물 공지」, 2026-11-02</a></li><li><a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=0109" rel="nofollow">산림청 국립방태산자연휴양림(숲나들e), 「2026년 가을철 산불조심기간」, 2026-10-23</a></li><li><a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=0111" rel="nofollow">산림청 국립대관령자연휴양림(숲나들e), 「대관령자연휴양림 이용시 준수사항」, 2026-12-03</a></li><li><a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=0141" rel="nofollow">산림청 국립덕유산자연휴양림(숲나들e), 「휴양림 이용 안내」, 2026-12-03</a></li><li><a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=0306" rel="nofollow">산림청 국립진부령자연휴양림(숲나들e), 「국립진부령자연휴양림 신규 개장 안내」, 2026-06-15</a></li><li><a href="https://huyang.forest.go.kr/kfsweb//kfi/kfs/cms/cmsView.do?mn=HUYG_01_04&amp;cmsId=FC_000700" rel="nofollow">산림청 국립자연휴양림관리소, 「설립목적 및 운영방법」, 2026-12-03</a></li><li><a href="https://www.korea.kr/news/reporterView.do?newsId=148944435" rel="nofollow">정책브리핑(korea.kr), 「여름e 온다, 숲나들e 떠나자!」, 2025-06-17</a></li><li><a href="https://www.news1.kr/amp/local/daejeon-chungnam/6194916" rel="nofollow">뉴스1, 「산림청, 강원 고성에 국립진부령자연휴양림 개장」, 2026-06-11</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#국립자연휴양림 #자연휴양림 #숲나들e #겨울여행 #동절기폐쇄 #진부령자연휴양림 #산림청</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d&amp;text=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d&amp;title=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95&amp;body=%EA%B2%A8%EC%9A%B8%20%EA%B5%AD%EB%A6%BD%EC%9E%90%EC%97%B0%ED%9C%B4%EC%96%91%EB%A6%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%90%EC%87%84%20%EC%8B%9C%EC%84%A4%EA%B3%BC%20%EC%A7%80%EC%97%AD%EB%B3%84%20%ED%8A%B9%EC%A7%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261002-ff65fd7d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260508-4cb2af9b"><img src="/img/4cb2af9b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">광릉숲 국립수목원과 수도권 자연휴양림, 사계절 예약해 가는 법<span class="rc">여행과 미식 · 2026-05-08</span></span></a></li><li><a href="/posts/2025/20250825-0321d1e2"><img src="/img/0321d1e2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">푸꾸옥 혼톰 케이블카, 세계 최장 해상 케이블카를 어떻게 즐길까<span class="rc">여행과 미식 · 2025-08-25</span></span></a></li><li><a href="/posts/2026/20260729-ac2ecb11"><img src="/img/ac2ecb11/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">땅끝 해남 일주일 살기, 지원 제도는 어떻게 작동하나<span class="rc">여행과 미식 · 2026-07-29</span></span></a></li><li><a href="/posts/2026/20260819-d9d7b5b5"><img src="/img/d9d7b5b5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">타지키스탄 하프트쿨 일곱 호수, 산사태가 만든 계곡 여행법<span class="rc">여행과 미식 · 2026-08-19</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

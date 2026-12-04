@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260803-7a68dbc8">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260803-7a68dbc8">
+<meta property="og:title" content="타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="외교부는 2026년 8월 18일 타지키스탄-아프가니스탄 접경지역에서 날아온 총탄에 주민이 숨진 사건을 알리며 신변안전 유의를 당부했습니다. 쿨리칼론 호수가 있는 판 산맥 일대는 접경과 떨어진 여행유의(1단계) 지역이지만, 해발 2,800m의 고도와 부족한 통신·구조 여">
+<meta property="og:description" content="외교부는 2026년 8월 18일 타지키스탄-아프가니스탄 접경지역에서 날아온 총탄에 주민이 숨진 사건을 알리며 신변안전 유의를 당부했습니다. 쿨리칼론 호수가 있는 판 산맥 일대는 접경과 떨어진 여행유의(1단계) 지역이지만, 해발 2,800m의 고도와 부족한 통신·구조 여">
+<meta property="og:image" content="https://thevivatimes.com/img/7a68dbc8/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7a68dbc8/photo.jpg">
+<meta name="twitter:title" content="타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드">
+<meta property="article:published_time" content="2026-08-03T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T10:51:30+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드", "description": "외교부는 2026년 8월 18일 타지키스탄-아프가니스탄 접경지역에서 날아온 총탄에 주민이 숨진 사건을 알리며 신변안전 유의를 당부했습니다. 쿨리칼론 호수가 있는 판 산맥 일대는 접경과 떨어진 여행유의(1단계) 지역이지만, 해발 2,800m의 고도와 부족한 통신·구조 여", "datePublished": "2026-08-03T09:00:00+09:00", "dateModified": "2026-12-03T10:51:30+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260803-7a68dbc8"}, "url": "https://thevivatimes.com/posts/2026/20260803-7a68dbc8", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3610, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7a68dbc8/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드", "item": "https://thevivatimes.com/posts/2026/20260803-7a68dbc8"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260803-7a68dbc8</p><h1>타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 08월 03일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8&amp;text=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8&amp;title=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C&amp;body=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="쿨리칼론 호수와 판 산맥" height="800" src="/img/7a68dbc8/photo.jpg" width="1200"/><figcaption>쿨리칼론 호수와 판 산맥<br/>사진: Adam Harangozó · <a href="https://commons.wikimedia.org/wiki/File:Kulikalon_Lake_and_Fann_Mountains,_Tajikistan.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">외교부는 2026년 8월 18일 타지키스탄-아프가니스탄 접경지역에서 날아온 총탄에 주민이 숨진 사건을 알리며 신변안전 유의를 당부했습니다. 쿨리칼론 호수가 있는 판 산맥 일대는 접경과 떨어진 여행유의(1단계) 지역이지만, 해발 2,800m의 고도와 부족한 통신·구조 여건이 더 현실적인 위험입니다. 한국인은 최대 30일 무비자로 갈 수 있으며, 인가 여행사와 동행하고 고도 계획을 세우는 것이 안전의 핵심입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">외교부는 타지키스탄 여행을 어떻게 안내하나</a></li><li><a href="#s2">쿨리칼론 호수는 어떻게 생겼나</a></li><li><a href="#s3">쿨리칼론 일대는 어떤 시간을 거쳐 왔나</a></li><li><a href="#s4">전문기관은 무엇을 주의하라고 하나</a></li><li><a href="#s5">쿨리칼론 트레킹은 어떻게 준비하나</a></li><li><a href="#s6">쿨리칼론 여행은 언제, 어떤 신호를 봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>외교부는 타지키스탄 아프가니스탄 접경지역을 출국권고(3단계)로, 그 밖의 지역을 여행유의(1단계)로 지정하고 있습니다.</li><li>쿨리칼론 호수 셋은 아르투치강을 두 차례 막은 거대한 막힘으로 생겼고 침타르가 빙하의 녹은 물이 채웁니다.</li><li>호수 권곡 중심부는 해발 2,800m로, 고산병 위험이 생기는 2,500m보다 높습니다.</li><li>한국인은 관광 목적으로 최대 30일 무비자 체류할 수 있고, 근무일 기준 10일 이상 머물면 거주지 등록이 필요합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>권곡</b>: 빙하가 산비탈을 깎아 만든 반원형의 움푹한 지형으로, 물이 고이면 호수가 됩니다.</li><li><b>핵심생물다양성지역(KBA)</b>: 생물다양성 측면에서 국제적으로 정한 기준을 충족해 보전 가치가 인정된 지역입니다.</li><li><b>고산병</b>: 대체로 해발 2,500m 이상으로 빠르게 오를 때 두통, 구역질, 어지럼 등이 나타나는 질환입니다.</li></ul></div>
+<h2 id="s1">외교부는 타지키스탄 여행을 어떻게 안내하나</h2><p>외교부는 2026년 8월 18일 안전공지에서 8월 13일 고르노바다흐샨 자치주(GBAO) 다르보즈 지역의 한 마을에서 아프가니스탄 쪽에서 날아온 총탄에 주민 1명이 숨졌다고 알렸습니다. 이쉬카심·란가르 등 접경지역은 여행경보 3단계(출국권고)이고, 그 밖의 지역은 1단계(여행유의)입니다.</p><p>영국 정부도 2026년 8월 19일 접경 테러·무력 충돌 정보를 갱신했고, 캐나다는 10월 14일 갱신한 안내에서 아프가니스탄 국경 10km 이내 여행을 전면 자제하라고 권합니다. 판 산맥은 접경과 떨어져 있어 지역별 경보를 구분해 읽어야 합니다.</p>
+<h2 id="s2">쿨리칼론 호수는 어떻게 생겼나</h2><p>쿨리칼론(Kulikalon) 호수는 판 산맥 일대 제라프샨(Zeravshan) 산맥 북쪽 사면, 쿨리칼론 권곡 바닥에 있는 빙하 기원의 호수 무리입니다. 핵심생물다양성지역 자료에 따르면 호수 셋은 아르투치(Artuch)강 폭포 구간이 두 차례 크게 막히면서 생겼고, 침타르가(Chimtarga) 빙하의 녹은 물을 받아 여름에 수위가 가장 높고 겨울에 낮아집니다.</p><p>권곡 가운데는 해발 2,800m이고 주변 산은 3,000~3,500m입니다. 판자켄트(Panjakent)에서 55km 떨어져 있으며, 쿠슈투트(Kushtut)강 계곡 길을 지나 아르투치강을 거슬러 오르는 길로 접근합니다.</p>
+<h2 id="s3">쿨리칼론 일대는 어떤 시간을 거쳐 왔나</h2><p>1968~1969년 아르투치강에 사는 잉어과 물고기(Schizothorax intermedius) 치어를 호수에 풀었고, 이 물고기는 잘 적응해 지금도 삽니다. 호수 주변은 목초지로 쓰이고, 권곡에는 예전 향나무 숲의 흔적이 남아 있습니다.</p><p>제라프샨 산맥 서쪽 절반에서 가장 큰 향나무 숲이 이곳에 있으며 해발 2,000~3,000m에 퍼져 있습니다. 쿨리칼론은 핵심생물다양성지역으로 확인됐지만 마지막 평가는 2007년이어서 현재 상태와 차이가 있을 수 있습니다.</p>
+<h2 id="s4">전문기관은 무엇을 주의하라고 하나</h2><p>핵심생물다양성지역 자료는 이곳에 160종이 넘는 새가 산다고 적고, 수염수리와 검독수리, 눈표범과 불곰도 기록합니다. 캐나다 정부는 잘 조직되지 않은 트레킹은 위험하고 길 표시가 없으며 날씨가 빠르게 바뀐다고 경고합니다. 봄에는 눈과 얼음이 녹아 이류·산사태 위험이 커진다며, 비상사태·민방위위원회에 등록해 주는 인가 여행사를 이용하라고 권합니다.</p><p>영국 정부는 산악 구조대가 자원봉사자 중심이라 장비가 제한적이고 외딴 지역은 휴대전화가 거의 터지지 않는다고 밝혔습니다. 영국 국민보건서비스(NHS)는 대체로 해발 2,500m를 넘으면 고산병이 생길 수 있고 증상은 6~10시간 뒤 나타나며, 하루가 지나도 낫지 않으면 300~1,000m 낮은 곳으로 내려가라고 권합니다.</p>
+<h3>기관별 안내 비교</h3><table><tr><th>기관</th><th>발표·갱신일</th><th>핵심 안내</th></tr><tr><td>외교부</td><td>2026-08-18</td><td>아프가니스탄 접경 3단계, 그 밖의 지역 1단계 여행유의</td></tr><tr><td>캐나다 정부</td><td>2026-10-14</td><td>높은 수준의 주의, 국경 10km 이내 여행 전면 자제</td></tr><tr><td>영국 정부</td><td>2026-08-19</td><td>평판 좋은 여행사 이용, 혼자 트레킹하지 말 것</td></tr><tr><td>영국 NHS</td><td>2026-12-03 확인</td><td>2,500m 이상 고산병 위험, 악화 시 하산</td></tr><tr><td>핵심생물다양성지역 자료</td><td>평가 2007년</td><td>해발 2,800m 빙하 기원 호수, 새 160종 이상</td></tr></table>
+<h2 id="s5">쿨리칼론 트레킹은 어떻게 준비하나</h2><p>출발 전 서류, 돈, 동행, 고도 계획 네 가지를 점검합니다.</p>
+<ul><li>여권은 입국 시 유효기간이 6개월 이상 남아야 하고, 30일을 넘겨 머물려면 미리 비자를 받아야 합니다.</li><li>근무일 기준 10일 이상 머물면 내무부 이민국(OVIR)에 거주지 등록을 해야 합니다.</li><li>미화 3,000달러 상당을 넘는 현금은 입국 때 신고합니다.</li><li>시골에는 ATM이 없으므로 두샨베에서 현금을 준비하고, 2013년 이전 발행 달러는 환전이 거절될 수 있습니다.</li><li>혼자 걷지 말고 인가 여행사와 경험 많은 가이드를 구하며, 고산 활동을 보장하는 보험에 듭니다.</li></ul>
+<h2 id="s6">쿨리칼론 여행은 언제, 어떤 신호를 봐야 하나</h2><p>계절이 가장 큰 변수입니다. 영국 정부는 가을·겨울 폭우나 폭설로 트레킹 길이 막힐 수 있다고 하고 캐나다는 봄 해빙기 산사태를 경고하므로, 호수 수위가 높은 여름이 기본 선택지입니다. 접경 충돌이 잦아들어 경보가 완화되면 낙관, 사건이 이어져 경보 범위가 넓어지면 비관 시나리오이며, 외교부 안전공지와 각국 경보 갱신일이 그 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>쿨리칼론에 가려면 비자가 필요한가요?</h3><p>대한민국 일반여권 소지자는 관광 목적이라면 최대 30일까지 무비자로 머물 수 있습니다. 근무일 기준 10일 이상 체류하면 거주지 등록이 필요합니다.</p><h3>쿨리칼론 호수는 고산병 위험이 있나요?</h3><p>호수 권곡이 해발 2,800m로 고산병이 생길 수 있는 2,500m보다 높습니다. 천천히 오르고 증상이 낫지 않으면 낮은 곳으로 내려가야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>국가 전체 경보와 지역별 경보가 다를 때 여행 여부를 어떻게 판단하겠습니까?</li><li>통신이 끊기는 산에서 사고가 나면 누가 내 위치를 알고 있어야 합니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.0404.go.kr/bbs/safetyNtc/1336551/detail2?ntnCd=302" rel="nofollow">외교부 해외안전여행, 「[안전공지] 타지키스탄-아프가니스탄 접경지역 신변안전 유의 안내」, 2026-08-18</a></li><li><a href="https://www.0404.go.kr/ntnSafetyInfo/302/detail" rel="nofollow">외교부 해외안전여행, 「국가/지역별 정보: 타지키스탄」, 2026-12-03</a></li><li><a href="https://travel.gc.ca/destinations/tajikistan" rel="nofollow">캐나다 정부(Government of Canada), 「Tajikistan travel advice」, 2026-10-14</a></li><li><a href="https://www.gov.uk/foreign-travel-advice/tajikistan" rel="nofollow">영국 정부(GOV.UK), 「Foreign travel advice: Tajikistan」, 2026-08-19</a></li><li><a href="https://www.gov.uk/foreign-travel-advice/tajikistan/safety-and-security" rel="nofollow">영국 정부(GOV.UK), 「Tajikistan: Safety and security」, 2026-08-19</a></li><li><a href="https://www.nhs.uk/conditions/altitude-sickness/" rel="nofollow">영국 국민보건서비스(NHS), 「Altitude sickness」, 2026-12-03</a></li><li><a href="https://www.keybiodiversityareas.org/site/factsheet/21988" rel="nofollow">핵심생물다양성지역(Key Biodiversity Areas), 「Kulikalon Lakes (21988) site factsheet」, 2026-12-03</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#타지키스탄 #쿨리칼론 #판산맥 #빙하호 #트레킹 #고산병 #여행경보</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8&amp;text=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8&amp;title=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C&amp;body=%ED%83%80%EC%A7%80%ED%82%A4%EC%8A%A4%ED%83%84%20%EC%BF%A8%EB%A6%AC%EC%B9%BC%EB%A1%A0%20%ED%98%B8%EC%88%98%2C%20%ED%8C%90%20%EC%82%B0%EB%A7%A5%20%EB%B9%99%ED%95%98%ED%98%B8%20%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%95%88%EC%A0%84%20%EA%B0%80%EC%9D%B4%EB%93%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260803-7a68dbc8">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260819-d9d7b5b5"><img src="/img/d9d7b5b5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">타지키스탄 하프트쿨 일곱 호수, 산사태가 만든 계곡 여행법<span class="rc">여행과 미식 · 2026-08-19</span></span></a></li><li><a href="/posts/2025/20251126-57d52667"><img src="/img/57d52667/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">볼리비아 와이나포토시 6,088m, 1박 2일 등반보다 고소 적응이 먼저인 이유<span class="rc">여행과 미식 · 2025-11-26</span></span></a></li><li><a href="/posts/2025/20251118-760b4000"><img src="/img/760b4000/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">인도 시킴에서 칸첸중가를 보려면, 허가와 고산병부터 챙겨야 하는 이유<span class="rc">여행과 미식 · 2025-11-18</span></span></a></li><li><a href="/posts/2025/20251230-95749d51"><img src="/img/95749d51/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">볼리비아 코파카바나, 출국권고 속 티티카카 호수 여행은 언제 가능할까<span class="rc">여행과 미식 · 2025-12-30</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

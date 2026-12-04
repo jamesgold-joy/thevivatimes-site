@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260929-60022f5d">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260929-60022f5d">
+<meta property="og:title" content="심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="오사카대학 연구진이 2026년 11월 발표한 연구에서 여성 20명의 밤사이 심박변이도는 월경 주기 마지막 닷새 동안 평소보다 약 16% 낮았습니다. 심박변이도(HRV)는 심장 박동 사이 간격이 얼마나 달라지는지를 보여 주는 값으로, 자율신경의 균형에 따라 잠·피로·호르">
+<meta property="og:description" content="오사카대학 연구진이 2026년 11월 발표한 연구에서 여성 20명의 밤사이 심박변이도는 월경 주기 마지막 닷새 동안 평소보다 약 16% 낮았습니다. 심박변이도(HRV)는 심장 박동 사이 간격이 얼마나 달라지는지를 보여 주는 값으로, 자율신경의 균형에 따라 잠·피로·호르">
+<meta property="og:image" content="https://thevivatimes.com/img/60022f5d/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/60022f5d/photo.jpg">
+<meta name="twitter:title" content="심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법">
+<meta property="article:published_time" content="2026-09-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T04:10:08+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법", "description": "오사카대학 연구진이 2026년 11월 발표한 연구에서 여성 20명의 밤사이 심박변이도는 월경 주기 마지막 닷새 동안 평소보다 약 16% 낮았습니다. 심박변이도(HRV)는 심장 박동 사이 간격이 얼마나 달라지는지를 보여 주는 값으로, 자율신경의 균형에 따라 잠·피로·호르", "datePublished": "2026-09-29T09:00:00+09:00", "dateModified": "2026-12-03T04:10:08+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260929-60022f5d"}, "url": "https://thevivatimes.com/posts/2026/20260929-60022f5d", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4304, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/60022f5d/photo.jpg", "width": 800, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법", "item": "https://thevivatimes.com/posts/2026/20260929-60022f5d"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260929-60022f5d</p><h1>심박변이도(HRV)는 왜 오르내리나, 웨어러블 수치 바르게 읽는 법</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 09월 29일 · 수정 2026년 12월 03일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d&amp;text=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d&amp;title=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95&amp;body=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="심전도 전극을 쓰는 휴대용 심박변이도 측정기" height="1200" src="/img/60022f5d/photo.jpg" width="800"/><figcaption>심전도 전극을 쓰는 휴대용 심박변이도 측정기<br/>사진: Mk2010 · <a href="https://commons.wikimedia.org/wiki/File:Portable_heart_rate_variability_device.JPG" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">오사카대학 연구진이 2026년 11월 발표한 연구에서 여성 20명의 밤사이 심박변이도는 월경 주기 마지막 닷새 동안 평소보다 약 16% 낮았습니다. 심박변이도(HRV)는 심장 박동 사이 간격이 얼마나 달라지는지를 보여 주는 값으로, 자율신경의 균형에 따라 잠·피로·호르몬 변화에 맞춰 오르내립니다. 다만 손목 기기의 측정에는 오차가 있고 정상 범위를 정한 진료 지침도 없으므로, 하루 숫자보다 같은 조건에서 잰 내 기준선의 흐름을 보는 것이 합리적입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새 연구는 HRV 변화에 대해 무엇을 보여 줬나</a></li><li><a href="#s2">HRV는 어떤 원리로 오르내리나</a></li><li><a href="#s3">HRV는 언제부터 건강 지표로 연구됐나</a></li><li><a href="#s4">웨어러블 HRV는 얼마나 믿을 만한가</a></li><li><a href="#s5">내 HRV 숫자는 어떻게 읽어야 하나</a></li><li><a href="#s6">앞으로 어떤 연구가 더 필요한가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>건강한 심장은 메트로놈처럼 똑같은 간격으로 뛰지 않으며, 그 미세한 변동이 HRV입니다.</li><li>1987년 심근경색 생존자 808명 연구에서 HRV가 낮은 집단의 사망 상대위험은 5.3배였습니다.</li><li>2025년 비교 연구에서 기기별 밤사이 HRV 오차는 평균 5.96%에서 16.32%까지 차이가 났습니다.</li><li>하버드 의대 건강 정보지는 HRV에 대한 심장학회 차원의 기준이나 권고가 없다고 설명합니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>RMSSD</b>: 이웃한 심박 간격 차이의 제곱평균제곱근으로, 짧은 시간의 박동 변동을 나타내는 대표 지표입니다.</li><li><b>SDNN</b>: 정상 심박 간격들의 표준편차로, 측정 기간 전체의 변동 폭을 나타냅니다.</li><li><b>호흡성 동부정맥</b>: 숨을 들이쉴 때 심박이 빨라지고 내쉴 때 느려지는 정상적인 리듬 변화입니다.</li></ul></div>
+<h2 id="s1">새 연구는 HRV 변화에 대해 무엇을 보여 줬나</h2><p>오사카대학 연구진은 2026년 11월 9일 국제학술지 「프런티어스 인 디지털 헬스」에 18~20세 여성 20명이 가슴형 심전도 센서를 차고 잔 1,561일의 자료를 분석한 결과를 실었습니다. 월경 주기 마지막 5일에는 난포기보다 밤사이 심박이 1분에 4.66회 많았고 RMSSD는 약 16%, SDNN은 약 11% 낮았습니다.</p><p>HRV가 낮은 날에는 아침 몸 상태와 피로감도 나쁘게 평가됐지만, 연구진은 진단이나 예측 능력은 분석하지 않았으며 더 큰 집단에서 확인이 필요하다고 밝혔습니다.</p>
+<h2 id="s2">HRV는 어떤 원리로 오르내리나</h2><p>심박 간격을 조절하는 것은 의식하지 않아도 작동하는 자율신경계입니다. 교감신경은 위급할 때 심박과 혈압을 올리고, 부교감신경은 긴장 뒤 심박을 늦추며 몸을 쉬게 합니다(클리블랜드 클리닉). 두 신경이 밀고 당기는 과정에서 박동 간격이 조금씩 달라집니다.</p><p>잠이 모자라거나 스트레스가 이어지면 교감신경 쪽으로 기울어 HRV가 낮아지는 경향이 있고, 나이가 들거나 체질량지수가 높아져도 낮아집니다. 반대로 체력이 좋고 스트레스에 잘 견디는 사람은 대체로 HRV가 높습니다.</p>
+<h2 id="s3">HRV는 언제부터 건강 지표로 연구됐나</h2><p>1733년 영국의 스티븐 헤일스가 맥박이 호흡에 따라 달라진다는 것을 처음 기록했고, 1847년 카를 루트비히가 호흡성 동부정맥을 측정했습니다. 1895년 심전도가 나오고 1960년대 디지털 신호 처리가 도입되면서 연구가 크게 늘었습니다(빌먼, 2011).</p><p>전환점은 1987년 연구입니다. 심근경색 생존자 808명의 24시간 심전도를 평균 31개월 추적한 결과, SDNN이 50밀리초 미만인 집단의 사망 상대위험이 100밀리초 초과 집단의 5.3배였습니다. 1996년에는 유럽심장학회와 북미 학회의 공동 태스크포스가 측정 표준을 정리했습니다.</p>
+<h2 id="s4">웨어러블 HRV는 얼마나 믿을 만한가</h2><p>미국 오하이오주립대 연구진은 2025년 건강한 성인 13명이 536일 밤 동안 심전도와 기기 5종을 함께 착용한 자료를 비교했습니다. 밤사이 HRV의 평균 절대 백분율 오차는 기기에 따라 5.96%에서 16.32%까지 벌어졌습니다.</p><p>클리블랜드 클리닉은 2026년 9월 갱신한 안내에서 손목형 기기는 대개 HRV를 정확히 잡아낼 만큼 민감하지 않다고 설명합니다. 2026년 2월 「센서스」에 실린 3개월 관찰 연구에서는 스스로 느낀 스트레스와 밤사이 HRV 사이에 뚜렷한 관련이 없어, HRV에 기반한 컨디션 점수를 조심해서 써야 한다는 결론이 나왔습니다.</p>
+<h3>웨어러블 HRV에 관한 주요 연구와 견해</h3><table><tr><th>기관·연구</th><th>발표</th><th>핵심 내용</th></tr><tr><td>오사카대학</td><td>2026-11-09</td><td>월경 주기 마지막 5일 RMSSD 약 16% 낮음</td></tr><tr><td>클리블랜드 클리닉</td><td>2026-09-02 갱신</td><td>손목형 기기는 대개 HRV 정확도 부족, 심전도가 더 정확</td></tr><tr><td>펩시코 연구소(「센서스」)</td><td>2026-02-19</td><td>자가 보고 스트레스와 HRV 관련 없음</td></tr><tr><td>오하이오주립대</td><td>2025-08</td><td>기기 5종 HRV 오차 5.96~16.32%</td></tr><tr><td>하버드 의대 건강 정보지</td><td>2025-11-01</td><td>학회 기준 없음, 자기 기준선과 비교</td></tr></table>
+<h2 id="s5">내 HRV 숫자는 어떻게 읽어야 하나</h2><p>하버드 의대 건강 정보지는 낮의 활동 영향을 덜 받는 밤사이 측정이 자율신경 상태를 더 잘 보여 준다며, 다른 사람과 비교하지 말고 자기 기준선을 보라고 권합니다. 숫자를 볼 때는 다음을 확인합니다.</p>
+<ul><li>같은 기기로, 잠자는 동안처럼 같은 조건에서 잰 값인가</li><li>하루 값이 아니라 몇 주 동안의 흐름을 보고 있는가</li><li>늦은 취침, 음주, 감기 기운, 월경 주기 같은 사정을 함께 기록했는가</li><li>숫자와 별개로 몸의 느낌과 증상은 어떤가</li><li>가슴 두근거림이나 어지럼 같은 증상이 있으면 수치와 상관없이 진료를 받는가</li></ul>
+<h2 id="s6">앞으로 어떤 연구가 더 필요한가</h2><p>기본 전망은 웨어러블 HRV가 개인의 회복과 생활 변화를 살피는 보조 지표로 자리 잡는 것입니다. 기기별 검증이 꾸준히 이뤄지고 호르몬 측정을 함께 한 대규모 연구가 나오면 해석의 근거가 단단해질 수 있습니다. 반대로 기기마다 계산 방식이 다르고 검증이 늦어지면, 숫자가 실제 건강 상태보다 불안만 키울 수 있다는 점을 경계해야 합니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>HRV가 높을수록 무조건 좋은 건가요?</h3><p>대체로 높은 HRV는 몸이 변화에 잘 적응한다는 뜻으로 해석되지만, 나이와 체력, 유전에 따라 사람마다 값이 크게 다르고 정해진 정상 기준도 없습니다.</p><h3>오늘 HRV가 갑자기 낮게 나왔는데 걱정해야 하나요?</h3><p>늦은 취침이나 음주처럼 일시적인 이유로도 하루 값은 떨어질 수 있습니다. 며칠의 흐름과 몸 상태를 함께 보고, 증상이 있으면 의료진과 상의하는 것이 좋습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 HRV가 낮았던 날 전후로 잠과 일정에는 어떤 변화가 있었나요?</li><li>기기가 보여 주는 컨디션 점수와 내 몸의 느낌이 다를 때 무엇을 믿어야 할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=43074892&amp;rettype=abstract&amp;retmode=text" rel="nofollow">오사카대학 연구진(Frontiers in Digital Health, PubMed), 「Nocturnal heart rate variability across the menstrual cycle and its within-subject coupling with daily premenstrual symptoms」, 2026-11-09</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=40834291&amp;rettype=abstract&amp;retmode=text" rel="nofollow">오하이오주립대 연구진(Physiological Reports, PubMed), 「Validation of nocturnal resting heart rate and heart rate variability in consumer wearables」, 2025-08-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=41755264&amp;rettype=abstract&amp;retmode=text" rel="nofollow">펩시코 게토레이 스포츠과학연구소(Sensors, PubMed), 「Disconnection Between Self-Reported Wellbeing and Heart Rate Variability from Wearables」, 2026-02-19</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=3812275&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Kleiger 외(American Journal of Cardiology, PubMed), 「Decreased heart rate variability and its association with increased mortality after acute myocardial infarction」, 1987-02-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=22144961&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Billman(Frontiers in Physiology, PubMed), 「Heart rate variability - a historical perspective」, 2011-11-29</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=8598068&amp;rettype=abstract&amp;retmode=text" rel="nofollow">유럽심장학회·북미 심박조율전기생리학회 태스크포스(Circulation, PubMed), 「Heart rate variability: standards of measurement, physiological interpretation and clinical use」, 1996-03-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=29034226&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Shaffer·Ginsberg(Frontiers in Public Health, PubMed), 「An Overview of Heart Rate Variability Metrics and Norms」, 2017-09-28</a></li><li><a href="https://my.clevelandclinic.org/health/symptoms/21773-heart-rate-variability-hrv" rel="nofollow">클리블랜드 클리닉(Cleveland Clinic), 「Heart Rate Variability (HRV)」, 2026-09-02</a></li><li><a href="https://www.health.harvard.edu/heart-health/how-relevant-is-heart-rate-variability" rel="nofollow">하버드 의대 건강 정보지(Harvard Health Publishing), 「How relevant is heart rate variability?」, 2025-11-01</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#심박변이도 #HRV #웨어러블 #스마트워치 #자율신경 #수면</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d&amp;text=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d&amp;title=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95&amp;body=%EC%8B%AC%EB%B0%95%EB%B3%80%EC%9D%B4%EB%8F%84%28HRV%29%EB%8A%94%20%EC%99%9C%20%EC%98%A4%EB%A5%B4%EB%82%B4%EB%A6%AC%EB%82%98%2C%20%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94%20%EC%88%98%EC%B9%98%20%EB%B0%94%EB%A5%B4%EA%B2%8C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260929-60022f5d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260929-43517888"><img src="/img/43517888/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">HRV로 운동 강도를 정하면 정말 더 좋아질까, 임상시험이 답한 것<span class="rc">건강과 의학 · 2026-09-29</span></span></a></li><li><a href="/posts/2025/20250902-69c893c6"><img src="/img/69c893c6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">남성 생식 건강, 정자 수는 정말 줄고 있고 무엇이 영향을 주나<span class="rc">건강과 의학 · 2025-09-02</span></span></a></li><li><a href="/posts/2026/20261004-19699934"><img src="/img/19699934/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">저녁 운동이 잠을 방해할까, 강도와 끝내는 시각이 가른다<span class="rc">건강과 의학 · 2026-10-04</span></span></a></li><li><a href="/posts/2026/20261129-ede7deb1"><img src="/img/ede7deb1/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">가민 러닝 다이내믹스, 케이던스·보폭·수직진폭·지면접촉시간 읽는 법<span class="rc">건강과 의학 · 2026-11-29</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

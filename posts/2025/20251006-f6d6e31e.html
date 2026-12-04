@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>2025년 노벨 생리의학상, 면역의 브레이크 조절 T세포는 어디까지 왔나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20251006-f6d6e31e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20251006-f6d6e31e">
+<meta property="og:title" content="2025년 노벨 생리의학상, 면역의 브레이크 조절 T세포는 어디까지 왔나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 6월 30일 미국 식품의약국(FDA)이 기증자의 조절 T세포를 정제해 쓰는 세포 치료제 오르카-T(Orca-T)를 승인하면서, 2025년 노벨 생리의학상의 발견이 실제 치료로 이어지기 시작했습니다. 사카구치 시몬, 메리 브런카우, 프레드 람스델은 면역계가 내">
+<meta property="og:description" content="2026년 6월 30일 미국 식품의약국(FDA)이 기증자의 조절 T세포를 정제해 쓰는 세포 치료제 오르카-T(Orca-T)를 승인하면서, 2025년 노벨 생리의학상의 발견이 실제 치료로 이어지기 시작했습니다. 사카구치 시몬, 메리 브런카우, 프레드 람스델은 면역계가 내">
+<meta property="og:image" content="https://thevivatimes.com/img/f6d6e31e/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/f6d6e31e/photo.jpg">
+<meta name="twitter:title" content="2025년 노벨 생리의학상, 면역의 브레이크 조절 T세포는 어디까지 왔나">
+<meta property="article:published_time" content="2025-10-06T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T01:45:58+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2025년 노벨 생리의학상, 면역의 브레이크 조절 T세포는 어디까지 왔나", "description": "2026년 6월 30일 미국 식품의약국(FDA)이 기증자의 조절 T세포를 정제해 쓰는 세포 치료제 오르카-T(Orca-T)를 승인하면서, 2025년 노벨 생리의학상의 발견이 실제 치료로 이어지기 시작했습니다. 사카구치 시몬, 메리 브런카우, 프레드 람스델은 면역계가 내", "datePublished": "2025-10-06T09:00:00+09:00", "dateModified": "2026-12-03T01:45:58+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20251006-f6d6e31e"}, "url": "https://thevivatimes.com/posts/2025/20251006-f6d6e31e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 4368, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/f6d6e31e/photo.jpg", "width": 800, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "2025년 노벨 생리의학상, 면역의 브레이크 조절 T세포는 어디까지 왔나", "item": "https://thevivatimes.com/posts/2025/20251006-f6d6e31e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 2025년 노벨 생리의학상, 면역의 브레이크 조절 T세포는 어디까지 왔나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20251006-f6d6e31e</p><h1>2025년 노벨 생리의학상, 면역의 브레이크 조절 T세포는 어디까지 왔나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2025년 10월 06일 · 수정 2026년 12월 03일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e&amp;text=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e&amp;title=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2017년 문화공로자로 선정된 사카구치 시몬 교수" height="1200" src="/img/f6d6e31e/photo.jpg" width="800"/><figcaption>2017년 문화공로자로 선정된 사카구치 시몬 교수<br/>사진: 大臣官房人事課 · <a href="https://commons.wikimedia.org/wiki/File:Shimon_Sakaguchi_201711.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener" target="_blank">CC BY 4.0</a></figcaption></figure>
+<p class="lead">2026년 6월 30일 미국 식품의약국(FDA)이 기증자의 조절 T세포를 정제해 쓰는 세포 치료제 오르카-T(Orca-T)를 승인하면서, 2025년 노벨 생리의학상의 발견이 실제 치료로 이어지기 시작했습니다. 사카구치 시몬, 메리 브런카우, 프레드 람스델은 면역계가 내 몸을 공격하지 않게 막는 말초 면역관용의 원리를 밝혔고, 그 중심에 조절 T세포가 있습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">노벨상 이듬해, 조절 T세포 치료는 어디까지 왔나</a></li><li><a href="#s2">면역계는 왜 평소 내 몸을 공격하지 않을까</a></li><li><a href="#s3">세 번의 발견은 어떻게 하나로 이어졌나</a></li><li><a href="#s4">노벨위원회와 임상 연구는 무엇을 확인했나</a></li><li><a href="#s5">조절 T세포 관련 뉴스는 어떻게 읽어야 할까</a></li><li><a href="#s6">앞으로 조절 T세포 치료는 어떻게 바뀔까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>사카구치 시몬은 1995년 CD25를 지닌 T세포를 없애면 생쥐에게 여러 자가면역질환이 생긴다는 것을 보였습니다.</li><li>Foxp3 유전자는 2001년 스커피 생쥐에서 발견됐고, 2003년 조절 T세포 발달의 열쇠로 확인됐습니다.</li><li>오르카-T 3상 시험에서 1년 안에 중등도 이상 만성 이식편대숙주병이 생긴 비율은 12.6%로, 표준 예방법군 44.0%보다 낮았습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>조절 T세포(Treg)</b>: 다른 면역세포의 활동을 억눌러 면역계가 자기 조직을 공격하지 않게 하는 T세포입니다.</li><li><b>말초 면역관용</b>: 가슴샘(흉선) 밖 몸 곳곳에서 조절 T세포 등이 자기 조직에 대한 면역 반응을 억제하는 원리입니다.</li><li><b>이식편대숙주병(GVHD)</b>: 이식받은 기증자의 면역세포가 환자의 몸을 남으로 여기고 공격하는 합병증입니다.</li></ul></div>
+<h2 id="s1">노벨상 이듬해, 조절 T세포 치료는 어디까지 왔나</h2><p>미국 식품의약국은 2026년 6월 30일 오르카 바이오(Orca Bio)의 세포 치료제 오르카-T(제품명 Tregzi)를 승인했습니다. 혈액암으로 조혈모세포 이식을 받는 성인에게 기증자의 조절 T세포를 정제해 함께 넣어, 만성 이식편대숙주병 없이 지내는 기간을 늘리는 용도입니다. 학술지 Molecular Diagnosis &amp; Therapy는 2026년 11월호에 승인 과정을 정리했습니다.</p><p>조절 T세포는 2025년 노벨 생리의학상 수상자들이 밝힌 면역의 브레이크로, 첫 발견에서 승인된 치료까지 30년 넘게 걸렸습니다.</p>
+<h2 id="s2">면역계는 왜 평소 내 몸을 공격하지 않을까</h2><p>T세포는 바이러스와 세균을 찾아 공격하는 면역세포입니다. 그런데 일부 T세포는 자기 조직을 적으로 잘못 알아볼 수 있습니다. 1980년대까지 학계는 이런 위험한 세포가 가슴샘에서 걸러지는 중추 관용만으로 균형이 유지된다고 봤습니다.</p><p>세 수상자는 가슴샘 밖에서도 감시가 이뤄진다는 것을 보였습니다. 조절 T세포가 다른 면역세포의 지나친 반응을 누르는 원리로, 이를 말초 면역관용이라 부릅니다. 면역 반응이 너무 강하면 자가면역질환과 알레르기가, 너무 억눌리면 암이 생기기 쉽습니다.</p>
+<h2 id="s3">세 번의 발견은 어떻게 하나로 이어졌나</h2><p>1995년 사카구치는 정상 생쥐의 말초 CD4 T세포 가운데 약 10%가 CD25라는 표지를 지닌다는 데 주목했습니다. 이 세포를 뺀 T세포를 가슴샘 없는 생쥐에 넣자 갑상샘염·위염 같은 자가면역질환이 생겼고, CD25 양성 세포를 돌려주면 병이 막혔습니다.</p><p>2001년 미국 셀텍 카이로사이언스(Celltech Chiroscience)의 브런카우와 람스델은 심한 자가면역 증상으로 일찍 죽는 스커피(scurfy) 생쥐의 원인 유전자를 찾아 Foxp3라 이름 붙였습니다(Nature Genetics). 같은 유전자의 사람 돌연변이는 IPEX 증후군을 일으킵니다.</p><p>2003년 사카구치 연구팀은 Foxp3가 조절 T세포에서만 발현되고, 이 유전자를 넣으면 일반 T세포가 조절 T세포처럼 바뀐다는 것을 보여 두 발견을 연결했습니다(Science).</p>
+<h2 id="s4">노벨위원회와 임상 연구는 무엇을 확인했나</h2><p>노벨위원회는 2025년 10월 6일 발표에서 이 발견이 면역계의 작동과, 왜 모든 사람이 심각한 자가면역질환에 걸리지 않는지를 이해하는 데 결정적이었다고 평가했습니다.</p><p>대표적 결과가 오르카-T의 3상 시험(Precision-T)입니다. 2026년 3월 학술지 Blood에 실린 논문에서 급성 백혈병·골수이형성증후군 성인 187명을 나눠 비교하자, 1년 뒤 중등도 이상 만성 이식편대숙주병 없이 생존한 비율은 오르카-T군 78.0%, 표준 예방법군 38.4%였습니다. 재발과 무관한 사망률도 3.4% 대 13.2%로 낮았습니다.</p>
+<h3>조절 T세포 연구 연표</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>1995</td><td>사카구치, CD25 양성 T세포의 억제 기능 보고</td><td>조절 T세포의 존재 제시</td></tr><tr><td>2001</td><td>브런카우·람스델, 스커피 생쥐의 Foxp3 돌연변이 규명</td><td>사람 IPEX 증후군과 연결</td></tr><tr><td>2003</td><td>사카구치 연구팀, Foxp3의 역할 증명</td><td>세포와 유전자의 연결</td></tr><tr><td>2025</td><td>세 사람 노벨 생리의학상 공동 수상</td><td>말초 면역관용 공로 인정</td></tr><tr><td>2026</td><td>미국 FDA, 오르카-T 승인</td><td>조절 T세포를 쓴 치료의 임상 적용</td></tr></table>
+<h2 id="s5">조절 T세포 관련 뉴스는 어떻게 읽어야 할까</h2><p>조절 T세포 연구에는 두 방향이 있습니다. 자가면역질환과 이식에서는 이 세포를 보태 면역을 누르고, 암에서는 이 세포의 억제를 풀어 면역 공격을 키우려 합니다. 새 소식은 다음을 확인하며 읽습니다.</p>
+<ul><li>조절 T세포를 늘리는 접근인가, 약하게 하는 접근인가</li><li>생쥐 실험인가, 사람 대상 임상시험인가, 몇 상 시험인가</li><li>승인 범위가 어디까지인가(오르카-T는 일치 기증자 이식을 받는 혈액암 성인)</li><li>감염 같은 부작용과 비용 정보가 함께 나왔는가</li></ul>
+<h2 id="s6">앞으로 조절 T세포 치료는 어떻게 바뀔까</h2><p>2026년 10월 Frontiers in Immunology에 실린 총설은 염증 조직 안에서의 불안정성과 짧은 지속 기간을 조절 T세포 치료의 걸림돌로 꼽고, 유전자 조작으로 지속성과 특이성을 높이는 연구를 소개했습니다. 낙관 시나리오는 이식에서 확인된 효과가 류머티즘 관절염·1형 당뇨병 같은 자가면역질환으로 넓어지는 것입니다. 효과가 오래가지 않거나 비용 부담이 크면 쓰임이 일부 환자에 머물 수 있습니다. 자가면역질환 대상 시험 결과가 갈림길을 알려 줄 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>조절 T세포와 암 면역치료는 어떤 관계인가요?</h3><p>사카구치는 조절 T세포의 억제 기능을 약하게 하면 암세포에 대한 면역 공격을 키울 수 있다고 설명합니다. 면역의 브레이크를 푸는 방향의 전략입니다.</p><h3>오르카-T는 자가면역질환에도 쓰이나요?</h3><p>2026년 6월 승인된 용도는 혈액암으로 일치 기증자 조혈모세포 이식을 받는 성인입니다. 자가면역질환을 겨냥한 조절 T세포 치료는 아직 임상시험 단계입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>주류 학설과 다른 결과를 얻은 연구자가 30년 가까이 연구를 이어 가려면 무엇이 필요할까요?</li><li>면역을 누르는 치료와 키우는 치료가 같은 세포에서 나왔다는 점은 무엇을 말해 줍니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.nobelprize.org/prizes/medicine/2025/press-release/" rel="nofollow">노벨상 공식 사이트(Nobel Assembly at Karolinska Institutet), 「Press release: The Nobel Prize in Physiology or Medicine 2025」, 2025-10-06</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=7636184&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Journal of Immunology), 「Immunologic self-tolerance maintained by activated T cells expressing IL-2 receptor alpha-chains (CD25)」, 1995-08-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=11138001&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Nature Genetics), 「Disruption of a new forkhead/winged-helix protein, scurfin, results in the fatal lymphoproliferative disorder of the scurfy mouse」, 2001-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=12522256&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Science), 「Control of regulatory T cell development by the transcription factor Foxp3」, 2003-02-14</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=41385341&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Blood), 「Orca-T vs allogeneic hematopoietic stem cell transplantation (Precision-T): a multicenter, randomized phase 3 trial」, 2026-03-12</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42753097&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Molecular Diagnosis &amp; Therapy), 「Orca-T: First Approval」, 2026-09-17</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42991499&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Frontiers in Immunology), 「Regulatory T cell function and engineering for next generation cell therapies」, 2026-10-19</a></li><li><a href="https://www.osaka-u.ac.jp/en/news/global_outlook/research_highlights/rh_01_202512" rel="nofollow">오사카대학(University of Osaka), 「A journey of curiosity and conviction - The story of Nobel laureate Professor Shimon Sakaguchi」, 2026-12-03</a></li><li><a href="https://sj.jst.go.jp/news/202510/n1020-01p.html" rel="nofollow">일본과학기술진흥기구(JST) Science Japan, 「Nobel Prize in Physiology or Medicine Awarded to Specially Appointed Professor Sakaguchi of the University of Osaka」, 2025-10-20</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#노벨생리의학상 #조절T세포 #사카구치시몬 #면역관용 #자가면역질환 #세포치료제 #Foxp3</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e&amp;text=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e&amp;title=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=2025%EB%85%84%20%EB%85%B8%EB%B2%A8%20%EC%83%9D%EB%A6%AC%EC%9D%98%ED%95%99%EC%83%81%2C%20%EB%A9%B4%EC%97%AD%EC%9D%98%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%A1%B0%EC%A0%88%20T%EC%84%B8%ED%8F%AC%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251006-f6d6e31e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260807-d50a67ed"><img src="/img/d50a67ed/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2026-08-07</span></span></a></li><li><a href="/posts/2026/20261019-ad5464ba"><img src="/img/ad5464ba/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">딥시크 &#x27;소원 빌기식&#x27; 코딩, 말로 시키는 개발은 어디까지 믿을까<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2026/20261019-19c8703f"><img src="/img/19c8703f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앤트로픽 사내 보고서로 본 AI 에이전트와 신입 채용, 어디까지 믿을까<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2026/20261010-c7bf6f94"><img src="/img/c7bf6f94/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">추론 모델은 기존 언어 모델과 무엇이 다른가<span class="rc">시사와 공부(AI·IT) · 2026-10-10</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

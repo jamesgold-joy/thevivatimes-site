@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>제이미슨 그리어는 왜 관세의 근거를 무역법 301조로 바꿨나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20250804-0f3436dc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20250804-0f3436dc">
+<meta property="og:title" content="제이미슨 그리어는 왜 관세의 근거를 무역법 301조로 바꿨나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="제이미슨 그리어(Jamieson Greer) 미국 무역대표부(USTR) 대표는 2026년 11월 25일 한국을 포함한 14개 경제권의 구조적 과잉생산이 불합리하다고 판정하고 한국산 모든 상품에 최대 15% 관세를 제안했습니다. 2026년 2월 대법원이 비상경제권한법(I">
+<meta property="og:description" content="제이미슨 그리어(Jamieson Greer) 미국 무역대표부(USTR) 대표는 2026년 11월 25일 한국을 포함한 14개 경제권의 구조적 과잉생산이 불합리하다고 판정하고 한국산 모든 상품에 최대 15% 관세를 제안했습니다. 2026년 2월 대법원이 비상경제권한법(I">
+<meta property="og:image" content="https://thevivatimes.com/img/0f3436dc/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/0f3436dc/photo.jpg">
+<meta name="twitter:title" content="제이미슨 그리어는 왜 관세의 근거를 무역법 301조로 바꿨나">
+<meta property="article:published_time" content="2025-08-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T19:17:32+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "제이미슨 그리어는 왜 관세의 근거를 무역법 301조로 바꿨나", "description": "제이미슨 그리어(Jamieson Greer) 미국 무역대표부(USTR) 대표는 2026년 11월 25일 한국을 포함한 14개 경제권의 구조적 과잉생산이 불합리하다고 판정하고 한국산 모든 상품에 최대 15% 관세를 제안했습니다. 2026년 2월 대법원이 비상경제권한법(I", "datePublished": "2025-08-04T09:00:00+09:00", "dateModified": "2026-12-02T19:17:32+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20250804-0f3436dc"}, "url": "https://thevivatimes.com/posts/2025/20250804-0f3436dc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 3913, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/0f3436dc/photo.jpg", "width": 1200, "height": 764}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "제이미슨 그리어는 왜 관세의 근거를 무역법 301조로 바꿨나", "item": "https://thevivatimes.com/posts/2025/20250804-0f3436dc"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 제이미슨 그리어는 왜 관세의 근거를 무역법 301조로 바꿨나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20250804-0f3436dc</p><h1>제이미슨 그리어는 왜 관세의 근거를 무역법 301조로 바꿨나</h1><p class="meta"><a href="/people/">인물</a> · 2025년 08월 04일 · 수정 2026년 12월 02일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc&amp;text=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc&amp;title=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98&amp;body=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="무역대표부 대표 취임 선서를 하는 제이미슨 그리어" height="764" src="/img/0f3436dc/photo.jpg" width="1200"/><figcaption>무역대표부 대표 취임 선서를 하는 제이미슨 그리어<br/>사진: Office of the United States Trade Representative · <a href="https://commons.wikimedia.org/wiki/File:Vice_President_JD_Vance_swears_in_Jamieson_Greer_as_U.S._Trade_Representative.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">제이미슨 그리어(Jamieson Greer) 미국 무역대표부(USTR) 대표는 2026년 11월 25일 한국을 포함한 14개 경제권의 구조적 과잉생산이 불합리하다고 판정하고 한국산 모든 상품에 최대 15% 관세를 제안했습니다. 2026년 2월 대법원이 비상경제권한법(IEEPA)으로는 관세를 매길 수 없다고 판결하자, 조사와 공청회를 거쳐야 하는 무역법 301조로 관세의 법적 근거를 다시 세우는 것입니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">그리어는 2026년 11월 무엇을 발표했나</a></li><li><a href="#s2">301조 관세는 상호관세와 무엇이 다른가</a></li><li><a href="#s3">공군 법무관은 어떻게 통상 사령탑이 됐나</a></li><li><a href="#s4">전문가들은 그리어의 방식을 어떻게 평가하나</a></li><li><a href="#s5">그리어의 통상 협상에서 무엇을 읽어야 하나</a></li><li><a href="#s6">앞으로 관세는 어떻게 될까</a></li><li><a href="#s7">한국과는 어떤 약속이 걸려 있나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>그리어는 2025년 2월 27일 상원 인준을 받은 제20대 무역대표부 대표입니다.</li><li>트럼프 1기에 로버트 라이트하이저 대표의 비서실장으로 대중국 관세와 미국·멕시코·캐나다 협정(USMCA) 협상에 참여했습니다.</li><li>미국 대법원은 2026년 2월 20일 비상경제권한법이 대통령에게 관세 부과 권한을 주지 않는다고 판결했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>무역법 301조</b>: 외국 정부의 불합리하거나 차별적인 관행이 미국 상거래를 해친다고 판단될 때 무역대표부가 조사해 관세 등으로 대응하게 한 1974년 무역법 조항입니다.</li><li><b>구조적 과잉생산</b>: 보조금·국책 금융·산업 계획 때문에 수요와 상관없이 공장이 계속 생산하는 상태를 가리키는 미국 정부의 개념입니다.</li><li><b>비상경제권한법(IEEPA)</b>: 국가비상사태 때 대통령이 외국과의 거래를 규제하게 한 1977년 법으로, 트럼프 2기 상호관세의 근거였습니다.</li></ul></div>
+<h2 id="s1">그리어는 2026년 11월 무엇을 발표했나</h2><p>무역대표부는 2026년 11월 25일 3월 11일 시작한 16개 경제권 조사 가운데 14곳에 대해 과잉생산 관행이 미국 상거래를 해친다고 판정했습니다. 한국에 대해서는 자동차·반도체·석유화학을 지목하고 국책은행의 우대 대출을 문제 삼았습니다. 중국에는 최대 20%, 인도에는 최대 25%가 제안됐고 멕시코와 노르웨이는 판정이 미뤄졌습니다.</p><p>산업통상부는 12월 1일 업종 단체들과 민관합동 태스크포스 회의를 열어 보고서의 사실관계 오류를 점검하고 1월 공청회에 대비하기로 했습니다(이투데이, 2026년 12월 1일).</p>
+<h2 id="s2">301조 관세는 상호관세와 무엇이 다른가</h2><p>미국 헌법은 관세를 매길 권한을 의회에 줍니다. 대법원은 2026년 2월 20일 비상경제권한법의 수입 규제 권한에 관세가 포함되지 않는다고 판결했고, 이로써 모든 교역국에 최소 10%를 매기던 상호관세의 근거가 사라졌습니다.</p><p>301조는 의회가 이미 위임한 권한이지만 절차가 까다롭습니다. 브루킹스연구소(Brookings Institution)는 2026년 3월 16일 분석에서 301조가 관세 전에 서면 의견과 공청회, 행정 기록과 법적 판정을 요구한다고 설명했습니다. 그리어의 관세가 조사 보고서와 의견 수렴의 형태를 띠는 이유입니다.</p>
+<h2 id="s3">공군 법무관은 어떻게 통상 사령탑이 됐나</h2><p>그리어는 브리검영대학교에서 국제학을 전공하고 버지니아대 로스쿨에서 법학박사(J.D.)를, 파리정치대학과 파리1대학에서 국제경영법 석사를 받았습니다. 공군 법무관으로 이라크에 파견된 뒤 워싱턴 로펌에서 통상·안보 사건을 맡았습니다.</p><p>미중 무역전쟁 시기에는 라이트하이저 대표의 비서실장으로 대중국 관세와 1단계 무역합의, USMCA 의회 비준 작업을 함께했습니다. 그가 이끄는 무역대표부 자체도 1962년 무역확장법이 만든 특별무역대표에서 출발해 1988년 법으로 301조 집행 책임까지 넘겨받은 조직입니다.</p>
+<h2 id="s4">전문가들은 그리어의 방식을 어떻게 평가하나</h2><p>브루킹스연구소는 301조가 역사적으로 아주 드물게 쓰였고 일방 조치라는 점에서 교역국의 반발을 불러 왔다고 지적했습니다. 또 가동률 80% 미만을 과잉생산의 증거로 삼는 틀이 이례적으로 넓고, 학자들이 이런 논리에 회의적이라고 평가했습니다.</p><p>그리어는 반대로 관세가 성과를 냈다고 주장합니다. 그는 2026년 11월 월스트리트저널 기고에서 외국 수출업체가 2025년 관세 인상분의 40~50%가량을 흡수했다는 연구를 들고, 세계 국내총생산의 40% 가까이를 차지하는 19개 교역국이 미국과 협정을 맺었다고 밝혔습니다.</p>
+<h3>제이미슨 그리어와 무역대표부 연표</h3><table><tr><th>시기</th><th>사건</th><th>의미</th></tr><tr><td>1962~1963년</td><td>무역확장법, 특별무역대표실 설치</td><td>무역대표부의 출발</td></tr><tr><td>1988년</td><td>종합무역법으로 301조 집행 책임 이관</td><td>301조가 무역대표부의 무기가 됨</td></tr><tr><td>트럼프 1기</td><td>그리어, 라이트하이저 대표 비서실장</td><td>대중국 관세·USMCA 협상</td></tr><tr><td>2025-02-27</td><td>제20대 무역대표부 대표 인준</td><td>트럼프 2기 통상 사령탑</td></tr><tr><td>2026-02-20</td><td>대법원, 비상경제권한법 관세 무효</td><td>상호관세 근거 상실</td></tr><tr><td>2026-11-25</td><td>14개 경제권 301조 판정</td><td>한국 최대 15% 관세 제안</td></tr></table>
+<h2 id="s5">그리어의 통상 협상에서 무엇을 읽어야 하나</h2><p>그리어의 행보는 관세율보다 법적 근거와 절차를 먼저 보라고 알려 줍니다. 한국 기업과 독자가 확인할 점은 다음과 같습니다.</p>
+<ul><li>관세의 근거 법이 무엇인지(301조·232조 등)</li><li>관보에 실린 제안 세율이 상한인지 확정치인지</li><li>의견 제출 기한과 공청회 일정</li><li>기존 무역합의의 약속이 세율에 반영됐는지</li><li>제외 품목 목록에 내 업종이 있는지</li></ul>
+<h2 id="s6">앞으로 관세는 어떻게 될까</h2><p>무역대표부는 한국 관세안이 기존 한미 합의의 약속과 진행 중인 협의를 반영했다고 밝혔습니다. 협의가 진전되면 제안 상한보다 낮거나 제외 품목이 넓어질 수 있고, 반대로 다른 301조 조사가 이어지면 부담이 커질 수 있습니다. 1월 공청회에서 나오는 미국 업계의 의견과 최종 관보가 갈림길을 알리는 신호입니다.</p>
+<h2 id="s7">한국과는 어떤 약속이 걸려 있나</h2><p>한미 두 정상은 2025년 11월 14일 한국 전략적 무역·투자 합의를 재확인했습니다. 한국은 미국 안전기준 차량의 5만 대 수입 한도를 없애고, 온라인 플랫폼 규제 등에서 미국 기업을 차별하지 않기로 약속했습니다. 이 약속을 지키고 있는지가 이번 관세안 협의의 바탕이 됩니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>15% 관세는 이미 확정된 것인가요?</h3><p>아닙니다. 무역대표부가 제안한 상한이며, 2027년 1월 서면 의견과 공청회를 거쳐 최종 조치가 정해집니다.</p><h3>그리어는 어떤 경력을 거쳤나요?</h3><p>공군 법무관으로 이라크에 파견됐고, 트럼프 1기 무역대표부 비서실장과 로펌 파트너를 거쳤습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>관세를 정하는 권한은 의회와 대통령 가운데 누구에게 있어야 할까요?</li><li>구조적 과잉생산이라는 기준은 한국 제조업에 얼마나 들어맞을까요?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural" rel="nofollow">미국 무역대표부(USTR), 「USTR Makes Determinations and Proposes Actions in 14 Section 301 Investigations Relating to Structural Excess Capacity」, 2026-11-25</a></li><li><a href="https://ustr.gov/about/leadership/us-trade-representative" rel="nofollow">미국 무역대표부(USTR), 「U.S. Trade Representative Jamieson Greer」, 2026-12-02</a></li><li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ambassador-greer-pens-letter-editor-wall-street-journal-how-tariffs-are-advancing-americans-long" rel="nofollow">미국 무역대표부(USTR), 「Ambassador Greer Pens Letter to the Editor of the Wall Street Journal」, 2026-11-16</a></li><li><a href="https://ustr.gov/about-us/history" rel="nofollow">미국 무역대표부(USTR), 「History of the United States Trade Representative」, 2026-12-02</a></li><li><a href="https://ustr.gov/about/policy-offices/press-office/fact-sheets/2025/november/fact-sheet-united-states-and-korea-agree-korea-strategic-trade-and-investment-deal" rel="nofollow">미국 무역대표부(USTR), 「Fact Sheet: The United States and Korea Agree to the Korea Strategic Trade and Investment Deal」, 2025-11-14</a></li><li><a href="https://www.uscc.gov/sites/default/files/2024-05/Jamieson_Greer_Bio.pdf" rel="nofollow">미중경제안보검토위원회(USCC), 「Jamieson Greer Bio」, 2024-05-01</a></li><li><a href="https://www.supremecourt.gov/opinions/25pdf/607us2r12_8nj9.pdf" rel="nofollow">미국 연방대법원, 「Learning Resources, Inc. v. Trump, No. 24-1287」, 2026-02-20</a></li><li><a href="https://www.brookings.edu/articles/after-ieepa-new-section-301-investigations-and-why-public-input-matters" rel="nofollow">브루킹스연구소(Brookings Institution), 「After IEEPA: New Section 301 investigations and why public input matters」, 2026-03-16</a></li><li><a href="https://www.etoday.co.kr/news/view/2654985" rel="nofollow">이투데이, 「정부, 美 301조 '15% 관세' 대응 TF 가동⋯내달 공청회 총력 대응」, 2026-12-01</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#제이미슨그리어 #미국무역대표부 #무역법301조 #과잉생산 #관세 #한미통상</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc&amp;text=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc&amp;title=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98&amp;body=%EC%A0%9C%EC%9D%B4%EB%AF%B8%EC%8A%A8%20%EA%B7%B8%EB%A6%AC%EC%96%B4%EB%8A%94%20%EC%99%9C%20%EA%B4%80%EC%84%B8%EC%9D%98%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EB%AC%B4%EC%97%AD%EB%B2%95%20301%EC%A1%B0%EB%A1%9C%20%EB%B0%94%EA%BF%A8%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20250804-0f3436dc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2024/20241120-a9c63cc6"><img src="/img/a9c63cc6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하워드 러트닉 상무장관, 9·11 생존 경영자는 통상을 어떻게 움직이나<span class="rc">인물 · 2024-11-20</span></span></a></li><li><a href="/posts/2025/20250808-8014017d"><img src="/img/8014017d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">스티븐 미란은 왜 연준 독립성을 다시 설계하자고 했나<span class="rc">인물 · 2025-08-08</span></span></a></li><li><a href="/posts/2026/20260202-c9ccd945"><img src="/img/c9ccd945/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">케빈 워시, 최연소 연준 이사에서 금리 올린 연준 의장까지<span class="rc">인물 · 2026-02-02</span></span></a></li><li><a href="/posts/2024/20241115-0d3a1e0f"><img src="/img/0d3a1e0f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">로버트 F. 케네디 주니어, 환경 변호사에서 백신 논쟁의 보건장관으로<span class="rc">인물 · 2024-11-15</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

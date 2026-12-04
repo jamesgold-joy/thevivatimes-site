@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261121-38e8cf34">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261121-38e8cf34">
+<meta property="og:title" content="한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="이재명 대통령과 다카이치 사나에 일본 총리는 2026년 11월 17일 필리핀 마닐라에서 만나 공급망과 에너지 안보 협력을 강화하기로 했습니다. 한일 교역은 1965년 2억 2000만 달러에서 2024년 772억 달러로 커졌지만 한국 무역에서 일본 비중은 5.9%로 낮아">
+<meta property="og:description" content="이재명 대통령과 다카이치 사나에 일본 총리는 2026년 11월 17일 필리핀 마닐라에서 만나 공급망과 에너지 안보 협력을 강화하기로 했습니다. 한일 교역은 1965년 2억 2000만 달러에서 2024년 772억 달러로 커졌지만 한국 무역에서 일본 비중은 5.9%로 낮아">
+<meta property="og:image" content="https://thevivatimes.com/img/38e8cf34/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/38e8cf34/photo.jpg">
+<meta name="twitter:title" content="한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나">
+<meta property="article:published_time" content="2026-11-21T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T17:13:48+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나", "description": "이재명 대통령과 다카이치 사나에 일본 총리는 2026년 11월 17일 필리핀 마닐라에서 만나 공급망과 에너지 안보 협력을 강화하기로 했습니다. 한일 교역은 1965년 2억 2000만 달러에서 2024년 772억 달러로 커졌지만 한국 무역에서 일본 비중은 5.9%로 낮아", "datePublished": "2026-11-21T09:00:00+09:00", "dateModified": "2026-12-02T17:13:48+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261121-38e8cf34"}, "url": "https://thevivatimes.com/posts/2026/20261121-38e8cf34", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3496, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/38e8cf34/photo.jpg", "width": 1200, "height": 801}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나", "item": "https://thevivatimes.com/posts/2026/20261121-38e8cf34"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261121-38e8cf34</p><h1>한일 정상 셔틀외교 정착, 경제 협력은 어디까지 왔나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 11월 21일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34&amp;text=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34&amp;title=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="마닐라에서 열린 한일 정상회담" height="801" src="/img/38e8cf34/photo.jpg" width="1200"/><figcaption>마닐라에서 열린 한일 정상회담<br/>사진: 内閣広報室 / Cabinet Public Affairs Office · <a href="https://commons.wikimedia.org/wiki/File:Sanae_Takaichi_and_Lee_Jae_Myung_at_ASEAN_2026_-_01.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener" target="_blank">CC BY 4.0</a></figcaption></figure>
+<p class="lead">이재명 대통령과 다카이치 사나에 일본 총리는 2026년 11월 17일 필리핀 마닐라에서 만나 공급망과 에너지 안보 협력을 강화하기로 했습니다. 한일 교역은 1965년 2억 2000만 달러에서 2024년 772억 달러로 커졌지만 한국 무역에서 일본 비중은 5.9%로 낮아져, 두 나라는 의존 관계에서 경쟁하며 협력하는 관계로 바뀌었습니다. 2019년 수출규제 갈등과 2023년 복원 과정은 정치 갈등이 경제로 얼마나 빨리 번지는지 보여 줍니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">마닐라 한일 정상회담에서 무엇을 합의했나</a></li><li><a href="#s2">한일 경제는 어떻게 맞물려 있나</a></li><li><a href="#s3">한일 경제 관계는 어떤 굴곡을 거쳤나</a></li><li><a href="#s4">전문기관은 한일 협력의 과제를 어떻게 보나</a></li><li><a href="#s5">한일 관계 변화는 기업과 생활에 무엇을 바꾸나</a></li><li><a href="#s6">한일 관계는 앞으로 어떻게 흘러갈까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>두 정상은 2025년 10월 경주 회담 뒤 2026년 1월 나라, 5월 안동, 11월 마닐라에서 잇달아 만났습니다.</li><li>한국의 대일 교역 비중은 1973년 39.8%에서 2024년 5.9%로 낮아졌습니다.</li><li>2019년 일본의 반도체 소재 수출규제로 시작된 갈등은 2023년 한국의 WTO 제소 철회와 화이트리스트 복원으로 정리됐습니다.</li><li>대외경제정책연구원은 두 나라 모두 흑연·희토류·리튬을 특정국에 크게 의존한다며 공동 대응을 제언했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>셔틀외교</b>: 두 나라 정상이 형식에 얽매이지 않고 서로의 나라를 오가며 자주 만나는 외교 방식입니다.</li><li><b>화이트리스트</b>: 전략물자를 수출할 때 허가 절차를 간소하게 해 주는 우대 국가 목록으로, 한국 고시에서는 '가 지역'입니다.</li><li><b>경제안보</b>: 공급망·핵심광물·첨단기술처럼 국가 안전과 직결된 경제 분야를 지키고 강화하는 정책을 말합니다.</li></ul></div>
+<h2 id="s1">마닐라 한일 정상회담에서 무엇을 합의했나</h2><p>경향신문 보도에 따르면 두 정상은 아세안 정상회의가 열린 마닐라에서 6개월 만에 다시 만나, 중동 사태로 에너지 위기가 이어지는 가운데 공급망·에너지 안보 협력을 강화하기로 했습니다. 이 대통령은 두 나라 국민의 상호 호감이 거의 사상 최고 수준이라고 말했고, 2027년 1월 일본 방문도 사실상 공식화했습니다.</p><p>11월 30일에는 한일 양국 상공회의소가 도쿄에서 출입국 간소화와 디지털 결제 확충 등을 담은 공동 제언서를 전달했습니다.</p>
+<h2 id="s2">한일 경제는 어떻게 맞물려 있나</h2><p>한일 경제의 바탕은 공급망 분업입니다. 한국은 오랫동안 일본에서 자본과 기술, 중간재를 들여와 완제품을 만들어 미국 등에 팔았습니다. 지금은 구조가 수평적으로 바뀌어, 한국의 대일 수출에서 중간재 비중이 1988년 31.6%에서 2024년 77.5%로 높아졌습니다.</p><p>그래도 일본에서 들여오는 품목 1위는 반도체(14.4%)이고 반도체 장비 수입도 많습니다. 이렇게 서로 맞물린 구조에서는 한쪽이 핵심 소재를 막으면 다른 쪽 산업이 곧바로 흔들립니다.</p>
+<h2 id="s3">한일 경제 관계는 어떤 굴곡을 거쳤나</h2><p>1965년 한일기본조약으로 국교를 맺은 뒤 교역은 352배 커졌고, 2011년 1,080억 달러로 정점을 찍었습니다. 한국의 대일 무역적자는 2010년 361억 달러까지 불어났습니다(머니투데이, 한국무역협회 자료).</p><p>세계무역기구(WTO) 기록에 따르면 한국은 2019년 9월 11일 일본의 불화폴리이미드·레지스트·불화수소 수출 제한을 제소했습니다. 관계가 풀리자 한국은 2023년 3월 23일 제소를 철회했고, 산업통상자원부는 4월 24일 일본을 화이트리스트로 되돌렸습니다. 이로써 대일 전략물자 수출 심사기간은 15일에서 5일로 줄었습니다.</p>
+<h2 id="s4">전문기관은 한일 협력의 과제를 어떻게 보나</h2><p>외교부는 2026년 1월 나라 정상회담 결과에서 교역 중심을 넘어 경제안보, 과학기술, 공동 규범을 아우르는 협력의 제도적 틀을 만들기 위해 당국 간 협의를 하기로 했다고 밝혔습니다. 저출생·고령화와 지방 불균형 같은 공통 과제도 함께 다루기로 했습니다.</p><p>대외경제정책연구원은 2025년 2월 보고서에서 두 나라가 천연흑연(90%대), 희토류(60%대), 리튬(50%대)을 특정국에 과도하게 의존한다고 분석했습니다. 반면 산업이 겹쳐 경쟁하고 역사 갈등이 남아 있어 유럽연합 수준의 결속은 신뢰와 제도가 부족하다는 지적도 있습니다.</p>
+<h3>한일 경제 관계 연표</h3><table><tr><th>시기</th><th>사건</th><th>결과</th></tr><tr><td>1965년</td><td>한일기본조약, 국교 정상화</td><td>교역 2억 2000만 달러에서 출발</td></tr><tr><td>2011년</td><td>교역 정점</td><td>1,080억 달러</td></tr><tr><td>2019-09-11</td><td>한국, 일본 수출 제한 WTO 제소</td><td>반도체 소재 3종 갈등</td></tr><tr><td>2023-03-23</td><td>한국, WTO 제소 철회</td><td>갈등 봉합</td></tr><tr><td>2023-04-24</td><td>일본 화이트리스트 복원</td><td>심사기간 15일에서 5일</td></tr><tr><td>2026-11-17</td><td>마닐라 정상회담</td><td>공급망·에너지 안보 협력 강화</td></tr></table>
+<h2 id="s5">한일 관계 변화는 기업과 생활에 무엇을 바꾸나</h2><p>정상 간 관계가 안정되면 절차와 비용이 줄고, 갈등이 커지면 소재 조달과 여행·교류가 먼저 흔들립니다. 다음을 점검할 만합니다.</p>
+<ul><li>대일 전략물자 수출 기업은 단축된 심사기간과 간소화된 서류 요건 확인하기</li><li>일본산 핵심 소재·장비를 쓰는 기업은 2019년처럼 공급이 막힐 때의 대체 조달처 점검하기</li><li>상의가 제안한 출입국 간소화·인재 교류가 실제 제도로 이어지는지 지켜보기</li><li>과거사·수산물 수입규제 같은 현안 보도가 경제 협력 일정에 주는 영향 살피기</li></ul>
+<h2 id="s6">한일 관계는 앞으로 어떻게 흘러갈까</h2><p>긍정적으로 보면 2027년 1월 정상회담에서 경제안보 협력의 제도적 틀이 구체화되고, 핵심광물 공동 확보 같은 실질 사업이 시작될 수 있습니다. 기본 경로는 셔틀외교가 이어지며 공급망·에너지 분야의 실무 협력이 늘어나는 것입니다. 비관적으로 보면 일본군 위안부·강제동원 같은 과거사나 수산물 규제 문제가 다시 불거져 2019년처럼 경제 갈등으로 번질 수 있습니다. 이 대통령이 비공개 회담에서 난제에서도 진전이 필요하다고 말한 만큼, 다음 회담의 의제가 가늠자입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>한국 경제에서 일본의 비중은 왜 줄었나요?</h3><p>한국 무역 전체가 훨씬 빠르게 커졌기 때문입니다. 대일 교역이 352배 늘어나는 동안 한국의 대세계 교역은 2060배 늘었습니다.</p><h3>2019년 같은 수출규제가 다시 일어날 수 있나요?</h3><p>지금은 두 나라가 화이트리스트를 되돌리고 셔틀외교를 이어 가고 있습니다. 다만 과거사 같은 정치 갈등이 다시 커지면 경제 조치로 번질 위험은 남아 있습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>경쟁하는 산업이 많은 두 나라가 이익을 나누는 협력 구조는 어떻게 만들 수 있을까요?</li><li>과거사 문제와 경제 협력은 따로 다뤄야 할까요, 함께 풀어야 할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.khan.co.kr/article/202611172112025/" rel="nofollow">경향신문, 「반년 만에 만난 한·일 정상…'셔틀외교' 공고화에 뜻 모아」, 2026-11-17</a></li><li><a href="https://www.hankyung.com/article/202611308993i" rel="nofollow">한국경제, 「한일상의, 경제협력 강화를 위한 공동제언문 전달식」, 2026-11-30</a></li><li><a href="https://www.mofa.go.kr/www/brd/m_29514/view.do?seq=15&amp;page=1" rel="nofollow">외교부, 「한일 정상회담 및 주요 성과」, 2026-01-14</a></li><li><a href="https://www.mt.co.kr/economy/2026/01/01/2025122505452159140" rel="nofollow">머니투데이(한국무역협회 자료 인용), 「'의존'에서 '경쟁'으로…한일 경제협력 61년史」, 2026-01-01</a></li><li><a href="https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds590_e.htm" rel="nofollow">세계무역기구(WTO), 「DS590: Japan — Measures Related to the Exportation of Products and Technology to Korea」, 2023-03-23</a></li><li><a href="https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/46bdd3e1a7c4fee32d59b75deb9f6de0" rel="nofollow">산업통상자원부, 「일본 화이트리스트 복원 및 대러시아 수출통제 강화 「전략물자수출입고시」 개정안 공포·시행」, 2023-04-21</a></li><li><a href="https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000192490" rel="nofollow">대외경제정책연구원(KDI 경제정보센터), 「일본의 핵심광물자원 확보전략과 한·일 협력 시사점」, 2025-02-20</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#한일관계 #한일정상회담 #셔틀외교 #경제안보 #공급망 #화이트리스트 #수출규제</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34&amp;text=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34&amp;title=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=%ED%95%9C%EC%9D%BC%20%EC%A0%95%EC%83%81%20%EC%85%94%ED%8B%80%EC%99%B8%EA%B5%90%20%EC%A0%95%EC%B0%A9%2C%20%EA%B2%BD%EC%A0%9C%20%ED%98%91%EB%A0%A5%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261121-38e8cf34">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261121-50cfe56b"><img src="/img/50cfe56b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">윤석열 정부의 한일 관계 개선은 정권 교체 뒤 무엇을 남겼나<span class="rc">시사와 공부(AI·IT) · 2026-11-21</span></span></a></li><li><a href="/posts/2026/20261019-19c8703f"><img src="/img/19c8703f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앤트로픽 사내 보고서로 본 AI 에이전트와 신입 채용, 어디까지 믿을까<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2026/20261019-ad5464ba"><img src="/img/ad5464ba/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">딥시크 &#x27;소원 빌기식&#x27; 코딩, 말로 시키는 개발은 어디까지 믿을까<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2025/20250828-2e957eba"><img src="/img/2e957eba/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">노란봉투법 시행 9개월, 원청 교섭은 어디까지 왔나<span class="rc">시사와 공부(AI·IT) · 2025-08-28</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

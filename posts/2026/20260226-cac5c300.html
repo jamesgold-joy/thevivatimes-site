@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>갈턴보드는 어떻게 정규분포와 평균으로의 회귀를 보여 주나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260226-cac5c300">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260226-cac5c300">
+<meta property="og:title" content="갈턴보드는 어떻게 정규분포와 평균으로의 회귀를 보여 주나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 11월 19일 치른 2027학년도 수능에는 55만 1,864명이 지원했고, 12월 11일 표준점수로 성적이 통지됩니다. 수십만 명의 점수가 어떤 모양으로 퍼지는지는 프랜시스 갈턴이 1873년 만든 갈턴보드가 보여 주는 문제와 같습니다. 작은 우연이 여러 번 ">
+<meta property="og:description" content="2026년 11월 19일 치른 2027학년도 수능에는 55만 1,864명이 지원했고, 12월 11일 표준점수로 성적이 통지됩니다. 수십만 명의 점수가 어떤 모양으로 퍼지는지는 프랜시스 갈턴이 1873년 만든 갈턴보드가 보여 주는 문제와 같습니다. 작은 우연이 여러 번 ">
+<meta property="og:image" content="https://thevivatimes.com/img/cac5c300/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/cac5c300/photo.jpg">
+<meta name="twitter:title" content="갈턴보드는 어떻게 정규분포와 평균으로의 회귀를 보여 주나">
+<meta property="article:published_time" content="2026-02-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T06:13:04+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "갈턴보드는 어떻게 정규분포와 평균으로의 회귀를 보여 주나", "description": "2026년 11월 19일 치른 2027학년도 수능에는 55만 1,864명이 지원했고, 12월 11일 표준점수로 성적이 통지됩니다. 수십만 명의 점수가 어떤 모양으로 퍼지는지는 프랜시스 갈턴이 1873년 만든 갈턴보드가 보여 주는 문제와 같습니다. 작은 우연이 여러 번 ", "datePublished": "2026-02-26T09:00:00+09:00", "dateModified": "2026-12-03T06:13:04+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260226-cac5c300"}, "url": "https://thevivatimes.com/posts/2026/20260226-cac5c300", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3600, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/cac5c300/photo.jpg", "width": 1200, "height": 998}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "갈턴보드는 어떻게 정규분포와 평균으로의 회귀를 보여 주나", "item": "https://thevivatimes.com/posts/2026/20260226-cac5c300"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 갈턴보드는 어떻게 정규분포와 평균으로의 회귀를 보여 주나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260226-cac5c300</p><h1>갈턴보드는 어떻게 정규분포와 평균으로의 회귀를 보여 주나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 02월 26일 · 수정 2026년 12월 03일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300&amp;text=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300&amp;title=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98&amp;body=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="구슬이 종 모양으로 쌓인 갈턴보드" height="998" src="/img/cac5c300/photo.jpg" width="1200"/><figcaption>구슬이 종 모양으로 쌓인 갈턴보드<br/>사진: Exhibit made by Estes Objethos Atelier, photo by Rodrigo Tetsuo Argenton · <a href="https://commons.wikimedia.org/wiki/File:Tabuleiros_de_Galton_(antes_e_depois).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">2026년 11월 19일 치른 2027학년도 수능에는 55만 1,864명이 지원했고, 12월 11일 표준점수로 성적이 통지됩니다. 수십만 명의 점수가 어떤 모양으로 퍼지는지는 프랜시스 갈턴이 1873년 만든 갈턴보드가 보여 주는 문제와 같습니다. 작은 우연이 여러 번 더해지면 종 모양의 정규분포가 나타나지만, 모든 현상이 그 모양을 따르지는 않습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">수능 점수 분포와 갈턴보드는 무슨 관계인가</a></li><li><a href="#s2">구슬은 왜 가운데에 가장 많이 쌓이나</a></li><li><a href="#s3">갈턴은 이 장치로 무엇을 증명하려 했나</a></li><li><a href="#s4">통계 전문기관은 정규분포를 어떻게 보나</a></li><li><a href="#s5">일상에서 정규분포를 언제 믿고 언제 의심해야 하나</a></li><li><a href="#s6">갈턴보드는 앞으로 어떻게 쓰일까</a></li><li><a href="#s7">수능 성적표를 읽을 때 무엇을 기억해야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>갈턴보드는 핀을 만날 때마다 왼쪽이나 오른쪽으로 갈리는 시행을 반복해 정규분포에 가까운 모양을 만듭니다.</li><li>갈턴은 1886년 논문에서 부모 205쌍과 자녀 928명의 키를 분석해 평균으로의 회귀를 제시했습니다.</li><li>미국 국립표준기술연구소는 정규분포를 통계에서 가장 중요한 분포로 꼽으면서도 정규성 가정은 먼저 검정하라고 권합니다.</li><li>미국 가계 순자산은 2022년 중앙값 19만 2,900달러, 평균 106만 3,700달러로 종 모양과 거리가 멉니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>정규분포</b>: 평균을 중심으로 좌우가 대칭인 종 모양 분포로, 평균과 중앙값과 최빈값이 같습니다.</li><li><b>중심극한정리</b>: 표본의 크기가 커지면 원래 분포와 관계없이 표본평균의 분포가 정규분포에 가까워진다는 정리입니다.</li><li><b>평균으로의 회귀</b>: 한 번 극단적으로 나온 값 다음에는 평균에 더 가까운 값이 나오기 쉬운 통계적 경향입니다.</li></ul></div>
+<h2 id="s1">수능 점수 분포와 갈턴보드는 무슨 관계인가</h2><p>2027학년도 수능은 2026년 11월 19일 전국 85개 시험지구에서 치러졌고 성적은 12월 11일 통지됩니다(파이낸셜뉴스). 한국교육과정평가원은 영역 전체 응시자의 표준편차 등을 계산해 단일한 성적을 내고, 채점 결과와 함께 표준점수 도수분포표를 공개해 왔습니다.</p><p>점수가 평균 주변에 얼마나 몰리고 양 끝으로 얼마나 퍼지는지가 등급과 변별력을 좌우합니다. 2026년 3월에는 리즈대학교의 칸티 마르디아 등이 갈턴의 1875년 장치 150주년을 맞아 원통형 갈턴보드 논문을 내기도 했습니다.</p>
+<h2 id="s2">구슬은 왜 가운데에 가장 많이 쌓이나</h2><p>구슬은 핀을 만날 때마다 왼쪽이나 오른쪽으로 튕기는데, 결과가 둘뿐인 이 한 번의 시행을 베르누이 시행이라고 합니다. 마지막 칸은 오른쪽으로 간 횟수가 정하고, 오른쪽과 왼쪽이 반반 섞인 경로가 가장 많기 때문에 가운데 칸에 구슬이 몰립니다. 모두 한쪽으로만 가는 경로는 단 하나뿐입니다.</p><p>미국 국립표준기술연구소(NIST)는 중심극한정리를 정규분포가 널리 쓰이는 이론적 근거로 설명합니다. 표본이 커지면 원래 변수의 분포와 관계없이 표본평균의 분포가 정규분포에 가까워진다는 것입니다.</p>
+<h2 id="s3">갈턴은 이 장치로 무엇을 증명하려 했나</h2><p>마르디아 등의 논문에 따르면 갈턴의 원래 장치는 1873년에 만들어졌고, 1875년 논문에서 처음 언급된 뒤 1877년 더 자세히 소개됐습니다. 1889년 저서 자연의 유전(Natural Inheritance)에서는 63~70쪽에 걸쳐 다뤘습니다.</p><p>갈턴은 1886년 논문에서 부모 205쌍의 중간 키와 성인 자녀 928명의 키를 비교했습니다. 여성의 키에는 일정한 배수를 곱해 남성 기준으로 맞췄습니다. 그 결과 자녀 키가 평균에서 벗어난 정도는 평균적으로 부모의 3분의 2였습니다. 큰 부모의 자녀는 대체로 부모보다 작고, 작은 부모의 자녀는 대체로 컸습니다.</p>
+<h2 id="s4">통계 전문기관은 정규분포를 어떻게 보나</h2><p>NIST 통계 핸드북은 정규분포를 통계에서 아마 가장 중요한 분포라고 평가합니다. 많은 고전적 검정이 정규성을 가정하지만, 그 가정은 검정을 쓰기 전에 확인해야 한다고 덧붙입니다.</p><p>마르디아 등은 평면 갈턴보드의 양옆 벽이 대칭을 깨고 분포에 영향을 준다고 지적했습니다. 핀을 원통에 감으면 이런 경계 효과가 사라집니다. 이들은 교육용 갈턴보드 한 제품이 전 세계에서 6만 개 넘게 팔렸다며 장치의 교육적 가치를 강조했습니다.</p>
+<h3>갈턴보드와 정규분포 연구 연표</h3><table><tr><th>연도</th><th>사건</th><th>의미</th></tr><tr><td>1873년</td><td>갈턴이 원래 장치 제작</td><td>구슬로 분포를 보여 줌</td></tr><tr><td>1875년</td><td>논문에서 장치 처음 언급</td><td>회귀와 정규분포 설명</td></tr><tr><td>1886년</td><td>부모 205쌍·자녀 928명 키 분석</td><td>평균으로의 회귀 제시</td></tr><tr><td>1889년</td><td>자연의 유전 출간</td><td>63~70쪽에서 장치 해설</td></tr><tr><td>2026년</td><td>원통형 갈턴보드 논문</td><td>150주년, 경계 효과 제거</td></tr></table>
+<h2 id="s5">일상에서 정규분포를 언제 믿고 언제 의심해야 하나</h2><p>키처럼 작은 요인이 많이 더해지는 값은 종 모양에 가깝지만, 재산은 다릅니다. 미국 연방준비제도 소비자금융조사에서 2022년 가계 순자산의 평균은 중앙값의 5배가 넘었습니다. 다음을 확인하면 판단에 도움이 됩니다.</p>
+<ul><li>평균과 중앙값이 크게 다르면 한쪽으로 치우친 분포입니다.</li><li>시험이나 실적이 한 번 극단적으로 좋았다면 다음에는 평균 쪽으로 돌아올 가능성을 먼저 생각합니다.</li><li>분석에 정규분포를 가정하기 전에 실제 자료의 모양을 그려 봅니다.</li><li>독립된 작은 요인의 합인지, 서로 증폭되는 요인인지 구분합니다.</li></ul>
+<h2 id="s6">갈턴보드는 앞으로 어떻게 쓰일까</h2><p>갈턴보드는 앱과 온라인 모의실험으로 옮겨 가며 줄 수와 확률을 바꿔 보는 교구가 됐습니다. 원통형 장치처럼 원형 통계와 연결하는 연구도 이어집니다. 12월 11일 수능 성적이 나오면 영역별 도수분포표가 종 모양에 가까운지, 한쪽으로 쏠렸는지 살펴보는 것이 이 지식을 써 보는 좋은 방법입니다.</p>
+<h2 id="s7">수능 성적표를 읽을 때 무엇을 기억해야 하나</h2><p>표준점수는 내 점수가 응시자 평균에서 얼마나 떨어져 있는지를 보여 주는 상대 점수입니다. 같은 원점수라도 그해 응시자 분포가 좁게 몰리면 차이가 크게, 넓게 퍼지면 작게 나타납니다. 모의평가에서 아주 높거나 낮았던 점수가 본시험에서 평균 쪽으로 움직이는 것도 회귀의 한 모습일 수 있습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>갈턴보드에서 구슬 수를 늘리면 무엇이 달라지나요?</h3><p>구슬 하나의 경로는 예측할 수 없지만 구슬이 많아질수록 칸별 높이가 이론적인 종 모양에 더 가까워집니다. 집단의 규칙성이 개별 우연에서 생겨나는 모습입니다.</p><h3>모든 자료가 정규분포를 따르나요?</h3><p>그렇지 않습니다. 재산처럼 한쪽 꼬리가 긴 자료도 많습니다. 미국 가계 순자산은 2022년 평균 106만 3,700달러, 중앙값 19만 2,900달러로 크게 달랐습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 주변에서 정규분포에 가까운 현상과 그렇지 않은 현상을 하나씩 들어 본다면 무엇입니까?</li><li>아주 좋은 성적 다음에 점수가 내려갔을 때 평균으로의 회귀는 어떤 설명을 줄 수 있습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.fnnews.com/news/202611191829022423" rel="nofollow">파이낸셜뉴스, 「2027학년도 수능, 국어 쉽고 수학 변별력 유지」, 2026-11-19</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=156733254" rel="nofollow">교육부(정책브리핑), 「2026학년도 대학수학능력시험 채점 결과 발표」, 2025-12-04</a></li><li><a href="https://arxiv.org/html/2603.07742v1" rel="nofollow">arXiv(마르디아·구달·루보), 「A Cylindrical Galton Board at the Galton Board's 150th Anniversary」, 2026-03-08</a></li><li><a href="http://galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf" rel="nofollow">프랜시스 갈턴(영국 왕립인류학회지, galton.org 소장본), 「Regression towards Mediocrity in Hereditary Stature (1886)」, 2026-12-03</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm" rel="nofollow">미국 국립표준기술연구소(NIST), 「NIST/SEMATECH e-Handbook: Normal Distribution」, 2026-12-03</a></li><li><a href="https://www.federalreserve.gov/publications/files/scf23.pdf" rel="nofollow">미국 연방준비제도(Federal Reserve Board), 「Changes in U.S. Family Finances from 2019 to 2022」, 2023-10-01</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#갈턴보드 #정규분포 #평균으로의회귀 #중심극한정리 #통계 #수능표준점수</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300&amp;text=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300&amp;title=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98&amp;body=%EA%B0%88%ED%84%B4%EB%B3%B4%EB%93%9C%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A0%95%EA%B7%9C%EB%B6%84%ED%8F%AC%EC%99%80%20%ED%8F%89%EA%B7%A0%EC%9C%BC%EB%A1%9C%EC%9D%98%20%ED%9A%8C%EA%B7%80%EB%A5%BC%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260226-cac5c300">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251227-4998b882"><img src="/img/4998b882/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">&#x27;여성 80%가 상위 20% 남성만 원한다&#x27;는 통계, 자료는 무엇을 말하나<span class="rc">시사와 공부(AI·IT) · 2025-12-27</span></span></a></li><li><a href="/posts/2026/20261010-c7bf6f94"><img src="/img/c7bf6f94/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">추론 모델은 기존 언어 모델과 무엇이 다른가<span class="rc">시사와 공부(AI·IT) · 2026-10-10</span></span></a></li><li><a href="/posts/2026/20260828-bb3185bb"><img src="/img/bb3185bb/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">빅 파이브 성격 검사 점수, 무엇을 말하고 무엇을 못 말하나<span class="rc">시사와 공부(AI·IT) · 2026-08-28</span></span></a></li><li><a href="/posts/2024/20241126-5d399d57"><img src="/img/5d399d57/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한우경진대회로 본 한우 개량, 무엇이 바뀌었나<span class="rc">시사와 공부(AI·IT) · 2024-11-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

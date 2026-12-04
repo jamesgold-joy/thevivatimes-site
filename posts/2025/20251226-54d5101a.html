@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>스코틀랜드 캐슬 티오람, 썰물 때 건너는 성에 왜 들어갈 수 없나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20251226-54d5101a">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20251226-54d5101a">
+<meta property="og:title" content="스코틀랜드 캐슬 티오람, 썰물 때 건너는 성에 왜 들어갈 수 없나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="스코틀랜드 서부 모이다트 만(Loch Moidart)의 캐슬 티오람(Castle Tioram)은 물이 빠지면 모래목을 따라 섬까지 걸어갈 수 있지만, 성 안은 1998년부터 일반인 출입이 막혀 있습니다. 2026년 12월 현재 이 상태를 바꾼 새 공식 발표는 없습니다.">
+<meta property="og:description" content="스코틀랜드 서부 모이다트 만(Loch Moidart)의 캐슬 티오람(Castle Tioram)은 물이 빠지면 모래목을 따라 섬까지 걸어갈 수 있지만, 성 안은 1998년부터 일반인 출입이 막혀 있습니다. 2026년 12월 현재 이 상태를 바꾼 새 공식 발표는 없습니다.">
+<meta property="og:image" content="https://thevivatimes.com/img/54d5101a/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/54d5101a/photo.jpg">
+<meta name="twitter:title" content="스코틀랜드 캐슬 티오람, 썰물 때 건너는 성에 왜 들어갈 수 없나">
+<meta property="article:published_time" content="2025-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-03T08:55:58+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "스코틀랜드 캐슬 티오람, 썰물 때 건너는 성에 왜 들어갈 수 없나", "description": "스코틀랜드 서부 모이다트 만(Loch Moidart)의 캐슬 티오람(Castle Tioram)은 물이 빠지면 모래목을 따라 섬까지 걸어갈 수 있지만, 성 안은 1998년부터 일반인 출입이 막혀 있습니다. 2026년 12월 현재 이 상태를 바꾼 새 공식 발표는 없습니다.", "datePublished": "2025-12-26T09:00:00+09:00", "dateModified": "2026-12-03T08:55:58+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20251226-54d5101a"}, "url": "https://thevivatimes.com/posts/2025/20251226-54d5101a", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3825, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/54d5101a/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "스코틀랜드 캐슬 티오람, 썰물 때 건너는 성에 왜 들어갈 수 없나", "item": "https://thevivatimes.com/posts/2025/20251226-54d5101a"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 스코틀랜드 캐슬 티오람, 썰물 때 건너는 성에 왜 들어갈 수 없나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20251226-54d5101a</p><h1>스코틀랜드 캐슬 티오람, 썰물 때 건너는 성에 왜 들어갈 수 없나</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2025년 12월 26일 · 수정 2026년 12월 03일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a&amp;text=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a&amp;title=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98&amp;body=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="간조 때 길가에서 본 캐슬 티오람" height="900" src="/img/54d5101a/photo.jpg" width="1200"/><figcaption>간조 때 길가에서 본 캐슬 티오람<br/>사진: Tommes · <a href="https://commons.wikimedia.org/wiki/File:Tommes_Tioram_Castle_2010_IMG_3340.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">스코틀랜드 서부 모이다트 만(Loch Moidart)의 캐슬 티오람(Castle Tioram)은 물이 빠지면 모래목을 따라 섬까지 걸어갈 수 있지만, 성 안은 1998년부터 일반인 출입이 막혀 있습니다. 2026년 12월 현재 이 상태를 바꾼 새 공식 발표는 없습니다. 방문자는 조수 시각을 확인하고 섬 바깥에서 성벽을 본 뒤 물이 들기 전에 돌아오는 일정으로 계획해야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">캐슬 티오람은 지금 들어갈 수 있나</a></li><li><a href="#s2">썰물 길은 어떻게 열리고 닫히나</a></li><li><a href="#s3">티오람 성은 왜 폐허가 됐나</a></li><li><a href="#s4">당국은 성의 상태를 어떻게 판단했나</a></li><li><a href="#s5">썰물 때 안전하게 다녀오려면 무엇을 확인하나</a></li><li><a href="#s6">캐슬 티오람은 다시 열릴 수 있을까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>캐슬 티오람은 1372년 문서에 처음 등장하고, 1715년 불탄 뒤 폐허로 남았습니다.</li><li>하일랜드 의회가 1998년 위험 건물 통지를 낸 뒤 성은 일반인에게 닫혀 있습니다.</li><li>대부분의 해안에서 만조는 12시간 25분 간격으로 하루 두 번 찾아옵니다.</li><li>성은 사적으로 지정돼 있어 허가 없이 손대는 공사는 범죄가 됩니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>조수섬(tidal island)</b>: 간조 때는 땅이나 모래톱으로 육지와 이어지고 만조 때는 물에 둘러싸이는 섬입니다.</li><li><b>대조(spring tide)</b>: 보름과 그믐 무렵 해와 달의 인력이 겹쳐 만조는 더 높고 간조는 더 낮아지는 때입니다.</li><li><b>사적(scheduled monument)</b>: 영국 법에 따라 국가가 보호 대상으로 지정한 유적으로, 공사하려면 따로 허가를 받아야 합니다.</li></ul></div>
+<h2 id="s1">캐슬 티오람은 지금 들어갈 수 있나</h2><p>캐슬 티오람 내부는 2026년 12월 현재도 들어갈 수 없습니다. 스코틀랜드 의회가 2002년 11월 11일 공개한 정부 서면 답변에 따르면 하일랜드 의회(Highland Council)가 1998년 위험 건물 통지(Dangerous Building Notice)를 내린 뒤 성은 일반인에게 닫혔고, 유지 관리 책임은 소유주에게 있습니다.</p><p>2026년 들어 이 상태를 바꾼 새 공식 발표는 찾을 수 없었습니다. 하일랜드 역사환경기록(HER)에 남은 가장 최근의 공식 변화는 2019년 12월 12일 효력이 생긴 지정 정리로, 등록 건조물 지정은 풀고 사적 지정만 유지한 조치였습니다.</p>
+<h2 id="s2">썰물 길은 어떻게 열리고 닫히나</h2><p>조수는 달과 해의 인력이 바닷물을 끌어당겨 생기는 아주 긴 파도입니다. 미국 해양대기청(NOAA)에 따르면 대부분의 해안에는 24시간 50분마다 만조와 간조가 두 번씩 오고, 만조 사이 간격은 12시간 25분입니다. 그래서 간조 시각은 날마다 50분가량 늦어집니다.</p><p>보름과 그믐에는 해와 달의 인력이 겹쳐 만조는 더 높고 간조는 더 낮은 대조가 한 달에 두 번 옵니다. 그로부터 7일 뒤에는 차이가 작은 소조(neap tide)가 옵니다. 같은 장소라도 날짜에 따라 드러나는 모래톱의 넓이와 건널 수 있는 시간이 달라지는 이유입니다.</p>
+<h2 id="s3">티오람 성은 왜 폐허가 됐나</h2><p>하일랜드 역사환경기록에 따르면 티오람 섬의 성은 1372년 문서에 처음 나오며 클랜라날드(Clanranald) 가문의 본거지였습니다. 13세기 무렵 쌓은 오각형 성벽 안에 16세기 탑과 1600년 무렵의 남쪽 건물이 더해졌습니다. 1715년 재커바이트 봉기 때 이곳의 정부군 분견대가 기습당했고, 봉기 세력이 성을 불태웠습니다.</p><p>1748년 군 기술자 데이비드 왓슨은 이 성이 좁은 모래목으로 육지와 이어진 바위 위에 있다고 보고했습니다. 성은 1920년 사적, 1971년 A등급 건조물로 지정됐습니다. 소유주가 성을 복원해 다시 살려던 계획은 2002년 공개 심리 끝에 거부됐습니다.</p>
+<h2 id="s4">당국은 성의 상태를 어떻게 판단했나</h2><p>스코틀랜드 의회 답변에 따르면 공개 심리를 맡은 심사관은 성이 본래 튼튼하다고 보면서도, 대규모 보강 공사가 없으면 5~10년 안에 추가 붕괴 위험이 크다고 결론지었습니다. 하일랜드 역사환경기록에도 1998년 구조 점검 보고서와 2000년 2월 성벽 붕괴 부위를 살핀 현장 조사가 남아 있습니다.</p><p>법도 성벽을 보호합니다. 1979년 고대기념물법은 사적에 허가 없이 공사하면 범죄로 보고, 보존에 급히 필요한 공사가 있으면 정부가 소유주에게 미리 서면으로 알린 뒤 직접 공사할 수 있게 합니다. 2002년 답변 당시 정부는 이 권한을 쓸 계획이 없다고 밝혔습니다.</p>
+<h3>캐슬 티오람 연표</h3><table><tr><th>연도</th><th>사건</th><th>결과</th></tr><tr><td>1372</td><td>문서에 처음 등장</td><td>클랜라날드 가문의 본거지</td></tr><tr><td>1715</td><td>재커바이트 봉기 중 화재</td><td>폐허로 남음</td></tr><tr><td>1920</td><td>사적 지정</td><td>허가 없는 공사 금지</td></tr><tr><td>1998</td><td>위험 건물 통지</td><td>일반인 출입 금지</td></tr><tr><td>2002</td><td>복원 계획 거부</td><td>폐허 상태로 보존</td></tr><tr><td>2019</td><td>등록 건조물 지정 해제</td><td>사적 지정은 유지</td></tr></table>
+<h2 id="s5">썰물 때 안전하게 다녀오려면 무엇을 확인하나</h2><p>영국 해양경비청(Maritime and Coastguard Agency)은 해안 산책 전에 날씨와 조수 시각을 확인하고, 밀물에 고립될 수 있는지 미리 따져 보라고 권합니다. 2014년 5월 25일 하루에만 스완지 해안경비대가 밀물에 고립된 사람들과 관련한 사건 네 건을 처리했습니다.</p>
+<ul><li>출발 전 모이다트 만 인근의 조수표로 그날 간조 시각을 확인한다</li><li>간조 전후에 건너고, 물이 들어오기 시작하면 곧바로 돌아온다</li><li>성 안이나 무너진 성벽 바로 아래로 들어가지 않는다</li><li>날씨가 나쁘거나 해가 질 무렵에는 건너지 않는다</li><li>고립되면 999에 전화해 해안경비대를 요청한다</li></ul>
+<h2 id="s6">캐슬 티오람은 다시 열릴 수 있을까</h2><p>낙관 시나리오는 소유주나 정부가 대규모 보강 공사를 해 안전이 확인되고 출입이 다시 허용되는 경우입니다. 기본 시나리오는 지금처럼 내부는 닫힌 채 섬 바깥에서만 성을 감상하는 상태가 이어지는 것입니다. 비관 시나리오는 보강 없이 성벽 붕괴가 진행되는 경우입니다. 하일랜드 의회의 새 통지와 역사환경청(Historic Environment Scotland)의 사적 공사 허가 결정이 변화를 알리는 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>캐슬 티오람 섬까지는 걸어갈 수 있나요?</h3><p>물이 빠졌을 때 드러나는 모래목을 따라 섬까지 갈 수 있지만, 성 내부는 1998년부터 닫혀 있습니다. 바깥에서 성벽만 둘러보고 물이 들기 전에 돌아와야 합니다.</p><h3>간조 시각은 매일 같은가요?</h3><p>아닙니다. 만조와 간조는 24시간 50분 주기로 돌아오기 때문에 날마다 50분가량 늦어집니다. 방문 당일의 조수표를 확인해야 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>닫힌 유적을 복원해 다시 여는 것과 폐허로 보존하는 것 가운데 무엇이 더 가치 있다고 생각합니까?</li><li>조수섬을 걸어갈 때 돌아올 시각을 어떤 기준으로 정하겠습니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.parliament.scot/chamber-and-committees/questions-and-answers/question?ref=S1W-31029" rel="nofollow">스코틀랜드 의회(Scottish Parliament), 「Question reference: S1W-31029 (Castle Tioram)」, 2002-11-11</a></li><li><a href="https://her.highland.gov.uk/Monument/MHG4028" rel="nofollow">하일랜드 역사환경기록(Highland Council HER), 「MHG4028 - Castle Tioram - Cur Doirlinn, Moidart」, 2026-12-03</a></li><li><a href="https://her.highland.gov.uk/Designation/DHG4419" rel="nofollow">하일랜드 역사환경기록(Highland Council HER), 「Scheduled Monument: Castle Tioram &amp; Eilean Tirim (SM955)」, 2026-12-03</a></li><li><a href="https://www.legislation.gov.uk/ukpga/1979/46/section/2" rel="nofollow">영국 법령(legislation.gov.uk), 「Ancient Monuments and Archaeological Areas Act 1979, Section 2」, 1979-04-04</a></li><li><a href="https://www.legislation.gov.uk/ukpga/1979/46/section/5" rel="nofollow">영국 법령(legislation.gov.uk), 「Ancient Monuments and Archaeological Areas Act 1979, Section 5」, 1979-04-04</a></li><li><a href="https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html" rel="nofollow">미국 해양대기청(NOAA), 「Frequency of Tides - The Lunar Day」, 2026-12-03</a></li><li><a href="https://oceanservice.noaa.gov/facts/springtide.html" rel="nofollow">미국 해양대기청(NOAA), 「What are spring and neap tides?」, 2026-09-23</a></li><li><a href="https://www.gov.uk/government/news/coastguard-urge-check-tide-times-before-setting-out" rel="nofollow">영국 해양경비청(Maritime and Coastguard Agency), 「Coastguard urge "check tide times before setting out"」, 2014-05-27</a></li></ul>
+<p class="src">최종 확인 2026-12-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#캐슬티오람 #스코틀랜드여행 #하일랜드 #조수섬 #썰물 #스코틀랜드성</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a&amp;text=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a&amp;title=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98&amp;body=%EC%8A%A4%EC%BD%94%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%BA%90%EC%8A%AC%20%ED%8B%B0%EC%98%A4%EB%9E%8C%2C%20%EC%8D%B0%EB%AC%BC%20%EB%95%8C%20%EA%B1%B4%EB%84%88%EB%8A%94%20%EC%84%B1%EC%97%90%20%EC%99%9C%20%EB%93%A4%EC%96%B4%EA%B0%88%20%EC%88%98%20%EC%97%86%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251226-54d5101a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250830-919175d8"><img src="/img/919175d8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">크라비 탈레왁, 갈라지는 바다는 언제 가야 볼 수 있나<span class="rc">여행과 미식 · 2025-08-30</span></span></a></li><li><a href="/posts/2025/20251205-8c3f3a66"><img src="/img/8c3f3a66/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">슈농소 성, 강 위의 회랑과 여인들의 정원을 하루에 보는 법<span class="rc">여행과 미식 · 2025-12-05</span></span></a></li><li><a href="/posts/2025/20250816-30d849c4"><img src="/img/30d849c4/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">두브로브니크 3~4일, 라구사 공화국의 성벽 도시를 어떻게 걸을까<span class="rc">여행과 미식 · 2025-08-16</span></span></a></li><li><a href="/posts/2026/20260819-d9d7b5b5"><img src="/img/d9d7b5b5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">타지키스탄 하프트쿨 일곱 호수, 산사태가 만든 계곡 여행법<span class="rc">여행과 미식 · 2026-08-19</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

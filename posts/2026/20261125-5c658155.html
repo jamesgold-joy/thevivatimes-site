@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>[배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261125-5c658155">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261125-5c658155">
+<meta property="og:title" content="[배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 13편(마지막) 경기력의 여섯 번째 요소는 코트 밖에 있습니다. 무엇을 먹었는지, 집에서 어떤 말을 듣는지, 일주일 168시간을 어디에 썼는지. 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 마지막 모듈 &quot;생활">
+<meta property="og:description" content="한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 13편(마지막) 경기력의 여섯 번째 요소는 코트 밖에 있습니다. 무엇을 먹었는지, 집에서 어떤 말을 듣는지, 일주일 168시간을 어디에 썼는지. 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 마지막 모듈 &quot;생활">
+<meta property="og:image" content="https://thevivatimes.com/img/5c658155/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/5c658155/01.jpg">
+<meta name="twitter:title" content="[배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너">
+<meta property="article:published_time" content="2026-11-25T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-11-26T11:41:24.151035+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너", "description": "한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 13편(마지막) 경기력의 여섯 번째 요소는 코트 밖에 있습니다. 무엇을 먹었는지, 집에서 어떤 말을 듣는지, 일주일 168시간을 어디에 썼는지. 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 마지막 모듈 \"생활", "datePublished": "2026-11-25T09:00:00+09:00", "dateModified": "2026-11-26T11:41:24.151035+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261125-5c658155"}, "url": "https://thevivatimes.com/posts/2026/20261125-5c658155", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 4268, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/5c658155/01.jpg", "width": 800, "height": 1200}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "배드민턴 중급 연재", "url": "https://thevivatimes.com/badminton/level2/"}, "position": 13}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "배드민턴 중급 연재", "item": "https://thevivatimes.com/badminton/level2/"}, {"@type": "ListItem", "position": 4, "name": "[배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너", "item": "https://thevivatimes.com/posts/2026/20261125-5c658155"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › <a href="/badminton/level2/">배드민턴 중급 연재</a> › [배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261125-5c658155</p><p class="series"><a href="/badminton/level2/">배드민턴 중급 연재</a> · 13편 / 13편</p><h1>[배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 11월 25일 · 수정 2026년 11월 26일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155&amp;text=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155&amp;title=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88&amp;body=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="series">한 단계 위의 배드민턴, 세계연맹 레벨 2 코치처럼 배우기 · 13편(마지막)</p>
+<p><strong>경기력의 여섯 번째 요소는 코트 밖에 있습니다. 무엇을 먹었는지, 집에서 어떤 말을 듣는지, 일주일 168시간을 어디에 썼는지.</strong> 세계배드민턴연맹(BWF) 레벨 2 매뉴얼의 마지막 모듈 "생활"은 영양, 학부모 교육, 주간 계획 세 가지를 다룹니다. 서로 다른 주제 같지만 공통점이 있습니다. 코치가 코트에서 아무리 잘 가르쳐도 이 셋이 무너지면 소용이 없다는 것. 중급 시리즈의 마지막 편으로 그 셋을 정리하고, 1편의 연간 계획표로 돌아가 시리즈를 닫습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">영양: 다섯 가지 성분과 배드민턴의 우선순위</a></li><li><a href="#s2">경기 전, 중, 후에 무엇을 먹나</a></li><li><a href="#s3">식품 표시 읽는 세 줄</a></li><li><a href="#s4">학부모 교육: 세 사람의 역할</a></li><li><a href="#s5">부모가 하는 일, 하지 않는 일</a></li><li><a href="#s6">168시간 플래너</a></li><li><a href="#s7">시리즈를 마치며: 1편으로 돌아가기</a></li></ol></nav>
+<figure>
+<img alt="[배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할, 168시간 플래너" height="1200" loading="lazy" src="/img/5c658155/01.jpg" width="800"/>
+<figcaption>코트 위의 두 시간은 코트 밖 166시간이 받쳐 준다. 사진: Wikimedia Commons (CC BY 2.0)</figcaption>
+</figure>
+<h2 id="s1">영양: 다섯 가지 성분과 배드민턴의 우선순위</h2>
+<p>레벨 2는 식단을 단백질, 탄수화물, 지방, 무기질, 비타민, 그리고 물로 나누어 각각이 몸에서 하는 일을 설명합니다. 배드민턴에 맞춘 우선순위는 이렇습니다. <strong>탄수화물</strong>이 랠리의 연료입니다. 9편에서 본 "짧게 전력" 에너지는 근육에 저장된 탄수화물에서 나오고, 저장량이 비면 3게임째 다리가 무거워집니다. <strong>단백질</strong>은 훈련 뒤 근육을 고치는 재료로, 10편의 근력 훈련이 효과를 내려면 그날 충분해야 합니다. <strong>물</strong>은 가장 자주 놓치는 것입니다. 체육관은 덥고, 땀을 많이 흘리며, 2%만 부족해도 반응 속도가 떨어집니다. 무기질과 비타민은 보충제보다 색깔 다양한 채소와 과일로 채우는 것이 원칙이고, 지방은 피하는 것이 아니라 고르는 것(생선, 견과, 올리브)입니다.</p>
+<h2 id="s2">경기 전, 중, 후에 무엇을 먹나</h2>
+<table>
+<tr><th>때</th><th>원칙</th><th>동호인 예</th></tr>
+<tr><td>경기 3~4시간 전</td><td>탄수화물 중심, 소화 쉬운 것, 지방과 섬유질 적게</td><td>밥이나 빵 중심의 가벼운 식사, 바나나</td></tr>
+<tr><td>경기 1시간 전</td><td>소량의 빠른 탄수화물과 물</td><td>바나나 반 개, 떡 한 조각, 물 한 컵</td></tr>
+<tr><td>경기 중</td><td>게임 사이 물 몇 모금. 한 시간 넘으면 당분 조금</td><td>물, 길어지면 스포츠음료를 물에 희석</td></tr>
+<tr><td>경기 후 30분 안</td><td>탄수화물 + 단백질, 그리고 물</td><td>우유나 두유, 삶은 달걀과 과일, 요구르트</td></tr>
+<tr><td>그날 저녁</td><td>정상 식사, 단백질 충분히</td><td>평소 식사에 단백질 반찬 하나 더</td></tr>
+</table>
+<p>동호회 뒤 치킨과 맥주는 금지가 아닙니다. 단지 "경기 후 30분 안의 회복 식사"는 아니라는 것만 알면 됩니다. 체육관을 나서기 전에 우유 한 팩을 마시고 가면 둘 다 가질 수 있습니다.</p>
+<h2 id="s3">식품 표시 읽는 세 줄</h2>
+<p>매뉴얼은 코치가 선수에게 식품 표시 읽는 법을 가르치라고 합니다. 동호인에게 필요한 것은 세 줄입니다. 첫째, <strong>1회 제공량</strong>. 표의 숫자는 봉지 전체가 아니라 그 양 기준입니다. 둘째, <strong>당류</strong>. 탄수화물 중 당류가 절반을 넘는 것은 경기 직전이 아니면 연료가 아니라 간식입니다. 셋째, <strong>나트륨</strong>. 땀을 많이 흘리는 날은 조금 필요하지만 평소 가공식품은 대개 이미 과합니다. 이 세 줄을 보는 습관이 식단 교육의 전부라고 해도 과장이 아닙니다.</p>
+<h2 id="s4">학부모 교육: 세 사람의 역할</h2>
+<p>레벨 2가 학부모 교육을 "생활" 모듈에 넣은 것은 의미가 있습니다. 어린 선수의 생활을 만드는 사람이 부모이기 때문입니다. 매뉴얼이 제시하는 틀은 세 사람의 역할을 분명히 나누는 것입니다. <strong>아이</strong>는 연습하고, 노력하고, 즐기는 사람. <strong>코치</strong>는 가르치고, 계획하고, 평가하는 사람. <strong>부모</strong>는 지원하고, 데려다주고, 믿어 주는 사람. 문제는 거의 항상 역할이 겹칠 때 생깁니다. 부모가 코치가 되거나(차 안에서의 기술 지도), 코치가 부모가 되거나(아이의 생활까지 통제), 아이가 부모의 꿈을 대신 사는 것. 시즌 시작에 세 사람이 함께 앉아 1편의 연간 계획표를 보며 목표를 정하는 것이 매뉴얼이 권하는 학부모 교육의 핵심 활동이고, 그 자리에서 각자의 역할을 말로 정해 두면 한 시즌의 다툼 절반이 사라집니다.</p>
+<h2 id="s5">부모가 하는 일, 하지 않는 일</h2>
+<table>
+<tr><th>하는 일</th><th>하지 않는 일</th></tr>
+<tr><td>연습과 대회에 데려다주고 시간을 지킨다</td><td>경기 중 기술·전술 지시 (7편)</td></tr>
+<tr><td>경기 후 첫 말을 과정에 대해 한다 ("끝까지 뛰더라")</td><td>경기 후 첫 말을 결과나 실수에 대해 한다</td></tr>
+<tr><td>식사와 수면을 챙긴다</td><td>아이의 체중과 몸을 평가하는 말</td></tr>
+<tr><td>코치와 정기적으로, 아이가 없는 자리에서 소통한다</td><td>아이 앞에서 코치를 평가한다</td></tr>
+<tr><td>아이가 그만두고 싶다고 하면 먼저 듣는다</td><td>투자한 비용을 말한다</td></tr>
+</table>
+<p>매뉴얼은 부모 교육 시간에 "경청 훈련"을 넣습니다. 한 사람이 자기 최고의 운동 경험을 이야기하고, 듣는 사람이 처음 2~3분은 눈을 맞추고 끄덕이다가 그다음부터 휴대폰을 보고 말을 끊고 딴소리를 하는 역할극입니다. 말하는 쪽이 느끼는 변화가 아이가 매일 느끼는 것입니다. 부모 모임에서 한 번 해 보면 어떤 강의보다 오래 남습니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+선수반 학부모 모임에서 가장 많이 나오는 고백은 "차 안에서"입니다. 대회가 끝나고 돌아오는 차 안에서 부모가 오늘 놓친 스매시와 서브 실수를 하나씩 짚고, 아이는 창밖을 보며 입을 닫습니다. 몇 달 뒤 아이는 대회가 끝나면 친구 차를 타고 오겠다고 합니다. 반대로 차 안의 첫 말을 "끝까지 뛰더라"로 바꾸고 분석은 코치에게 맡긴 집은 아이가 먼저 오늘 경기 이야기를 꺼냅니다. 부모의 역할은 지원하고 데려다주고 믿어 주는 것, 그것으로 충분합니다.</div>
+<h2 id="s6">168시간 플래너</h2>
+<p>일주일은 누구에게나 168시간입니다. 레벨 2는 선수에게 그 168시간을 어디에 쓰는지 적어 보게 합니다. 그러면 시간은 네 덩어리로 나뉩니다. <strong>교육(또는 일), 사회, 운동, 그리고 잠과 이동 같은 나머지.</strong> 적어 보기 전까지 사람들은 운동 시간을 과대평가하고 휴대폰 시간을 과소평가합니다. 플래너의 원칙은 세 가지입니다. 맨 위에 지금 향하는 목표 한 줄(1편의 A 대회), 네 영역을 색으로 구분, 그리고 매일 끝에 한 줄 메모. 운동 시간을 늘리는 것이 목적이 아닙니다. 운동과 나머지 삶이 서로를 밀어내지 않는 배치를 찾는 것이 목적입니다. 시험 기간에 코트 시간을 줄이기로 미리 정해 둔 학생 선수는 죄책감 없이 줄이고, 그래서 시험 뒤에 돌아옵니다. 미리 정하지 않은 선수는 둘 다 망치고 그만둡니다.</p>
+<div class="case"><strong>현장 사례</strong><br/>
+학생 선수와 직장인 동호인이 168시간을 처음 적어 보면 반응이 같습니다. 운동 시간은 생각보다 적고 휴대폰 시간은 생각보다 많습니다. 더 중요한 차이는 바쁜 시기를 미리 정해 둔 사람과 아닌 사람 사이에 나타납니다. "시험 2주 전부터 코트는 주 1회"라고 플래너에 미리 적어 둔 학생은 죄책감 없이 줄이고 시험 뒤 그대로 돌아옵니다. 미리 정하지 않은 학생은 공부도 운동도 어중간하게 하다가 둘 다 놓습니다. 플래너의 목적은 운동 시간을 늘리는 것이 아니라 돌아올 자리를 미리 만드는 것입니다.</div>
+<h2 id="s7">시리즈를 마치며: 1편으로 돌아가기</h2>
+<p>열세 편을 한 장으로 접으면 1편의 52칸 종이입니다. 그 종이에 대회가 A·B·C로 적혀 있고(1편), 내 성장 단계가 표시되어 있고(2편), 이번 주기의 기술 주제가 네트샷인지 블록인지 슬라이스인지 풋워크인지 적혀 있고(3~6편), 대회마다 "관찰 하나 지시 하나"와 위너·에러 숫자가 붙어 있고(7~8편), 체력 주제와 석 달에 한 번 테스트 날이 있고(9~11편), 실점 루틴 한 줄과 성공 일기가 뒷면에 있고(12편), 그 모든 것이 168시간 안에 자리를 잡고 있습니다(13편). 레벨 2 코치가 선수와 함께 만드는 것이 바로 이 종이 한 장입니다. 레벨 1 시리즈가 "코트에서 무엇을 하나"였다면 이 시리즈는 "1년을 어떻게 쓰나"였습니다. 이번 주말, 1편의 종이를 꺼내 빈 칸 하나를 채우세요. 그것이 이 시리즈를 읽는 가장 좋은 방법입니다.</p>
+<div class="drill"><strong>이번 주 연습 과제: 168시간 적어 보기</strong><br/>
+종이에 요일 일곱 칸과 시간 24줄을 그리고, 지난 일주일을 기억나는 대로 네 가지 색(교육·일, 사회, 운동, 나머지)으로 채웁니다. 정확하지 않아도 됩니다. 다 채운 뒤 운동 칸의 합계와 휴대폰·영상 시간의 합계를 비교해 보세요. 그리고 맨 위에 다음 A 대회 날짜를 적습니다.</div>
+<div class="quiz"><strong>자가 점검 3문항</strong>
+<ol>
+<li>경기 후 30분 안에 먹어야 할 두 가지 영양 성분은?</li>
+<li>아이, 코치, 부모의 역할을 각각 한 단어로 말해 보세요.</li>
+<li>168시간 플래너의 목적은 운동 시간을 늘리는 것일까요?</li>
+</ol></div>
+<p class="byline">글 JamesGold</p>
+<p class="src">이 시리즈는 세계배드민턴연맹(BWF)이 펴낸 레벨 2 코치 교육 매뉴얼(초판, 2013)의 교육 체계와 순서를 참고해, 동호인 눈높이에서 새로 쓴 글입니다. 매뉴얼의 문장, 표, 그림, 양식은 사용하지 않았습니다. 영양 내용은 일반 원칙이며 개인의 건강 상태에 따라 전문가와 상의하세요.</p>
+<p class="tags">#배드민턴 #선수영양 #학부모교육 #168시간플래너 #BWF #식품표시</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155&amp;text=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155&amp;title=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88&amp;body=%EB%A8%B9%EA%B3%A0%20%EC%9E%90%EA%B3%A0%20%EA%B3%B5%EB%B6%80%ED%95%98%EA%B3%A0%3A%20%EC%84%A0%EC%88%98%20%EC%98%81%EC%96%91%2C%20%ED%95%99%EB%B6%80%EB%AA%A8%EC%9D%98%20%EC%97%AD%ED%95%A0%2C%20168%EC%8B%9C%EA%B0%84%20%ED%94%8C%EB%9E%98%EB%84%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261125-5c658155">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261125-d36fb83c" rel="prev">← [배드민턴 중급 12편] 마음의 과학: 동기, 자신감, 집중,</a><span></span></div><aside class="series-box"><strong><a href="/badminton/level2/">배드민턴 중급 연재</a></strong> 전체 13편 중 13편<ol class="eps" start="11"><li><a href="/posts/2026/20261125-cf8a8c1b">11편 · [배드민턴 중급 11편] 내 체력을 숫자로: 체력 테스트 8종과 기능적 </a></li><li><a href="/posts/2026/20261125-d36fb83c">12편 · [배드민턴 중급 12편] 마음의 과학: 동기, 자신감, 집중, 각성 조절</a></li><li><strong><a href="/posts/2026/20261125-5c658155">13편 · [배드민턴 중급 13편] 먹고 자고 공부하고: 선수 영양, 학부모의 역할</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/badminton/level2/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-8f5f5476"><img src="/img/8f5f5476/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 7편] 코트 옆 코치: 대회 현장에서 선수를 돕는 법<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-4cb5fadf"><img src="/img/4cb5fadf/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 10편] 배드민턴 몸 만들기 2: 지구력, 유연성, 근력, 집에서 하는<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-e389f0b8"><img src="/img/e389f0b8/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 5편] 샘플링, 전문화, 투자: 단계별 목표와 대회·부모의 역할<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-cc1a802b"><img src="/img/cc1a802b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 2편] 좋은 코치, 좋은 연습 파트너의 조건: 나만의 코칭 철학 만들기<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

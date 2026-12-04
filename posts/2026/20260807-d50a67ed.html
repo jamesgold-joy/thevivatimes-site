@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20260807-d50a67ed">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20260807-d50a67ed">
+<meta property="og:title" content="제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="구글 최고과학자였던 제프 딘(Jeff Dean)이 2026년 8월 5일 동료 3명과 함께 실험의 제안·실행·평가·개선을 자동으로 수천 번 반복하는 회사 디스커버리 루프(Discovery Loop)를 세웠습니다. 로봇 실험실은 2009년부터 성과를 냈지만 2026년의 논">
+<meta property="og:description" content="구글 최고과학자였던 제프 딘(Jeff Dean)이 2026년 8월 5일 동료 3명과 함께 실험의 제안·실행·평가·개선을 자동으로 수천 번 반복하는 회사 디스커버리 루프(Discovery Loop)를 세웠습니다. 로봇 실험실은 2009년부터 성과를 냈지만 2026년의 논">
+<meta property="og:image" content="https://thevivatimes.com/img/d50a67ed/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/d50a67ed/photo.jpg">
+<meta name="twitter:title" content="제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나">
+<meta property="article:published_time" content="2026-08-07T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T19:22:34+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나", "description": "구글 최고과학자였던 제프 딘(Jeff Dean)이 2026년 8월 5일 동료 3명과 함께 실험의 제안·실행·평가·개선을 자동으로 수천 번 반복하는 회사 디스커버리 루프(Discovery Loop)를 세웠습니다. 로봇 실험실은 2009년부터 성과를 냈지만 2026년의 논", "datePublished": "2026-08-07T09:00:00+09:00", "dateModified": "2026-12-02T19:22:34+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20260807-d50a67ed"}, "url": "https://thevivatimes.com/posts/2026/20260807-d50a67ed", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3668, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/d50a67ed/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나", "item": "https://thevivatimes.com/posts/2026/20260807-d50a67ed"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20260807-d50a67ed</p><h1>제프 딘의 디스커버리 루프, 과학 실험 자동화는 어디까지 왔나</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 08월 07일 · 수정 2026년 12월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed&amp;text=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed&amp;title=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2024년 퍼듀대 강연에 선 제프 딘" height="900" src="/img/d50a67ed/photo.jpg" width="1200"/><figcaption>2024년 퍼듀대 강연에 선 제프 딘<br/>사진: Purdue Engineering · <a href="https://commons.wikimedia.org/wiki/File:Jeff_Dean_at_Purdue_Engineering_(May_2024)_-_img_01.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="nofollow noopener" target="_blank">CC BY 3.0</a></figcaption></figure>
+<p class="lead">구글 최고과학자였던 제프 딘(Jeff Dean)이 2026년 8월 5일 동료 3명과 함께 실험의 제안·실행·평가·개선을 자동으로 수천 번 반복하는 회사 디스커버리 루프(Discovery Loop)를 세웠습니다. 로봇 실험실은 2009년부터 성과를 냈지만 2026년의 논문 정정 사례처럼 검증이 따라가지 못하면 성과가 부풀려질 수 있습니다. 연구 생산성이 해마다 떨어지는 상황에서 자동화는 유력한 해법이지만, 결과를 사람이 확인하는 절차가 함께 커져야 합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">제프 딘은 왜 27년 만에 구글을 떠났나</a></li><li><a href="#s2">과학 실험을 자동화한다는 것은 무엇인가</a></li><li><a href="#s3">로봇 과학자는 지금까지 무엇을 해냈나</a></li><li><a href="#s4">정부와 연구기관은 이 흐름을 어떻게 보나</a></li><li><a href="#s5">인공지능이 발견했다는 뉴스는 어떻게 읽어야 하나</a></li><li><a href="#s6">실험 자동화는 앞으로 어떻게 될까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>디스커버리 루프는 공익법인으로 세워졌고 구글이 창업 투자자이자 최소 첫해의 컴퓨팅 제공자입니다.</li><li>미국의 연구 생산성은 연평균 5.3%씩 떨어졌다는 분석이 있습니다.</li><li>2020년 이동형 로봇 화학자는 8일 동안 688번의 실험을 스스로 수행했습니다.</li><li>2023년 자율 실험실 논문은 2026년 '신물질' 주장을 정정하고 성공 사례 4건을 판정 불가로 돌렸습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>폐루프 실험</b>: 인공지능이 다음 실험을 고르고 로봇이 수행한 결과를 다시 학습해 다음 실험을 정하는 반복 구조입니다.</li><li><b>베이지안 탐색</b>: 지금까지의 결과로 가장 유망하거나 불확실한 조건을 계산해 다음 실험을 고르는 통계적 탐색법입니다.</li><li><b>공익법인(PBC)</b>: 주주 이익과 함께 정관에 적은 공익 목적을 추구하도록 설계된 미국의 회사 형태입니다.</li></ul></div>
+<h2 id="s1">제프 딘은 왜 27년 만에 구글을 떠났나</h2><p>구글은 2026년 8월 5일 최고과학자 제프 딘이 산자이 게마와트, 오리올 비냘스, 쿽 레와 함께 회사를 떠나 디스커버리 루프를 세운다고 발표했습니다. 1999년 직원이 20명이던 구글에 합류한 딘은 실험을 제안하고 실행하고 평가하고 고치는 과정을 수천 번 반복하는 일을 자동화하겠다고 밝혔습니다(긱와이어, 2026년 8월 5일).</p><p>구글은 창업 투자자로 참여해 최소 첫해 동안 컴퓨팅 자원을 대기로 했습니다. 발표 뒤 알파벳 주가는 4%가량 내렸습니다.</p>
+<h2 id="s2">과학 실험을 자동화한다는 것은 무엇인가</h2><p>과학은 가설을 세우고 실험으로 확인하는 일의 반복입니다. 자동화는 이 고리의 각 단계를 기계에 맡깁니다. 인공지능이 가설과 실험 조건을 고르고, 로봇이 실험하고, 결과가 다시 다음 선택에 쓰입니다.</p><p>필요성은 경제학이 보여 줍니다. 니컬러스 블룸(Nicholas Bloom) 등은 미국 연구 생산성이 연평균 5.3%씩 떨어져, 1인당 성장률을 유지하려면 13년마다 연구 투입을 두 배로 늘려야 한다고 계산했습니다. 반도체 집적도를 두 배로 늘리는 일은 1971년보다 18배가량 어려워졌다고 봤습니다(전미경제연구소).</p>
+<h2 id="s3">로봇 과학자는 지금까지 무엇을 해냈나</h2><p>2009년 영국 애버리스트위스대의 로봇 과학자 아담(Adam)은 효모 유전자의 기능에 관한 가설을 스스로 세우고 실험으로 검증했으며, 연구진이 수작업 실험으로 결론을 확인했습니다. 2020년 리버풀대의 이동형 로봇은 8일 동안 688번 실험해 처음보다 6배 활발한 수소 생산 광촉매 조합을 찾았습니다.</p><p>2023년 미국 버클리 연구진의 자율 실험실 A-Lab은 17일 동안 목표 물질 58개 가운데 41개를 합성했다고 발표했습니다. 그러나 2026년 정정에서 '새롭다'는 말은 과학계에 처음이라는 뜻이 아니라 예측 플랫폼에 새롭다는 뜻이었다고 밝히고, 재분석 결과 40건 가운데 36건만 확인했습니다.</p>
+<h2 id="s4">정부와 연구기관은 이 흐름을 어떻게 보나</h2><p>미국 정부는 2025년 11월 24일 행정명령 14363호로 제네시스 미션(Genesis Mission)을 시작했습니다. 연방 과학 데이터로 과학 기반 모델을 훈련하고 새 가설을 시험하는 인공지능 에이전트를 만들며, 240일 안에 국립연구소의 로봇 실험실 역량을 점검하라는 내용입니다.</p><p>구글 연구진은 2025년 2월 제미나이 기반 다중 에이전트 '공동 과학자' 논문을 공개했고, 급성 골수성 백혈병의 약물 재창출 후보를 실험실에서 검증했다고 밝혔습니다. 반면 A-Lab 정정 과정에서 네이처는 회의를 제기한 연구자들과 사후 검토자에게 감사를 표했습니다. 자동화의 속도만큼 독립 검증이 중요하다는 뜻입니다.</p>
+<h3>과학 실험 자동화의 주요 사례</h3><table><tr><th>연도</th><th>사례</th><th>결과</th></tr><tr><td>2009</td><td>로봇 과학자 아담</td><td>효모 유전자 기능 가설을 스스로 세우고 검증</td></tr><tr><td>2020</td><td>리버풀대 이동형 로봇</td><td>8일간 688번 실험, 6배 활발한 광촉매</td></tr><tr><td>2023</td><td>버클리 A-Lab</td><td>17일간 58개 목표 중 41개 합성 발표</td></tr><tr><td>2025</td><td>구글 공동 과학자</td><td>백혈병 약물 재창출 후보 실험실 검증</td></tr><tr><td>2026</td><td>A-Lab 정정, 디스커버리 루프 창업</td><td>신물질 주장 정정, 실험 자동화 회사 출범</td></tr></table>
+<h2 id="s5">인공지능이 발견했다는 뉴스는 어떻게 읽어야 하나</h2><p>자동화 과학의 성과 발표를 볼 때는 다음을 확인하면 과장과 실제를 가를 수 있습니다.</p>
+<ul><li>실제 실험으로 검증했는지, 계산 예측에 그쳤는지</li><li>'새로운'의 기준이 과학계인지 해당 시스템인지</li><li>동료 심사 논문인지, 회사 발표인지</li><li>다른 연구진이 데이터를 받아 재현할 수 있는지</li><li>실험 횟수와 성공률의 분모가 공개됐는지</li></ul>
+<h2 id="s6">실험 자동화는 앞으로 어떻게 될까</h2><p>낙관 시나리오는 소재·신약처럼 실험 변수가 많은 분야에서 탐색 속도가 크게 빨라지는 경우입니다. 기본 시나리오는 사람이 목표를 정하고 결과를 검증하며 반복 실험만 기계가 맡는 협업형입니다. 비관 시나리오는 검증되지 않은 결과가 쏟아져 재현성 문제가 커지는 경우이며, 정정·철회 논문의 증가가 경고 신호입니다. 디스커버리 루프가 첫 연구 성과를 어떤 검증과 함께 내놓는지가 가늠자가 될 것입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>실험 자동화가 과학자를 대체하나요?</h3><p>지금까지의 사례에서는 사람이 연구 목표를 정하고 결론을 확인했습니다. 아담의 결론도 연구진의 수작업 실험으로 검증됐습니다.</p><h3>디스커버리 루프는 이미 성과를 냈나요?</h3><p>창업 발표 시점에는 구체적인 연구 성과가 공개되지 않았습니다. 첫 결과가 독립 검증을 거치는지 지켜볼 필요가 있습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>연구 생산성 저하를 기술로 풀 수 있다면 사람 연구자의 역할은 어떻게 달라질까요?</li><li>기계가 낸 실험 결과를 믿으려면 어떤 장치가 필요할까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.geekwire.com/2026/the-startup-idea-that-convinced-a-uw-computer-science-legend-to-leave-google-after-27-years/" rel="nofollow">긱와이어(GeekWire), 「The startup idea that convinced a UW computer science legend to leave Google after 27 years」, 2026-08-05</a></li><li><a href="https://www.nber.org/digest/nov17/bang-rd-buck-long-steady-decline" rel="nofollow">전미경제연구소(NBER), 「Bang for the R&amp;D Buck Is in a Long, Steady Decline」, 2017-11-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=19342587&amp;rettype=abstract&amp;retmode=text" rel="nofollow">사이언스(PubMed 초록), 「The automation of science」, 2009-04-03</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=32641813&amp;rettype=abstract&amp;retmode=text" rel="nofollow">네이처(PubMed 초록), 「A mobile robotic chemist」, 2020-07-08</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=38030721&amp;rettype=abstract&amp;retmode=text" rel="nofollow">네이처(PubMed 초록), 「An autonomous laboratory for the accelerated synthesis of novel materials」, 2023-11-29</a></li><li><a href="https://www.nature.com/articles/s41586-025-09992-y" rel="nofollow">네이처(Nature), 「Author Correction: An autonomous laboratory for the accelerated synthesis of inorganic materials」, 2026-02</a></li><li><a href="https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/" rel="nofollow">미국 백악관, 「Launching the Genesis Mission (Executive Order 14363)」, 2025-11-24</a></li><li><a href="https://arxiv.org/abs/2502.18864" rel="nofollow">arXiv(구글 연구진), 「Accelerating scientific discovery with Co-Scientist」, 2025-02-26</a></li></ul>
+<p class="src">최종 확인 2026-12-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#제프딘 #디스커버리루프 #과학자동화 #자율실험실 #인공지능과학 #연구생산성</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed&amp;text=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed&amp;title=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=%EC%A0%9C%ED%94%84%20%EB%94%98%EC%9D%98%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%20%EB%A3%A8%ED%94%84%2C%20%EA%B3%BC%ED%95%99%20%EC%8B%A4%ED%97%98%20%EC%9E%90%EB%8F%99%ED%99%94%EB%8A%94%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20260807-d50a67ed">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261019-19c8703f"><img src="/img/19c8703f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앤트로픽 사내 보고서로 본 AI 에이전트와 신입 채용, 어디까지 믿을까<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2026/20261019-ad5464ba"><img src="/img/ad5464ba/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">딥시크 &#x27;소원 빌기식&#x27; 코딩, 말로 시키는 개발은 어디까지 믿을까<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2026/20261010-c7bf6f94"><img src="/img/c7bf6f94/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">추론 모델은 기존 언어 모델과 무엇이 다른가<span class="rc">시사와 공부(AI·IT) · 2026-10-10</span></span></a></li><li><a href="/posts/2025/20251219-d6d59755"><img src="/img/d6d59755/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 자판기는 왜 속았나, 긴 맥락에서 흔들리는 AI 에이전트<span class="rc">시사와 공부(AI·IT) · 2025-12-19</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
