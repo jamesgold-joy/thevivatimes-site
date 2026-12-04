@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-db248c48">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-db248c48">
+<meta property="og:title" content="밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="배드민턴 세계 1위 안세영은 2026년 11월 29일 공개된 유튜브 &#x27;요정재형&#x27; 영상에서 승부는 결국 누가 더 오래 참고 기다리느냐의 싸움이라고 말했습니다. 그가 인터뷰에서 밝힌 감각은 상대 리듬 읽기, 힘을 빼고 공 하나에 집중하기, 자신을 믿기로 모입니다. 지각과 ">
+<meta property="og:description" content="배드민턴 세계 1위 안세영은 2026년 11월 29일 공개된 유튜브 &#x27;요정재형&#x27; 영상에서 승부는 결국 누가 더 오래 참고 기다리느냐의 싸움이라고 말했습니다. 그가 인터뷰에서 밝힌 감각은 상대 리듬 읽기, 힘을 빼고 공 하나에 집중하기, 자신을 믿기로 모입니다. 지각과 ">
+<meta property="og:image" content="https://thevivatimes.com/img/db248c48/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/db248c48/01.jpg">
+<meta name="twitter:title" content="밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T17:15:54+09:00">
+<meta property="article:section" content="배드민턴">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="배드민턴 RSS" href="https://thevivatimes.com/badminton/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐", "description": "배드민턴 세계 1위 안세영은 2026년 11월 29일 공개된 유튜브 '요정재형' 영상에서 승부는 결국 누가 더 오래 참고 기다리느냐의 싸움이라고 말했습니다. 그가 인터뷰에서 밝힌 감각은 상대 리듬 읽기, 힘을 빼고 공 하나에 집중하기, 자신을 믿기로 모입니다. 지각과 ", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T17:15:54+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-db248c48"}, "url": "https://thevivatimes.com/posts/2026/20261204-db248c48", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "배드민턴", "wordCount": 4304, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/db248c48/01.jpg", "width": 1200, "height": 630}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "배드민턴", "item": "https://thevivatimes.com/badminton/"}, {"@type": "ListItem", "position": 3, "name": "밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐", "item": "https://thevivatimes.com/posts/2026/20261204-db248c48"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/" class="on" aria-current="page">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/badminton/">배드민턴</a> › 밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-db248c48</p><h1>밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐</h1><p class="meta"><a href="/badminton/">배드민턴</a> · 2026년 12월 04일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48&amp;text=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48&amp;title=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90&amp;body=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">배드민턴 세계 1위 안세영은 2026년 11월 29일 공개된 유튜브 '요정재형' 영상에서 승부는 결국 누가 더 오래 참고 기다리느냐의 싸움이라고 말했습니다. 그가 인터뷰에서 밝힌 감각은 상대 리듬 읽기, 힘을 빼고 공 하나에 집중하기, 자신을 믿기로 모입니다. 지각과 주의에 관한 연구가 이를 일부 설명해 줍니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">안세영은 밀릴 때 무엇을 기다린다고 했나</a></li><li><a href="#s2">왜 잘 될 때는 셔틀콕이 느리게 보일까</a></li><li><a href="#s3">안세영은 어떤 경기에서 기다림으로 이겼나</a></li><li><a href="#s4">스포츠과학은 힘 빼기와 상대 읽기를 어떻게 설명하나</a></li><li><a href="#s5">동호인은 안세영의 감각을 어떻게 연습할까</a></li><li><a href="#s6">안세영의 기다리는 배드민턴은 앞으로 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>안세영은 최상의 날에는 셔틀콕이 느리게 보이고 타이밍이 딱 맞는다고 했습니다.</li><li>2023년 항저우 아시안게임 결승에서 무릎을 다친 뒤 2게임을 내주고 3게임을 21-8로 따냈습니다.</li><li>공을 잘 칠 때 공이 느리게 지각된다는 실험과, 결과에 주의를 두는 효과를 둘러싼 찬반 메타분석이 있습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>행동 특정적 지각</b>: 동작을 얼마나 잘 해낼 수 있는지에 따라 거리나 속도 지각이 달라진다는 이론입니다.</li><li><b>외적 주의 초점</b>: 몸의 움직임이 아니라 셔틀콕 궤적처럼 동작의 결과에 주의를 두는 방식입니다.</li><li><b>예측</b>: 상대의 팔과 라켓 움직임에서 셔틀콕이 갈 곳을 미리 읽는 능력입니다.</li></ul></div>
+<figure><img alt="밀릴 때 기다린다는 안세영, 세계 1위가 말한 경기 감각과 마음가짐" height="630" loading="lazy" src="/img/db248c48/01.jpg" width="1200"/></figure>
+<h2 id="s1">안세영은 밀릴 때 무엇을 기다린다고 했나</h2><p>안세영은 2026년 11월 29일 공개된 '요정재형' 영상에서 상위 랭커들은 기술과 스트로크가 비슷해 배드민턴은 상대 리듬을 깨서 이기는 운동이라고 했습니다(코리아타임스, 2026년 11월 30일). 야마구치 아카네(山口茜)의 빠른 발에 초반 1-4로 끌려간 경기를 떠올리며, 상대를 인정하되 자신도 잘할 순간이 온다고 믿고 기다렸다고 했습니다.</p><p>2026년 8월 세계선수권 우승 뒤에는 빠른 반응이 이어지자 몸이 다시 반응했다며 "그런 감각을 다시 찾았다는 점이 좋았다"고 말했습니다(머니투데이, 2026년 9월 9일).</p>
+<h2 id="s2">왜 잘 될 때는 셔틀콕이 느리게 보일까</h2><p>안세영은 몸이 완벽한 날에는 셔틀콕이 아주 느리게 와 모든 샷을 조절할 수 있다고 했고, 그런 날은 1년에 한두 번이라고 했습니다. 심리학은 이를 행동 특정적 지각으로 설명합니다. 미국 퍼듀대 제시카 윗(Jessica Witt) 연구팀의 2010년 실험에서 테니스 선수들은 공을 코트 안에 잘 넣은 시도에서 공이 더 느리게 날아왔다고 판단했습니다.</p><p>2015년 스포츠의학(Sports Medicine) 종설에 따르면 배드민턴의 보통 랠리는 7초, 쉬는 시간은 15초입니다. 몇 초 안에 판단이 끝나므로 기다림은 멈춤이 아니라 다음 기회를 읽는 준비입니다.</p>
+<h2 id="s3">안세영은 어떤 경기에서 기다림으로 이겼나</h2><p>2023년 10월 7일 항저우 아시안게임 결승에서 안세영은 1게임 18-17 상황에서 오른쪽 무릎을 다쳤습니다. 그는 다친 뒤 오히려 힘이 빠져 스트로크 하나에 집중할 수 있었다고 했습니다. 2게임을 17-21로 내준 그는 "저는 오히려 급해지면 안 되는 선수"라며 공마다 감각을 살리고 랠리를 길게 끌어 상대를 멀리 뛰게 했다고 말했습니다(OSEN). 3게임은 21-8이었습니다.</p><p>2025년 6월 8일 인도네시아오픈 결승에서는 왕즈이(王祉怡)에게 첫 게임을 13-21로 내주고도 뒤집었고, 비결로 자신을 믿었다고 했습니다(뉴시스). 반대로 같은 해 세계선수권 4강에서 천위페이(陈雨菲)에게 0-2로 진 뒤에는 실수할까 두려웠다고 돌아봤습니다(경향신문).</p>
+<h2 id="s4">스포츠과학은 힘 빼기와 상대 읽기를 어떻게 설명하나</h2><p>2021년 심리학회보(Psychological Bulletin) 메타분석은 73개 연구, 1,824명의 자료로 몸의 움직임보다 동작의 결과에 주의를 둘 때 수행과 학습이 좋았다고 보고했습니다. 근전도 분석에서는 근육 사용도 더 효율적이었습니다. 다만 2024년 같은 학술지의 재분석은 출판 편향을 보정하면 평균 효과가 작거나 없다고 반박했습니다.</p><p>2014년 영국 리버풀존무어스대 연구에서 숙련자 8명은 초보자 8명보다 서브 방향을 더 정확히 맞혔고, 구질을 가르는 상대의 팔과 라켓 움직임을 더 자주, 더 오래 봤습니다. 기술이 비슷한 상위 랭커끼리는 리듬과 예측에서 갈린다는 안세영의 말과 통합니다.</p>
+<h3>안세영이 말한 감각과 관련 연구</h3><table><tr><th>상황</th><th>안세영이 말한 감각·마음가짐</th><th>대회·출처</th><th>관련 연구가 말하는 원리</th></tr><tr><td>최상의 날</td><td>셔틀콕이 느리게 오고 타이밍이 맞는다</td><td>요정재형 영상(2026)</td><td>잘 칠 때 공이 느리게 지각된다(2010)</td></tr><tr><td>초반에 밀릴 때</td><td>상대를 인정하고 내 기회를 기다린다</td><td>요정재형 영상(2026)</td><td>숙련자는 상대 팔과 라켓을 읽는다(2014)</td></tr><tr><td>부상·긴장</td><td>힘을 빼고 공 하나에 집중한다</td><td>항저우 아시안게임(2023)</td><td>결과에 주의를 두면 근육이 효율적이다(2021)</td></tr><tr><td>큰 경기 부담</td><td>실수할까 두려워 길을 잃었다</td><td>세계선수권 4강(2025)</td><td>주의 초점 효과는 상황마다 다르다(2024)</td></tr></table>
+<h2 id="s5">동호인은 안세영의 감각을 어떻게 연습할까</h2><p>안세영의 말과 연구를 동호인 연습에 옮긴 방법입니다. 효과는 사람마다 다르니 직접 비교해 봅니다.</p>
+<ul><li>클리어를 칠 때 팔 모양 대신 셔틀콕이 떨어질 지점을 목표로 정합니다.</li><li>실수가 이어지면 그립을 살짝 느슨하게 쥐고 다음 공 하나만 생각합니다.</li><li>초반에 연속 실점하면 공격을 서두르지 말고 랠리를 늘려 상대 리듬을 살핍니다.</li><li>상대가 칠 때 팔과 라켓 면을 먼저 보고 방향을 읽습니다.</li></ul>
+<h2 id="s6">안세영의 기다리는 배드민턴은 앞으로 어떻게 달라질까</h2><p>안세영은 2026년 9월 8일 기자회견에서 정상을 향할 때는 인내심을 많이 시험받았지만 지금은 경기를 원하는 대로 운영할 수 있다는 믿음이 커졌다고 했습니다(코리아타임스). 한 가지만 잘해서는 자신을 이길 수 없다며 경기 중 바로 대응을 바꾸겠다고도 했습니다. 2026년 세계선수권 결승에서 야마구치를 21-17, 21-14로 이긴 것처럼 기다림에 공격 전환을 더하는 흐름이 이어질지가 관심사입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>안세영이 말한 기다림은 수비만 하라는 뜻인가요?</h3><p>아닙니다. 자신이 잘할 수 있는 순간을 기다린다는 뜻이며, 기회가 오면 공격으로 바꾸는 운영과 함께 갑니다.</p><h3>결과에 주의를 두는 연습은 효과가 확실한가요?</h3><p>2021년 메타분석은 효과가 있다고 봤지만 2024년 재분석은 평균 효과가 작거나 없다고 했습니다. 직접 비교해 보는 것이 현실적입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 가장 잘 칠 때 셔틀콕은 어떻게 보였나요?</li><li>초반에 밀릴 때 나는 서두르는 편인가요, 기다리는 편인가요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.koreatimes.co.kr/sports/20261130/its-about-who-can-wait-longer-badminton-no-1-an-se-young-reveals-winning-strategy" rel="nofollow">코리아타임스(한국일보 기사 번역), 「It's about who can wait longer: Badminton No. 1 An Se-young reveals winning strategy」, 2026-11-30</a></li><li><a href="https://www.koreatimes.co.kr/sports/20260908/badminton-star-an-se-young-determined-to-enjoy-herself-in-asian-games-title-defense" rel="nofollow">코리아타임스(연합뉴스), 「Badminton star An Se-young determined to enjoy herself in Asian Games title defense」, 2026-09-08</a></li><li><a href="https://www.mt.co.kr/sports/2026/09/09/202609082353770965O" rel="nofollow">머니투데이(OSEN), 「세계 정상급 선수들이 전부 무너졌다...'연속 우승보다 무서운 자신감' 안세영, 이제 AG 2연패까지 '정조준'」, 2026-09-09</a></li><li><a href="https://mobile.newsis.com/view/NISX20250608_0003204689" rel="nofollow">뉴시스, 「안세영, 2위 왕즈이 꺾고 4년 만에 인도네시아오픈 우승」, 2025-06-08</a></li><li><a href="https://sports.khan.co.kr/article/202508310955003" rel="nofollow">경향신문, 「"바보 같은 경기 했다" 고개 떨군 안세영, 숙적에 가로막힌 세계선수권 2연패의 꿈」, 2025-08-31</a></li><li><a href="https://osen.co.kr/article/G1112199653" rel="nofollow">OSEN, 「부상 속 천위페이에 2세트 내줬던 안세영 "전략이었다... 뛰면서 무릎 많이 아팠다"」, 2023-10-08</a></li><li><a href="https://docs.lib.purdue.edu/psychpubs/55" rel="nofollow">퍼듀대 기관 저장소(Perception 게재 논문), 「Witt &amp; Sugovic, Performance and ease influence perceived speed」, 2010-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25549780&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Sports Medicine), 「Phomsoupha &amp; Laffaye, The science of badminton: game characteristics, anthropometry, physiology, visual fitness and biomechanics」, 2015-04-01</a></li><li><a href="https://digitalscholarship.unlv.edu/kns_fac_articles/424" rel="nofollow">UNLV 기관 저장소(Psychological Bulletin 게재 논문), 「Chua et al., Superiority of external attentional focus for motor performance and learning: Systematic reviews and meta-analyses」, 2021-06-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=39480294&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Psychological Bulletin), 「McKay et al., Reporting bias, not external focus: A robust Bayesian meta-analysis」, 2024-11-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25222127&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Human Movement Science), 「Alder et al., The coupling between gaze behavior and opponent kinematics during anticipation of badminton shots」, 2014-10-01</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#안세영 #배드민턴 #요정재형 #스포츠심리 #경기감각 #배드민턴연습 #야마구치아카네 #항저우아시안게임</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48&amp;text=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48&amp;title=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90&amp;body=%EB%B0%80%EB%A6%B4%20%EB%95%8C%20%EA%B8%B0%EB%8B%A4%EB%A6%B0%EB%8B%A4%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%2C%20%EC%84%B8%EA%B3%84%201%EC%9C%84%EA%B0%80%20%EB%A7%90%ED%95%9C%20%EA%B2%BD%EA%B8%B0%20%EA%B0%90%EA%B0%81%EA%B3%BC%20%EB%A7%88%EC%9D%8C%EA%B0%80%EC%A7%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-db248c48">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261125-809ab452"><img src="/img/809ab452/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 중급 4편] 스매시를 받는 기술: 블록 네 종류와 몸 쪽 수비<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-a088c870"><img src="/img/a088c870/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 11편] 몸과 마음 준비: 준비운동, 체력, 다섯 가지 마음, 부상 예<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-c83bc930"><img src="/img/c83bc930/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 고급 8편] 실망이 배움을 만든다: 복잡성, 학습 이론, 성찰<span class="rc">배드민턴 · 2026-11-25</span></span></a></li><li><a href="/posts/2026/20261125-4e284b0f"><img src="/img/4e284b0f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">[배드민턴 입문 9편] 단식 전술의 기본: 베이스 포지션과 공간의 싸움<span class="rc">배드민턴 · 2026-11-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
