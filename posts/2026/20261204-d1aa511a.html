@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-d1aa511a">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-d1aa511a">
+<meta property="og:title" content="알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 5월 발표된 한 조사에서 30~40대 직장인 여성의 75.1%가 최근 6개월 사이 번아웃을 겪었다고 답했습니다. 포티파이의 웨이마크는 230문항으로 성향과 강점, 맞는 직무와 조직문화를 분석하는 유료 커리어 진단입니다. 결과는 정답이 아니라 일을 나에게 맞게">
+<meta property="og:description" content="2026년 5월 발표된 한 조사에서 30~40대 직장인 여성의 75.1%가 최근 6개월 사이 번아웃을 겪었다고 답했습니다. 포티파이의 웨이마크는 230문항으로 성향과 강점, 맞는 직무와 조직문화를 분석하는 유료 커리어 진단입니다. 결과는 정답이 아니라 일을 나에게 맞게">
+<meta property="og:image" content="https://thevivatimes.com/img/d1aa511a/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/d1aa511a/01.jpg">
+<meta name="twitter:title" content="알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T16:36:42+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단", "description": "2026년 5월 발표된 한 조사에서 30~40대 직장인 여성의 75.1%가 최근 6개월 사이 번아웃을 겪었다고 답했습니다. 포티파이의 웨이마크는 230문항으로 성향과 강점, 맞는 직무와 조직문화를 분석하는 유료 커리어 진단입니다. 결과는 정답이 아니라 일을 나에게 맞게", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T16:36:42+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-d1aa511a"}, "url": "https://thevivatimes.com/posts/2026/20261204-d1aa511a", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3835, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/d1aa511a/01.jpg", "width": 1200, "height": 630}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "톡톡 스타트업 알짜 서비스", "url": "https://thevivatimes.com/series/톡톡-스타트업-알짜-서비스/"}, "position": 14}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "톡톡 스타트업 알짜 서비스", "item": "https://thevivatimes.com/series/톡톡-스타트업-알짜-서비스/"}, {"@type": "ListItem", "position": 4, "name": "알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단", "item": "https://thevivatimes.com/posts/2026/20261204-d1aa511a"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a> › 알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-d1aa511a</p><p class="series"><a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a> · 14편 / 16편</p><h1>알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 04일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a&amp;text=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a&amp;title=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8&amp;body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">2026년 5월 발표된 한 조사에서 30~40대 직장인 여성의 75.1%가 최근 6개월 사이 번아웃을 겪었다고 답했습니다. 포티파이의 웨이마크는 230문항으로 성향과 강점, 맞는 직무와 조직문화를 분석하는 유료 커리어 진단입니다. 결과는 정답이 아니라 일을 나에게 맞게 조정하는 출발점으로 쓰고, 무료 공공 검사와 비교하는 것이 좋습니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">직장인 번아웃은 얼마나 흔한가</a></li><li><a href="#s2">번아웃과 일의 궁합은 어떻게 연결되나</a></li><li><a href="#s3">정신과 의사는 왜 커리어 진단을 만들었나</a></li><li><a href="#s4">연구는 강점과 일의 조정에 대해 무엇을 말하나</a></li><li><a href="#s5">웨이마크는 어떻게 쓰고 결과는 어떻게 활용하나</a></li><li><a href="#s6">커리어 진단 서비스는 어디로 가나</a></li><li><a href="#s7">무료로 받을 수 있는 공공 진단은 무엇인가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>세계보건기구는 번아웃을 질병이 아닌 직업 관련 현상으로 분류하고 소진, 냉소, 효능감 저하의 세 차원으로 정의합니다.</li><li>2026년 메타분석에서 일의 구조적 자원을 늘리는 잡 크래프팅은 업무 몰입과 가장 강한 상관을 보였습니다.</li><li>고용노동부 직업심리검사는 검사와 해석 상담이 모두 무료입니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>번아웃</b>: 잘 관리되지 않은 만성적 직장 스트레스에서 생기는 증후군으로, 세계보건기구가 직업 관련 현상으로 봅니다.</li><li><b>잡 크래프팅</b>: 일하는 사람이 자기 능력과 동기에 맞게 업무의 자원과 요구를 스스로 조정하는 행동입니다.</li></ul></div>
+<figure><img alt="알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진단" height="630" loading="lazy" src="/img/d1aa511a/01.jpg" width="1200"/></figure>
+<h2 id="s1">직장인 번아웃은 얼마나 흔한가</h2><p>세계일보가 2026년 5월 21일 전한 리서치 기업 피앰아이의 조사에서 전국 30~49세 직장인 여성 1000명 가운데 75.1%가 지난 6개월 사이 번아웃을 경험했다고 답했습니다. 원인으로는 과중한 업무량과 시간 압박이 22.4%로 가장 많았습니다.</p><p>인정받지 못한다는 느낌(14.9%), 성장 정체와 커리어 기회 부족(14.4%), 역할의 불명확성(6.1%)도 꼽혔습니다. 일의 양만큼 내게 맞는 일인지, 어디로 성장할지 모르는 상태도 사람을 지치게 합니다.</p>
+<h2 id="s2">번아웃과 일의 궁합은 어떻게 연결되나</h2><p>세계보건기구(WHO)는 국제질병분류 11차 개정판에서 번아웃을 의학적 질환이 아닌 직업 관련 현상으로 실었습니다. 정의는 잘 관리되지 않은 만성적 직장 스트레스에서 비롯된 증후군이며, 에너지 고갈, 일에 대한 거리감과 냉소, 직업적 효능감 저하가 특징입니다.</p><p>조직심리학의 직무요구-자원 이론은 일의 부담과 이를 감당하게 돕는 자원의 균형으로 몰입과 소진을 설명합니다. 자기 흥미와 강점을 알면 어떤 자원을 늘리고 어떤 부담을 조정할지 정하기 쉬워집니다.</p>
+<h2 id="s3">정신과 의사는 왜 커리어 진단을 만들었나</h2><p>동아일보 「허진석의 톡톡 스타트업」(2024년 10월 12일)에 따르면 문우리 포티파이 대표는 분당서울대병원에서 정신과 진료를 할 때 먼 길을 온 환자에게 5분도 쓰지 못하는 현실이 아쉬웠습니다. 서울대 의대를 나와 존스홉킨스대에서 공중보건과 경영학 석사를 받았고 맥킨지에서도 일했습니다.</p><p>2020년 창업한 포티파이는 2021년 불안과 우울을 다루는 온라인 프로그램 마인들링을 냈고, 이어 직장인 커리어 진단 웨이마크를 만들었습니다. 2023년부터 기업 관리자 대상 코칭 업피플도 운영하지만, 웨이마크는 개인이 직접 신청할 수 있습니다.</p>
+<h2 id="s4">연구는 강점과 일의 조정에 대해 무엇을 말하나</h2><p>러시아 모스크바국립대 연구진이 2026년 10월 학술지 Frontiers in Psychology에 낸 메타분석은 25편의 연구를 검토했습니다. 일의 구조적 자원을 늘리는 행동은 업무 몰입과 상관계수 0.491로 가장 강하게 연결됐고, 도전적 과제를 늘리는 행동은 0.422였습니다. 방해 요인을 줄이는 행동은 0.032로 의미 있는 관련이 없었습니다.</p><p>바커(Bakker) 연구팀의 2021년 준실험 연구에서는 자기효능감과 회복력을 키우고 강점을 쓰게 한 훈련을 받은 집단(54명)이 대기 집단(48명)보다 강점 활용과 업무 몰입이 늘었습니다. 효과는 자기효능감과 회복력이 커진 경로를 거쳐 나타났습니다.</p>
+<h3>커리어 자기이해 진단 비교</h3><table><tr><th>항목</th><th>고용노동부 직업선호도 검사 S형</th><th>포티파이 웨이마크</th></tr><tr><td>비용</td><td>검사·결과·해석 상담 무료</td><td>유료, 기본·플러스·프리미엄</td></tr><tr><td>대상과 시간</td><td>만 18세 이상, 약 25분</td><td>직장 경험자 권장, 약 20분</td></tr><tr><td>측정 내용</td><td>여섯 가지 흥미유형과 적합 직업</td><td>성향·강점, 조직문화 궁합, 직무 적합도</td></tr><tr><td>결과와 상담</td><td>고용24 결과 보기, 온라인 상담</td><td>PDF 리포트, 프리미엄은 1:1 해석</td></tr></table>
+<h2 id="s5">웨이마크는 어떻게 쓰고 결과는 어떻게 활용하나</h2><p>웨이마크 누리집 안내를 바탕으로 정리했습니다.</p>
+<ul><li>카카오 계정으로 로그인해 상품을 고르고 결제합니다. 기본형은 40쪽 리포트와 가장 잘 맞는 직무 1개, 플러스형은 60쪽 리포트와 1~3위 직무를 분석합니다.</li><li>프리미엄형은 전문가와 약 50분 온라인 1:1 해석 상담이 더해집니다. 가격은 결제 화면에서 확인합니다.</li><li>검사는 평균 약 20분 걸리며, 결과는 3일 안에 PDF 리포트로 메일로 옵니다.</li><li>직장 경험이 없으면 답하기 어려워 권장되지 않습니다. 검사를 시작하기 전이고 구매 후 14일이 지나지 않았을 때만 환불됩니다.</li><li>결과를 받으면 늘릴 자원(배울 기회, 피드백)과 맡아 볼 도전 과제를 하나씩 정해 상사와 나눕니다.</li><li>수면 문제나 우울감이 계속되면 진단 서비스보다 전문의 상담이 먼저입니다.</li></ul>
+<h2 id="s6">커리어 진단 서비스는 어디로 가나</h2><p>문우리 대표는 2024년 인터뷰에서 소비자가 서비스의 우수성을 가리기 어렵고 코치마다 효과가 다를 수 있다는 점을 과제로 꼽고, 인공지능을 결합하는 연구를 한다고 밝혔습니다.</p><p>2026년 메타분석도 연구마다 차이가 커서 차원별로 따로 봐야 한다고 결론지었습니다. 진단이 실제 성과로 이어지는지에 대한 독립적 검증이 쌓이는지가 이 시장을 판단할 기준입니다.</p>
+<h2 id="s7">무료로 받을 수 있는 공공 진단은 무엇인가</h2><p>고용노동부 직업심리검사는 고용24에 가입하면 온라인으로 받을 수 있고, 검사와 결과, 해석 상담이 모두 무료입니다. 직업선호도 검사 S형은 흥미를 현실형·탐구형·예술형·사회형·진취형·관습형으로 나누며 만 18세 이상이 약 25분이면 마칩니다. 무료 검사로 방향을 먼저 보는 것도 방법입니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>웨이마크 결과로 이직 여부를 정해도 되나요?</h3><p>진단 결과는 성향과 강점을 보여 주는 참고 자료입니다. 지금 일에서 자원과 과제를 먼저 조정해 보고, 상담과 다른 검사 결과를 함께 놓고 판단합니다.</p><h3>번아웃이 심하면 이 검사가 도움이 되나요?</h3><p>세계보건기구는 번아웃을 의학적 질환이 아닌 직업 관련 현상으로 봅니다. 다만 수면 문제나 우울감이 계속되면 커리어 진단보다 정신건강의학과 진료가 먼저입니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>지금 내 일에서 가장 늘리고 싶은 자원은 무엇입니까?</li><li>내 강점을 하루에 몇 번이나 쓰고 있는지 적어 본 적이 있습니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.donga.com/news/It/article/all/20241011/130201140/2" rel="nofollow">동아일보(허진석의 톡톡 스타트업), 「회사 꼴찌 팀장이 최상위로… ‘자기이해’부터 출발하면 가능」, 2024-10-12</a></li><li><a href="https://www.segye.com/newsView/20260521510781" rel="nofollow">세계일보, 「30~40대 직장인 여성 4명 중 3명 번아웃 경험」, 2026-05-21</a></li><li><a href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" rel="nofollow">세계보건기구(WHO), 「Burn-out an "occupational phenomenon": International Classification of Diseases」, 2019-05-28</a></li><li><a href="https://www.work.go.kr/consltJobCarpa/jobPsyExam/jobPsyExamIntro.do" rel="nofollow">고용노동부(워크넷), 「직업심리검사 소개」, 2026-12-04</a></li><li><a href="https://www.work.go.kr/consltJobCarpa/jobPsyExam/aduPreSNewDetail.do" rel="nofollow">고용노동부(워크넷), 「성인 대상 심리검사: 직업선호도 검사 S형」, 2026-12-04</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42996552&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Frontiers in Psychology(PubMed), 「Differential associations between job crafting dimensions and work engagement: a meta-analytic review based on the JD-R framework」, 2026-10-23</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=33104373&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Occupational Health Psychology(PubMed), 「Do personal resources and strengths use increase work engagement? The effects of a training intervention」, 2020-10-26</a></li><li><a href="https://waymark.kr" rel="nofollow">포티파이(웨이마크), 「웨이마크 커리어 진단 안내와 자주 묻는 질문」, 2026-12-04</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#톡톡스타트업 #알짜스타트업 #포티파이 #웨이마크 #커리어진단 #번아웃 #잡크래프팅 #직업심리검사</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a&amp;text=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a&amp;title=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8&amp;body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AD%20%EB%82%B4%20%EA%B0%95%EC%A0%90%20%EC%95%8C%EA%B3%A0%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95%2C%20%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%20%EC%9B%A8%EC%9D%B4%EB%A7%88%ED%81%AC%20%EC%BB%A4%EB%A6%AC%EC%96%B4%20%EC%A7%84%EB%8B%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-d1aa511a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261204-46b491f1" rel="prev">← 알짜 스타트업 ⑬ 보증금 부담 적은 1인 기숙사 고르는 법, </a><a href="/posts/2026/20261204-20df9242" rel="next">알짜 스타트업 ⑮ 집에서 소변으로 건강 신호 읽기, 옐로시스  →</a></div><aside class="series-box"><strong><a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a></strong> 전체 16편 중 14편<ol class="eps" start="12"><li><a href="/posts/2026/20261204-bf52cb57">12편 · 알짜 스타트업 ⑫ 거실·주방 함께 쓰는 1인 주거 고르는 법, 홈즈스튜디</a></li><li><a href="/posts/2026/20261204-46b491f1">13편 · 알짜 스타트업 ⑬ 보증금 부담 적은 1인 기숙사 고르는 법, 로카101 </a></li><li><strong><a href="/posts/2026/20261204-d1aa511a">14편 · 알짜 스타트업 ⑭ 내 강점 알고 일하는 법, 포티파이 웨이마크 커리어 진</a></strong></li><li><a href="/posts/2026/20261204-20df9242">15편 · 알짜 스타트업 ⑮ 집에서 소변으로 건강 신호 읽기, 옐로시스 옐로체크</a></li><li><a href="/posts/2026/20261204-224bfe5b">16편 · 알짜 스타트업 ⑯ 또래 응원 받으며 꿈 찾기, 트루밸류 드림어필</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/톡톡-스타트업-알짜-서비스/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261204-224bfe5b"><img src="/img/224bfe5b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">알짜 스타트업 ⑯ 또래 응원 받으며 꿈 찾기, 트루밸류 드림어필<span class="rc">생활정보·비교순위 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261204-bf52cb57"><img src="/img/bf52cb57/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">알짜 스타트업 ⑫ 거실·주방 함께 쓰는 1인 주거 고르는 법, 홈즈스튜디오<span class="rc">생활정보·비교순위 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20260930-586f42c2"><img src="/img/586f42c2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">if-then 계획, 결심을 행동으로 바꾸는 과학적 방법<span class="rc">생활정보·비교순위 · 2026-09-30</span></span></a></li><li><a href="/posts/2025/20250911-ac5f0255"><img src="/img/ac5f0255/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">휴대폰 알코올 솜 소독, 감기와 독감 예방에 얼마나 도움 될까<span class="rc">생활정보·비교순위 · 2025-09-11</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

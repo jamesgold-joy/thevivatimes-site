@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261204-3be1b1e9">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261204-3be1b1e9">
+<meta property="og:title" content="알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="공공기관 냉난방 실내온도 기준이 2026년 11월 30일부터 난방 20도 이하, 냉방 26도 이상으로 바뀌었습니다. 에어딥의 에어딥큐는 적외선 리모컨으로 움직이는 구형 에어컨 옆에 붙여 휴대전화로 켜고 끄고 예약하게 해 주는 제어기입니다. 적정 온도를 지키고 빈 공간의">
+<meta property="og:description" content="공공기관 냉난방 실내온도 기준이 2026년 11월 30일부터 난방 20도 이하, 냉방 26도 이상으로 바뀌었습니다. 에어딥의 에어딥큐는 적외선 리모컨으로 움직이는 구형 에어컨 옆에 붙여 휴대전화로 켜고 끄고 예약하게 해 주는 제어기입니다. 적정 온도를 지키고 빈 공간의">
+<meta property="og:image" content="https://thevivatimes.com/img/3be1b1e9/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3be1b1e9/01.jpg">
+<meta name="twitter:title" content="알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-04T16:34:58+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐", "description": "공공기관 냉난방 실내온도 기준이 2026년 11월 30일부터 난방 20도 이하, 냉방 26도 이상으로 바뀌었습니다. 에어딥의 에어딥큐는 적외선 리모컨으로 움직이는 구형 에어컨 옆에 붙여 휴대전화로 켜고 끄고 예약하게 해 주는 제어기입니다. 적정 온도를 지키고 빈 공간의", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T16:34:58+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261204-3be1b1e9"}, "url": "https://thevivatimes.com/posts/2026/20261204-3be1b1e9", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3638, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3be1b1e9/01.jpg", "width": 1200, "height": 630}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "톡톡 스타트업 알짜 서비스", "url": "https://thevivatimes.com/series/톡톡-스타트업-알짜-서비스/"}, "position": 11}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "톡톡 스타트업 알짜 서비스", "item": "https://thevivatimes.com/series/톡톡-스타트업-알짜-서비스/"}, {"@type": "ListItem", "position": 4, "name": "알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐", "item": "https://thevivatimes.com/posts/2026/20261204-3be1b1e9"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a> › 알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261204-3be1b1e9</p><p class="series"><a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a> · 11편 / 16편</p><h1>알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 04일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9&amp;text=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9&amp;title=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90&amp;body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">공공기관 냉난방 실내온도 기준이 2026년 11월 30일부터 난방 20도 이하, 냉방 26도 이상으로 바뀌었습니다. 에어딥의 에어딥큐는 적외선 리모컨으로 움직이는 구형 에어컨 옆에 붙여 휴대전화로 켜고 끄고 예약하게 해 주는 제어기입니다. 적정 온도를 지키고 빈 공간의 냉난방을 끄는 데 쓸 수 있지만, 와이파이 환경과 작동 확인이 필요합니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">공공기관 실내온도 기준은 왜 46년 만에 바뀌었나</a></li><li><a href="#s2">구형 에어컨은 어떻게 원격으로 움직이나</a></li><li><a href="#s3">에어딥은 어떻게 에어컨 제어기를 만들었나</a></li><li><a href="#s4">적정 실내온도는 기관마다 어떻게 다른가</a></li><li><a href="#s5">에어딥큐는 어떻게 설치하고 쓰나</a></li><li><a href="#s6">원격 냉난방 제어는 앞으로 어떻게 쓰일까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>기후에너지환경부는 겨울철 실내 온도를 20도로 유지하면 가구당 월평균 약 5,150원의 난방비를 아낄 수 있다고 안내합니다.</li><li>에어딥큐는 AAA 건전지 3개로 6~12개월 작동하는 초저전력 와이파이 제어기입니다.</li><li>앱에는 전원·온도·풍향·예약 기능과 반려동물 모드, 에너지 최소화 모드가 있습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>적외선 리모컨</b>: 눈에 보이지 않는 적외선 빛의 깜빡임 신호로 가전제품에 명령을 보내는 리모컨입니다.</li><li><b>사물인터넷(IoT)</b>: 가전과 센서가 인터넷에 연결돼 정보를 주고받고 원격으로 제어되는 기술입니다.</li></ul></div>
+<figure><img alt="알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐" height="630" loading="lazy" src="/img/3be1b1e9/01.jpg" width="1200"/></figure>
+<h2 id="s1">공공기관 실내온도 기준은 왜 46년 만에 바뀌었나</h2><p>한국경제 2026년 11월 29일 보도에 따르면 기후에너지환경부는 공공기관 에너지이용 합리화 추진에 관한 규정을 고쳐 11월 30일부터 난방은 평균 20도 이하, 냉방은 평균 26도 이상을 지키게 했습니다. 1980년 11월 석유파동 때 생긴 18도·28도 기준이 2도씩 완화된 것입니다.</p><p>정부는 올겨울 최대전력수요가 1월 셋째 주 90.6GW에서 최대 96GW에 이를 수 있다고 봤습니다(지디넷코리아, 12월 2일). 정해진 온도를 지키며 빈방의 냉난방을 끄는 일이 중요해진 셈인데, 오래된 에어컨에도 이 기능을 붙여 주는 제품이 에어딥큐입니다.</p>
+<h2 id="s2">구형 에어컨은 어떻게 원격으로 움직이나</h2><p>대부분의 에어컨은 리모컨이 보내는 적외선 신호로 켜지고 온도를 바꿉니다. 에어딥큐는 LG전자·삼성전자·캐리어 등 국내 에어컨의 리모컨 신호를 분석해 담아 두었다가, 와이파이로 받은 명령을 같은 신호로 바꿔 쏩니다. 천장형·벽걸이·스탠드형을 가리지 않습니다(동아일보).</p><p>원격 제어가 절약으로 이어지는 원리는 단순합니다. 미국 에너지스타(ENERGY STAR)는 가정 에너지 요금의 절반 가까이가 냉난방에 쓰이며, 잠잘 때나 집을 비울 때 온도를 자동으로 조정하는 일정 설정과 휴대전화 원격 조작이 절약을 돕는다고 설명합니다.</p>
+<h2 id="s3">에어딥은 어떻게 에어컨 제어기를 만들었나</h2><p>동아일보 「허진석의 톡톡 스타트업」(2024년 5월 25일)에 따르면 에어딥은 2020년 데이터방송 솔루션 회사의 데이터사업부가 분사해 생겼습니다. 김유신 대표는 이 사업부에서 3년간 환기장치를 원격 감시·제어하는 연구과제를 맡아 사물인터넷 모듈과 분석 소프트웨어를 확보했습니다.</p><p>창업 이듬해 경기도 초중고교 1500개 교실의 환기장치에 모듈을 공급했고, 2022년 실내 공기질 측정 제품을 냈습니다. 에어딥큐 첫 버전은 서울어워드 우수제품상을 받았고, 개선판은 CES 2024에서 선보였습니다. 2026년 4월에는 조달청 혁신제품 시범구매로 원주시설관리공단 등 공공기관 2곳에 공급됐습니다(머니투데이).</p>
+<h2 id="s4">적정 실내온도는 기관마다 어떻게 다른가</h2><p>기준은 기관마다 조금씩 다릅니다. 질병관리청은 겨울철 적정 실내온도를 18~20도로, 국토교통부 건축물 에너지절약설계기준은 사무소 난방 20~23도, 냉방 26~28도로 둡니다(한국경제). 2024년 한국에너지공단 연구는 공공기관 냉방 기준을 28도에서 26도로 낮춰도 전력피크 증가가 약 0.35%라고 추산했습니다.</p><p>기후에너지환경부의 2025년 12월 겨울철 캠페인은 가정 난방 20도 유지를 첫 실천 수칙으로 내세웠습니다. 폭염이 오면 전력수요가 치솟아 2024년 8월 20일 역대 최대 97.1GW를 기록했다는 점(기후에너지환경부)도 냉방 관리가 중요한 이유입니다.</p>
+<h3>기관별 냉난방 실내온도 기준 비교</h3><table><tr><th>기준</th><th>난방</th><th>냉방</th></tr><tr><td>공공기관 규정(2026년 11월 30일~)</td><td>평균 20도 이하</td><td>평균 26도 이상</td></tr><tr><td>질병관리청 겨울철 권고</td><td>18~20도(노약자 등 22~24도)</td><td>해당 없음</td></tr><tr><td>국토교통부 사무소 설계기준</td><td>20~23도</td><td>26~28도</td></tr><tr><td>기후에너지환경부 가정 캠페인</td><td>20도 유지</td><td>해당 없음</td></tr></table>
+<h2 id="s5">에어딥큐는 어떻게 설치하고 쓰나</h2><p>동아일보 기사와 앱 장터 설명을 바탕으로 순서를 정리했습니다. 공식 판매 가격은 이번에 확인하지 못해 구매 전 판매처에서 확인해야 합니다.</p>
+<ul><li>에어컨 리모컨이 적외선 방식인지 확인합니다. 유선 벽 조절기만 있는 기기는 맞지 않을 수 있습니다.</li><li>집에 와이파이가 있어야 하고, 제어기를 공유기와 너무 멀지 않은 곳에 둡니다.</li><li>AAA 건전지 3개를 넣고 에어컨 신호 수신부가 보이는 곳에 붙입니다.</li><li>앱을 깔고 로그인과 약관 동의 뒤 제품을 네트워크에 등록하고 에어컨 브랜드를 연결합니다.</li><li>전원, 온도, 바람 세기, 풍향, 예약과 타이머를 정하고, 반려동물을 둔 날은 펫케어 모드, 절약이 우선이면 관공서 모드를 고릅니다.</li><li>처음 며칠은 예약한 시각에 실제로 켜지고 꺼지는지 확인합니다. 이용 후기에는 저녁 예약 끄기가 실패했다는 불만도 있습니다.</li><li>온습도와 작동 기록이 서버에 쌓이므로 계정 보안과 개인정보 처리방침을 확인합니다.</li></ul>
+<h2 id="s6">원격 냉난방 제어는 앞으로 어떻게 쓰일까</h2><p>김 대표는 2024년 인터뷰에서 국내 구형 에어컨이 2000만 대가량이고 매년 새로 나오는 약 250만 대 가운데 100만 대 이상은 사물인터넷 기능이 없다고 말했습니다. 회사는 전력 감축 요청이 오면 에어컨을 자동으로 멈추는 전력 수요 관리 사업과 일본 진출도 검토한다고 밝혔습니다.</p><p>다만 이는 회사의 계획입니다. 개인에게 실제 절약 폭은 에어컨 효율, 단열, 사용 습관에 따라 달라지므로 한두 달 전기요금을 비교해 판단하는 것이 정확합니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>스마트 기능이 없는 오래된 에어컨에도 쓸 수 있나요?</h3><p>적외선 리모컨으로 작동하는 에어컨이면 대부분 됩니다. 회사는 LG전자, 삼성전자, 캐리어 등 국내 주요 브랜드의 리모컨 신호를 분석해 넣었다고 밝혔습니다.</p><h3>건전지는 얼마나 자주 바꿔야 하나요?</h3><p>회사 설명으로는 AAA 건전지 3개로 6~12개월 작동합니다. 사용 빈도와 통신 환경에 따라 달라질 수 있어 앱의 상태 표시를 확인합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 에어컨과 보일러는 사람이 없는 시간에도 돌아가고 있지 않습니까?</li><li>원격 제어 기기를 들일 때 편리함과 개인정보 가운데 무엇을 더 따져야 할까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.donga.com/news/It/article/all/20240524/125103974/1" rel="nofollow">동아일보(허진석의 톡톡 스타트업), 「구형 에어컨도 앱으로 원격 제어… 편리함-에너지 절약 일석이조」, 2024-05-25</a></li><li><a href="https://www.hankyung.com/article/202611297043i" rel="nofollow">한국경제, 「1980년 석유파동 때 도입된 18도·28도 냉난방 기준 30일부터 2도씩 완화」, 2026-11-29</a></li><li><a href="https://zdnet.co.kr/view/?no=20261202115313" rel="nofollow">지디넷코리아, 「올겨울 전력피크 1월 3주 전망…최대전력수요 96GW까지 오를 듯」, 2026-12-02</a></li><li><a href="https://www.mt.co.kr/industry/2026/04/01/2026040115212727263" rel="nofollow">머니투데이, 「에어딥, 지능형 냉난방 솔루션 '에어딥큐' 공공기관 2곳 공급」, 2026-04-01</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148956664" rel="nofollow">대한민국 정책브리핑(기후에너지환경부 캠페인), 「'난방온도 20도' 함께 절약하는 겨울 에너지」, 2025-12-18</a></li><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=285177" rel="nofollow">KDI 경제정보센터(기후에너지환경부 자료), 「기후부 장관, 여름철 폭염 대응 전력수급 운영 현황 점검」, 2026-08-07</a></li><li><a href="https://www.energystar.gov/products/smart_thermostats" rel="nofollow">미국 환경보호청 에너지스타(ENERGY STAR), 「Smart Thermostats」, 2026-12-04</a></li><li><a href="https://apps.apple.com/kr/app/airdeep-ai-%EC%A7%80%EB%8A%A5%ED%98%95-%EC%97%90%EC%96%B4%EC%BB%A8-%EC%A0%9C%EC%96%B4%EA%B8%B0/id6448934410" rel="nofollow">App Store(에어딥), 「AirDeep - AI 지능형 에어컨 제어기」, 2026-12-04</a></li></ul>
+<p class="src">최종 확인 2026-12-04. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#톡톡스타트업 #알짜스타트업 #에어딥 #에어딥큐 #에어컨원격제어 #적정실내온도 #에너지절약 #사물인터넷</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9&amp;text=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9&amp;title=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90&amp;body=%EC%95%8C%EC%A7%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%E2%91%AA%20%EA%B5%AC%ED%98%95%20%EC%97%90%EC%96%B4%EC%BB%A8%EB%8F%84%20%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94%EB%A1%9C%20%EC%BC%9C%EA%B3%A0%20%EB%81%84%EB%8A%94%20%EB%B2%95%2C%20%EC%97%90%EC%96%B4%EB%94%A5%ED%81%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261204-3be1b1e9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261204-1882a0f0" rel="prev">← 알짜 스타트업 ⑩ 식후 혈당 그래프로 식사 습관 점검하는 법,</a><a href="/posts/2026/20261204-bf52cb57" rel="next">알짜 스타트업 ⑫ 거실·주방 함께 쓰는 1인 주거 고르는 법, →</a></div><aside class="series-box"><strong><a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a></strong> 전체 16편 중 11편<ol class="eps" start="9"><li><a href="/posts/2026/20261204-4c3412bf">9편 · 알짜 스타트업 ⑨ 병원 재활 운동을 집에서 제대로, 에버엑스 모라</a></li><li><a href="/posts/2026/20261204-1882a0f0">10편 · 알짜 스타트업 ⑩ 식후 혈당 그래프로 식사 습관 점검하는 법, 랜식 글루</a></li><li><strong><a href="/posts/2026/20261204-3be1b1e9">11편 · 알짜 스타트업 ⑪ 구형 에어컨도 휴대전화로 켜고 끄는 법, 에어딥큐</a></strong></li><li><a href="/posts/2026/20261204-bf52cb57">12편 · 알짜 스타트업 ⑫ 거실·주방 함께 쓰는 1인 주거 고르는 법, 홈즈스튜디</a></li><li><a href="/posts/2026/20261204-46b491f1">13편 · 알짜 스타트업 ⑬ 보증금 부담 적은 1인 기숙사 고르는 법, 로카101 </a></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/톡톡-스타트업-알짜-서비스/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261204-46b491f1"><img src="/img/46b491f1/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">알짜 스타트업 ⑬ 보증금 부담 적은 1인 기숙사 고르는 법, 로카101 픽셀하우스<span class="rc">생활정보·비교순위 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261204-224bfe5b"><img src="/img/224bfe5b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">알짜 스타트업 ⑯ 또래 응원 받으며 꿈 찾기, 트루밸류 드림어필<span class="rc">생활정보·비교순위 · 2026-12-04</span></span></a></li><li><a href="/posts/2025/20251205-f1208b95"><img src="/img/f1208b95/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">악성 앱은 어떻게 휴대폰을 장악해 돈을 빼 가나<span class="rc">생활정보·비교순위 · 2025-12-05</span></span></a></li><li><a href="/posts/2026/20260730-448f3998"><img src="/img/448f3998/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">NCS 확인강사란 무엇이고, 어떻게 승인받고 유지하나<span class="rc">생활정보·비교순위 · 2026-07-30</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
