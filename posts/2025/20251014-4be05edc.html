@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>카메룬 분쟁지 농구 청년 엔퀘인 케네디의 NBA 꿈은 어디까지 왔나 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2025/20251014-4be05edc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2025/20251014-4be05edc">
+<meta property="og:title" content="카메룬 분쟁지 농구 청년 엔퀘인 케네디의 NBA 꿈은 어디까지 왔나">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="카메룬 북서부 분쟁 지역 출신 농구 선수 엔퀘인 케네디(Nkwain Kennedy)에 관한 가장 최근의 공개 기록은 2025년 5월 미국 연예 전문지 데드라인(Deadline)이 전한 다큐멘터리 제작 소식입니다. 2026년 12월 현재 그가 G리그 계약을 맺었는지는 공">
+<meta property="og:description" content="카메룬 북서부 분쟁 지역 출신 농구 선수 엔퀘인 케네디(Nkwain Kennedy)에 관한 가장 최근의 공개 기록은 2025년 5월 미국 연예 전문지 데드라인(Deadline)이 전한 다큐멘터리 제작 소식입니다. 2026년 12월 현재 그가 G리그 계약을 맺었는지는 공">
+<meta property="og:image" content="https://thevivatimes.com/img/4be05edc/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/4be05edc/photo.jpg">
+<meta name="twitter:title" content="카메룬 분쟁지 농구 청년 엔퀘인 케네디의 NBA 꿈은 어디까지 왔나">
+<meta property="article:published_time" content="2025-10-14T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-05T12:33:38+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "카메룬 분쟁지 농구 청년 엔퀘인 케네디의 NBA 꿈은 어디까지 왔나", "description": "카메룬 북서부 분쟁 지역 출신 농구 선수 엔퀘인 케네디(Nkwain Kennedy)에 관한 가장 최근의 공개 기록은 2025년 5월 미국 연예 전문지 데드라인(Deadline)이 전한 다큐멘터리 제작 소식입니다. 2026년 12월 현재 그가 G리그 계약을 맺었는지는 공", "datePublished": "2025-10-14T09:00:00+09:00", "dateModified": "2026-12-05T12:33:38+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2025/20251014-4be05edc"}, "url": "https://thevivatimes.com/posts/2025/20251014-4be05edc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 3792, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/4be05edc/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "카메룬 분쟁지 농구 청년 엔퀘인 케네디의 NBA 꿈은 어디까지 왔나", "item": "https://thevivatimes.com/posts/2025/20251014-4be05edc"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 카메룬 분쟁지 농구 청년 엔퀘인 케네디의 NBA 꿈은 어디까지 왔나</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2025/20251014-4be05edc</p><h1>카메룬 분쟁지 농구 청년 엔퀘인 케네디의 NBA 꿈은 어디까지 왔나</h1><p class="meta"><a href="/people/">인물</a> · 2025년 10월 14일 · 수정 2026년 12월 05일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc&amp;text=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc&amp;title=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="카메룬 북서부 도시 바멘다 입구" height="800" src="/img/4be05edc/photo.jpg" width="1200"/><figcaption>카메룬 북서부 도시 바멘다 입구<br/>사진: Dada dada · <a href="https://commons.wikimedia.org/wiki/File:Welcome_to_Bamenda_-_panoramio.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">카메룬 북서부 분쟁 지역 출신 농구 선수 엔퀘인 케네디(Nkwain Kennedy)에 관한 가장 최근의 공개 기록은 2025년 5월 미국 연예 전문지 데드라인(Deadline)이 전한 다큐멘터리 제작 소식입니다. 2026년 12월 현재 그가 G리그 계약을 맺었는지는 공개 기록으로 확인되지 않습니다. 그의 고향 지역은 2026년에도 분쟁이 이어져, 꿈을 좇는 젊은 선수들이 얼마나 험한 길을 걷는지 보여 줍니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">엔퀘인 케네디에 관해 지금 확인되는 것은 무엇인가</a></li><li><a href="#s2">혼자 하는 연습만으로 프로가 될 수 있을까</a></li><li><a href="#s3">카메룬 선수들은 어떤 길로 NBA에 갔나</a></li><li><a href="#s4">분쟁은 북서부 청년들의 삶을 얼마나 흔드나</a></li><li><a href="#s5">케네디의 이야기에서 무엇을 배울 수 있나</a></li><li><a href="#s6">케네디의 앞날은 어떻게 갈릴까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2025년 5월 조엘 엠비드의 제작사가 케네디의 다큐멘터리를 만든다고 발표했습니다.</li><li>다큐는 그가 미국에서 훈련하며 G리그 계약에 도전하는 과정을 담기로 했습니다.</li><li>카메룬 북서부·남서부 분쟁으로 58만 명 넘게 피란했고 학교의 약 45%가 문을 닫은 상태입니다.</li><li>스포츠 연구에서 의도적 연습은 경기력 차이의 18%를 설명했고, 엘리트 수준에서는 1%에 그쳤습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>앵글로폰 위기</b>: 카메룬의 영어권인 북서부·남서부 지역에서 2017년 무렵부터 이어진 정부군과 무장 세력의 충돌입니다.</li><li><b>G리그</b>: 미국프로농구(NBA)가 운영하는 하부 리그로, NBA 진출을 노리는 선수들이 기량을 증명하는 무대입니다.</li><li><b>의도적 연습</b>: 실력을 높이려고 설계된 연습을 뜻하며, 원래 이론은 교사나 코치가 짜 주는 연습을 핵심으로 봤습니다.</li></ul></div>
+<h2 id="s1">엔퀘인 케네디에 관해 지금 확인되는 것은 무엇인가</h2><p>데드라인은 2025년 5월 20일 NBA 최우수선수(MVP) 출신 조엘 엠비드(Joel Embiid)의 제작사 미니어처 제앙(Miniature Géant)이 케네디의 다큐멘터리를 만든다고 보도했습니다. 다큐는 그가 미국으로 건너가 전·현직 NBA 선수들과 훈련하며 G리그 프로 계약에 도전하는 과정을 담기로 했고, 카메룬 촬영은 이미 끝났다고 전했습니다.</p><p>2026년 12월 5일 현재 그의 계약이나 경기 기록, 다큐 공개 소식은 공개 자료에서 찾지 못했습니다. 한편 유엔 인도주의업무조정국(OCHA)은 2026년 11월 19일 보고서에서 그의 고향인 북서부의 상황이 더 나빠졌다고 밝혔습니다.</p>
+<h2 id="s2">혼자 하는 연습만으로 프로가 될 수 있을까</h2><p>1993년 에릭슨(Ericsson) 연구진은 실력을 높이려고 설계된 의도적 연습의 양이 실력 차이를 대부분 설명한다고 주장했습니다. 그러나 맥나마라(Macnamara) 연구진이 2016년 낸 스포츠 분야 메타분석에서 의도적 연습은 경기력 차이의 18%를 설명했고, 엘리트 선수 사이에서는 1%에 그쳤습니다.</p><p>2019년 재현 연구는 원래 이론이 교사가 짜 주는 연습을 핵심으로 정의했다는 점을 짚었습니다. 에릭슨 연구진도 일부 종목의 키와 체격은 예외로 뒀습니다. 연습량은 출발점일 뿐이고, 수준이 높을수록 연습량 밖의 여러 요인을 함께 봐야 한다는 뜻입니다.</p>
+<h2 id="s3">카메룬 선수들은 어떤 길로 NBA에 갔나</h2><p>알자지라(Al Jazeera)에 따르면 카메룬의 조 투오무(Joe Touomou)는 1994년 미국 조지타운대에서 뛰며 길을 텄고, 1997년 같은 대학에 간 루벤 붐체붐체(Ruben Boumtje-Boumtje)는 2001년 포틀랜드에 지명됐습니다.</p><p>엠비드는 15세에 농구를 시작해 현지 아카데미와 룩 음바아무테(Luc Mbah a Moute) 캠프를 거쳐 국경 없는 농구(Basketball Without Borders) 캠프에 뽑혔습니다. 2012년 16세에 미국으로 건너갔고 2023년 경기당 33.1점으로 MVP가 됐습니다. 반면 국내 리그는 선수 생계도 보장하기 어렵습니다.</p>
+<h2 id="s4">분쟁은 북서부 청년들의 삶을 얼마나 흔드나</h2><p>유럽연합 인도지원총국(ECHO)에 따르면 앵글로폰 위기는 2017년부터 본격적인 인도적 위기가 됐고, 58만 명 넘는 사람이 피란했으며 7만 6천여 명은 나이지리아로 떠났습니다. 학교의 약 45%가 여전히 문을 닫았고, 2026년 북서부·남서부에서 120만 명이 인도적 지원을 필요로 합니다.</p><p>OCHA의 2026년 7~9월 보고서에는 보호 관련 사건이 1,600건 넘게 기록됐습니다. 무장 세력은 9월 1일부터 21일까지 봉쇄를 강요했고, 9월에는 북서부의 한 중등학교를 공격했습니다. 바멘다로 이어지는 주요 도로에는 불법 검문소가 이어졌습니다.</p>
+<h3>카메룬 농구와 케네디 연표</h3><table><tr><th>시기</th><th>사건</th><th>의미</th></tr><tr><td>1994년</td><td>조 투오무, 조지타운대에서 활약</td><td>카메룬 선수의 미국 대학 진출</td></tr><tr><td>2001년</td><td>붐체붐체, 포틀랜드 지명</td><td>카메룬 NBA 진출의 토대</td></tr><tr><td>2017년</td><td>앵글로폰 위기, 인도적 위기로 확대</td><td>북서부·남서부 학교와 생활 붕괴</td></tr><tr><td>2023년</td><td>엠비드, NBA MVP</td><td>카메룬 청년들의 꿈이 커짐</td></tr><tr><td>2025년 5월</td><td>케네디 다큐 제작 발표</td><td>미국 훈련과 G리그 도전 계획</td></tr><tr><td>2026년 12월</td><td>계약·경기 기록 확인 안 됨</td><td>현재 상태는 공개 자료로 알 수 없음</td></tr></table>
+<h2 id="s5">케네디의 이야기에서 무엇을 배울 수 있나</h2><p>케네디는 소셜미디어에 올린 경기 영상으로 엠비드, 스테픈 커리(Stephen Curry), 야니스 아데토쿤보(Giannis Antetokounmpo)의 눈에 띄었습니다. 그러나 노출만으로는 부족합니다. 꿈을 좇는 선수는 다음을 점검할 수 있습니다.</p>
+<ul><li>영상 노출을 코치의 체계적 지도로 바꿀 길이 있는가</li><li>공식 경기 기록을 쌓을 무대(대학·캠프·리그)가 있는가</li><li>국경 없는 농구 같은 검증된 선발 경로에 도전했는가</li><li>학업과 생계를 함께 지킬 대안이 있는가</li></ul>
+<h2 id="s6">케네디의 앞날은 어떻게 갈릴까</h2><p>낙관 시나리오는 미국 훈련을 거쳐 G리그나 해외 프로 리그와 계약하고 다큐가 공개되는 경우입니다. 기본 시나리오는 계약 없이 훈련과 트라이아웃을 이어 가는 길입니다. 비관 시나리오는 공식 경기 경험을 쌓지 못해 기회가 줄어드는 경우입니다. G리그 구단의 계약 발표와 다큐 공개 소식이 가장 분명한 신호입니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>엔퀘인 케네디는 지금 NBA나 G리그에서 뛰고 있나요?</h3><p>2026년 12월 5일 현재 그의 G리그·NBA 계약이나 공식 경기 기록은 공개 자료에서 확인되지 않습니다. 가장 최근 기록은 2025년 5월의 다큐 제작 발표입니다.</p><h3>카메룬 북서부에서는 왜 훈련이 어렵나요?</h3><p>앵글로폰 위기로 58만 명 넘게 피란했고 학교의 약 45%가 문을 닫았습니다. 봉쇄와 불법 검문소도 이동을 막습니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>재능을 알리는 일과 실력을 검증받는 일은 어떻게 다를까요?</li><li>분쟁 지역의 청년 선수를 돕는 가장 효과적인 방법은 무엇일까요?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://deadline.com/2025/05/nkwain-kennedy-doc-from-joel-embiid-deon-taylor-1236405455/" rel="nofollow">데드라인(Deadline), 「Viral Basketball Star Nkwain Kennedy Doc In Works From Joel Embiid &amp; Deon Taylor」, 2025-05-20</a></li><li><a href="https://reliefweb.int/report/cameroon/cameroon-north-west-and-south-west-situation-report-no87-july-september-2026" rel="nofollow">유엔 인도주의업무조정국(OCHA)·ReliefWeb, 「Cameroon: North-West and South-West Situation Report No.87, July to September 2026」, 2026-11-19</a></li><li><a href="https://civil-protection-humanitarian-aid.ec.europa.eu/where/africa/cameroon_en" rel="nofollow">유럽연합 인도지원총국(ECHO), 「Cameroon」, 2026-12-05</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=27217246&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Perspectives on Psychological Science(PubMed), 「The Relationship Between Deliberate Practice and Performance in Sports: A Meta-Analysis」, 2016-05-01</a></li><li><a href="https://hhs.purdue.edu/skill-learning-and-performance-lab/wp-content/uploads/sites/43/2024/08/macnamara-maitra-2019-the-role-of-deliberate-practice-in-expert-performance-revisiting-ericsson-krampe-tesch-romer.pdf" rel="nofollow">Royal Society Open Science(퍼듀대 게시본), 「The role of deliberate practice in expert performance: revisiting Ericsson, Krampe &amp; Tesch-Römer (1993)」, 2019-08</a></li><li><a href="https://www.aljazeera.com/sports/2023/5/16/joel-embiid-nba-mvp-cameroon-basketball" rel="nofollow">알자지라(Al Jazeera), 「'A huge inspiration': Embiid's NBA MVP and Cameroon's hoop dreams」, 2023-05-16</a></li></ul>
+<p class="src">최종 확인 2026-12-05. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#엔퀘인케네디 #카메룬농구 #조엘엠비드 #앵글로폰위기 #G리그 #의도적연습</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc&amp;text=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc&amp;title=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98&amp;body=%EC%B9%B4%EB%A9%94%EB%A3%AC%20%EB%B6%84%EC%9F%81%EC%A7%80%20%EB%86%8D%EA%B5%AC%20%EC%B2%AD%EB%85%84%20%EC%97%94%ED%80%98%EC%9D%B8%20%EC%BC%80%EB%84%A4%EB%94%94%EC%9D%98%20NBA%20%EA%BF%88%EC%9D%80%20%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80%20%EC%99%94%EB%82%98%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2025%2F20251014-4be05edc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251013-038ab6f8"><img src="/img/038ab6f8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">손흥민의 양발 기본기는 어떻게 아시아 첫 득점왕을 만들었나<span class="rc">인물 · 2025-10-13</span></span></a></li><li><a href="/posts/2025/20250908-1918677b"><img src="/img/1918677b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">로제의 &#x27;APT.&#x27;는 K-팝에 어떤 기록을 남겼나<span class="rc">인물 · 2025-09-08</span></span></a></li><li><a href="/posts/2025/20251021-d9d071c6"><img src="/img/d9d071c6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">피터 틸, 페이팔 공동 창업자에서 팔란티어와 미국 정치의 큰손으로<span class="rc">인물 · 2025-10-21</span></span></a></li><li><a href="/posts/2025/20250827-0dd6568d"><img src="/img/0dd6568d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">방탄소년단, 병역 공백을 건너 완전체 월드투어로 돌아오기까지<span class="rc">인물 · 2025-08-27</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

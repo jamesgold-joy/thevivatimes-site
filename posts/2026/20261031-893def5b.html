@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>말레이시아 라부안, 금융 섬을 배움과 다이빙 여행지로 읽는 법 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261031-893def5b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261031-893def5b">
+<meta property="og:title" content="말레이시아 라부안, 금융 섬을 배움과 다이빙 여행지로 읽는 법">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="말레이시아관광청이 2026년 12월 1일부터 나흘 동안 중국 여행 콘텐츠 제작자들을 라부안에 초청하면서 이 작은 연방직할구가 관광지로 다시 주목받고 있습니다. 라부안은 역외금융센터와 2차대전 전쟁사, 해양공원과 난파선을 한 섬에서 배울 수 있는 곳입니다. 다만 난파선은">
+<meta property="og:description" content="말레이시아관광청이 2026년 12월 1일부터 나흘 동안 중국 여행 콘텐츠 제작자들을 라부안에 초청하면서 이 작은 연방직할구가 관광지로 다시 주목받고 있습니다. 라부안은 역외금융센터와 2차대전 전쟁사, 해양공원과 난파선을 한 섬에서 배울 수 있는 곳입니다. 다만 난파선은">
+<meta property="og:image" content="https://thevivatimes.com/img/893def5b/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/893def5b/photo.jpg">
+<meta name="twitter:title" content="말레이시아 라부안, 금융 섬을 배움과 다이빙 여행지로 읽는 법">
+<meta property="article:published_time" content="2026-10-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-05T12:36:00+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "말레이시아 라부안, 금융 섬을 배움과 다이빙 여행지로 읽는 법", "description": "말레이시아관광청이 2026년 12월 1일부터 나흘 동안 중국 여행 콘텐츠 제작자들을 라부안에 초청하면서 이 작은 연방직할구가 관광지로 다시 주목받고 있습니다. 라부안은 역외금융센터와 2차대전 전쟁사, 해양공원과 난파선을 한 섬에서 배울 수 있는 곳입니다. 다만 난파선은", "datePublished": "2026-10-31T09:00:00+09:00", "dateModified": "2026-12-05T12:36:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261031-893def5b"}, "url": "https://thevivatimes.com/posts/2026/20261031-893def5b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 4179, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/893def5b/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "말레이시아 라부안, 금융 섬을 배움과 다이빙 여행지로 읽는 법", "item": "https://thevivatimes.com/posts/2026/20261031-893def5b"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 말레이시아 라부안, 금융 섬을 배움과 다이빙 여행지로 읽는 법</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261031-893def5b</p><h1>말레이시아 라부안, 금융 섬을 배움과 다이빙 여행지로 읽는 법</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 10월 31일 · 수정 2026년 12월 05일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b&amp;text=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b&amp;title=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95&amp;body=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="라부안 일본군 항복 지점 기념비" height="800" src="/img/893def5b/photo.jpg" width="1200"/><figcaption>라부안 일본군 항복 지점 기념비<br/>사진: CEphoto, Uwe Aranas · <a href="https://commons.wikimedia.org/wiki/File:Labuan_Malaysia_Surrender-Point-Memorial-01.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">말레이시아관광청이 2026년 12월 1일부터 나흘 동안 중국 여행 콘텐츠 제작자들을 라부안에 초청하면서 이 작은 연방직할구가 관광지로 다시 주목받고 있습니다. 라부안은 역외금융센터와 2차대전 전쟁사, 해양공원과 난파선을 한 섬에서 배울 수 있는 곳입니다. 다만 난파선은 국가유산 보호구역 안에 있어 허가를 갖춘 업체를 통해 가야 하고, 산호초 상태는 지점마다 차이가 큽니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">라부안은 왜 지금 다시 주목받나</a></li><li><a href="#s2">라부안의 금융과 바다는 어떻게 작동하나</a></li><li><a href="#s3">라부안은 어떤 역사를 거쳐 왔나</a></li><li><a href="#s4">전문기관 자료로 본 라부안의 현재는</a></li><li><a href="#s5">배움과 다이빙 여행은 어떻게 짜면 좋을까</a></li><li><a href="#s6">라부안 여행은 앞으로 어떻게 달라질까</a></li><li><a href="#s7">한국 여행자와 학생에게 라부안은 어떤 곳인가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>라부안 국제비즈니스금융센터(Labuan IBFC)의 운영 회사는 2025년 4,971곳으로 집계됐습니다.</li><li>1945년 6월 10일 호주군 9사단 24여단이 라부안에 상륙했고, 같은 해 9월 10일 이 섬에서 보르네오 주둔 일본군이 항복했습니다.</li><li>라부안 해양공원 12개 지점 조사에서 살아 있는 산호 피복률은 27.22%로 '보통' 등급이었습니다.</li><li>말레이시아사바대학교 라부안 국제캠퍼스에는 2026/2027학년도 신입생 698명이 등록했습니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>역외금융센터</b>: 비거주 외국 기업과 자본을 대상으로 금융·법인 서비스를 제공하는 별도의 금융 구역입니다.</li><li><b>연방직할구</b>: 주 정부에 속하지 않고 말레이시아 연방정부가 직접 관할하는 지역으로, 라부안은 1984년 지정됐습니다.</li><li><b>산호 피복률</b>: 조사 구역의 바닥 가운데 살아 있는 산호가 덮고 있는 면적의 비율입니다.</li></ul></div>
+<h2 id="s1">라부안은 왜 지금 다시 주목받나</h2><p>베르나마(Bernama) 통신에 따르면 말레이시아관광청 베이징 사무소는 싱가포르항공과 함께 중국 블로거와 인플루언서를 초청해 12월 4일까지 나흘 일정으로 라부안을 소개했습니다. 일정에는 해양공원과 루수칸베사르섬, 레이양레이양안 해변, 금융단지 면세 쇼핑이 들어 있었습니다.</p><p>11월 12일에는 말레이시아사바대학교가 라부안에서 국제 학술대회 두 개를 열었습니다. 관광, 금융, 대학이 한 섬에 모여 있다는 점이 라부안을 읽는 열쇠입니다.</p>
+<h2 id="s2">라부안의 금융과 바다는 어떻게 작동하나</h2><p>라부안의 금융 기능은 라부안 국제비즈니스금융센터가 맡고, 감독은 1996년 2월 15일 법률로 세워진 라부안금융감독청(Labuan FSA)이 합니다. 감독청은 이곳에서 영업하는 회사에 면허를 주고 국제 기준을 지키는지 감독합니다.</p><p>바다 쪽에서는 루수칸베사르·루수칸케칠·쿠라만섬 주변 산호초가 해양공원의 중심입니다. 섬 앞바다의 난파선 다이빙 지점은 말레이시아 국가유산국이 고시한 보호구역 안에 있어, 2026년 6월 다이빙 축제 주최 측도 특별 허가를 받아 잠수했습니다(베르나마, 2026년 6월 30일).</p>
+<h2 id="s3">라부안은 어떤 역사를 거쳐 왔나</h2><p>라부안 관광 포털에 따르면 브루나이 술탄은 1846년 12월 24일 라부안을 영국에 넘겼습니다. 1942년 일본군에 점령된 섬은 1945년 6월 10일 호주군 9사단 24여단의 상륙으로 해방됐습니다(호주전쟁기념관). 이 북보르네오 작전에서 호주군 114명이 숨졌습니다.</p><p>1945년 9월 10일 레이양레이양안에서 보르네오 일본군이 항복했고, 이곳은 지금 항복 지점 기념지로 남아 있습니다. 라부안은 1963년 사바주의 일부가 됐다가 1984년 4월 16일 연방직할구가 됐고, 1990년 역외금융센터가 문을 열었습니다.</p>
+<h2 id="s4">전문기관 자료로 본 라부안의 현재는</h2><p>라부안금융감독청이 2026년 4월 28일 낸 시장 보고서에 따르면 2025년 신규 법인 설립·등록은 5.1% 늘었고, 면허 기관은 808곳, 운영 회사는 4,971곳이었습니다(베르나마 보도). 감독청은 국제자금세탁방지기구(FATF) 상호평가에서 좋은 평가를 받았다고 밝혔습니다.</p><p>말레이시아 연구진이 2018년 발표한 해양공원 조사에서는 12개 지점 가운데 58.33%가 '나쁨' 등급이었고, 전체 산호 피복률은 27.22%로 '나쁨' 경계에 가까웠습니다. 루수칸 두 섬은 살아 있는 산호와 죽은 산호가, 쿠라만섬은 조류가 우세했습니다.</p>
+<h3>기관별 라부안 자료 비교</h3><table><tr><th>기관</th><th>발표일</th><th>내용</th></tr><tr><td>라부안금융감독청</td><td>2026-04-28</td><td>면허 기관 808곳, 운영 회사 4,971곳</td></tr><tr><td>말레이시아 통계청</td><td>센서스 2020</td><td>라부안 인구 95,120명</td></tr><tr><td>해양공원 산호 조사</td><td>2018</td><td>12개 지점, 산호 피복률 27.22%</td></tr><tr><td>말레이시아사바대학교</td><td>2026-09-12</td><td>라부안 캠퍼스 신입생 698명 등록</td></tr></table>
+<h2 id="s5">배움과 다이빙 여행은 어떻게 짜면 좋을까</h2><p>라부안은 하루 이틀이면 섬의 역사와 금융 지구를 둘러보고, 나머지 날을 바다에 쓰는 구성이 어울립니다. 다음을 확인합니다.</p>
+<ul><li>난파선 다이빙은 유산 보호구역 허가를 처리하는 면허 업체를 통해 예약합니다.</li><li>산호를 보려면 조류가 우세한 쿠라만섬보다 산호가 많은 루수칸 두 섬 주변을 우선 고릅니다.</li><li>전쟁사는 항복 지점과 전쟁 묘지를 함께 묶어 둘러봅니다.</li><li>대학 단위 연수라면 라부안금융감독청이 국제·역외은행 전공 졸업반 80명을 맞은 사례처럼 기관 방문을 미리 요청합니다.</li></ul>
+<h2 id="s6">라부안 여행은 앞으로 어떻게 달라질까</h2><p>기본 시나리오는 말레이시아 방문의 해 2026 이후에도 관광청이 중국 등 해외 시장 홍보를 이어 가는 흐름입니다. 낙관 시나리오는 항공사 협력이 늘고 금융센터 성장과 대학 행사가 이어져 방문 수요가 커지는 경우입니다. 비관 시나리오는 이미 '나쁨' 경계에 가까운 산호초가 더 나빠지는 경우이며, 해양공원 모니터링 결과와 난파선 허가 운영이 그 신호입니다.</p>
+<h2 id="s7">한국 여행자와 학생에게 라부안은 어떤 곳인가</h2><p>주말레이시아 대한민국 대사관에 따르면 2026년 1~9월 말레이시아를 찾은 한국인은 366,012명이었고, 12월 3일에는 말레이시아항공 부산–쿠알라룸푸르 노선이 다시 열렸습니다. 라부안은 쿠알라룸푸르를 거쳐 가는 연계 여행지로 생각할 수 있습니다. 말레이시아사바대학교의 2026/2027학년도 유학생 215명은 한국을 포함한 12개국 출신입니다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>라부안 난파선은 아무나 들어가 볼 수 있나요?</h3><p>난파선 지점은 국가유산국이 고시한 보호구역 안에 있습니다. 2026년 축제 주최 측도 특별 허가를 받아 잠수했으므로 허가 절차를 아는 면허 업체를 통해야 합니다.</p><h3>라부안에서 대학 수준의 금융 공부를 할 수 있나요?</h3><p>말레이시아사바대학교 라부안 국제캠퍼스에 국제금융 단과대학이 있고, 국제·역외은행 전공 학생들이 라부안금융감독청을 방문해 현장 설명을 듣기도 합니다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>금융, 전쟁사, 바다 가운데 라부안에서 가장 배우고 싶은 것은 무엇입니까?</li><li>산호초가 약해진 바다에서 다이버로서 지킬 일은 무엇이라고 생각합니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.bernama.com/en/general/news.php?id=2642136" rel="nofollow">베르나마(Bernama), 「Labuan Taps China Tourism Market Through Travel Influencers, Bloggers」, 2026-12-01</a></li><li><a href="https://bernama.com/en/general/news.php?id=2574926" rel="nofollow">베르나마(Bernama), 「Labuan's Rich Marine Life Takes Centre Stage At Diving Festival」, 2026-06-30</a></li><li><a href="https://www.bernama.com/en/news.php?id=2550393" rel="nofollow">베르나마(라부안금융감독청 시장 보고서 인용), 「Labuan IBFC Records US$94 Bln In Total Assets In 2025 - Market Report」, 2026-04-28</a></li><li><a href="https://www.bernama.com/en/general/news.php?id=2606490" rel="nofollow">베르나마(말레이시아사바대학교 발표 인용), 「UMS Welcomes 6,171 New Students For 2026/2027 Session」, 2026-09-12</a></li><li><a href="https://www.bernama.com/en/region/news.php?id=2633255" rel="nofollow">베르나마(Bernama), 「UMS Strengthens Industry Collaboration Through International Computing Conferences」, 2026-11-12</a></li><li><a href="https://www.labuanfsa.gov.my/who-we-are" rel="nofollow">라부안금융감독청(Labuan FSA), 「About Labuan FSA」, 2026-12-05</a></li><li><a href="https://www.labuanfsa.gov.my/resources/gallery/umskal-visitation-2026" rel="nofollow">라부안금융감독청(Labuan FSA), 「UMSKAL Visitation 2026」, 2026-12-05</a></li><li><a href="https://open.dosm.gov.my/dashboard/kawasanku/W.P.%20Labuan" rel="nofollow">말레이시아 통계청(DOSM), 「Kawasanku: W.P. Labuan」, 2026-12-05</a></li><li><a href="https://www.awm.gov.au/collection/PL1929" rel="nofollow">호주전쟁기념관(Australian War Memorial), 「North Borneo」, 2026-12-05</a></li><li><a href="https://agris.fao.org/search/fr/records/647473a82d3f560f80ab93ba" rel="nofollow">유엔식량농업기구 AGRIS(Journal of Sustainability Science and Management 수록), 「Quantification of coral reef benthos for coral health assessment in Labuan Marine Park, Malaysia」, 2018-01-01</a></li><li><a href="https://overseas.mofa.go.kr/my-ko/brd/m_1924/view.do?seq=1348379" rel="nofollow">주말레이시아 대한민국 대사관, 「2026.12.4 언론동향 (말레이시아항공, 28년 만에 부산 노선 운항 재개)」, 2026-12-04</a></li><li><a href="https://labuantourism.my/history/" rel="nofollow">라부안 관광 포털(라부안공사 연결), 「History of Labuan」, 2026-12-05</a></li></ul>
+<p class="src">최종 확인 2026-12-05. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#라부안 #말레이시아여행 #난파선다이빙 #라부안해양공원 #역외금융센터 #보르네오전쟁사</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b&amp;text=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b&amp;title=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95&amp;body=%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84%20%EB%9D%BC%EB%B6%80%EC%95%88%2C%20%EA%B8%88%EC%9C%B5%20%EC%84%AC%EC%9D%84%20%EB%B0%B0%EC%9B%80%EA%B3%BC%20%EB%8B%A4%EC%9D%B4%EB%B9%99%20%EC%97%AC%ED%96%89%EC%A7%80%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261031-893def5b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250924-cb4777e1"><img src="/img/cb4777e1/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">쿠알라룸푸르 공항 환승 4시간, 어떻게 보내야 할까<span class="rc">여행과 미식 · 2025-09-24</span></span></a></li><li><a href="/posts/2025/20250918-3b07433b"><img src="/img/3b07433b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">통영 비진도, 550m 모래톱과 산호길을 걷는 섬 여행법<span class="rc">여행과 미식 · 2025-09-18</span></span></a></li><li><a href="/posts/2025/20251027-7892e1bd"><img src="/img/7892e1bd/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">티오만 섬 다이빙 여행, 해양공원 규칙과 몬순 시기부터 확인할 것<span class="rc">여행과 미식 · 2025-10-27</span></span></a></li><li><a href="/posts/2025/20251207-7e8d9384"><img src="/img/7e8d9384/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">카라모안 제도, 서바이버 촬영지를 3일 2박으로 제대로 보는 법<span class="rc">여행과 미식 · 2025-12-07</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
