@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261207-52157e51">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261207-52157e51">
+<meta property="og:title" content="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="그날, 지구에서는 · 12월 7일 하와이 오아후섬 진주만 한가운데, 하얀 다리 같은 건물 하나가 물 위에 떠 있다. 가운데가 살짝 내려앉고 양 끝이 솟은 이 건물 아래 얕은 물속에는 전함 한 척이 누워 있다. 85년 전 오늘 아침 가라앉은 애리조나호다. 지금도 선체에서">
+<meta property="og:description" content="그날, 지구에서는 · 12월 7일 하와이 오아후섬 진주만 한가운데, 하얀 다리 같은 건물 하나가 물 위에 떠 있다. 가운데가 살짝 내려앉고 양 끝이 솟은 이 건물 아래 얕은 물속에는 전함 한 척이 누워 있다. 85년 전 오늘 아침 가라앉은 애리조나호다. 지금도 선체에서">
+<meta property="og:image" content="https://thevivatimes.com/img/52157e51/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/52157e51/01.jpg">
+<meta name="twitter:title" content="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분", "description": "그날, 지구에서는 · 12월 7일 하와이 오아후섬 진주만 한가운데, 하얀 다리 같은 건물 하나가 물 위에 떠 있다. 가운데가 살짝 내려앉고 양 끝이 솟은 이 건물 아래 얕은 물속에는 전함 한 척이 누워 있다. 85년 전 오늘 아침 가라앉은 애리조나호다. 지금도 선체에서", "datePublished": "2026-12-07T09:00:00+09:00", "dateModified": "2026-12-07T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261207-52157e51"}, "url": "https://thevivatimes.com/posts/2026/20261207-52157e51", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 9868, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/52157e51/01.jpg", "width": 1200, "height": 851}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분", "item": "https://thevivatimes.com/posts/2026/20261207-52157e51"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261207-52157e51</p><h1>경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 12월 07일 · 약 20분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51&amp;text=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51&amp;title=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84&amp;body=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="kick-line"><strong>그날, 지구에서는</strong> · 12월 7일</p>
+<p>하와이 오아후섬 진주만 한가운데, 하얀 다리 같은 건물 하나가 물 위에 떠 있다. 가운데가 살짝 내려앉고 양 끝이 솟은 이 건물 아래 얕은 물속에는 전함 한 척이 누워 있다. 85년 전 오늘 아침 가라앉은 애리조나호다. 지금도 선체에서 기름 방울이 하나씩 올라와 수면에 무지갯빛 얼룩을 남긴다. 사람들은 그것을 '애리조나의 검은 눈물'이라고 부른다. 그날 아침의 기습은 흔히 '아무도 몰랐던 공격'으로 기억된다. 그러나 기록을 시간 순서대로 따라가 보면 이야기가 달라진다. 폭탄이 떨어지기 전, 경고는 적어도 세 번 울렸다. 아무도 그 소리를 경보로 듣지 않았을 뿐이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">11월 26일 — 북쪽 바다로 사라진 함대</a></li><li><a href="#s2">새벽 3시 42분 — 첫 번째 경고: 잠망경</a></li><li><a href="#s3">그보다 27분 앞선 오전 6시 10분 — 북쪽 바다</a></li><li><a href="#s4">오전 7시 2분 — 두 번째 경고: 레이더</a></li><li><a href="#s5">워싱턴 오후 1시 — 세 번째 경고: 늦어진 문서</a></li><li><a href="#s6">오전 7시 40분~55분 — "이건 훈련이 아니다"</a></li><li><a href="#s7">오전 7시 58분~8시 8분 — 전함 거리</a></li><li><a href="#s8">오전 8시 6분 무렵 — 애리조나</a></li><li><a href="#s9">오전 8시 54분~9시 10분 — 2차 공격과 네바다호의 질주</a></li><li><a href="#s10">그 뒤 — 망치 소리, 그리고 '치욕의 날'</a></li><li><a href="#s11">85년 뒤 — 이름을 되찾은 사람들</a></li><li><a href="#s12">오늘의 진주만</a></li><li><a href="#s13">남는 통찰</a></li><li><a href="#s14">참고한 자료</a></li></ol></nav>
+<figure><img alt="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분" height="851" loading="lazy" src="/img/52157e51/01.jpg" width="1200"/><figcaption>공격이 막 시작된 무렵 일본 비행기에서 내려다본 진주만. 포드섬 양쪽에 정박한 배들 사이로 어뢰가 만든 물기둥과 하얀 물결이 퍼지고 있다.<br/><small>사진: 일본 제국 해군, 1941 · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s1">11월 26일 — 북쪽 바다로 사라진 함대</h2>
+<p>1941년 일본과 미국은 몇 달째 협상 중이었다. 중국을 침략한 일본에 미국은 석유 수출을 끊었고, 일본은 석유가 나는 동남아시아로 손을 뻗으려 했다. 협상장에서는 말이 오갔지만 일본 해군은 이미 다른 준비를 하고 있었다.</p>
+<p>11월 26일, 쿠릴 열도 에토로후섬의 히토캇푸만에서 항공모함 여섯 척을 중심으로 한 일본 기동부대가 조용히 출항했다. 아카기, 가가, 소류, 히류, 쇼카쿠, 즈이카쿠. 호위하는 전함과 순양함, 구축함, 기름을 실은 보급선이 뒤따랐다. 함대는 배가 잘 다니지 않는 북태평양의 거친 바다를 골라 동쪽으로 나아갔다. 목표는 미국 태평양 함대가 닻을 내린 진주만이었다.</p>
+<p>같은 무렵 일본 잠수함 다섯 척도 다른 길로 하와이에 다가가고 있었다. 각각 등에 두 사람이 타는 작은 잠수정을 한 척씩 업고 있었다. 12월 7일 새벽 1시 무렵, 진주만 입구에서 20킬로미터도 떨어지지 않은 바다에서 꼬마 잠수정 다섯 척이 어둠 속으로 풀려났다.</p>
+<h2 id="s2">새벽 3시 42분 — 첫 번째 경고: 잠망경</h2>
+<p>새벽 3시 42분, 진주만 입구 근처를 훑던 미국 소해정 콘도르호의 승조원이 물 위로 솟은 잠망경 하나를 보았다. 콘도르호는 근처를 순찰하던 구축함 워드호에 알렸다. 워드호는 몇 시간 동안 주변을 뒤졌지만 아무것도 찾지 못했다. 그래도 경계는 늦추지 않았다.</p>
+<p>오전 6시 37분, 날이 밝아 올 무렵이었다. 수리선 앤타레스호가 항구로 들어가려 할 때, 워드호의 승조원들이 그 뒤를 따라붙는 잠망경을 발견했다. 잠수함 침입을 막는 그물이 배를 들여보내려고 열리는 틈을 노리는 듯했다. 함장 윌리엄 아우터브리지 소령은 곧바로 사격을 명령했다. 3번 포가 불을 뿜었고, 이어 폭뢰가 떨어졌다. 꼬마 잠수정은 가라앉았다. 태평양에서 미국이 쏜 첫 포탄이었다. 일본 비행기가 나타나기 한 시간도 더 전이었다.</p>
+<p>아우터브리지는 해군 사령부에 보고했다. "방어 해역에서 활동하던 잠수함을 공격하고, 포격하고, 폭뢰를 떨어뜨렸다." 그러나 이 보고는 확인을 기다리며 지휘 계통을 천천히 올라갔다. 항구 입구의 배들이 보낸 다른 경고들도 처리되거나 확인을 기다리는 중이었다. 그사이 시간이 흘렀다.</p>
+<figure><img alt="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분" height="968" loading="lazy" src="/img/52157e51/02.jpg" width="1200"/><figcaption>워드호의 3번 포와 포 요원들. 12월 7일 아침 진주만 앞바다에서 꼬마 잠수정을 향해 미국의 첫 포탄을 쏜 공으로 표창을 받았다.<br/><small>사진: 미국 해군(해군역사유산사령부 소장) · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s3">그보다 27분 앞선 오전 6시 10분 — 북쪽 바다</h2>
+<p>그 무렵 오아후섬 북쪽 약 200마일(320킬로미터) 바다에서는 일본 항공모함들이 바람을 안고 달리고 있었다. 오전 6시 10분, 동트기 20분 전, 아카기호에서 첫 제로 전투기가 떠올랐다. 여섯 척의 항모에서 180대가 넘는 비행기가 뒤를 이었다. 공격대를 이끈 사람은 수평 폭격기에 탄 후치다 미쓰오 중령이었다.</p>
+<p>1차 공격대는 183대였다. 전함을 노리는 수평 폭격기 49대와 어뢰 폭격기 40대, 비행장을 노리는 급강하 폭격기 51대, 하늘을 지키고 지상의 비행기를 쏠 전투기 43대. 어뢰에는 특별한 장치가 붙어 있었다. 진주만은 수심이 얕아서 보통 어뢰는 떨어지자마자 바닥에 처박힌다. 일본 해군은 어뢰가 얕은 물에서도 달리도록 날개를 덧대 고쳐 놓았다.</p>
+<h2 id="s4">오전 7시 2분 — 두 번째 경고: 레이더</h2>
+<p>오아후섬 북쪽 끝, 오파나 언덕에는 트럭에 실은 육군 레이더가 한 대 서 있었다. 당시 레이더는 막 들여온 신기술이었다. 섬 전체에 이동식 레이더가 여섯 대뿐이었고, 그날 아침 7시가 되자 오파나를 뺀 나머지는 모두 꺼졌다.</p>
+<p>오파나를 지키던 사람은 조지프 로커드와 조지 엘리엇, 두 이병이었다. 밤샘 훈련 근무가 끝나 가는 시각이었지만, 아침밥을 먹으러 데려갈 트럭이 늦었다. 둘은 남는 시간에 기계를 조금 더 다뤄 보기로 했다.</p>
+<p>7시 2분, 화면에 지금까지 본 적 없는 커다란 반점이 떠올랐다. 북쪽 약 137마일(220킬로미터), 엄청난 수의 비행기가 섬을 향해 오고 있었다. 엘리엇은 포트섀프터의 임시 정보센터에 전화를 걸었다. 비행기의 위치를 지도에 표시하는 요원들은 몇 분 전 이미 아침을 먹으러 자리를 비운 뒤였다. 남아 있던 사람은 커밋 타일러 중위였다. 이 일을 맡은 지 이틀째인 장교였다.</p>
+<p>타일러는 그날 아침 미국 본토에서 B-17 폭격기 편대가 날아오기로 되어 있다는 것을 알았다. 방향도 거의 같았다. 그는 걱정하지 말라고 했다. 보안 때문에 레이더 요원들에게 폭격기 이야기를 자세히 할 수도 없었다. 요원들도 반점이 얼마나 큰지는 제대로 전하지 못했다.</p>
+<p>로커드와 엘리엇은 그 뒤에도 반점을 계속 따라갔다. 7시 15분, 거리 92마일. 7시 39분, 비행기들이 섬 가까이 와서 산에 가려지자 신호가 사라졌다. 둘이 그린 항적도는 지금 미국 국립문서보관소에 남아 있다. 오파나의 경고는 공격이 시작되기 50분 전에 울렸다.</p>
+<figure><img alt="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분" height="1200" loading="lazy" src="/img/52157e51/03.jpg" width="824"/><figcaption>12월 7일 아침 오파나 레이더 기지에서 그린 원래의 항적도. 북쪽에서 오아후로 다가오는 일본 비행기들의 위치가 시각과 함께 적혀 있다.<br/><small>사진: 미국 육군 조지프 로커드·조지 엘리엇 외, 1941 · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s5">워싱턴 오후 1시 — 세 번째 경고: 늦어진 문서</h2>
+<p>8,000킬로미터 가까이 떨어진 워싱턴에서도 시계는 돌고 있었다. 도쿄는 워싱턴의 일본 대사관에 5,000단어짜리 긴 외교 문서를 보냈다. 협상을 끝낸다는 내용이었고, 반드시 워싱턴 시각 오후 1시에 국무장관에게 전하라는 지시가 붙어 있었다. 하와이 시각으로는 아침 7시 30분이었다.</p>
+<p>미국은 이미 일본의 외교 암호를 풀고 있었다. 미국 정보 장교들은 문서 대부분을 일본 대사관보다 먼저 읽었다. 일요일 오후 1시라는, 굳이 시각까지 못 박은 전달 시점이 마음에 걸렸다. 그들은 하와이에 경고를 보내려 했다. 그러나 통신 사정이 얽혀 경고는 공격이 시작될 때까지 닿지 않았다.</p>
+<p>정작 일본 대사관은 문서를 해독하고 타자로 옮기느라 시간을 놓쳤다. 노무라 기치사부로와 구루스 사부로 두 대사가 코델 헐 국무장관을 만난 것은 오후 2시 20분이었다. 그 시각 진주만은 이미 불타고 있었다. 이 문서는 어차피 선전포고도, 외교 관계를 끊는다는 통보도 아니었다. 헐은 문서를 다 읽고 분노를 감추지 않았다.</p>
+<h2 id="s6">오전 7시 40분~55분 — "이건 훈련이 아니다"</h2>
+<p>오전 7시 40분, 해가 떠오를 무렵 일본 비행기 183대가 오아후 북쪽 해안 위로 나타났다. 아무도 맞으러 나오지 않았다. 후치다는 기습에 성공했다고 판단하고 신호탄을 한 발 쏘았다. 일부 전투기가 신호를 놓치자 한 발을 더 쐈다. 급강하 폭격대장은 두 발을 '기습 실패, 먼저 공격하라'는 뜻으로 읽었다. 계획과 달리 급강하 폭격기들이 먼저 내리꽂혔다. 실수였지만 결과는 바뀌지 않았다.</p>
+<p>7시 49분, 후치다는 공격 개시 신호 '도, 도, 도'를 보내게 했다. 몇 분 뒤 함대에 암호 한마디를 보냈다. "도라, 도라, 도라." 완전한 기습에 성공했다는 뜻이었다.</p>
+<p>첫 폭탄은 7시 48분 무렵 떨어졌다. 자료에 따라 섬 동쪽의 카네오헤 해군 비행장, 또는 섬 한가운데 휠러 육군 비행장이 먼저였다고 적는다. 휠러의 전투기들은 날개를 맞대고 활주로 한가운데 줄지어 서 있었다. 숨어든 첩자의 파괴 공작을 막으려고 한데 모아 지키기 쉽게 세워 둔 것이었다. 탄약은 창고에 잠겨 있었다. 위에서 보면 이보다 쉬운 표적이 없었다. 몇 분 만에 100대 가까운 비행기가 불탔다.</p>
+<p>7시 55분, 무선망에 평문 영어 전보가 퍼졌다. "진주만 공습. 이건 훈련이 아니다(AIR RAID PEARL HARBOR THIS IS NOT DRILL)." 해군 제2초계비행단 본부에서 보낸 것이었다.</p>
+<figure><img alt="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분" height="1150" loading="lazy" src="/img/52157e51/04.png" width="1190"/><figcaption>1941년 12월 7일 오아후섬. 일본 공격대는 북쪽 바다의 항공모함에서 날아와 휠러·히컴·카네오헤·벨로스 비행장과 진주만을 쳤다. 섬 북쪽 끝 오파나 레이더 기지가 7시 2분 이들을 처음 잡았다.<br/><small>지도: historicair·Wallach79 · CC BY-SA 3.0(위키미디어 커먼즈) · 한글 표기·오파나 표시 비바 타임즈</small></figcaption></figure>
+<h2 id="s7">오전 7시 58분~8시 8분 — 전함 거리</h2>
+<p>포드섬 남동쪽에는 전함들이 두 척씩 짝을 지어 나란히 묶여 있었다. 사람들은 이곳을 '전함 거리'라고 불렀다. 첫 몇 분 동안 많은 수병은 전쟁이 시작된 줄도 몰랐다. 육군이 예고 없이 훈련을 하는 줄 알았고, 비행장에서 오르는 불길은 훈련 중 사고라고 생각했다.</p>
+<p>어뢰 폭격기들은 물 위 6미터 높이로 낮게 날아 들어왔다. 거대한 물기둥이 전함 옆구리에서 차례로 솟았다. 웨스트버지니아호와 오클라호마호에 각각 일곱에서 아홉 발의 어뢰가 꽂혔다. 웨스트버지니아호 승조원들은 반대쪽에 일부러 물을 채워 배가 뒤집히지 않게 했다. 배는 바닥에 똑바로 내려앉았고, 그 덕에 수백 명이 살았다. 함장 머빈 베니언 대령은 옆 배에 떨어진 폭탄 파편을 맞을 때까지 부하들을 지휘하다 숨졌다.</p>
+<p>오클라호마호는 그러지 못했다. 8시 8분, 첫 어뢰를 맞은 지 12분 만에 배는 뒤집혔다. 수백 명이 칠흑같이 어둡고 거꾸로 뒤집힌 선실에 갇혔다. 바깥으로 빠져나온 이들은 15미터 높이에서 불붙은 기름이 덮인 바다로 뛰어내리거나, 옆에 묶인 메릴랜드호로 이어진 밧줄을 타고 건넜다.</p>
+<h2 id="s8">오전 8시 6분 무렵 — 애리조나</h2>
+<p>애리조나호는 바로 옆에 수리선 베스틀호가 붙어 있어서 첫 어뢰 공격을 피했다. 그러나 위험은 머리 위에서 왔다. 3,000미터 상공에서 수평 폭격기들이 800킬로그램짜리 철갑 폭탄을 떨어뜨렸다. 대부분은 빗나가거나 터지지 않았다. 그런데 항공모함 히류에서 날아온 다섯 대 편대의 폭탄 하나가 30초도 안 걸려 애리조나호의 갑판을 뚫고 앞쪽 탄약고로 들어갔다.</p>
+<p>폭발은 배의 앞쪽 절반을 무너뜨렸다. 선체 옆구리가 터져 나가고 뱃머리는 거의 떨어져 나갔다. 자료에 따라 8시 6분, 또는 8시 10분 무렵이다. 그날 아침 애리조나호를 집이라 부른 사람은 1,512명이었다. 그중 1,177명이 숨졌다. 진주만에서 숨진 사람의 거의 절반이 이 배 한 척에서 나왔다. 육지에 나가 있던 사람까지 합쳐 살아남은 승조원은 335명뿐이었다. 폭발이 어떻게 탄약고에 불을 붙였는지는 지금도 두 가지 설이 맞선다.</p>
+<figure><img alt="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분" height="936" loading="lazy" src="/img/52157e51/05.jpg" width="1200"/><figcaption>탄약고 폭발 뒤 가라앉으며 불타는 애리조나호. 왼쪽에서는 바로 옆 테네시호의 수병들이 소방 호스로 불붙은 기름을 밀어내고 있다.<br/><small>사진: 미국 해군, 1941 · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s9">오전 8시 54분~9시 10분 — 2차 공격과 네바다호의 질주</h2>
+<p>잠깐의 고요가 지나고, 오전 8시 54분 2차 공격대 167대가 구름 사이로 나타났다. 이번에는 미국도 준비가 되어 있었다. 대공포가 하늘을 메웠고, 일본 비행기의 피해는 2차 공격 때 훨씬 컸다.</p>
+<p>전함 가운데 유일하게 움직인 배가 있었다. 어뢰를 한 발 맞은 네바다호였다. 함장이 배에 없는 가운데 장교들이 기관을 살려 항구 입구로 나아갔다. 해안과 다른 배에서 환호가 터졌다. 일본 폭격기들은 이 배를 좁은 수로에서 가라앉혀 항구 입구를 막으려고 달려들었다. 폭탄을 여러 발 더 맞은 네바다호는 9시 10분, 입구를 막지 않도록 일부러 호스피털 포인트 해안에 배를 얹었다.</p>
+<p>웨스트버지니아호에서는 22살의 식당 담당 수병 도리스 '도리' 밀러가 다친 함장을 옮긴 뒤 한 번도 쏘아 본 적 없는 기관총을 잡고 탄약이 떨어질 때까지 쐈다. 그는 흑인으로는 처음 해군 십자훈장을 받았다. 흑인 수병 대부분이 식당과 잡일만 맡던 시절이었다.</p>
+<h2 id="s10">그 뒤 — 망치 소리, 그리고 '치욕의 날'</h2>
+<p>공격은 90분 만에 끝났다. 미국인 2,403명이 숨지고 1,178명이 다쳤다. 그 가운데 68명은 민간인이었다. 배 18척이 가라앉거나 얹혔고, 하와이의 미국 비행기 402대 가운데 188대가 부서졌다. 일본은 비행기 29대와 꼬마 잠수정 다섯 척을 잃었다. 64명이 숨졌다. 꼬마 잠수정 한 척은 섬 동쪽 해안에 얹혔고, 헤엄쳐 뭍에 오른 사카마키 가즈오 소위가 붙잡혔다. 미군이 이 전쟁에서 잡은 첫 일본군 포로였다.</p>
+<p>뒤집힌 오클라호마호의 선체 안에서는 쇠를 두드리는 소리가 들렸다. 해군 조선소에서 일하던 민간인 훌리오 드카스트로가 자원자 20명쯤을 모았다. 함부로 자르면 연료 탱크에 불이 붙거나, 빠져나간 공기만큼 물이 차오를 수 있었다. 소리가 울려서 사람이 정확히 어디 있는지도 알기 어려웠다. 25시간 만에 첫 구멍이 뚫렸다. 이틀 동안 그들은 32명을 꺼냈다. 그러나 끝내 닿지 못한 소리도 있었다.</p>
+<figure><img alt="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분" height="960" loading="lazy" src="/img/52157e51/06.jpg" width="1200"/><figcaption>사흘 뒤인 12월 10일 하늘에서 본 전함 거리. 왼쪽 위에 가라앉은 캘리포니아호, 가운데 메릴랜드호 옆에 뒤집힌 오클라호마호의 바닥, 오른쪽 아래 애리조나호의 잔해가 보이고 기름띠가 물 위로 번져 있다.<br/><small>사진: 미국 해군, 1941 · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<p>일본이 노린 것은 미국 태평양 함대의 숨통이었다. 그러나 정작 가장 중요한 표적은 그 자리에 없었다. 태평양 함대의 항공모함들은 모두 바다에 나가 있었다. 기름 탱크와 조선소, 잠수함 기지도 거의 그대로 남았다. 일본 지휘관들 사이에서는 3차 공격을 하자는 말도 나왔지만, 기동부대 사령관 나구모 주이치 중장은 항모의 위치를 모르는 적과 연료 사정을 걱정해 함대를 돌렸다. 가라앉은 전함들은 대부분 다시 건져져 고쳐졌다. 애리조나호와 오클라호마호, 유타호만 돌아오지 못했다.</p>
+<p>이튿날인 12월 8일 낮 12시 30분, 프랭클린 루스벨트 대통령이 의회 연단에 섰다. 연설은 6분 30초 남짓이었다. "어제, 1941년 12월 7일, 치욕 속에 살아남을 날." 연설이 끝나고 33분 뒤 의회는 일본에 선전포고했다. 반대표는 하원의원 저넷 랭킨의 한 표뿐이었다. 사흘 뒤 독일과 이탈리아가 미국에 선전포고했고, 전쟁은 말 그대로 세계대전이 되었다.</p>
+<p>공포는 엉뚱한 곳으로도 번졌다. 1942년 2월 19일 루스벨트는 행정명령 9066호에 서명했다. 이 명령에 따라 미국 서해안의 일본계 주민 약 12만 2,000명이 철조망 쳐진 수용소로 끌려갔다. 그중 7만 명 가까이가 미국 시민이었다. 아무도 기소되지 않았고, 항소할 길도 없었다. 미국 정부가 이 일이 부당했다고 인정하고 사과하며 살아남은 한 사람마다 2만 달러를 지급한 것은 1988년이었다.</p>
+<h2 id="s11">85년 뒤 — 이름을 되찾은 사람들</h2>
+<p>오클라호마호에서 숨진 429명 가운데 그해 신원이 확인된 사람은 35명뿐이었다. 나머지 394명은 '이름 모를 병사'로 묻혔다가, 1950년 호놀룰루의 태평양 국립묘지에 61개의 관에 나뉘어 다시 묻혔다. 70년 가까이 그대로였다.</p>
+<p>2015년 6월, 미국 국방부 전쟁포로·실종자 확인국(DPAA)이 이 무덤들을 열었다. 유해에서 뽑은 DNA를 가족들의 DNA와 하나하나 맞춰 보는 작업이었다. 2017년 12월까지 100명, 2019년 2월 200명, 2021년 2월 300명이 이름을 되찾았다. 2021년 사업이 끝났을 때 확인된 사람은 343명이었다. 끝내 이름을 찾지 못한 51명의 유해는 공격 80주년인 그해 12월 7일에 맞춰 다시 묻히도록 하와이로 돌아왔다. 확인국의 책임자는 이렇게 찾은 대부분이 역사책이나 다큐멘터리에 한 번도 나오지 않은 사람들이라고 말했다.</p>
+<p>워드호가 정말 잠수정을 가라앉혔는지도 오랫동안 논란거리였다. 그날 아침 워드호의 보고를 믿지 않은 사람이 많았고, 전쟁이 끝난 뒤에도 증거가 없었다. 2002년 8월 28일, 하와이대학 해저연구소의 잠수정이 진주만 앞바다 수심 약 400미터 바닥에서 그 꼬마 잠수정을 찾아냈다. 조종탑 오른쪽에 포탄 구멍이 하나 뚫려 있었다. 61년 만에 첫 포탄이 증명된 것이다. 워드호 자신은 정확히 3년 뒤인 1944년 12월 7일, 필리핀 오르목만에서 일본군 자살 공격을 받아 침몰했다.</p>
+<h2 id="s12">오늘의 진주만</h2>
+<p>애리조나호는 끝내 건져지지 않았다. 900명이 넘는 승조원이 아직 선체 안에 있다. 그 위에 걸친 기념관은 1962년 봉헌됐다. 설계자 앨프리드 프라이스는 오스트리아 출신이라는 이유로 전쟁 초 하와이의 수용소에 갇혔던 건축가다. 그는 가운데가 내려앉고 양 끝이 힘차게 솟은 모양을 두고 "처음의 패배와 마지막 승리"를 나타낸다고 설명했다. 맨 안쪽 대리석 벽에는 애리조나호에서 숨진 이들의 이름이 새겨져 있다.</p>
+<figure><img alt="경고는 세 번 울렸다 — 1941년 진주만, 오전 7시 55분" height="800" loading="lazy" src="/img/52157e51/07.jpg" width="1200"/><figcaption>하늘에서 본 애리조나호 기념관. 하얀 기념관이 물속에 가라앉은 애리조나호의 선체를 가로지르고 있고, 물 아래로 배의 윤곽이 비친다.<br/><small>사진: 미국 국립공원청, 2004 · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<p>살아남은 승조원들은 세상을 떠난 뒤 원하면 유골을 배 안 전우들 곁에 안장할 수 있었다. 해군 잠수사들이 유골함을 들고 선체 안으로 내려갔다. 애리조나호의 마지막 생존자 루 콘터는 2024년 4월 1일, 102살로 세상을 떠났다. 그를 기려 기념관에는 조기가 걸렸다. 오클라호마호의 희생자들은 포드섬 해안에 검은 화강암 벽과 흰 대리석 기둥이 늘어선 기념비로 기억된다.</p>
+<p>기름은 지금도 하루 2리터 남짓씩 올라온다. 바닷물에 녹슬어 가는 선체가 언젠가 한꺼번에 기름을 쏟아 낼지 모른다는 걱정에, 미국 국립공원청과 해군은 전쟁 무덤을 건드리지 않는 방식으로 선체를 살피고 있다. 2016년 12월 27일에는 아베 신조 일본 총리가 버락 오바마 미국 대통령과 함께 이 기념관을 찾아 헌화했다.</p>
+<p>오파나 언덕의 이야기도 남았다. 국립공원청은 이 사건을 신기술을 해석하는 훈련과 정보가 빠르고 분명하게 흐르는 체계가 얼마나 중요한지를 보여 준 사례로 소개한다. 오늘날의 레이더는 수백 개의 표적을 한꺼번에 쫓고, 그 정보를 위성과 배와 비행기가 실시간으로 나눈다. 1941년의 레이더도 일본 비행기를 정확히 보았다. 모자랐던 것은 기계가 아니었다.</p>
+<h2 id="s13">남는 통찰</h2>
+<p>진주만의 아침에는 경고가 없었던 것이 아니다. 잠망경, 레이더 화면, 해독된 외교 문서. 신호는 세 번이나 왔다. 그러나 잠수함 신고는 늘 오인이었고, 레이더는 아직 실험 장비였고, 일요일 아침의 정보센터는 비어 있었다. 사람들은 새로운 신호를 이미 알고 있는 이야기, 곧 '본토에서 오는 우리 폭격기'에 끼워 맞췄다. 각자는 그럴듯하게 판단했지만, 신호를 한데 모아 읽을 사람이 없었다.</p>
+<p>그래서 진주만은 오늘의 질문으로 이어진다. 경보는 울리는 것만으로 충분하지 않다. 누군가 그것을 경보로 들어야 한다. 85년이 지난 오늘 아침 7시 55분, 애리조나호 위에서 사람들이 고개를 숙이는 동안에도 기름 방울은 조용히 떠오를 것이다.</p>
+<h2 id="s14">참고한 자료</h2><ul class="sources"><li>위키백과(영어) 'Attack on Pearl Harbor', 'Opana Radar Site', 'USS Ward (DD-139)', 'USS Arizona (BB-39)', 'USS Oklahoma (BB-37)', 'USS Arizona Memorial', 'Infamy Speech', 'Doris Miller', 'Kazuo Sakamaki'</li><li>위키백과(한국어) '진주만 공격'</li><li>미국 국립공원청(NPS) 진주만 국립기념관 'Remembering Pearl Harbor: Minute by Minute', 'Opana Mobile Radar Site', 'USS Oklahoma', 'The USS Arizona Memorial'</li><li>미국 국립문서보관소 'Executive Order 9066'</li><li>HISTORY.com 'Pearl Harbor'</li><li>하와이대학 해저연구소(HURL) 꼬마 잠수정 발견 기록</li><li>호놀룰루 스타애드버타이저·NPR·PBS 보도(오클라호마호 신원 확인 사업, 루 콘터 별세)</li></ul>
+<p class="byline">글 JamesGold</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51&amp;text=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51&amp;title=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84&amp;body=%EA%B2%BD%EA%B3%A0%EB%8A%94%20%EC%84%B8%20%EB%B2%88%20%EC%9A%B8%EB%A0%B8%EB%8B%A4%20%E2%80%94%201941%EB%85%84%20%EC%A7%84%EC%A3%BC%EB%A7%8C%2C%20%EC%98%A4%EC%A0%84%207%EC%8B%9C%2055%EB%B6%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-52157e51">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261206-57cd1875"><img src="/img/57cd1875/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아무도 그 배에 무엇이 실렸는지 몰랐다 — 1917년 핼리팩스, 9시 4분 35초<span class="rc">시사와 공부(AI·IT) · 2026-12-06</span></span></a></li><li><a href="/posts/2025/20251105-988c7f78"><img src="/img/988c7f78/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">중국 늑대 로봇 등장, 자율무기 조약 협상은 2028년까지 문서 작성에 그쳤다<span class="rc">시사와 공부(AI·IT) · 2025-11-05</span></span></a></li><li><a href="/posts/2025/20250903-7666c90f"><img src="/img/7666c90f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">케데헌 &#x27;골든&#x27;, 핫100 1위에 오른 힘은 성장 서사였다<span class="rc">시사와 공부(AI·IT) · 2025-09-03</span></span></a></li><li><a href="/posts/2025/20250909-853d2fa0"><img src="/img/853d2fa0/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">다음 편을 기다리게 하는 연재형 마케팅, 그 힘과 그늘<span class="rc">시사와 공부(AI·IT) · 2025-09-09</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
