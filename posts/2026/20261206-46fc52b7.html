@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261206-46fc52b7">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261206-46fc52b7">
+<meta property="og:title" content="나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="남아프리카공화국 법률가 나비 필레이(Navanethem Navi Pillay)가 12월 10일 오슬로에서 2026년 노벨평화상을 받는다. 85세의 필레이는 인종차별 체제 아래서 변호사로 출발해 르완다국제형사재판소와 국제형사재판소(ICC) 판사, 유엔 인권최고대표를 지냈">
+<meta property="og:description" content="남아프리카공화국 법률가 나비 필레이(Navanethem Navi Pillay)가 12월 10일 오슬로에서 2026년 노벨평화상을 받는다. 85세의 필레이는 인종차별 체제 아래서 변호사로 출발해 르완다국제형사재판소와 국제형사재판소(ICC) 판사, 유엔 인권최고대표를 지냈">
+<meta property="og:image" content="https://thevivatimes.com/img/46fc52b7/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/46fc52b7/photo.jpg">
+<meta name="twitter:title" content="나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가">
+<meta property="article:published_time" content="2026-12-06T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-06T18:37:38+09:00">
+<meta property="article:section" content="인물">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가", "description": "남아프리카공화국 법률가 나비 필레이(Navanethem Navi Pillay)가 12월 10일 오슬로에서 2026년 노벨평화상을 받는다. 85세의 필레이는 인종차별 체제 아래서 변호사로 출발해 르완다국제형사재판소와 국제형사재판소(ICC) 판사, 유엔 인권최고대표를 지냈", "datePublished": "2026-12-06T09:00:00+09:00", "dateModified": "2026-12-06T18:37:38+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261206-46fc52b7"}, "url": "https://thevivatimes.com/posts/2026/20261206-46fc52b7", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물", "wordCount": 3345, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/46fc52b7/photo.jpg", "width": 1200, "height": 818}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가", "item": "https://thevivatimes.com/posts/2026/20261206-46fc52b7"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물</a> › 나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261206-46fc52b7</p><h1>나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가</h1><p class="meta"><a href="/people/">인물</a> · 2026년 12월 06일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7&amp;text=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7&amp;title=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80&amp;body=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="유엔 인권최고대표 시절의 나비 필레이" height="818" src="/img/46fc52b7/photo.jpg" width="1200"/><figcaption>유엔 인권최고대표 시절의 나비 필레이<br/>사진: Antônio Cruz (Agência Brasil) · <a href="https://commons.wikimedia.org/wiki/File:Navanethem_Pillay.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/br/deed.en" rel="nofollow noopener" target="_blank">CC BY 3.0 br</a></figcaption></figure>
+<p class="lead">남아프리카공화국 법률가 나비 필레이(Navanethem Navi Pillay)가 12월 10일 오슬로에서 2026년 노벨평화상을 받는다. 85세의 필레이는 인종차별 체제 아래서 변호사로 출발해 르완다국제형사재판소와 국제형사재판소(ICC) 판사, 유엔 인권최고대표를 지냈다. 노벨위원회는 전쟁범죄와 집단학살이 기소되도록 앞장선 공로를 평가했다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">시상식을 앞두고 필레이에게 무슨 일이 있나</a></li><li><a href="#s2">필레이가 거친 국제재판소는 무엇을 하는 곳인가</a></li><li><a href="#s3">필레이는 어떻게 여기까지 왔나</a></li><li><a href="#s4">평가와 숙제는 무엇인가</a></li><li><a href="#s5">필레이는 어떤 원칙으로 일하는 사람인가</a></li><li><a href="#s6">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>노벨위원회는 2026년 10월 9일 필레이를 평화상 수상자로 발표했고, 상금은 1,200만 스웨덴 크로나다.</li><li>필레이는 1998년 9월 2일 아카예수 사건 판결에 참여했고, 이는 국제법정이 집단학살죄를 처음 해석한 판결이었다.</li><li>필레이는 2008년 9월부터 2014년 8월까지 유엔 인권최고대표를 맡았다.</li><li>유엔은 수상을 환영했지만 이스라엘 외무부는 비판했고, 평가는 엇갈렸다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>아파르트헤이트(apartheid)</b>: 남아프리카공화국에서 백인 정권이 피부색에 따라 사람을 가르고 차별한 인종 분리 제도를 말한다.</li><li><b>인권최고대표</b>: 유엔에서 인권 업무를 총괄하는 최고 책임자로, 유엔 인권최고대표사무소를 이끈다.</li></ul></div>
+<h2 id="s1">시상식을 앞두고 필레이에게 무슨 일이 있나</h2><p>노벨평화상 시상식이 12월 10일 오슬로에서 열린다. 노벨위원회는 10월 9일 국제평화와 국제법을 증진한 노력을 이유로 필레이를 선정했다고 발표했다. 올해 후보는 287건이었고, 상금은 1,200만 스웨덴 크로나로 약 120만 달러다(알자지라, 2026년 10월 9일). ICC는 10월 12일 필레이가 헤이그 본부를 찾아 직원들을 만났다고 전했다.</p>
+<h2 id="s2">필레이가 거친 국제재판소는 무엇을 하는 곳인가</h2><p>르완다국제형사재판소(ICTR)는 1994년 르완다 집단학살의 책임을 묻기 위해 유엔이 세운 재판소다. 헤이그의 ICC는 개인의 집단학살과 전쟁범죄, 반인도범죄를 처벌하는 최초의 상설 독립 법원이다(하버드대 로스쿨, 2006년). 국제사법재판소(ICJ)는 유엔의 최고 사법기관으로, 필레이는 2019년 미얀마가 집단학살 혐의로 제소된 사건의 임시재판관이 됐다. 위원회는 국제법이 평화의 보충물이 아니라 필수 조건이라고 밝혔다.</p>
+<h2 id="s3">필레이는 어떻게 여기까지 왔나</h2><p>첫 장면은 아파르트헤이트 아래의 더반이다. 버스 기사의 딸로 자란 필레이는 나탈 지방에서 유색인 여성으로 처음 법률사무소를 열었고, 만델라 등 반인종차별 활동가를 변호했다. 대학 도서관에서 읽은 뉘른베르크 재판 기록이 정의의 이상이 됐다고 한다(하버드대 로스쿨).</p><p>정점은 1998년 9월 2일 아카예수 판결이다. 재판부는 타바 지역 시장 장 폴 아카예수(Jean-Paul Akayesu)에게 15개 혐의 중 9개 유죄를 인정했다. 이 판결은 강간과 성폭력도 집단을 없애려는 의도로 저지르면 집단학살이 될 수 있다고 밝혔고, 필레이는 판결 논리를 다듬은 인물로 꼽힌다(유엔, 하버드대 로스쿨). 그는 1999년 재판소 소장이 됐다.</p><p>시련은 최근이다. 필레이는 2021년부터 2025년까지 팔레스타인 점령지 유엔 독립조사위원회를 이끌었고, 위원회는 이스라엘이 가자지구에서 집단학살을 저질렀다고 결론 냈다. 이스라엘은 이를 거부했다.</p>
+<h3>필레이의 생애 연표</h3><table><tr><th>연도</th><th>일</th></tr><tr><td>1941년</td><td>9월 23일 남아프리카공화국 더반에서 출생</td></tr><tr><td>1967년</td><td>더반에서 법률사무소 개업</td></tr><tr><td>1988년</td><td>하버드대에서 법학박사 학위 취득</td></tr><tr><td>1995년</td><td>고등법원 판사 임명, 르완다재판소 판사 선출</td></tr><tr><td>1998년</td><td>아카예수 판결에 참여</td></tr><tr><td>2003년</td><td>ICC 판사로 선출, 2008년 8월 사임</td></tr><tr><td>2008년</td><td>9월 유엔 인권최고대표 취임, 2014년 8월까지 재임</td></tr><tr><td>2026년</td><td>10월 9일 노벨평화상 발표, 12월 10일 시상식</td></tr></table>
+<h2 id="s4">평가와 숙제는 무엇인가</h2><p>안토니우 구테흐스(António Guterres) 유엔 사무총장은 법의 힘이 힘의 법을 이겨야 한다는 점을 필레이가 보여 줬다고 평가했다. ICC 소장 아카네 도모코(Tomoko Akane)도 국제 정의가 평화의 초석이라며 축하했다. 반면 이스라엘 외무부는 상을 반이스라엘 증오에 쓰는 일이라고 비판했고, 트럼프 미국 대통령은 위원회가 상의 품위를 떨어뜨렸다고 주장했다(알자지라). 위원회 스스로도 국제법이 강대국의 책임 회피와 가해자·피해자에 따른 결과 차이를 겪어 왔다고 인정했다. 법 적용의 공평성에 대한 신뢰가 숙제다.</p>
+<h2 id="s5">필레이는 어떤 원칙으로 일하는 사람인가</h2><p>노벨위원회는 사법적 엄정함과 개인적 고결성, 상당한 용기를 필레이의 특징으로 꼽았다. 르완다재판소를 지켜본 학자는 필레이가 권위를 지키면서도 증언을 마친 피해자의 어려움을 헤아려 인정하는 판사였다고 회상했다(하버드대 로스쿨). 필레이는 수상 직후 뉘른베르크 법정에서 상을 국제범죄 생존자들에게 바친다고 말했고, 진실을 말하는 데 왜 용기가 필요하냐고 되물었다(알자지라). 음식·취미 같은 사적 취향은 공개 자료가 없어 싣지 않는다.</p>
+<ul><li>피해자와 증인을 존중하는 재판 진행</li><li>국가 지도자도 법 앞에서 책임을 진다는 원칙</li><li>성폭력과 선동을 법의 언어로 규정한 시도</li></ul>
+<h2 id="s6">앞으로 무엇을 지켜봐야 하나</h2><p>12월 10일 시상식이 가장 가까운 일정이다. 필레이는 ICJ에서 미얀마 사건 판사로 계속 일한다. 지켜볼 지표는 미국의 제재가 이어지는 ICC의 운영과 ICJ 미얀마 사건의 진행이다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>나비 필레이는 몇 살이고 어디서 태어났나?</h3><p>필레이는 1941년 9월 23일 남아프리카공화국 더반에서 인도계 타밀 가정에서 태어났고, 2026년 현재 85세다.</p><h3>필레이의 학력은 어떻게 되나?</h3><p>필레이는 법률가로 일하다 1988년 미국 하버드대에서 법학박사 학위를 받았다.</p><h3>노벨평화상 상금은 얼마인가?</h3><p>상금은 1,200만 스웨덴 크로나로, 알자지라는 약 120만 달러라고 전했다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>국제법의 공평한 적용을 위해 어떤 제도가 더 필요한가?</li><li>국제재판소의 판결은 피해자에게 어떤 의미가 있는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.nobelprize.org/prizes/peace/2026/pillay/facts/" rel="nofollow">노벨상 재단(Nobel Prize), 「Navanethem Navi Pillay - Facts」, 2026-10-09</a></li><li><a href="https://news.un.org/en/story/2026/10/1168558" rel="nofollow">유엔 뉴스(UN News), 「Former UN human rights chief Navi Pillay awarded Nobel Peace Prize」, 2026-10-09</a></li><li><a href="https://press.un.org/en/1998/19980902.afr94.html" rel="nofollow">유엔(UN Press), 「ICTR press release AFR/94, Akayesu judgement」, 1998-09-02</a></li><li><a href="https://www.icc-cpi.int/news/nobel-peace-prize-laureate-navi-pillay-visits-international-criminal-court" rel="nofollow">국제형사재판소(ICC), 「Nobel Peace Prize laureate Navi Pillay visits International Criminal Court」, 2026-10-12</a></li><li><a href="https://hls.harvard.edu/today/the-bus-drivers-daughter/" rel="nofollow">하버드대 로스쿨(Harvard Law School), 「The bus driver's daughter」, 2006-04-23</a></li><li><a href="https://www.aljazeera.com/news/2026/10/9/2026-nobel-peace-prize-awarded-to-navi-pillay" rel="nofollow">알자지라(Al Jazeera), 「2026 Nobel Peace Prize awarded to Navi Pillay」, 2026-10-09</a></li></ul>
+<p class="src">최종 확인 2026-12-06. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#나비필레이 #노벨평화상 #국제법 #르완다재판소 #인권최고대표 #국제형사재판소</p>
+<p style="font-size:12px;color:#888;">사진: Skyline view from Seoul City (South Korea) · Flickr - Laurie Nevay
+
+https://www.flickr.com/photos/laurienevay/ · CC BY-SA 2.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7&amp;text=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7&amp;title=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80&amp;body=%EB%82%98%EB%B9%84%20%ED%95%84%EB%A0%88%EC%9D%B4%2C%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%97%90%EC%84%9C%20%EB%85%B8%EB%B2%A8%ED%8F%89%ED%99%94%EC%83%81%EA%B9%8C%EC%A7%80%E2%80%A6%EB%A5%B4%EC%99%84%EB%8B%A4%20%ED%8C%90%EA%B2%B0%EB%A1%9C%20%EA%B5%AD%EC%A0%9C%EB%B2%95%20%EB%84%93%ED%9E%8C%2085%EC%84%B8%20%EB%B2%95%EB%A5%A0%EA%B0%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261206-46fc52b7">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260202-c9ccd945"><img src="/img/c9ccd945/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">케빈 워시, 최연소 연준 이사에서 금리 올린 연준 의장까지<span class="rc">인물 · 2026-02-02</span></span></a></li><li><a href="/posts/2026/20260102-41798be9"><img src="/img/41798be9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">성우 송도순은 &#x27;톰과 제리&#x27; 해설로 무엇을 남겼나<span class="rc">인물 · 2026-01-02</span></span></a></li><li><a href="/posts/2024/20241213-d7f937f0"><img src="/img/d7f937f0/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김오랑 중령은 왜 47년 만에 무공훈장을 받았나<span class="rc">인물 · 2024-12-13</span></span></a></li><li><a href="/posts/2025/20250827-6e0966aa"><img src="/img/6e0966aa/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">테일러 스위프트, 열다섯 살 계약에서 그래미 14회 수상까지<span class="rc">인물 · 2025-08-27</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
