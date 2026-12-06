@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261207-e469720c">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261207-e469720c">
+<meta property="og:title" content="올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 질병통제예방센터(CDC)가 2026년 12월 4일 홍역 경보를 냈고, 올해 확진자 6,943명의 97%는 백신을 맞지 않았거나 접종 이력이 확인되지 않았다. 홍역은 전염력이 매우 강해, 지역사회의 2회 접종률이 높게 유지돼야 유행을 막을 수 있다. 이 글의 핵심 ">
+<meta property="og:description" content="미국 질병통제예방센터(CDC)가 2026년 12월 4일 홍역 경보를 냈고, 올해 확진자 6,943명의 97%는 백신을 맞지 않았거나 접종 이력이 확인되지 않았다. 홍역은 전염력이 매우 강해, 지역사회의 2회 접종률이 높게 유지돼야 유행을 막을 수 있다. 이 글의 핵심 ">
+<meta property="og:image" content="https://thevivatimes.com/img/e469720c/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/e469720c/photo.jpg">
+<meta name="twitter:title" content="올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명", "description": "미국 질병통제예방센터(CDC)가 2026년 12월 4일 홍역 경보를 냈고, 올해 확진자 6,943명의 97%는 백신을 맞지 않았거나 접종 이력이 확인되지 않았다. 홍역은 전염력이 매우 강해, 지역사회의 2회 접종률이 높게 유지돼야 유행을 막을 수 있다. 이 글의 핵심 ", "datePublished": "2026-12-07T09:00:00+09:00", "dateModified": "2026-12-07T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261207-e469720c"}, "url": "https://thevivatimes.com/posts/2026/20261207-e469720c", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 3267, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/e469720c/photo.jpg", "width": 1200, "height": 799}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명", "item": "https://thevivatimes.com/posts/2026/20261207-e469720c"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261207-e469720c</p><h1>올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 07일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c&amp;text=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c&amp;title=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85&amp;body=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="르완다 난민촌에서 홍역 예방접종을 받는 어린이" height="799" src="/img/e469720c/photo.jpg" width="1200"/><figcaption>르완다 난민촌에서 홍역 예방접종을 받는 어린이<br/>사진: Julien Harneis · <a href="https://commons.wikimedia.org/wiki/File:Child_vaccine.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="nofollow noopener" target="_blank">CC BY-SA 2.0</a></figcaption></figure>
+<p class="lead">미국 질병통제예방센터(CDC)가 2026년 12월 4일 홍역 경보를 냈고, 올해 확진자 6,943명의 97%는 백신을 맞지 않았거나 접종 이력이 확인되지 않았다. 홍역은 전염력이 매우 강해, 지역사회의 2회 접종률이 높게 유지돼야 유행을 막을 수 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">미국은 왜 다시 홍역 경보를 냈나</a></li><li><a href="#s2">홍역은 왜 이렇게 잘 퍼지나</a></li><li><a href="#s3">백신은 홍역의 역사를 어떻게 바꿨나</a></li><li><a href="#s4">백신 효과와 안전성은 어느 정도 확인됐나</a></li><li><a href="#s5">여행을 앞두고 무엇을 확인해야 하나</a></li><li><a href="#s6">홍역 유행은 앞으로 어떻게 될까</a></li><li><a href="#s7">퇴치국인 한국은 안심해도 되나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>미국의 2026년 홍역 확진자는 CDC의 12월 4일 권고 기준 6,943명으로 35년 만에 가장 많다.</li><li>세계보건기구(WHO)에 따르면 홍역 환자 한 명은 최대 18명을 감염시킬 수 있다.</li><li>한국은 13년 연속 홍역 퇴치국으로 인증받았지만 해외 유입 환자는 계속 나온다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>홍역 퇴치</b>: 해외에서 환자가 들어와도 바이러스가 국내에 정착해 계속 전파되지 않는 상태를 말한다.</li><li><b>MMR 백신</b>: 홍역·유행성이하선염·풍진을 함께 예방하는 혼합 백신이다.</li><li><b>기초감염재생산수</b>: 면역이 없는 집단에서 환자 한 명이 평균적으로 감염시키는 사람 수를 뜻한다.</li></ul></div>
+<h2 id="s1">미국은 왜 다시 홍역 경보를 냈나</h2><p>감염병 전문 매체 컨테이전 라이브가 12월 6일 전한 CDC 권고에 따르면, 올해 홍역은 47개 지역에서 6,943명이 확인됐다. 2025년 전체 2,289명의 약 3배다. 20세 이상 성인의 비중도 2025년 29%에서 올해 42%로 커졌다.</p><p>미국은 2000년부터 지켜 온 홍역 퇴치 지위를 2026년 11월 잃었다. CDC는 연말 여행과 모임이 늘면서 앞으로 몇 달간 환자가 더 나올 것으로 내다봤다.</p>
+<h2 id="s2">홍역은 왜 이렇게 잘 퍼지나</h2><p>홍역 바이러스는 공기로 전파된다. WHO에 따르면 바이러스는 공기 중이나 물체 표면에서 최대 2시간 감염력을 유지한다. 환자는 발진이 나타나기 4일 전부터 4일 뒤까지 남에게 옮길 수 있어, 홍역인 줄 모르는 사이에 전파가 시작된다.</p><p>전염력이 강할수록 유행을 막는 데 필요한 접종률도 높아진다. WHO의 퇴치 인증 기준에는 1차와 2차 접종률 95% 이상이 들어 있다. 미국 유치원생의 MMR 접종률은 2019~2020학년도 95.2%에서 2025~2026학년도 92.4%로 내려갔다.</p>
+<h2 id="s3">백신은 홍역의 역사를 어떻게 바꿨나</h2><p>1963년 홍역 백신이 도입되기 전에는 2~3년마다 큰 유행이 돌았고, 해마다 약 260만 명이 숨진 것으로 추정된다. WHO는 2025년 전 세계 홍역 사망자가 2000년보다 91% 줄었고, 2000년 이후 백신 접종이 6,000만 명 넘는 생명을 구했다고 추산한다.</p><p>한국도 2000~2001년 대유행을 겪었다. 2001년 일제 예방접종 뒤 환자가 급감했고, 2006년 11월 국가 홍역 퇴치를 선언한 데 이어 2014년 3월 인증을 받았다.</p>
+<h2 id="s4">백신 효과와 안전성은 어느 정도 확인됐나</h2><p>국제 연구 평가 기관 코크란의 2021년 검토는 MMR 백신의 홍역 예방 효과를 1회 접종 95%, 2회 접종 96%로 추정했다. 근거의 확실성은 중간 수준이다. CDC는 1회 약 93%, 2회 약 97%로 제시해 수치에 다소 차이가 있다.</p><p>코크란 검토는 MMR 접종과 자폐 스펙트럼 장애가 관련 있다는 증거가 없다고 밝혔다. 다만 접종 1,150~1,700회당 1건꼴의 열성경련 위험 증가는 확인됐다. 열성경련은 건강한 어린이의 2~4%가 5세 전에 한 번 이상 겪는 증상이다. 효과가 시간이 지나며 약해지는지는 근거가 더 필요하다고 했다.</p>
+<h3>홍역 백신 효과에 관한 자료별 수치</h3><table><tr><th>자료</th><th>발표</th><th>수치</th></tr><tr><td>코크란 체계적 문헌 고찰</td><td>2021년 11월</td><td>예방 효과 1회 95%, 2회 96%</td></tr><tr><td>미국 CDC 권고(매체 전달)</td><td>2026년 12월</td><td>예방 효과 1회 약 93%, 2회 약 97%</td></tr><tr><td>질병관리청 보도자료</td><td>2026년 11월</td><td>접종 후 항체양전율 95~98%</td></tr></table>
+<h2 id="s5">여행을 앞두고 무엇을 확인해야 하나</h2><p>질병관리청은 영유아 때 MMR 2회 접종을 마쳤다면 추가 접종이 필요 없다고 안내한다. 면역의 증거가 없는 청소년과 성인이 유행 지역에 갈 때는 출국 4~6주 전에 4주 이상 간격의 2회 접종을 마치도록 권고한다. 면역의 증거는 1967년 이전 출생, 홍역 확진, 항체 확인, 2회 접종력 가운데 하나를 말한다. 실제 접종 여부는 의료진과 상담해 정할 일이다.</p>
+<ul><li>예방접종 기록과 홍역 확진·항체 확인 이력 점검</li><li>여행건강알림e에서 방문국 유행 정보 확인</li><li>1차 접종 전 영아 동반 여행은 의료진과 미리 상의</li><li>입국 후 3주 안에 발열·발진이 생기면 접촉 최소화와 마스크 착용</li><li>진료받을 때 해외 여행 이력 알리기</li></ul>
+<h2 id="s6">홍역 유행은 앞으로 어떻게 될까</h2><p>WHO는 2025년 홍역 백신 1차 접종률이 84%, 2차는 77%에 머물렀고 59개국에서 대규모 유행이 있었다고 밝혔다. 접종률이 회복되면 유행은 잦아들 수 있지만, 빈틈이 남으면 퇴치 지위를 잃는 나라가 더 나올 수 있다. 지켜볼 신호는 지역별 2회 접종률과 해외 유입 뒤 국내 전파의 지속 기간이다.</p>
+<h2 id="s7">퇴치국인 한국은 안심해도 되나</h2><p>한국은 안심할 근거가 있지만 경계를 늦출 수는 없다. 2025년 MMR 접종률은 1차 96.9%, 2차 96.7%였다. 그러나 2025년부터 2026년 상반기까지 해외 유입과 관련한 환자가 86명 신고됐다. 61명은 해외에서 감염됐고 25명은 이들에게서 전파된 사례다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>홍역에는 치료제가 있나?</h3><p>WHO에 따르면 홍역 바이러스를 없애는 특정 치료법은 없다. 증상을 덜고 합병증을 막는 치료를 하므로 예방이 중요하다.</p><h3>어떤 증상이 나타나나?</h3><p>발열, 기침, 콧물, 결막염에 이어 발진이 나타난다. 증상만으로 스스로 판단하지 말고 의료기관에서 확인해야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나와 가족의 MMR 접종 기록은 어디에서 확인할 수 있는가?</li><li>퇴치국 지위를 지키기 위해 학교와 직장은 무엇을 할 수 있는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.contagionlive.com/view/cdc-issues-measles-health-advisory-as-us-cases-hospitalizations-and-deaths-continue-to-climb" rel="nofollow">컨테이전 라이브(Contagion Live, CDC 권고 인용), 「CDC Issues Measles Health Advisory as US Cases, Hospitalizations, and Deaths Continue to Climb」, 2026-12-06</a></li><li><a href="https://www.korea.kr/common/download.do?fileId=198591469&amp;tblKey=GMN" rel="nofollow">질병관리청(대한민국 정책브리핑), 「한국, 세계보건기구로부터 13년 연속 홍역 퇴치 인증」, 2026-11-17</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/measles" rel="nofollow">세계보건기구(WHO), 「Measles (Fact sheet)」, 2026-12-07</a></li><li><a href="https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress" rel="nofollow">세계보건기구(WHO), 「Historic low in measles deaths, but immunization gaps threaten progress」, 2026-11-27</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=34806766&amp;rettype=abstract&amp;retmode=text" rel="nofollow">코크란 데이터베이스(PubMed), 「Vaccines for measles, mumps, rubella, and varicella in children」, 2021-11-22</a></li></ul>
+<p class="src">최종 확인 2026-12-07. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#홍역 #MMR백신 #예방접종 #집단면역 #해외여행건강 #감염병 #질병관리청</p>
+<p style="font-size:12px;color:#888;">사진: City Lights of the United States 2012 · NASA Earth Observatory · Public domain (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c&amp;text=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c&amp;title=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85&amp;body=%EC%98%AC%ED%95%B4%20%ED%99%8D%EC%97%AD%206%2C943%EB%AA%85%20%EB%82%98%EC%98%A8%20%EB%AF%B8%EA%B5%AD%2C%20%ED%99%98%EC%9E%90%2097%25%EB%8A%94%20%EB%AF%B8%EC%A0%91%EC%A2%85%C2%B7%EC%9D%B4%EB%A0%A5%20%EB%B6%88%EB%AA%85%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-e469720c">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260323-d9bc7a2c"><img src="/img/d9bc7a2c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">맨몸 코어·균형 운동, 특정 동작이 허리 통증에 더 낫다는 근거는 부족하다<span class="rc">건강과 의학 · 2026-03-23</span></span></a></li><li><a href="/posts/2026/20261002-09c204d7"><img src="/img/09c204d7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">돼지간 샐러드, E형 간염 바이러스는 속 71℃로 20분 가열해야 비활성화됐다<span class="rc">건강과 의학 · 2026-10-02</span></span></a></li><li><a href="/posts/2026/20260722-9a3c59f7"><img src="/img/9a3c59f7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">50·60대 근력 운동, 튼튼한 의자 하나로 근감소증 예방을 시작한다<span class="rc">건강과 의학 · 2026-07-22</span></span></a></li><li><a href="/posts/2026/20260812-4e9bc20e"><img src="/img/4e9bc20e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">치매 환자 100만 명 시대, 바꿀 수 있는 위험요인 14가지가 45%와 관련된다<span class="rc">건강과 의학 · 2026-08-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
