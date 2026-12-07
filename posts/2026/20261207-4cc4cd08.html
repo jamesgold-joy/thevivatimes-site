@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>겨울 휘발유차 긴 공회전 예열은 틀려…30초 뒤 천천히 출발 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261207-4cc4cd08">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261207-4cc4cd08">
+<meta property="og:title" content="겨울 휘발유차 긴 공회전 예열은 틀려…30초 뒤 천천히 출발">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="겨울에는 차를 몇 분씩 공회전해 데운 뒤 출발해야 한다는 말은 요즘 휘발유 승용차에는 틀리다. 미국 에너지부가 관리를 맡긴 연비 정보 사이트는 대부분의 제조사가 30초쯤 뒤 부드럽게 출발하도록 권한다고 안내한다. 엔진은 세워 둘 때보다 달릴 때 빨리 데워지며, 앞뒤 유">
+<meta property="og:description" content="겨울에는 차를 몇 분씩 공회전해 데운 뒤 출발해야 한다는 말은 요즘 휘발유 승용차에는 틀리다. 미국 에너지부가 관리를 맡긴 연비 정보 사이트는 대부분의 제조사가 30초쯤 뒤 부드럽게 출발하도록 권한다고 안내한다. 엔진은 세워 둘 때보다 달릴 때 빨리 데워지며, 앞뒤 유">
+<meta property="og:image" content="https://thevivatimes.com/img/4cc4cd08/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/4cc4cd08/photo.jpg">
+<meta name="twitter:title" content="겨울 휘발유차 긴 공회전 예열은 틀려…30초 뒤 천천히 출발">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-07T17:58:58+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "겨울 휘발유차 긴 공회전 예열은 틀려…30초 뒤 천천히 출발", "description": "겨울에는 차를 몇 분씩 공회전해 데운 뒤 출발해야 한다는 말은 요즘 휘발유 승용차에는 틀리다. 미국 에너지부가 관리를 맡긴 연비 정보 사이트는 대부분의 제조사가 30초쯤 뒤 부드럽게 출발하도록 권한다고 안내한다. 엔진은 세워 둘 때보다 달릴 때 빨리 데워지며, 앞뒤 유", "datePublished": "2026-12-07T09:00:00+09:00", "dateModified": "2026-12-07T17:58:58+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261207-4cc4cd08"}, "url": "https://thevivatimes.com/posts/2026/20261207-4cc4cd08", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3130, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/4cc4cd08/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "겨울 휘발유차 긴 공회전 예열은 틀려…30초 뒤 천천히 출발", "item": "https://thevivatimes.com/posts/2026/20261207-4cc4cd08"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 겨울 휘발유차 긴 공회전 예열은 틀려…30초 뒤 천천히 출발</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261207-4cc4cd08</p><h1>겨울 휘발유차 긴 공회전 예열은 틀려…30초 뒤 천천히 출발</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 07일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08&amp;text=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08&amp;title=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C&amp;body=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="운전석에서 본 성에 낀 자동차 앞유리" height="900" src="/img/4cc4cd08/photo.jpg" width="1200"/><figcaption>운전석에서 본 성에 낀 자동차 앞유리<br/>사진: Kotivalo · <a href="https://commons.wikimedia.org/wiki/File:Frost_on_car_windshield.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">겨울에는 차를 몇 분씩 공회전해 데운 뒤 출발해야 한다는 말은 요즘 휘발유 승용차에는 틀리다. 미국 에너지부가 관리를 맡긴 연비 정보 사이트는 대부분의 제조사가 30초쯤 뒤 부드럽게 출발하도록 권한다고 안내한다. 엔진은 세워 둘 때보다 달릴 때 빨리 데워지며, 앞뒤 유리의 얼음과 눈은 출발 전에 반드시 치워야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">겨울 예열 습관, 왜 지금 따져 봐야 하나</a></li><li><a href="#s2">차가운 엔진은 어떻게 데워지나</a></li><li><a href="#s3">오래 데워야 한다는 말은 어떻게 다뤄져 왔나</a></li><li><a href="#s4">공공기관과 제조사는 몇 초를 권하나</a></li><li><a href="#s5">추운 아침에는 어떻게 출발하면 되나</a></li><li><a href="#s6">남은 쟁점은 무엇인가</a></li><li><a href="#s7">서울에서는 몇 분부터 과태료를 내나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>미국 연비 정보 사이트(fueleconomy.gov)는 30초쯤 지난 뒤 부드럽게 출발하는 방식을 안내한다.</li><li>수원시는 겨울에도 2분 이상의 공회전은 필요하지 않다고 설명한다.</li><li>금천구 안내에 따르면 불필요한 공회전 10분을 줄이면 승용차는 연료 250cc를 아낀다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>공회전</b>: 차가 멈춘 상태에서 주행하지 않으면서 엔진만 계속 돌아가는 상태를 말한다.</li><li><b>삼원촉매장치</b>: 배기가스 속 일산화탄소와 탄화수소, 질소산화물을 덜 해로운 물질로 바꾸는 정화 장치다.</li></ul></div>
+<h2 id="s1">겨울 예열 습관, 왜 지금 따져 봐야 하나</h2><p>서울시는 2026년 12월 1일부터 2027년 3월 31일까지 제8차 미세먼지 계절관리제를 시행한다. 이투데이가 11월 29일 전한 계획을 보면 서울시는 이 기간 공회전 차량 1만 2,000대 점검을 목표로 단속하고, 위반 차량에는 개선명령이나 과태료를 부과한다.</p><p>추운 아침에 시동부터 걸고 한참 기다리는 습관은 단속과 연료비에 함께 걸리는 문제가 됐다.</p>
+<h2 id="s2">차가운 엔진은 어떻게 데워지나</h2><p>차가운 날에는 엔진오일과 구동계의 윤활유가 차가워 마찰이 커지고, 엔진이 효율이 가장 좋은 온도에 이르는 시간도 길어진다. 그래서 겨울 연비는 떨어지기 마련이다. 그러나 서 있는 동안의 공회전은 거리를 전혀 가지 못한 채 연료만 쓴다. 엔진은 차를 몰 때 더 빨리 데워지고, 히터도 그만큼 일찍 따뜻해진다.</p><p>배기가스도 문제다. 수원시에 따르면 공회전 때는 배출가스 온도가 약 200~300℃에 머물러 삼원촉매장치의 효율이 10% 이하로 떨어진다. 주행할 때와 견주면 일산화탄소는 6.5배, 탄화수소는 2.5배 더 나온다는 설명이다.</p>
+<h2 id="s3">오래 데워야 한다는 말은 어떻게 다뤄져 왔나</h2><p>이 팁이 처음 어디서 시작됐는지 보여 주는 공식 기록은 확인하지 못했다. 다만 지방자치단체는 오래전부터 이를 바로잡을 상식으로 다뤘다. 수원시는 '엔진은 운전 전에 반드시 예열해야 한다'는 말을 잘못된 상식으로 꼽고, 오늘날의 전자제어 엔진은 시동 후 바로 출발해도 무방하다고 안내한다.</p><p>규제도 뒤따랐다. 서울시는 2003년 7월 15일 자동차 공회전 제한 조례를 만들어 2004년 1월 1일부터 시행했다. 경기도는 2003년 12월 29일 조례를 공포해 2004년 7월 1일부터 시행했다.</p>
+<h2 id="s4">공공기관과 제조사는 몇 초를 권하나</h2><p>미국 연비 정보 사이트는 대부분의 제조사 권고라며 약 30초 뒤 부드럽게 출발하라고 안내한다. 이 사이트의 자료로는 일반 휘발유차의 시내 연비가 화씨 20도(섭씨 영하 7도 안팎)에서 화씨 77도(25도 안팎)일 때보다 약 15% 낮고, 짧은 거리에서는 최대 24%까지 떨어진다. 이 수치는 예열 시간별 비교가 아니라 기온에 따른 연비 시험 결과다.</p><p>서울 금천구는 휘발유·가스차는 30초 이상의 공회전이 필요 없고, 경유차는 2분 이상이 필요 없으며 겨울에도 5분 이상은 필요하지 않다고 안내한다. 현대자동차 취급설명서는 시간을 못 박지 않은 채 적당한 워밍업 뒤 운전하라고 적었다.</p>
+<h3>공회전·예열 안내 비교</h3><table><tr><th>안내한 곳</th><th>대상</th><th>내용</th></tr><tr><td>미국 연비 정보 사이트</td><td>일반 차량</td><td>약 30초 뒤 부드럽게 출발</td></tr><tr><td>수원시</td><td>전자제어 엔진</td><td>겨울에도 2분 이상 불필요</td></tr><tr><td>금천구</td><td>휘발유·가스차</td><td>30초 이상 불필요</td></tr><tr><td>금천구</td><td>경유차</td><td>2분 이상 불필요, 겨울에도 5분 이상 불필요</td></tr><tr><td>현대자동차 설명서</td><td>해당 차종</td><td>적당한 워밍업 후 운전</td></tr></table>
+<h2 id="s5">추운 아침에는 어떻게 출발하면 되나</h2><p>짧은 준비와 부드러운 주행이 답이다. 현대차 설명서는 엔진이 냉각된 채 운전하면 무리가 간다고 경고하므로, 시동 직후의 급출발은 피해야 한다.</p>
+<ul><li>시동 전후 앞뒤 유리의 얼음과 눈 치우기</li><li>와이퍼가 유리에 얼어붙었는지 확인하기</li><li>휘발유차는 30초쯤 뒤 급가속 없이 천천히 출발하기</li><li>경유차나 오래된 차는 차량 사용설명서 확인하기</li><li>차를 세워 두고 기다릴 때는 시동 끄기</li></ul>
+<h2 id="s6">남은 쟁점은 무엇인가</h2><p>판정의 근거는 공공기관 안내와 제조사 설명이며, 이번에 국내에서 예열 시간별 엔진 마모를 비교한 공개 실험 원자료는 확인하지 못했다. 안내하는 시간도 30초부터 겨울철 경유차 5분까지 연료와 상황에 따라 다르다. 영하의 혹한, 두꺼운 성에, 노후 차량처럼 조건이 다르면 준비 시간이 더 걸릴 수 있다. 전기차는 엔진이 없어 이번 판정의 대상이 아니다.</p>
+<h2 id="s7">서울에서는 몇 분부터 과태료를 내나</h2><p>금천구가 안내하는 서울시 기준은 기온에 따라 다르다. 5℃ 이상 25℃ 미만이면 2분, 0℃ 초과 5℃ 미만이면 5분까지 허용하고, 0℃ 이하에서는 제한을 적용하지 않는다. 위반 때는 경고 뒤 제한 시간을 재어 과태료 5만 원을 부과한다. 영하에서 단속이 없다는 것이 긴 예열이 필요하다는 뜻은 아니다. 기준은 지역마다 다를 수 있어 해당 조례를 확인해야 한다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>시동을 자주 껐다 켜면 연료가 더 들지 않나요?</h3><p>미국 연비 정보 사이트는 재시동에 드는 연료가 약 10초 공회전 분량이라며, 주차 중에는 엔진을 끄라고 안내한다.</p><h3>영하의 날씨에는 몇 분씩 데워야 하지 않나요?</h3><p>휘발유차라면 그럴 근거를 찾기 어렵다. 다만 유리의 얼음과 눈을 치워 시야를 확보한 뒤 출발해야 하고, 경유차는 안내 시간이 더 길다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 차의 사용설명서는 겨울철 출발 방법을 어떻게 안내하는가?</li><li>아침마다 서 있는 채로 엔진을 돌리는 시간은 몇 분인가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.etoday.co.kr/news/view/2654275" rel="nofollow">이투데이, 「서울시 '겨울철 불청객' 미세먼지 대비…'미세먼지 계절관리제' 시행」, 2026-11-29</a></li><li><a href="https://www.fueleconomy.gov/feg/coldweather.shtml" rel="nofollow">미국 에너지부·환경보호청(fueleconomy.gov), 「Fuel Economy in Cold Weather」, 2026-12-07</a></li><li><a href="https://www.fueleconomy.gov/feg/driveHabits.jsp" rel="nofollow">미국 에너지부·환경보호청(fueleconomy.gov), 「Driving More Efficiently」, 2026-12-07</a></li><li><a href="https://www.suwon.go.kr/sw-www/deptHome/dep_env/env_02/env_02_02/env_02_02_07.jsp" rel="nofollow">수원특례시, 「자동차 공회전 이제는 하지 맙시다」, 2022-10-05</a></li><li><a href="https://www.geumcheon.go.kr/portal/contents.do?key=2241" rel="nofollow">서울특별시 금천구, 「자동차 공회전 NO! (공회전 제한 안내)」, 2026-12-07</a></li><li><a href="https://ownersmanual.hyundai.com/full_webhelp/GN7/2026/ko_KR/idf1cc765f2e7.html" rel="nofollow">현대자동차, 「취급설명서(2026년형) 겨울철 운전」, 2026-12-07</a></li></ul>
+<p class="src">최종 확인 2026-12-07. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#겨울예열 #공회전 #자동차관리 #겨울운전 #연비 #미세먼지계절관리제 #생활꿀팁검증</p>
+<p style="font-size:12px;color:#888;">사진: Han River Seoul skyline Pixabay 1214950 · USAGI_POST · CC0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08&amp;text=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08&amp;title=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C&amp;body=%EA%B2%A8%EC%9A%B8%20%ED%9C%98%EB%B0%9C%EC%9C%A0%EC%B0%A8%20%EA%B8%B4%20%EA%B3%B5%ED%9A%8C%EC%A0%84%20%EC%98%88%EC%97%B4%EC%9D%80%20%ED%8B%80%EB%A0%A4%E2%80%A630%EC%B4%88%20%EB%92%A4%20%EC%B2%9C%EC%B2%9C%ED%9E%88%20%EC%B6%9C%EB%B0%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-4cc4cd08">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261206-bef3b74d"><img src="/img/bef3b74d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">식초물 농약 세척은 조건부로 맞아… 시험마다 맹물보다 낫기도 같기도<span class="rc">생활정보·비교순위 · 2026-12-06</span></span></a></li><li><a href="/posts/2026/20260825-81445270"><img src="/img/81445270/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">주민등록 사실조사, 응하지 않으면 과태료를 내야 하나<span class="rc">생활정보·비교순위 · 2026-08-25</span></span></a></li><li><a href="/posts/2025/20250911-ac5f0255"><img src="/img/ac5f0255/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">휴대폰 알코올 솜 소독, 바이러스 줄지만 감기·독감 예방 효과는 직접 확인 안 돼<span class="rc">생활정보·비교순위 · 2025-09-11</span></span></a></li><li><a href="/posts/2026/20261204-46b491f1"><img src="/img/46b491f1/02.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">스타트업 알짜 서비스 ⑬ 보증금 부담 적은 1인 기숙사 고르는 법, 로카101 픽셀하우<span class="rc">생활정보·비교순위 · 2026-12-04</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

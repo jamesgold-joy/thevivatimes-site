@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261207-cc74b54b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261207-cc74b54b">
+<meta property="og:title" content="방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="정부가 2026년 12월 7일 방한 외국인 관광객 3,000만 명 달성 시점을 2030년에서 2028년으로 2년 앞당겼다. 핵심은 이 가운데 1,000만 명이 지방공항과 항만으로 바로 들어오게 하는 것이다. 수도권에 몰린 입국 길과 숙소, 교통을 지역으로 넓혀야 가능한">
+<meta property="og:description" content="정부가 2026년 12월 7일 방한 외국인 관광객 3,000만 명 달성 시점을 2030년에서 2028년으로 2년 앞당겼다. 핵심은 이 가운데 1,000만 명이 지방공항과 항만으로 바로 들어오게 하는 것이다. 수도권에 몰린 입국 길과 숙소, 교통을 지역으로 넓혀야 가능한">
+<meta property="og:image" content="https://thevivatimes.com/img/cc74b54b/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/cc74b54b/photo.jpg">
+<meta name="twitter:title" content="방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-07T17:51:18+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥", "description": "정부가 2026년 12월 7일 방한 외국인 관광객 3,000만 명 달성 시점을 2030년에서 2028년으로 2년 앞당겼다. 핵심은 이 가운데 1,000만 명이 지방공항과 항만으로 바로 들어오게 하는 것이다. 수도권에 몰린 입국 길과 숙소, 교통을 지역으로 넓혀야 가능한", "datePublished": "2026-12-07T09:00:00+09:00", "dateModified": "2026-12-07T17:51:18+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261207-cc74b54b"}, "url": "https://thevivatimes.com/posts/2026/20261207-cc74b54b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3463, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/cc74b54b/photo.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥", "item": "https://thevivatimes.com/posts/2026/20261207-cc74b54b"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="https://maily.so/viva" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261207-cc74b54b</p><h1>방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 07일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b&amp;text=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b&amp;title=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5&amp;body=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="김해국제공항 국제선 청사(2018년 촬영)" height="675" src="/img/cc74b54b/photo.jpg" width="1200"/><figcaption>김해국제공항 국제선 청사(2018년 촬영)<br/>사진: LERK · <a href="https://commons.wikimedia.org/wiki/File:Gimhae_international_airport_International_terminal_building_20180403_120807.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">정부가 2026년 12월 7일 방한 외국인 관광객 3,000만 명 달성 시점을 2030년에서 2028년으로 2년 앞당겼다. 핵심은 이 가운데 1,000만 명이 지방공항과 항만으로 바로 들어오게 하는 것이다. 수도권에 몰린 입국 길과 숙소, 교통을 지역으로 넓혀야 가능한 목표다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">방한객 목표는 왜 2년 앞당겨졌나</a></li><li><a href="#s2">관광객 수만 늘면 지역도 함께 좋아질까</a></li><li><a href="#s3">방한 관광은 어떤 고비를 지나왔나</a></li><li><a href="#s4">전문가와 국제기구는 무엇을 짚었나</a></li><li><a href="#s5">여행자에게는 무엇이 언제 달라지나</a></li><li><a href="#s6">2028년 목표의 성패는 어떤 신호로 알까</a></li><li><a href="#s7">지방에 먼저 갖춰야 할 것은 무엇인가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>정부는 2027년 2,700만 명 이상, 2028년 3,000만 명을 방한객 목표로 제시했다.</li><li>지방 입국객은 2025년 500만 명에서 2028년 1,000만 명으로, 지방 숙박률은 30%에서 40%로 높인다.</li><li>2026년 10월 기준 방한 입국객의 72%와 국제선 좌석의 80%가 수도권에 집중돼 있다.</li><li>무비자·교통·결제 대책은 항목마다 시행 시점이 달라 확인이 필요하다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>방한 외래관광객</b>: 외국인 입국자에서 외교·거주·영주 자격 등을 빼고 재외국민과 승무원을 더해 집계한 수다.</li><li><b>슬롯</b>: 공항에서 항공기가 정해진 시각에 뜨고 내릴 수 있도록 배정한 운항 시간대다.</li><li><b>과잉관광</b>: 관광객이 특정 장소와 시간에 몰려 주민 생활과 방문 경험이 나빠지는 현상이다.</li></ul></div>
+<h2 id="s1">방한객 목표는 왜 2년 앞당겨졌나</h2><p>정부는 2026년 12월 7일 인천공항 제1터미널에서 대통령 주재로 제12차 국가관광전략회의를 열었다. 방한객은 올해 10월까지 지난해 같은 기간보다 21.8% 늘었고, 11월 12일 처음으로 2,000만 명을 넘었다.</p><p>정부는 이 흐름을 근거로 3,000만 명 목표를 2028년으로 당기고, 비전을 '여행의 발길이 지역으로'에 맞췄다.</p>
+<h2 id="s2">관광객 수만 늘면 지역도 함께 좋아질까</h2><p>그렇지 않다. 방한객 통계는 입국한 사람을 세는 숫자여서 어디서 자고 돈을 썼는지는 따로 봐야 한다. 지역에 돈이 돌려면 지역으로 들어오거나 이동하고, 하룻밤 이상 머물고, 다시 찾아야 한다.</p><p>그 연결 고리가 공항, 숙소, 교통, 결제다. 직항이 없으면 일정이 수도권에서 시작되고, 묵을 곳과 갈아탈 차편이 마땅치 않으면 당일 방문에 그치기 쉽다. 정부가 숫자 목표 옆에 지방 숙박률을 함께 둔 까닭이다.</p>
+<h2 id="s3">방한 관광은 어떤 고비를 지나왔나</h2><p>방한객은 2012년 처음 1,000만 명을 넘었다. 2016년까지 크게 늘었지만 2017년에는 사드·북핵 등 정치외교적 영향으로 중국 관광객이 크게 줄어 전체가 22.7% 감소했다.</p><p>이후 시장을 다변화해 2019년 1,750만 명을 기록했다. 코로나19가 덮친 2020년에는 85.6% 줄었고, 2021년에는 다시 61.6% 감소했다. 2025년 1,894만 명으로 회복한 기록은 특정 시장과 외부 충격에 흔들릴 수 있다는 교훈도 남겼다.</p>
+<h2 id="s4">전문가와 국제기구는 무엇을 짚었나</h2><p>김남조 한양대 명예교수는 2026년 11월 23일 정책브리핑 기고에서 외국인의 서울 방문 비율이 2024년 78.4%에서 2025년 76.8%로 낮아졌지만, 수도권 비중은 여전히 80% 수준이라고 짚었다. 지방공항 정기노선과 지역 숙박·음식 서비스의 질을 과제로 꼽았다.</p><p>세계관광기구(UNWTO, 현 UN Tourism)는 2019년 과잉관광 보고서를 내며, 도시들이 가장 흔히 쓰는 대응책이 방문객을 도시 안팎으로 분산하는 것이라고 밝혔다. 모든 곳에 맞는 단일 해법은 없다고도 했다.</p>
+<h3>정부가 제시한 방한 관광 목표 (2026년 12월 7일 발표)</h3><table><tr><th>지표</th><th>2025년</th><th>2028년 목표</th></tr><tr><td>방한객</td><td>1,894만 명</td><td>3,000만 명</td></tr><tr><td>지방 입국객</td><td>500만 명</td><td>1,000만 명</td></tr><tr><td>지방 숙박률</td><td>30%</td><td>40%</td></tr></table>
+<h2 id="s5">여행자에게는 무엇이 언제 달라지나</h2><p>발표 내용은 계획이 많아 시행 공지를 확인해야 한다. 한국을 찾는 지인이 있거나 국내 여행을 준비한다면 다음을 살필 만하다.</p>
+<ul><li>68개 국가·지역 전자여행허가(K-ETA) 한시 면제: 2027년 12월까지 연장</li><li>외국인 전용 모바일 교통 서비스 Rail+: 2027년 1월 도입 예정</li><li>해외 신용카드로 타는 대중교통: 비수도권 중소도시 3곳 시범</li><li>외국인 관광패스 K-Tour Pass: 2026년 4만 장에서 2027년 18만 장으로 확대</li><li>농어촌 인구감소지역 반값여행: 40곳·40만 명으로 확대</li><li>'여행가는 달': 2027년 4~5월과 10~11월</li><li>숙박 요금 사전신고와 일방 취소 제재: 법 개정이 필요한 단계</li></ul>
+<h2 id="s6">2028년 목표의 성패는 어떤 신호로 알까</h2><p>순조롭다면 지방 직항과 광역 교통이 늘며 지역 숙박이 함께 오른다. 기본 경로에서는 총 방문객은 늘어도 지역 확산이 천천히 진행될 수 있다. 국제 정세 불안이나 유가 상승이 겹치면 목표 자체가 흔들릴 수 있다.</p><p>UN Tourism은 2026년 상반기 국제관광객이 6억 9,000만 명으로 0.4% 느는 데 그쳤고, 세계 연간 증가율은 1~2%로 예상한다고 밝혔다. 지켜볼 숫자는 지방 입국객, 지방 숙박률, 재방문율이다. 방문객이 몰리는 곳의 주민 불편을 어떻게 관리할지도 과제다.</p>
+<h2 id="s7">지방에 먼저 갖춰야 할 것은 무엇인가</h2><p>정부는 김해·대구·청주·양양·무안공항을 거점으로 한 5대 관광권에 4,200억여 원 규모의 재정을 지원한다. 2027년 1분기에는 청주공항의 주간 슬롯을 948회에서 1,105회로, 김해공항은 2,742회에서 2,930회로 늘린다는 계획이다.</p><p>숙소 편중도 숙제다. 2026년 9월 기준 5성급 호텔 91곳의 81.3%가 수도권·부산·제주에 있다. 정부는 2027~2028년 비수도권 5성급 호텔 3곳 건립을 지원하기로 했다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>3,000만 명 목표는 확정된 결과인가?</h3><p>아니다. 2028년에 이루겠다는 정부 목표다. 항공 노선, 국제 정세, 숙소와 교통 확충 속도에 따라 달라질 수 있다.</p><h3>중국인 단체관광객 무비자는 계속되나?</h3><p>정부는 중국과 인도네시아의 3인 이상 단체관광객 무비자 입국을 2027년 12월까지 연장하고, 필리핀은 2027년 9월부터 새로 실시하겠다고 발표했다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>외국인에게 우리 지역을 하룻밤 머물 곳으로 소개한다면 무엇이 가장 부족한가?</li><li>방문객 수, 체류 일수, 주민의 만족 가운데 무엇을 관광 성과의 앞자리에 둬야 할까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.korea.kr/common/download.do?tblKey=GMN&amp;fileId=198604399" rel="nofollow">관계부처 합동(대한민국 정책브리핑), 「'세계의 시선이 대한민국으로, 여행의 발길이 지역으로', 2028년 방한객 3천만 명 시대 연다」, 2026-12-07</a></li><li><a href="https://www.korea.kr/common/download.do?tblKey=GMN&amp;fileId=198604400" rel="nofollow">관계부처 합동(대한민국 정책브리핑), 「지역관광으로 완성하는 방한객 3천만 시대」, 2026-12-07</a></li><li><a href="https://www.korea.kr/common/download.do?tblKey=GMN&amp;fileId=198588575" rel="nofollow">문화체육관광부, 「방한 외국인 관광객 2,000만 명 돌파, 대한민국 관광의 새 역사」, 2026-11-12</a></li><li><a href="https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1653" rel="nofollow">e-나라지표, 「외래관광객수 (한국관광통계)」, 2026-04-10</a></li><li><a href="https://www.korea.kr/news/contributePolicyView.do?newsId=148976162" rel="nofollow">대한민국 정책브리핑(김남조 한양대 명예교수 기고), 「방한객 2000만 시대, 새 출발점에 선 K-관광」, 2026-11-23</a></li><li><a href="https://www.untourism.int/global/press-release/2019-03-05/overtourism-new-unwto-report-offers-case-studies-tackle-challenges" rel="nofollow">UNWTO(현 UN Tourism), 「'Overtourism'? New UNWTO report offers case studies to tackle challenges」, 2019-03-06</a></li><li><a href="https://www.untourism.int/news/international-tourism-holds-steady-with-04-growth-in-first-half-of-2026-as-middle-east-conflict-and-rising-costs-weigh-on-momentum" rel="nofollow">UN Tourism, 「International tourism holds steady with 0.4% growth in first half of 2026」, 2026-09</a></li></ul>
+<p class="src">최종 확인 2026-12-07. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#방한관광 #지방공항 #지역관광 #국가관광전략회의 #무비자입국 #과잉관광 #여행정책</p>
+<p style="font-size:12px;color:#888;">사진: Ergaki, Mountain lake Skazka, Rock formations, Sayan Mountai · Vyacheslav Argenberg · CC BY 4.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b&amp;text=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b&amp;title=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5&amp;body=%EB%B0%A9%ED%95%9C%EA%B0%9D%203%EC%B2%9C%EB%A7%8C%20%EB%AA%A9%ED%91%9C%202028%EB%85%84%EC%9C%BC%EB%A1%9C%E2%80%A63%EB%AA%85%20%EC%A4%91%201%EB%AA%85%20%EC%A7%80%EB%B0%A9%20%EC%9E%85%EA%B5%AD%20%EA%B2%A8%EB%83%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261207-cc74b54b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>건강과 투자, 여행, 시사, 생활의 지식을 이메일로 받아 보세요.</p><a href="https://maily.so/viva" target="_blank" rel="noopener">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261206-aa1c8da7"><img src="/img/aa1c8da7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">2027년부터 미국 국립공원 투어 외국인, 연간 패스로도 100달러 못 면해<span class="rc">여행과 미식 · 2026-12-06</span></span></a></li><li><a href="/posts/2025/20250901-1e466a01"><img src="/img/1e466a01/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">부산 2박 3일, 동부산 바다와 원도심·서부산 하루씩 나눠 돌아<span class="rc">여행과 미식 · 2025-09-01</span></span></a></li><li><a href="/posts/2025/20250825-0321d1e2"><img src="/img/0321d1e2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">푸꾸옥 혼톰 케이블카, 7,899.9m 기네스 인정 세계 최장 3선식<span class="rc">여행과 미식 · 2025-08-25</span></span></a></li><li><a href="/posts/2025/20250823-9284696c"><img src="/img/9284696c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">구이린 리강과 양숴, 배·뗏목으로 탑 모양 카르스트 봉우리 지나<span class="rc">여행과 미식 · 2025-08-23</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="https://maily.so/viva" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
