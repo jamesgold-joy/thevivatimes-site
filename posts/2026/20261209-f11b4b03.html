@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-f11b4b03">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-f11b4b03">
+<meta property="og:title" content="호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="호주가 16세 미만의 SNS(사회관계망서비스) 계정을 막은 지 1년을 앞둔 2026년 12월 8일, 부모가 알아차린 온라인 괴롭힘이 줄었다는 정부 연구기관 조사가 전해졌다. 그러나 청소년 상당수는 여전히 접속하고 있어, 이를 법의 효과로 단정하기는 이르다. 이 글의 핵">
+<meta property="og:description" content="호주가 16세 미만의 SNS(사회관계망서비스) 계정을 막은 지 1년을 앞둔 2026년 12월 8일, 부모가 알아차린 온라인 괴롭힘이 줄었다는 정부 연구기관 조사가 전해졌다. 그러나 청소년 상당수는 여전히 접속하고 있어, 이를 법의 효과로 단정하기는 이르다. 이 글의 핵">
+<meta property="og:image" content="https://thevivatimes.com/img/f11b4b03/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/f11b4b03/photo.jpg">
+<meta name="twitter:title" content="호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전", "description": "호주가 16세 미만의 SNS(사회관계망서비스) 계정을 막은 지 1년을 앞둔 2026년 12월 8일, 부모가 알아차린 온라인 괴롭힘이 줄었다는 정부 연구기관 조사가 전해졌다. 그러나 청소년 상당수는 여전히 접속하고 있어, 이를 법의 효과로 단정하기는 이르다. 이 글의 핵", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-f11b4b03"}, "url": "https://thevivatimes.com/posts/2026/20261209-f11b4b03", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 4084, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/f11b4b03/photo.jpg", "width": 801, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전", "item": "https://thevivatimes.com/posts/2026/20261209-f11b4b03"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-f11b4b03</p><h1>호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 12월 09일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03&amp;text=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03&amp;title=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84&amp;body=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="침실에서 휴대전화를 보는 어린이" height="1200" src="/img/f11b4b03/photo.jpg" width="801"/><figcaption>침실에서 휴대전화를 보는 어린이<br/>사진: Shixart1985 · <a href="https://commons.wikimedia.org/wiki/File:Young_girl_sitting_on_a_bed_playing_with_a_smartphone_while_looking_outside_at_a_cloudy_day.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">호주가 16세 미만의 SNS(사회관계망서비스) 계정을 막은 지 1년을 앞둔 2026년 12월 8일, 부모가 알아차린 온라인 괴롭힘이 줄었다는 정부 연구기관 조사가 전해졌다. 그러나 청소년 상당수는 여전히 접속하고 있어, 이를 법의 효과로 단정하기는 이르다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">호주의 SNS 금지 1년, 무엇이 달라졌나</a></li><li><a href="#s2">법이 효과를 냈는지는 어떻게 가려낼까</a></li><li><a href="#s3">한국의 게임 셧다운제는 무엇을 남겼나</a></li><li><a href="#s4">청소년에게 직접 물은 연구는 뭐라고 하나</a></li><li><a href="#s5">'효과가 있었다'는 발표는 어떻게 읽어야 할까</a></li><li><a href="#s6">앞으로 지켜볼 신호는 무엇인가</a></li><li><a href="#s7">한국의 청소년 SNS 제한은 어디까지 왔나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>호주범죄학연구소 조사에서 부모가 답한 자녀의 온라인 괴롭힘·모욕 경험은 16.2%에서 11.7%로 낮아졌다.</li><li>디킨대 연구진 조사에서는 법 시행 8개월 뒤에도 청소년의 77%가 제한 대상 계정을 하나 이상 갖고 있었다.</li><li>정책 효과는 응답자와 비교 대상을 함께 봐야 한다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>연령 확인</b>: 이용자가 정해진 나이를 넘었는지를 생년월일 입력이나 얼굴 사진 분석 따위로 가려내는 절차</li><li><b>회귀불연속 설계</b>: 기준선 바로 아래와 위의 사람을 견줘 제도의 효과를 가려내는 연구 방법</li><li><b>이중차분법</b>: 제도를 적용받은 집단과 받지 않은 집단의 전후 변화 차이를 비교하는 방법</li></ul></div>
+<h2 id="s1">호주의 SNS 금지 1년, 무엇이 달라졌나</h2><p>호주 ABC 방송은 12월 8일 호주범죄학연구소(AIC)의 새 자료를 보도했다. 9~15세 자녀를 둔 부모 1,596명에게 법 시행 전 6개월과 후 6개월을 물었더니, 7가지 온라인 피해 가운데 4가지가 줄었다. 성적인 메시지를 받은 경우는 8.1%에서 5.2%로, 은밀한 사진·영상을 받은 경우는 6.1%에서 4.1%로 낮아졌다. 사진을 이용한 학대, 가짜 신분에 속는 일, 성 착취 협박은 뚜렷한 변화가 없었다. 제한 대상 6개 서비스 이용은 줄었지만 상당수는 계속 썼다.</p><p>애니카 웰스 호주 통신장관은 법이 아이들을 지키는 데 효과를 내고 있다고 평가했다(ABC가 전한 성명).</p>
+<h2 id="s2">법이 효과를 냈는지는 어떻게 가려낼까</h2><p>호주의 2024년 개정 온라인안전법은 제한 대상 SNS 사업자에게 16세 미만이 계정을 갖지 못하도록 합리적인 조치를 하라고 요구한다. 어기면 사업자에게 최대 3만 벌금 단위의 민사 벌금이 매겨진다. 정부 발급 신분증은 다른 확인 수단을 함께 주지 않고는 요구할 수 없다.</p><p>효과 판단에는 전후 비교만으로 부족하다. 그 사이 부모의 관심이나 다른 제도가 달라졌을 수 있기 때문이다. AIC 조사는 같은 아이를 추적한 것이 아니며 답한 사람도 부모다. ABC에 따르면 보고서는 부모의 답이 실제 피해를 적게 반영할 수 있다고 봤고, 릭 브라운 AIC 부소장도 이 연구 하나로 법이 피해를 줄였다고 증명할 수는 없다는 데 동의했다.</p>
+<h2 id="s3">한국의 게임 셧다운제는 무엇을 남겼나</h2><p>한국도 나이로 접속을 막은 적이 있다. 2011년 11월부터 16세 미만에게 밤 12시부터 오전 6시까지 인터넷 게임 제공을 금지한 이른바 셧다운제다.</p><p>연세대 연구진은 2011~2015년 청소년 설문 자료를 이중차분법으로 분석해 2018년 발표했다. 적용 대상의 하루 인터넷 이용 시간은 2012년에는 비교 집단보다 더 줄었지만, 4년 뒤에는 의미 있는 개선이 남지 않았다. 인터넷 중독과 수면 시간도 바뀌지 않았다. 정부는 모바일 게임 확산 등을 들어 2022년 1월 1일 이 제도를 없애고, 본인이나 보호자가 시간을 정하는 선택제로 합쳤다.</p>
+<h2 id="s4">청소년에게 직접 물은 연구는 뭐라고 하나</h2><p>뉴캐슬대 연구진은 법 시행 직전과 약 3개월 뒤를 조사해 2026년 6월 영국의학저널(BMJ)에 실었다. 408명을 추적한 결과 16세 미만의 85% 넘게가 제한 대상 SNS를 여전히 쓰고 있었다. 16세 바로 아래와 위를 견준 회귀불연속 분석에서도 이용이 뚝 끊겼다고 볼 근거는 충분하지 않았다.</p><p>디킨대 등의 연구진은 12월 7일 JAMA 소아과학에 8개월 시점의 결과를 냈다. 세계일보 보도에 따르면 77%가 제한 대상 계정을 하나 이상 갖고 있었고, 이용 시간은 3.10시간에서 2.94시간으로 거의 그대로였다. 참여 연구자인 한나 자먼은 연령 확인 감독을 강화하고 알고리즘 위험도 다뤄야 한다고 강조했다.</p>
+<h3>호주 SNS 연령 제한을 살핀 세 가지 조사</h3><table><tr><th>조사</th><th>누구에게, 언제</th><th>주요 결과</th></tr><tr><td>호주범죄학연구소(2026년 12월 보도)</td><td>부모 1,596명, 시행 전후 각 6개월</td><td>괴롭힘·모욕 16.2%에서 11.7%로</td></tr><tr><td>뉴캐슬대 등, BMJ(2026년 6월)</td><td>청소년 408명, 시행 직전과 약 3개월 뒤</td><td>16세 미만 85% 넘게 계속 이용</td></tr><tr><td>디킨대 등, JAMA 소아과학(2026년 12월)</td><td>청소년, 시행 전과 8개월 뒤</td><td>77%가 제한 대상 계정 보유</td></tr></table>
+<h2 id="s5">'효과가 있었다'는 발표는 어떻게 읽어야 할까</h2><p>두 결과가 꼭 모순되지는 않는다. 접속이 크게 줄지 않아도 부모의 지도가 늘어 일부 피해가 줄었을 수 있지만, 아직은 가능성일 뿐이다. 브라운 부소장은 피해가 줄어든 항목에서 부모의 인지가 조금 늘었다고 설명했다. 비슷한 발표를 볼 때의 점검 항목이다.</p>
+<ul><li>답한 사람이 청소년 본인인지, 부모인지 확인하기</li><li>같은 사람을 추적했는지 살피기</li><li>제도를 적용받지 않은 비교 대상이 있었는지 보기</li><li>계정 삭제 건수와 실제 이용 감소를 구분하기</li><li>효과가 시간이 지나도 유지됐는지 따지기</li></ul>
+<h2 id="s6">앞으로 지켜볼 신호는 무엇인가</h2><p>ABC에 따르면 호주 온라인안전위원은 메타·스냅챗·틱톡·유튜브의 법 준수 여부를 계속 조사하고 있다. 이용과 피해가 함께 줄면 법에 힘이 실린다. 우회가 이어지면 실효성 논란이 커질 수 있다.</p><p>유럽연합 집행위원회는 2026년 9월 17일 다른 방식을 제안했다. 13세 미만의 SNS 접근을 막고 15세부터 자기 계정을 허용하며, 미성년자 대상의 중독성 기능도 금지하는 법안으로 아직 확정 전이다.</p>
+<h2 id="s7">한국의 청소년 SNS 제한은 어디까지 왔나</h2><p>한국은 아직 결정 전이다. 방송미디어통신위원회는 2026년 7월 업무보고에서 14세 미만의 가입을 제한하는 방안 등을 검토하겠다고 밝혔다. 뉴스1에 따르면 11월 3일 국무회의에서 이재명 대통령은 논의를 세밀하고 신속하게 하라고 지시했고, 김종철 위원장은 셧다운제 실패 경험을 들며 2027년 상반기에 마무리할 계획이라고 답했다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>16세 미만이 계정을 만들면 아이나 부모가 벌금을 내나?</h3><p>법이 정한 의무와 민사 벌금은 아이나 부모가 아니라 SNS 사업자에게 적용된다.</p><h3>괴롭힘이 줄었으니 금지법이 성공한 것 아닌가?</h3><p>아직 단정할 수 없다. 부모의 답에 기댄 전후 비교여서 원인이 법인지는 가려지지 않는다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>아이의 온라인 안전에는 나이 제한과 서비스 설계 규제 가운데 무엇이 먼저여야 할까?</li><li>청소년의 의견은 이런 제도를 만들 때 어떻게 반영해야 할까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.abc.net.au/news/2026-12-08/social-media-ban-linked-to-lower-online-harms/107477334" rel="nofollow">호주 ABC 방송(호주범죄학연구소 자료 보도), 「Social media ban linked to decline in online harm to children, study finds」, 2026-12-08</a></li><li><a href="https://www.legislation.gov.au/C2024A00127/asmade/2024-12-10/text/original/pdf" rel="nofollow">호주 연방 법령등록부, 「Online Safety Amendment (Social Media Minimum Age) Act 2024」, 2024-12-10</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=42342272&amp;rettype=abstract&amp;retmode=text" rel="nofollow">BMJ(PubMed 초록), 「Assessing early effects of Australia's Social Media Minimum Age Act on adolescents' social media use: observational study」, 2026-06-24</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=43147553&amp;rettype=abstract&amp;retmode=text" rel="nofollow">JAMA Pediatrics(PubMed 서지·요약), 「Australia's Social Media Age Restrictions and Adolescent Experiences」, 2026-12-07</a></li><li><a href="https://www.segye.com/newsView/20261208514956" rel="nofollow">세계일보, 「호주發 청소년 SNS 금지 전 세계 확산, 실효성 논란은 여전」, 2026-12-08</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=29434003&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Adolescent Health(PubMed 초록), 「Effect of the Online Game Shutdown Policy on Internet Use, Internet Addiction, and Sleeping Hours in Korean Adolescents」, 2018-05-01</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148897555" rel="nofollow">여성가족부(정책브리핑), 「1일부터 '게임 셧다운제' 폐지, 청소년이 이용시간 자율 선택」, 2021-12-31</a></li><li><a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1890/IP_26_1890_EN.pdf" rel="nofollow">유럽연합 집행위원회 보도자료, 「EU KIDS Act to restrict social media platforms' access to children in the EU」, 2026-09-17</a></li><li><a href="https://www.news1.kr/politics/president/6341282" rel="nofollow">뉴스1, 「李대통령 '청소년 SNS 제한' 신속 검토 지시」, 2026-11-03</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#호주SNS금지 #청소년SNS #연령확인 #온라인괴롭힘 #셧다운제 #정책평가</p>
+<p style="font-size:12px;color:#888;">사진: Skyline view from Seoul City (South Korea) · Flickr - Laurie Nevay
+
+https://www.flickr.com/photos/laurienevay/ · CC BY-SA 2.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03&amp;text=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03&amp;title=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84&amp;body=%ED%98%B8%EC%A3%BC%20SNS%20%EA%B8%88%EC%A7%80%201%EB%85%84%2C%20%EB%B6%80%EB%AA%A8%EA%B0%80%20%EB%B3%B8%20%EA%B4%B4%EB%A1%AD%ED%9E%98%20%EC%A4%84%EA%B3%A0%2010%EB%8C%80%20%EC%A0%91%EC%86%8D%EC%9D%80%20%EC%97%AC%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-f11b4b03">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261019-19c8703f"><img src="/img/19c8703f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앤트로픽 보고서, 주니어 비중 27%에서 9%로 줄었지만 자사 사례<span class="rc">시사와 공부(AI·IT) · 2026-10-19</span></span></a></li><li><a href="/posts/2025/20250819-7036d2e6"><img src="/img/7036d2e6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">월 1,000달러 기본소득 실험, 일하는 시간 주당 1~2시간 줄어<span class="rc">시사와 공부(AI·IT) · 2025-08-19</span></span></a></li><li><a href="/posts/2026/20260312-b21788f4"><img src="/img/b21788f4/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">옥천 마라톤 사망 1년, 1,000명 미만 소규모 대회는 여전히 안전 의무 밖<span class="rc">시사와 공부(AI·IT) · 2026-03-12</span></span></a></li><li><a href="/posts/2025/20250807-e4a90fc8"><img src="/img/e4a90fc8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">기자 45.9%만 직업에 만족, 기자·PD 지망생은 현직자 경험부터 들어야<span class="rc">시사와 공부(AI·IT) · 2025-08-07</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

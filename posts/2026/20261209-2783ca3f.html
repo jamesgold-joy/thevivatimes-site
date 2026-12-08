@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-2783ca3f">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-2783ca3f">
+<meta property="og:title" content="물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="세계보건기구(WHO)는 2026년 12월 8일(현지시간) 식수·위생시설·손 씻기 여건이 나아지면서 2000년 이후 약 380만 명이 목숨을 건졌다고 추산했다. 그러나 2023년에도 약 120만 명이 안전하지 않은 물과 위생 때문에 숨진 것으로 추정됐고, 사망률이 줄어드">
+<meta property="og:description" content="세계보건기구(WHO)는 2026년 12월 8일(현지시간) 식수·위생시설·손 씻기 여건이 나아지면서 2000년 이후 약 380만 명이 목숨을 건졌다고 추산했다. 그러나 2023년에도 약 120만 명이 안전하지 않은 물과 위생 때문에 숨진 것으로 추정됐고, 사망률이 줄어드">
+<meta property="og:image" content="https://thevivatimes.com/img/2783ca3f/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/2783ca3f/photo.jpg">
+<meta name="twitter:title" content="물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고", "description": "세계보건기구(WHO)는 2026년 12월 8일(현지시간) 식수·위생시설·손 씻기 여건이 나아지면서 2000년 이후 약 380만 명이 목숨을 건졌다고 추산했다. 그러나 2023년에도 약 120만 명이 안전하지 않은 물과 위생 때문에 숨진 것으로 추정됐고, 사망률이 줄어드", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-2783ca3f"}, "url": "https://thevivatimes.com/posts/2026/20261209-2783ca3f", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 4015, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/2783ca3f/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고", "item": "https://thevivatimes.com/posts/2026/20261209-2783ca3f"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-2783ca3f</p><h1>물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 09일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f&amp;text=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f&amp;title=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0&amp;body=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="물통에 단 수도꼭지에서 손 씻는 케냐 학생들" height="800" src="/img/2783ca3f/photo.jpg" width="1200"/><figcaption>물통에 단 수도꼭지에서 손 씻는 케냐 학생들<br/>사진: safaritravelplus · <a href="https://commons.wikimedia.org/wiki/File:Washing_hands_kids.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure>
+<p class="lead">세계보건기구(WHO)는 2026년 12월 8일(현지시간) 식수·위생시설·손 씻기 여건이 나아지면서 2000년 이후 약 380만 명이 목숨을 건졌다고 추산했다. 그러나 2023년에도 약 120만 명이 안전하지 않은 물과 위생 때문에 숨진 것으로 추정됐고, 사망률이 줄어드는 속도는 2015년 이후 느려졌다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">WHO 새 보고서는 무엇을 밝혔나</a></li><li><a href="#s2">더러운 물과 손은 어떻게 병을 옮기나</a></li><li><a href="#s3">물이 병을 옮긴다는 사실은 언제 확인됐나</a></li><li><a href="#s4">연구에서 확인된 예방 효과는 어느 정도인가</a></li><li><a href="#s5">겨울철 집에서는 무엇을 점검해야 하나</a></li><li><a href="#s6">수도가 갖춰진 한국에서도 남은 문제인가</a></li><li><a href="#s7">앞으로 사망은 더 빠르게 줄 수 있나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>안전하지 않은 물·위생에 따른 사망은 2000년 237만 명에서 2023년 120만 명으로 줄었다.</li><li>사망률의 연평균 감소율은 2000~2015년 4.7%에서 2015~2023년 2.8%로 낮아졌다.</li><li>2023년 이런 사망의 69%는 설사병, 29%는 호흡기 감염이었다.</li><li>국내 관찰조사에서 화장실 이용 뒤 비누로 손을 씻은 비율은 46.7%였다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>WASH(식수·위생)</b>: 마시는 물, 화장실 같은 위생시설, 손 씻기 등 개인위생을 묶어 부르는 국제 보건 용어다.</li><li><b>기여 사망</b>: 물과 위생 여건이 가장 안전한 수준이었다면 생기지 않았을 것으로 통계 모형이 추정한 사망이다.</li><li><b>메타분석</b>: 여러 연구 결과를 모아 통계적으로 다시 분석하는 방법이다.</li></ul></div>
+<h2 id="s1">WHO 새 보고서는 무엇을 밝혔나</h2><p>WHO가 12월 8일 183개국 자료를 바탕으로 낸 보고서에 따르면, 2023년 안전하지 않은 식수·위생에 따른 사망은 약 120만 명이다. 5세 미만 어린이가 약 40만 명으로 3명 중 1명꼴이다.</p><p>환경이 나아진 덕에 피한 죽음은 2023년 한 해에만 28만여 명으로 추정됐다. 개선이 없었다면 그해 사망은 149만 명이었을 것이라는 계산이다. 모두 모형 추정치이며, 380만 명의 불확실성 범위는 160만~670만 명으로 넓다.</p>
+<h2 id="s2">더러운 물과 손은 어떻게 병을 옮기나</h2><p>핵심은 감염의 길을 끊는 데 있다. 대변에 섞여 나온 병원체는 물·음식·손을 거쳐 다른 사람의 입으로 들어간다. 화장실과 하수 시설은 배설물을 생활 공간에서 떼어 놓고, 정수는 물속 오염을 줄이며, 비누 손 씻기는 손을 통한 전달을 막는다.</p><p>그래서 보고서는 설사병뿐 아니라 손 위생과 관련된 급성 호흡기 감염, 어린이 영양실조, 흙을 매개로 한 기생충 감염까지 네 가지를 계산했다. 2023년 설사 사망의 67%, 호흡기 감염 사망의 13% 안팎이 물·위생 문제에서 비롯한 것으로 추정됐다.</p>
+<h2 id="s3">물이 병을 옮긴다는 사실은 언제 확인됐나</h2><p>1854년 영국 런던 소호에서 콜레라가 퍼졌을 때 다수 학자는 나쁜 공기를 원인으로 봤다. 의사 존 스노는 사망자 주소를 지도에 찍어 브로드가의 공동 펌프 주변에 몰린 것을 확인했다. 당국이 펌프 손잡이를 떼어 낸 뒤 유행은 잦아들었고, 펌프는 새는 하수관에 오염돼 있었던 것으로 드러났다(런던박물관).</p><p>서울에서는 1908년 9월 1일 뚝도정수장이 준공됐다. 한강의 자갈과 모래로 물을 천천히 거르는 방식이었고, 서울시는 이 시설이 수인성 전염병 예방에 크게 기여했다고 평가한다. 1912년 급수보급률은 26%였다.</p>
+<h2 id="s4">연구에서 확인된 예방 효과는 어느 정도인가</h2><p>WHO 연구진 등이 2022년 의학 학술지 랜싯에 낸 메타분석은 124개 연구를 모았다. 저·중소득국 어린이에게서 비누 손 씻기 장려는 설사 위험을 30% 낮추는 것과 관련됐다. 사용 직전에 물을 여과하면 최대 50%, 하수관에 연결된 화장실은 47% 낮았다.</p><p>비교 조건이 서로 다른 데다 대상이 저·중소득국 어린이여서, 한국 성인에게 그대로 적용할 수는 없다.</p>
+<h3>WHO가 추산한 2000년과 2023년의 변화</h3><table><tr><th>항목</th><th>2000년</th><th>2023년</th></tr><tr><td>물·위생 기여 사망</td><td>237만 명</td><td>120만 명</td></tr><tr><td>인구 10만 명당 사망</td><td>38.6명</td><td>15.0명</td></tr><tr><td>이 가운데 설사 사망</td><td>193만 명</td><td>약 83만 명</td></tr><tr><td>이 가운데 호흡기 감염 사망</td><td>약 40만 명</td><td>약 35만 명</td></tr><tr><td>기본 위생시설 보급(저·중소득 126개국)</td><td>44%</td><td>77%</td></tr><tr><td>기본 손 씻기 시설 보급(같은 국가)</td><td>52%</td><td>77%</td></tr></table>
+<h2 id="s5">겨울철 집에서는 무엇을 점검해야 하나</h2><p>질병관리청은 12월 4일, 11월 22~28일 노로바이러스 감염증 표본감시 환자가 176명으로 1년 전 같은 기간보다 38.6% 많다고 밝혔다. 노로바이러스는 구토와 설사를 일으키며 음식·물뿐 아니라 사람 사이에서도 옮는다. 질병청이 안내한 예방수칙은 다음과 같다. 증상이 있으면 진료가 필요한지 의료기관에 확인한다.</p>
+<ul><li>손소독제보다 비누와 흐르는 물로 30초 이상 손 씻기</li><li>외출 뒤, 식사 전, 화장실 이용 뒤, 기저귀를 간 뒤 손 씻기</li><li>음식은 중심온도 85℃ 이상에서 1분 이상 익히고, 물은 끓인 물 등 안전한 물 마시기</li><li>환자는 증상이 사라진 뒤에도 48시간 이상 등원·등교·출근 자제하기</li></ul>
+<h2 id="s6">수도가 갖춰진 한국에서도 남은 문제인가</h2><p>WHO 보고서는 고소득국의 경우 안전한 식수와 위생시설이 거의 보편화됐다고 가정하고 손 위생만 계산했다. 한국 같은 곳에서 눈여겨볼 대목은 손 씻기다.</p><p>질병청이 2026년 5~6월 공중화장실 120곳에서 성인 4,560명을 관찰하니, 손을 씻은 비율은 86.0%였지만 비누를 쓴 비율은 46.7%였다. 비누를 쓴 사람 가운데 30초 이상 올바르게 씻은 비율은 11.4%에 그쳤다. 평소 올바르게 씻는다는 응답(51.2%)과 거리가 컸다.</p>
+<h2 id="s7">앞으로 사망은 더 빠르게 줄 수 있나</h2><p>WHO는 지금 흐름으로는 국제 목표를 이루기에 부족하다고 봤다. 비소·납 같은 식수 오염 물질 등은 계산에서 빠져 실제 부담은 더 클 수 있다. 남은 사망의 절반은 콩고민주공화국·인도·나이지리아·파키스탄 4개국에 몰려 있고, 분쟁 등으로 국가 기반이 취약한 곳이 5세 미만 사망의 88%를 차지한다. 이런 곳에 투자가 늘고 안전하게 관리되는 서비스가 확대되면 감소가 빨라질 수 있다. 시설 관리가 부실하고 홍수·가뭄이 겹치면 진전이 늦어지거나 뒤집힐 위험이 있다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>물과 위생 문제는 어린이에게만 해당하나?</h3><p>그렇지 않다. WHO 추산으로 2023년 물·위생 기여 설사 사망은 70세 이상이 약 33만 명으로 5세 미만(약 28만 명)보다 많았다. 다만 사망률은 5세 미만이 5세 이상의 5.6배였다.</p><h3>380만 명이 물·위생 개선만으로 살았다는 뜻인가?</h3><p>보고서는 영양·예방접종·치료 개선 등 다른 요인은 실제대로 두고, 물·위생 수준만 2000년에 머물렀을 경우와 비교했다. 모형에 따른 추정이어서 불확실성 범위가 160만~670만 명이다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>하루 동안 비누 없이 물로만 손을 씻고 지나가는 때는 언제인가?</li><li>집이나 일터의 세면대에는 30초 손 씻기를 돕는 환경이 갖춰져 있는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.who.int/news/item/08-12-2026-water-sanitation-and-hygiene-improvements-saved-3.8-million-lives-since-2000-yet-the-most-vulnerable-continue-to-bear-the-greatest-burden" rel="nofollow">세계보건기구(WHO) 보도자료, 「Water, sanitation and hygiene improvements saved 3.8 million lives since 2000, yet the most vulnerable continue to bear the greatest burden」, 2026-12-08</a></li><li><a href="https://cdn.who.int/media/docs/default-source/wash-documents/burden-of-disease/wash-burden-of-disease_2000-2023_launch-version-261207.pdf?sfvrsn=908400cb_3&amp;download=true" rel="nofollow">세계보건기구(WHO) 보고서, 「Burden of disease from unsafe drinking-water, sanitation and hygiene: levels and trends 2000–2023」, 2026-12-08</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=35780792&amp;rettype=abstract&amp;retmode=text" rel="nofollow">랜싯(The Lancet), PubMed 초록, 「Effectiveness of interventions to improve drinking water, sanitation, and handwashing with soap on risk of diarrhoeal disease in children in low-income and middle-income settings」, 2022-07-02</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/41/313689/artclView.do" rel="nofollow">질병관리청 보도자료, 「노로바이러스, 음식뿐 아니라 사람 간에도 전파 영유아 시설은 집단감염 위험 높아 주의 당부」, 2026-12-04</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/312943/artclView.do" rel="nofollow">질병관리청 보도자료, 「2026년 상반기 감염병 예방행태 실태조사 결과 발표」, 2026-10-15</a></li><li><a href="https://news.seoul.go.kr/env/archives/503624" rel="nofollow">서울특별시 상수도사업본부, 「서울 상수도 역사를 한 눈에…우리나라 최초 정수장 뚝도 수도박물관에서 무료 전시」, 2019-09-03</a></li><li><a href="https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/" rel="nofollow">런던박물관(London Museum), 「John Snow: Cholera &amp; the Broad Street pump」, 2026-12-09</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#손씻기 #식수위생 #세계보건기구 #설사병 #노로바이러스 #공중보건 #존스노</p>
+<p style="font-size:12px;color:#888;">사진: Cantbeokay seoul city hall plaza 2 · Self-made · Public domain (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f&amp;text=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f&amp;title=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0&amp;body=%EB%AC%BC%C2%B7%ED%99%94%EC%9E%A5%EC%8B%A4%C2%B7%EB%B9%84%EB%88%84%20%EA%B0%9C%EC%84%A0%EC%9D%B4%20380%EB%A7%8C%20%EB%AA%85%20%EC%82%B4%EB%A0%A4%E2%80%A6WHO%2C%20%EC%86%8D%EB%8F%84%20%EB%91%94%ED%99%94%20%EA%B2%BD%EA%B3%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-2783ca3f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250902-69c893c6"><img src="/img/69c893c6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">남성 생식 건강, 덴마크 젊은 남성 정자 농도 줄지 않았으나 36%가 WHO 기준 미달<span class="rc">건강과 의학 · 2025-09-02</span></span></a></li><li><a href="/posts/2026/20261208-0c82351e"><img src="/img/0c82351e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">세균감염 6건 중 1건 항생제 내성…세계 장관들 아부자 집결<span class="rc">건강과 의학 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261207-e469720c"><img src="/img/e469720c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명<span class="rc">건강과 의학 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261006-91a730d2"><img src="/img/91a730d2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">VO2max 50, 남성 중간값 넘고 30대 이상 여성은 상위 5%<span class="rc">건강과 의학 · 2026-10-06</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
