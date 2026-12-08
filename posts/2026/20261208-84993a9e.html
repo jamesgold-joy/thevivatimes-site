@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261208-84993a9e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261208-84993a9e">
+<meta property="og:title" content="노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="올해 노벨문학상을 받는 캐나다 시인이자 고전학자 앤 카슨(Anne Carson)이 7일(현지 시각) 스웨덴 한림원에서 수상 강연을 했다. 그는 고대 그리스 서사시 속 이름 없는 사람들을 불러내, 한 사람을 ‘누구든’으로 뭉뚱그리면 어떤 일이 벌어지는지 물었다. 이 글의">
+<meta property="og:description" content="올해 노벨문학상을 받는 캐나다 시인이자 고전학자 앤 카슨(Anne Carson)이 7일(현지 시각) 스웨덴 한림원에서 수상 강연을 했다. 그는 고대 그리스 서사시 속 이름 없는 사람들을 불러내, 한 사람을 ‘누구든’으로 뭉뚱그리면 어떤 일이 벌어지는지 물었다. 이 글의">
+<meta property="og:image" content="https://thevivatimes.com/img/84993a9e/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/84993a9e/photo.jpg">
+<meta name="twitter:title" content="노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내">
+<meta property="article:published_time" content="2026-12-08T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-08T17:53:16+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내", "description": "올해 노벨문학상을 받는 캐나다 시인이자 고전학자 앤 카슨(Anne Carson)이 7일(현지 시각) 스웨덴 한림원에서 수상 강연을 했다. 그는 고대 그리스 서사시 속 이름 없는 사람들을 불러내, 한 사람을 ‘누구든’으로 뭉뚱그리면 어떤 일이 벌어지는지 물었다. 이 글의", "datePublished": "2026-12-08T09:00:00+09:00", "dateModified": "2026-12-08T17:53:16+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261208-84993a9e"}, "url": "https://thevivatimes.com/posts/2026/20261208-84993a9e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3552, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/84993a9e/photo.jpg", "width": 960, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내", "item": "https://thevivatimes.com/posts/2026/20261208-84993a9e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261208-84993a9e</p><h1>노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 08일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e&amp;text=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e&amp;title=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4&amp;body=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2024년 미국 전미도서상 행사에서 낭독하는 앤 카슨" height="1200" src="/img/84993a9e/photo.jpg" width="960"/><figcaption>2024년 미국 전미도서상 행사에서 낭독하는 앤 카슨<br/>사진: Jay Dixit · <a href="https://commons.wikimedia.org/wiki/File:Anne_Carson,_poet,_at_the_2024_National_Book_Awards.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">올해 노벨문학상을 받는 캐나다 시인이자 고전학자 앤 카슨(Anne Carson)이 7일(현지 시각) 스웨덴 한림원에서 수상 강연을 했다. 그는 고대 그리스 서사시 속 이름 없는 사람들을 불러내, 한 사람을 ‘누구든’으로 뭉뚱그리면 어떤 일이 벌어지는지 물었다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">앤 카슨은 노벨 강연에서 무엇을 말했나</a></li><li><a href="#s2">고전학자의 눈은 시를 어떻게 바꾸나</a></li><li><a href="#s3">어떻게 노벨문학상까지 왔나</a></li><li><a href="#s4">평단은 카슨의 강점과 어려움을 어떻게 보나</a></li><li><a href="#s5">카슨을 처음 읽는다면 어디서 시작하나</a></li><li><a href="#s6">국내 독자의 반응은 어땠나</a></li><li><a href="#s7">시상식 뒤에는 무엇을 지켜볼까</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>강연 제목은 ‘Kinds of Who’이며, 우리말로는 ‘누구의 여러 갈래’쯤 된다.</li><li>카슨은 1950년 토론토에서 태어나 고전학을 공부하고 시·산문·번역의 경계를 넘는 책을 써 왔다.</li><li>대표작은 1998년에 낸 운문소설 『빨강의 자서전』이다.</li><li>노벨상 시상식은 10일(현지 시각) 스톡홀름 콘서트홀에서 열린다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>노벨 강연</b>: 노벨상 수상자가 시상식을 앞두고 자신의 업적이나 생각을 직접 발표하는 공개 강연이다.</li><li><b>운문소설</b>: 소설처럼 이어지는 이야기를 산문 대신 시의 행과 연으로 쓴 작품이다.</li><li><b>일리아스</b>: 고대 그리스 시인 호메로스의 작품으로 전해지는, 트로이 전쟁을 노래한 긴 서사시다.</li></ul></div>
+<h2 id="s1">앤 카슨은 노벨 강연에서 무엇을 말했나</h2><p>카슨의 강연은 10분 남짓이었다. 한국 시각으로는 8일 새벽이다. 그는 고대 그리스 시인 호메로스의 서사시 『일리아스』에서 트로이 왕자 리카온이 그리스 영웅 아킬레우스에게 목숨을 비는 장면을 꺼냈다. 아킬레우스는 전에 몸값을 받고 리카온을 살려 준 적이 있었다. 두 번째 만남에서는 내 손에 들어온 자라면 누구든 살려 두지 않겠다며 그를 죽인다.</p><p>카슨은 그리스어로 ‘누구’를 뜻하는 말 ‘티스(tis)’에 관계대명사가 붙으면 ‘누구든’이 된다고 풀었다. 개인을 한 묶음으로 바꾸면 죽이기가 더 쉬워질 수 있다는 것이다. 이 물음은 남을 어떤 부류로만 부르기 쉬운 일상에도 닿는다.</p>
+<h2 id="s2">고전학자의 눈은 시를 어떻게 바꾸나</h2><p>고전학은 고대 그리스·로마의 말과 글을 원문으로 따져 읽는 학문이다. 카슨은 이 훈련을 창작의 재료로 삼는다. 노벨문학상 선정위원장 안데르스 올손은 카슨의 작업이 낱말에 매달리는 문헌학자의 태도와 새 뜻을 찾는 시인의 열망이 만나는 곳에서 이뤄졌다고 평가했다.</p><p>이번 강연도 같은 방식이다. 호메로스는 전투를 묘사하다가 비유 속의 나무꾼, 양털 무게를 다는 여인, 뱀을 보고 물러서는 사람에게 눈을 돌린다. 모두 이름이 없다. 카슨은 이들이 전쟁 너머에서 평범한 사람들이 살아가는 세계를 보여 준다고 읽었다.</p>
+<h2 id="s3">어떻게 노벨문학상까지 왔나</h2><p>첫 장면은 고전학이다. 토론토대에서 학사·석사·박사 학위를 받았고, 1980년부터 1987년까지 미국 프린스턴대 고전학 조교수를 지냈다. 1986년에는 욕망을 다룬 에세이 『에로스, 달콤씁쓸한』을 냈다.</p><p>정점은 1998년의 『빨강의 자서전』이다. 신화에서 영웅 헤라클레스에게 죽는 괴물 게리온을 날개 달린 외로운 소년으로 바꿔 사랑 이야기를 썼다. 2001년에는 여성으로는 처음으로 영국의 시 문학상인 T. S. 엘리엇상을 받았다.</p><p>상실도 작품이 됐다. 카슨은 오래 연락이 끊겼다가 2000년 덴마크에서 숨진 오빠를 추모해 『녹스』를 만들었다. 편지와 사진 등으로 오빠의 삶을 다시 짜 맞추고, 아코디언처럼 이어지는 종이를 상자에 담은 책이다.</p>
+<h3>앤 카슨의 주요 연표</h3><table><tr><th>연도</th><th>일</th></tr><tr><td>1950</td><td>캐나다 토론토 출생</td></tr><tr><td>1980~1987</td><td>프린스턴대 고전학 조교수</td></tr><tr><td>1986</td><td>『에로스, 달콤씁쓸한』 출간</td></tr><tr><td>1998</td><td>『빨강의 자서전』 출간</td></tr><tr><td>2001</td><td>여성 최초 T. S. 엘리엇상</td></tr><tr><td>2005</td><td>캐나다 훈장 받음</td></tr><tr><td>2014</td><td>그리핀 시문학상</td></tr><tr><td>2020</td><td>스페인 아스투리아스 공주상</td></tr><tr><td>2026</td><td>노벨문학상 선정(10월), 노벨 강연(12월)</td></tr></table>
+<h2 id="s4">평단은 카슨의 강점과 어려움을 어떻게 보나</h2><p>노벨문학상을 정하는 스웨덴 한림원은 고전 전통과 유희하듯 대화하며 현대 문학의 새 형식을 만든 대담하고 독창적인 작품 세계를 선정 이유로 들었다. 마크 카니 캐나다 총리는 10월 8일 성명에서 카슨이 고대 이야기를 새로운 독자에게 전했다고 축하했다.</p><p>쉬운 작가는 아니다. 국내에서 카슨의 책을 펴낸 난다 출판사 대표 김민정 시인은 시적인 서술이 어렵게 느껴질 수 있다고 말했다. 다만 그 자유로운 말하기 방식이 창작하려는 이에게는 길잡이가 될 수 있다고 봤다(경향신문, 10월 8일).</p>
+<h2 id="s5">카슨을 처음 읽는다면 어디서 시작하나</h2><p>카슨의 답은 어디서든, 중간에서 시작하라는 것이다. 그는 10월 수상 발표 직후 노벨상 쪽 전화 인터뷰에서 대부분은 『빨강의 자서전』을 읽는다고 하면서도 이렇게 권했다. 같은 인터뷰에서는 상금을 어떻게 나눠 줄지 생각하고 있었다며, 집이 필요한 친구와 늘 기부해 온 국경없는의사회를 언급했다(뉴스1 전언).</p>
+<ul><li>이야기로 들어가기: 『빨강의 자서전』</li><li>애도의 기록 살펴보기: 『녹스』</li><li>생각의 뿌리 따라가기: 『에로스, 달콤씁쓸한』</li><li>짧게 맛보기: 노벨상 누리집에 공개된 강연문 읽기</li></ul>
+<h2 id="s6">국내 독자의 반응은 어땠나</h2><p>예스24 집계로 10월 8~11일 카슨 번역서 판매량은 올해 1월 1일부터 10월 7일까지 팔린 양의 약 39배였다. 수상 당일 구매자 가운데 20·30대는 49.6%였다(이투데이, 10월 12일). 『빨강의 자서전』, 『녹스』, 『남편의 아름다움』 등 여러 작품이 우리말로 나와 있다.</p>
+<h2 id="s7">시상식 뒤에는 무엇을 지켜볼까</h2><p>다음 일정은 10일 시상식이다. 이후에는 10월에 몰린 관심이 실제 읽기로 이어지는지, 『빨강의 자서전』 밖의 작품까지 독자가 넓어지는지가 지켜볼 대목이다. 강연의 마지막 물음은 문 앞에 있는 사람이 누구냐는 것이었다. 상대를 부류가 아닌 한 사람으로 묻는 일이 이 강연에서 가져갈 질문이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>앤 카슨은 몇 살이고 어디에 사나?</h3><p>1950년 토론토에서 태어난 76세다. 지금은 아이슬란드의 바닷가 집에 살며, 강연에서 아이슬란드 시민이기도 하다고 밝혔다.</p><h3>어디에서 공부하고 가르쳤나?</h3><p>토론토대에서 세 학위를 받았고 프린스턴·맥길·미시간·코넬·뉴욕대 등에서 가르쳤다.</p><h3>노벨문학상 상금은 얼마인가?</h3><p>올해 상금은 1200만 스웨덴 크로나로, 수상 발표일 보도 기준 약 16억 1000만 원이다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나는 어떤 사람들을 이름 대신 부류로 부르고 있는가?</li><li>이야기의 주인공이 아닌 인물의 눈으로 다시 읽고 싶은 작품은 무엇인가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.nobelprize.org/prizes/literature/2026/carson/lecture/" rel="nofollow">노벨재단(NobelPrize.org), 「Nobel Prize lecture by Anne Carson: Kinds of Who」, 2026-12-07</a></li><li><a href="https://www.hankyung.com/article/202612086174i" rel="nofollow">한국경제, 「문 앞에 누구세요?…노벨문학상 앤 카슨의 묵직한 질문」, 2026-12-08</a></li><li><a href="https://www.munhwa.com/article/11637158" rel="nofollow">문화일보, 「당신 집 문 앞, 그 사람은 누구인가?」, 2026-12-08</a></li><li><a href="https://paw.princeton.edu/article/past-princeton-professor-anne-carson-wins-literature-nobel" rel="nofollow">프린스턴대 동문지(Princeton Alumni Weekly), 「Past Princeton Professor Anne Carson Wins Literature Nobel」, 2026-12-08</a></li><li><a href="https://www.pm.gc.ca/en/news/statements/2026/10/08/statement-prime-minister-carney-congratulate-anne-carson-winning-2026" rel="nofollow">캐나다 총리실, 「Statement by Prime Minister Carney to congratulate Anne Carson」, 2026-10-08</a></li><li><a href="https://www.khan.co.kr/article/202610082202001/" rel="nofollow">경향신문, 「아이슬란드서 바람 소리 듣다 노벨상 소식」, 2026-10-08</a></li><li><a href="https://www.news1.kr/life-culture/general-cultural/6315176" rel="nofollow">뉴스1, 「앤 카슨의 노벨문학상 수상 소감」, 2026-10-09</a></li><li><a href="https://www.etoday.co.kr/news/view/2634110" rel="nofollow">이투데이, 「노벨문학상에 캐나다 작가 앤 카슨」, 2026-10-08</a></li><li><a href="https://www.etoday.co.kr/news/view/2634569" rel="nofollow">이투데이, 「노벨문학상 앤 카슨 책 판매 급증」, 2026-10-12</a></li></ul>
+<p class="src">최종 확인 2026-12-08. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#앤카슨 #노벨문학상 #노벨강연 #빨강의자서전 #일리아스 #호메로스 #캐나다시인 #고전읽기</p>
+<p style="font-size:12px;color:#888;">사진: Seoul City Hall Building and City Hall Plaza · Joongwon Lee - SKKU DOA · CC BY-SA 4.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e&amp;text=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e&amp;title=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4&amp;body=%EB%85%B8%EB%B2%A8%EB%AC%B8%ED%95%99%EC%83%81%20%EC%95%A4%20%EC%B9%B4%EC%8A%A8%2C%20%ED%98%B8%EB%A9%94%EB%A1%9C%EC%8A%A4%20%EC%86%8D%20%E2%80%98%EC%9D%B4%EB%A6%84%20%EC%97%86%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%E2%80%99%20%EB%B6%88%EB%9F%AC%EB%82%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-84993a9e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261206-46fc52b7"><img style="object-position:100% 50%" src="/img/46fc52b7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가<span class="rc">인물의 스토리 · 2026-12-06</span></span></a></li><li><a href="/posts/2025/20250831-9183695e"><img style="object-position:50% 0%" src="/img/9183695e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">박천휴, 한국인 최초 토니상 작가 만든 17년의 공동 창작<span class="rc">인물의 스토리 · 2025-08-31</span></span></a></li><li><a href="/posts/2026/20261207-cc6802d1"><img style="object-position:50% 0%" src="/img/cc6802d1/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">&#x27;연못 찌꺼기&#x27;서 이온 통로 찾은 헤게만 교수, 노벨 강연대에<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261207-e7bdd4b8"><img style="object-position:50% 7%" src="/img/e7bdd4b8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김민석 민주당 대표, 18년 야인 딛고 당권…당내 갈등·탄핵 시험대<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
