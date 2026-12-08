@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261208-2aa0a0cc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261208-2aa0a0cc">
+<meta property="og:title" content="일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="일본에서 면세로 쇼핑하는 방법이 2026년 11월 1일 구매분부터 &#x27;먼저 내고 나중에 돌려받는&#x27; 리펀드 방식으로 바뀌었다. 가게에서는 세금까지 다 내고, 출국하는 날 공항에서 짐을 맡기기 전에 키오스크에 여권을 대면 출국이 확인된 뒤 소비세만큼을 돌려받는다. 순서만 지">
+<meta property="og:description" content="일본에서 면세로 쇼핑하는 방법이 2026년 11월 1일 구매분부터 &#x27;먼저 내고 나중에 돌려받는&#x27; 리펀드 방식으로 바뀌었다. 가게에서는 세금까지 다 내고, 출국하는 날 공항에서 짐을 맡기기 전에 키오스크에 여권을 대면 출국이 확인된 뒤 소비세만큼을 돌려받는다. 순서만 지">
+<meta property="og:image" content="https://thevivatimes.com/img/2aa0a0cc/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/2aa0a0cc/01.jpg">
+<meta name="twitter:title" content="일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝">
+<meta property="article:published_time" content="2026-12-08T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-08T14:36:42+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝", "description": "일본에서 면세로 쇼핑하는 방법이 2026년 11월 1일 구매분부터 '먼저 내고 나중에 돌려받는' 리펀드 방식으로 바뀌었다. 가게에서는 세금까지 다 내고, 출국하는 날 공항에서 짐을 맡기기 전에 키오스크에 여권을 대면 출국이 확인된 뒤 소비세만큼을 돌려받는다. 순서만 지", "datePublished": "2026-12-08T09:00:00+09:00", "dateModified": "2026-12-08T14:36:42+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261208-2aa0a0cc"}, "url": "https://thevivatimes.com/posts/2026/20261208-2aa0a0cc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3322, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/2aa0a0cc/01.jpg", "width": 1200, "height": 609}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝", "item": "https://thevivatimes.com/posts/2026/20261208-2aa0a0cc"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261208-2aa0a0cc</p><h1>일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 08일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc&amp;text=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc&amp;title=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D&amp;body=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">일본에서 면세로 쇼핑하는 방법이 2026년 11월 1일 구매분부터 '먼저 내고 나중에 돌려받는' 리펀드 방식으로 바뀌었다. 가게에서는 세금까지 다 내고, 출국하는 날 공항에서 짐을 맡기기 전에 키오스크에 여권을 대면 출국이 확인된 뒤 소비세만큼을 돌려받는다. 순서만 지키면 어렵지 않다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">일본 찾는 여행객 다섯 명 중 한 명은 한국인, 쇼핑 규칙이 바뀌었다</a></li><li><a href="#s2">가게에서 다 내고, 공항에서 돌려받는 구조</a></li><li><a href="#s3">왜 바꿨나, 면세품 되팔기를 막으려고</a></li><li><a href="#s4">일본 관광청·세관이 강조하는 세 가지</a></li><li><a href="#s5">출국 날 아침, 이 순서면 끝</a></li><li><a href="#s6">쇼핑 풍경은 어떻게 달라질까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2026년 11월 1일 구매분부터 일본 면세는 출국 때 돌려받는 리펀드 방식이다</li><li>한 가게에서 하루에 세금을 빼고 5,000엔 이상 사야 대상이 된다</li><li>산 날부터 90일 안에, 짐을 부치기 전에 공항 키오스크에서 여권을 대야 한다</li><li>제도를 바꾼 까닭은 면세품을 일본 안에서 되파는 악용을 막기 위해서다</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>리펀드 방식</b>: 물건을 살 때는 세금을 포함한 값을 내고, 물건을 나라 밖으로 가지고 나간 것이 확인된 뒤 세금만큼을 돌려주는 면세 방식이다.</li><li><b>소비세</b>: 일본에서 물건값에 붙는 세금이다. 한국의 부가가치세와 비슷하다.</li><li><b>비짓재팬웹(Visit Japan Web)</b>: 일본 정부가 운영하는 입국·세관 온라인 서비스다. 몇몇 큰 공항에서는 면세 확인에도 쓸 수 있다.</li></ul></div>
+<figure><img alt="일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝" height="609" loading="lazy" src="/img/2aa0a0cc/01.jpg" width="1200"/><figcaption>밤에도 불빛이 가득한 오사카 도톤보리 상점가(사진 そらみみ, CC BY-SA 4.0, 커먼즈)</figcaption></figure>
+<h2 id="s1">일본 찾는 여행객 다섯 명 중 한 명은 한국인, 쇼핑 규칙이 바뀌었다</h2><p>일본정부관광국(JNTO) 집계로 2025년 일본을 찾은 외국인은 42,683,301명이었고, 그 가운데 한국인이 9,459,711명이었다. 다섯 명 가운데 한 명꼴이 한국인이었던 셈이다.</p><p>드러그스토어와 전자상가에서 장바구니를 가득 채우던 이 여행객들의 쇼핑 습관을 바꿀 변화가 2026년 11월에 찾아왔다. 일본 관광청에 따르면 11월 1일 구매분부터 면세점에서 세금을 뺀 값으로 사던 방식이 끝나고, 세금을 포함해 낸 뒤 출국할 때 돌려받는 리펀드 방식이 시작됐다.</p>
+<h2 id="s2">가게에서 다 내고, 공항에서 돌려받는 구조</h2><p>일본은 물건값에 약 10%의 소비세를 붙인다. 예전에는 면세점 계산대에서 이 세금을 빼 줬지만, 이제는 계산대에서 세금까지 모두 낸다. 그리고 물건을 실제로 일본 밖으로 가지고 나간다는 사실이 공항이나 항구에서 확인되면 그때 세금만큼을 돌려받는다.</p><p>대상은 한 가게에서 하루에 산 금액이 세금을 빼고 5,000엔 이상일 때다. 금·백금 덩어리와 처음부터 소비세가 붙지 않는 물건은 빠진다. 출국할 때 여행자가 직접 들고 나갈 수 있는 양이어야 한다는 조건도 붙는다.</p>
+<figure><img alt="일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝" height="900" loading="lazy" src="/img/2aa0a0cc/02.jpg" width="1200"/><figcaption>히메지역 앞 드러그스토어(사진 Corpse Reviver, CC BY-SA 3.0, 커먼즈)</figcaption></figure>
+<h2 id="s3">왜 바꿨나, 면세품 되팔기를 막으려고</h2><p>옛 방식에서는 공항에서 산 물건을 하나하나 확인하기 어려웠다. 이 틈을 타 면세로 산 물건을 일본 안에서 되파는 일이 이어졌다. 아시아경제 보도에 따르면 일본 세관 조사에서 2022년 거액의 면세품을 사들인 374명 가운데 세관 검사를 받은 사람은 57명이었고, 이 가운데 56명이 물건을 나라 밖으로 가져가지 않은 것으로 드러났다.</p><p>세계일보는 일본 정부가 이런 불법 전매 탓에 약 2400억 엔의 세수를 놓친 것으로 추정한다고 전했다. 한때는 자민당 일부 의원이 면세 제도를 아예 없애자는 법안까지 준비했다. 일본은 제도를 없애는 대신 '출국이 확인된 사람에게만 돌려주는' 쪽으로 문을 좁혔다.</p>
+<h2 id="s4">일본 관광청·세관이 강조하는 세 가지</h2><p>첫째는 기한이다. 산 날부터 90일 안에 출국하면서 세관 확인을 받아야 한다. 둘째는 순서다. 확인은 국제선 출발 로비, 수하물을 맡기기 전 자리에 놓인 키오스크에서 한다. 여권을 대면 화면에 녹색이나 적색 판정이 뜨고, 녹색이면 그 자리에서 끝나며 적색이면 세관 검사장에서 산 물건을 보여 준다.</p><p>셋째는 소모품이다. 화장품·과자처럼 쓰면 없어지는 물건을 담던 특수 포장은 없어졌지만, 일본에서 뜯어 쓰거나 먹으면 환급 대상에서 빠진다. 나리타·하네다·간사이·주부·후쿠오카·신치토세·나하 공항에서는 키오스크 대신 비짓재팬웹으로도 확인을 받을 수 있다. 출발 로비의 전용 와이파이에 연결해 보안검색장에 들어가기 전에 마친다.</p>
+<h3>출국 날 공항 면세 확인 한눈에</h3><table><tr><th>단계</th><th>어디서</th><th>무엇을</th></tr><tr><td>도착</td><td>국제선 출발 로비</td><td>여권과 면세품 챙기기</td></tr><tr><td>확인</td><td>수하물 맡기기 전 키오스크</td><td>여권 대고 판정 보기</td></tr><tr><td>검사</td><td>세관 검사장(적색 판정일 때)</td><td>산 물건 보여 주기</td></tr><tr><td>탑승 수속</td><td>항공사 카운터</td><td>짐 부치기</td></tr></table>
+<figure><img alt="일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝" height="848" loading="lazy" src="/img/2aa0a0cc/03.jpg" width="1200"/><figcaption>하네다공항 국제선 출발 로비(사진 Daniel L. Lu, CC BY-SA 4.0, 커먼즈)</figcaption></figure>
+<h2 id="s5">출국 날 아침, 이 순서면 끝</h2><p>공항에는 평소보다 조금 일찍 도착하는 편이 좋다. 적색 판정을 받아 검사가 길어지면 탑승 수속이 빠듯해질 수 있어서다. 면세품은 확인을 마칠 때까지 손에서 놓지 않는다. 돌려받는 수단과 시기는 가게마다 다르니 계산할 때 미리 물어 두면 마음이 한결 가볍다.</p>
+<ul><li>여권과 면세품을 모두 챙겨 국제선 출발 로비로</li><li>짐을 맡기기 전에 키오스크에 여권 대기</li><li>녹색이면 끝, 적색이면 세관 검사장에서 물건 보여 주기</li><li>확인을 마친 뒤 항공사 카운터에서 짐 부치기</li></ul>
+<h2 id="s6">쇼핑 풍경은 어떻게 달라질까</h2><p>계산대에서 바로 싸지는 재미는 사라졌지만, 소모품 특수 포장이 없어져 화장품과 간식을 여러 가방에 나눠 담기가 편해졌다. 돌려받기까지 시간이 걸리는 만큼 여행 예산은 세금을 포함한 값으로 짜 두는 편이 안전하다. 새 방식이 자리 잡는 동안 공항 키오스크 앞 줄이 길어질 수도 있으니, 출국 날만큼은 쇼핑 시간보다 공항에서의 여유를 넉넉히 챙기자.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>가게 여러 곳에서 산 금액을 합쳐도 되나</h3><p>아니다. 한 가게에서 하루에 산 금액이 세금을 빼고 5,000엔 이상이어야 면세 대상이 된다.</p><h3>비짓재팬웹으로는 누구나 확인을 받을 수 있나</h3><p>일본 관광청에 따르면 단기체류 자격 등으로 들어온 여행자가 쓸 수 있고, 일본 국적자는 쓸 수 없다. 온라인 처리가 안 되면 키오스크를 이용한다.</p><h3>호텔에서 화장품을 한 번 써 봤다면</h3><p>화장품·식품 같은 소모품은 일본에서 쓰면 환급 대상에서 빠진다. 이때는 키오스크 절차를 밟지 말고 세관 직원에게 알린다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>돌려받기까지 시간이 걸리면 여행객의 씀씀이는 줄어들까</li><li>한국의 외국인 관광객 사후 면세 제도와 견주면 무엇이 다를까</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" rel="nofollow">일본 관광청, 「消費税免税店サイト 旅行者向け特設ページ(リファンド方式)」, 2026-11-01</a></li><li><a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" rel="nofollow">일본 세관, 「Tax Exemption (Refund) Program for Foreign Visitors」, 2026-11-01</a></li><li><a href="https://www.jnto.go.jp/statistics/data/_files/20260819_1615-6.pdf" rel="nofollow">일본정부관광국(JNTO), 「国籍/月別 訪日外客数(2025年 確定値)」, 2026-08-19</a></li><li><a href="https://www.asiae.co.kr/en/article/2024112916014982647" rel="nofollow">아시아경제, 「Refund System Changed to Eradicate 'Dewpali' Reselling」, 2024-11-29</a></li><li><a href="https://www.segye.com/newsView/20250605504837" rel="nofollow">세계일보, 「日, 면세 혜택에 브레이크」, 2025-06-05</a></li></ul>
+<p class="src">최종 확인 2026-12-08. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#일본면세 #일본쇼핑 #리펀드방식 #일본여행 #택스리펀드 #비짓재팬웹 #공항키오스크 #드러그스토어</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc&amp;text=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc&amp;title=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D&amp;body=%EC%9D%BC%EB%B3%B8%20%EC%87%BC%ED%95%91%20%EB%A9%B4%EC%84%B8%2C%20%EC%9D%B4%EC%A0%9C%20%EA%B3%B5%ED%95%AD%EC%97%90%EC%84%9C%20%ED%99%98%EA%B8%89%E2%80%A6%20%EC%B6%9C%EA%B5%AD%20%EB%82%A0%204%EB%8B%A8%EA%B3%84%EB%A7%8C%20%EA%B8%B0%EC%96%B5%ED%95%98%EB%A9%B4%20%EB%81%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-2aa0a0cc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251014-94162972"><img src="/img/94162972/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">카보베르데 공항세 인상, 크리올 섬나라 입국과 여행 준비<span class="rc">여행과 미식 · 2025-10-14</span></span></a></li><li><a href="/posts/2025/20251118-760b4000"><img src="/img/760b4000/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">인도 시킴에서 칸첸중가를 보려면, 허가와 고산병부터 챙겨야 하는 이유<span class="rc">여행과 미식 · 2025-11-18</span></span></a></li><li><a href="/posts/2026/20260511-ce9793d6"><img src="/img/ce9793d6/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">오사카 베이스캠프 간사이 여행, 교토·나라·고베는 당일로 다녀와<span class="rc">여행과 미식 · 2026-05-11</span></span></a></li><li><a href="/posts/2025/20250901-1e466a01"><img src="/img/1e466a01/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">부산 2박 3일, 동부산 바다와 원도심·서부산 하루씩 나눠 돌아<span class="rc">여행과 미식 · 2025-09-01</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
