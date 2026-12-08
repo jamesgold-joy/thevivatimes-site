@@ -144,6 +144,10 @@ async function one([n, u]) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.hostname === "www.thevivatimes.com") {      // www → 본 주소(301)
+      url.hostname = "thevivatimes.com";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/market") {
       // 신선도는 자료 안의 at 시각으로 직접 판단한다(Cloudflare 영역의 캐시 시간 설정이 헤더를 바꿔도 2분마다 새로 받게).
       const key = new Request(url.origin + "/api/market-cache");
