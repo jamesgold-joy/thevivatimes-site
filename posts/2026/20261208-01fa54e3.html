@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 &#x27;늦었다&#x27; 인정 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261208-01fa54e3">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261208-01fa54e3">
+<meta property="og:title" content="정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 &#x27;늦었다&#x27; 인정">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="정의선 현대자동차그룹 회장은 2026년 12월 3일 울산 EV공장 준공식 뒤 자율주행 개발이 테슬라와 중국 업체보다 늦었다고 인정했다. 8일에는 기아 오토랜드 화성에서 조정식 국회의장과 만나 전기차 구매 고객의 부담을 줄이겠다고 말했다. 이 글의 핵심 12월 3일 울산">
+<meta property="og:description" content="정의선 현대자동차그룹 회장은 2026년 12월 3일 울산 EV공장 준공식 뒤 자율주행 개발이 테슬라와 중국 업체보다 늦었다고 인정했다. 8일에는 기아 오토랜드 화성에서 조정식 국회의장과 만나 전기차 구매 고객의 부담을 줄이겠다고 말했다. 이 글의 핵심 12월 3일 울산">
+<meta property="og:image" content="https://thevivatimes.com/img/01fa54e3/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/01fa54e3/photo.jpg">
+<meta name="twitter:title" content="정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 &#x27;늦었다&#x27; 인정">
+<meta property="article:published_time" content="2026-12-08T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-08T21:15:42+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 '늦었다' 인정", "description": "정의선 현대자동차그룹 회장은 2026년 12월 3일 울산 EV공장 준공식 뒤 자율주행 개발이 테슬라와 중국 업체보다 늦었다고 인정했다. 8일에는 기아 오토랜드 화성에서 조정식 국회의장과 만나 전기차 구매 고객의 부담을 줄이겠다고 말했다. 이 글의 핵심 12월 3일 울산", "datePublished": "2026-12-08T09:00:00+09:00", "dateModified": "2026-12-08T21:15:42+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261208-01fa54e3"}, "url": "https://thevivatimes.com/posts/2026/20261208-01fa54e3", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3720, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/01fa54e3/photo.jpg", "width": 610, "height": 872}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 '늦었다' 인정", "item": "https://thevivatimes.com/posts/2026/20261208-01fa54e3"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 &#x27;늦었다&#x27; 인정</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261208-01fa54e3</p><h1>정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 &#x27;늦었다&#x27; 인정</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 08일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3&amp;text=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3&amp;title=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95&amp;body=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2025년 백악관 투자 발표 자리의 정의선 회장" height="872" src="/img/01fa54e3/photo.jpg" width="610"/><figcaption>2025년 백악관 투자 발표 자리의 정의선 회장<br/>사진: The White House · <a href="https://commons.wikimedia.org/wiki/File:Chung_Eui-sun_(2025)_cropped_1.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">정의선 현대자동차그룹 회장은 2026년 12월 3일 울산 EV공장 준공식 뒤 자율주행 개발이 테슬라와 중국 업체보다 늦었다고 인정했다. 8일에는 기아 오토랜드 화성에서 조정식 국회의장과 만나 전기차 구매 고객의 부담을 줄이겠다고 말했다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">12월 3일부터 8일까지 무슨 일이 있었나</a></li><li><a href="#s2">그룹 회장은 무엇을 정하는 자리이고, 지금 무엇이 걸려 있나</a></li><li><a href="#s3">어떻게 여기까지 왔나</a></li><li><a href="#s4">숫자로 본 실력</a></li><li><a href="#s5">평가와 숙제</a></li><li><a href="#s6">어떤 사람인가: 일하는 방식과 말해 온 원칙</a></li><li><a href="#s7">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>12월 3일 울산에서 자율주행이 늦었다고 인정하고 '2년 후'를 말했다.</li><li>12월 8일 조정식 국회의장에게 전기차 국내생산세액공제 도입에 감사를 전했다.</li><li>12월 7일 중국산 부품 의혹 고발 사건이 경찰서에 배당됐으나 혐의는 확인된 바 없다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>전기차 국내생산세액공제</b>: 국내에서 만든 제품의 생산량에 비례해 세금을 깎아 주는 제도다.</li><li><b>레벨4 자율주행</b>: 정해진 조건에서 운전자 없이 차가 스스로 달리는 단계다.</li></ul></div>
+<h2 id="s1">12월 3일부터 8일까지 무슨 일이 있었나</h2><p>정의선 현대자동차그룹 회장은 3일 울산 EV공장 준공식에서 "울산 EV 공장은 전동화 시대를 주도할 미래 모빌리티 전환의 중요한 이정표"라고 말했다. 준공식 뒤 기자들에게는 테슬라와 중국차보다 자율주행이 뒤처졌다는 지적에 "저희가 좀 늦은 것은 사실"이라고 답하고, "현 수준은 2년 후면 될 거라고 본다"고 내다봤다.</p><p>8일에는 경기 화성 기아 오토랜드 화성에서 조정식 국회의장과 간담회를 했다. 정 회장은 "전기차 구매 고객의 부담을 경감할 수 있는 다양하고 실질적인 방안을 모색하겠다"고 밝혔다.</p>
+<h2 id="s2">그룹 회장은 무엇을 정하는 자리이고, 지금 무엇이 걸려 있나</h2><p>회장은 현대차와 기아 등을 거느린 그룹의 방향을 정하는 최고 책임자다. 지금 걸린 것은 세 가지다. 첫째는 세금이다. 정부는 8월 세법 개정안에서 전기차를 국내생산세액공제 품목에서 뺐다. 정부는 최종 제품보다 핵심 부품·소재를 지원하는 것이 바람직하다고 설명했다(정책브리핑, 2026년 8월 11일). 이후 국회가 이를 바꿔 12월 2일 본회의에서 전기차를 포함한 조세특례제한법 개정안을 통과시켰다(한국경제).</p><p>둘째는 원가다. 헤럴드경제에 따르면 현대차는 중국 업체와의 원가 차이를 30% 안팎으로 보고 3년 안에 최대한 좁힐 구상이다. 셋째는 자율주행 따라잡기다.</p>
+<h2 id="s3">어떻게 여기까지 왔나</h2><p>정 회장은 1970년 10월 18일에 태어나 휘문고와 고려대 경영학과를 졸업하고 미국 샌프란시스코경영대에서 공부했다. 첫 장면은 1994년 현대정공(현 현대모비스) 입사와 1999년 현대차 이직이다.</p><p>두 번째는 기아다. 대표이사로 일하던 그는 적자가 이어지던 기아에서 '디자인 경영'에 승부를 걸었다. 뉴시스는 디자이너 피터 슈라이어를 유럽까지 찾아가 설득해 영입했고, 2008년 '호랑이 코' 얼굴이 나온 뒤 영업이익이 흑자로 돌아섰다고 전했다.</p><p>세 번째는 승계다. 2018년 9월 14일 그룹 총괄 수석부회장이 됐고, 2020년 10월 14일 임시 이사회에서 회장으로 선임됐다. 정몽구 회장은 명예회장이 됐다.</p>
+<h3>정의선 현대차그룹 회장 생애 연표</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1970년 10월 18일</td><td>출생</td></tr><tr><td>1994년</td><td>현대정공(현 현대모비스) 입사</td></tr><tr><td>2018년 9월 14일</td><td>그룹 총괄 수석부회장</td></tr><tr><td>2020년 10월 14일</td><td>현대차그룹 회장 선임</td></tr><tr><td>2026년 12월 3일</td><td>울산 EV공장 준공식</td></tr></table>
+<h2 id="s4">숫자로 본 실력</h2><p>울산 EV공장에는 2조 6,000억 원이 들어갔다. 1996년 아산공장 이후 30년 만에 국내에 새로 지은 현대차 공장으로, 연간 최대 20만 대를 만들 수 있다(서울경제). 현대차의 3분기 매출은 45조 1,102억 원으로 3.4% 줄었으나 영업이익은 2조 6,772억 원으로 5.5% 늘었고, 영업이익률은 5.9%였다. 판매는 92만 710대로 11.3% 줄었다. 현대차는 연간 판매 목표를 400만 대로 낮췄다(한국경제, 10월 29일).</p>
+<h2 id="s5">평가와 숙제</h2><p>강점은 기아와 현대차를 두루 맡은 경영 경험과, 판매가 줄어도 영업이익률을 0.5%포인트 올린 3분기 실적이다. 자율주행이 늦었다는 점을 공개적으로 인정하고 원인을 직접 설명한 점도 눈에 띈다. 하드웨어와 소프트웨어 연구자의 협업이 매끄럽지 않았고, 전통적인 자동차 회사라 생각을 바꾸는 데 시간이 걸렸다는 설명이다(아주경제).</p><p>숙제는 자율주행과 원가, 공급망이다. 국내 생산 원가에 대해 정 회장은 "인건비 등을 보면 원가가 높긴 하지만 그것은 어차피 우리가 극복해야 할 길"이라고 했다.</p><p>논란도 있다. 서민민생대책위원회는 지난달 30일 정 회장과 호세 무뇨스 현대차 사장 등 7명, 노조 간부 2명을 사기, 자동차관리법 위반, 업무상 배임 혐의로 고발했다. 4차 협력업체가 10여 년 전부터 중국산 부품의 원산지 표시를 바꿔 납품했다는 의혹이 핵심이고, 고발인은 현대차가 알고도 묵인했다고 주장한다. 경찰청은 7일 이 사건을 서울 서초경찰서에 배당했다. 배당은 수사 담당 관서가 정해졌다는 절차일 뿐 혐의가 확인됐다는 뜻이 아니다. ESG경제에 따르면 현대차는 품질 관리에 만전을 기하고 지속적으로 점검하고 있다면서도 이 사건에 대한 공식 입장은 지금은 없다고 밝혔다.</p>
+<h2 id="s6">어떤 사람인가: 일하는 방식과 말해 온 원칙</h2><p>정 회장은 수석부회장 시절 "IT기업보다 더 IT기업이 돼야 한다"고 말했고, 이후 정기 공채 폐지, 복장 자율화, 직급 체계 축소가 이어졌다(뉴시스). 울산에서는 세액공제 혜택을 차 가격 인하와 협력사 원가 절감에 쓰겠다고 했다(아주경제).</p>
+<ul><li>취임 때 약속한 분야: 전기차, 자율주행, 수소연료전지, 로보틱스</li></ul>
+<h2 id="s7">앞으로 무엇을 지켜봐야 하나</h2><p>첫째는 전기차 가격이다. 산업통상부는 3일 공제액이 현재 검토 중이며 결정된 바 없다고 설명했다. 둘째는 4분기 판매 회복이다. 현대차는 생산 정상화와 신차 판매로 물량을 되찾겠다고 밝혔다. 셋째는 2년 후 자율주행이 경쟁사 수준에 이르렀는지다. 넷째는 고발 사건으로, 수사가 어떻게 진행되는지와 현대차가 점검 결과를 어떻게 설명하는지를 확인해야 한다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>정의선 회장의 나이와 학력은?</h3><p>1970년 10월 18일생으로 만 56세다. 휘문고와 고려대 경영학과를 졸업하고 미국 샌프란시스코경영대에서 공부했다.</p><h3>정의선 회장이 고발됐다는데 사실인가?</h3><p>시민단체가 지난달 30일 고발했고 12월 7일 서초경찰서에 배당된 것은 사실이다. 다만 혐의는 고발인의 주장이며 수사로 확인된 바 없다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>국내 생산 세제 지원은 소비자 가격 인하로 어떻게 이어져야 하는가?</li><li>협력사 부품의 원산지와 품질을 완성차 기업은 어디까지 책임져야 하는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148969796&amp;pWise=main&amp;pWiseMain=R5" rel="nofollow">정책브리핑, 「재경부 국내생산 세액공제, 국내 생산 기반이 취약한 품목 지원」, 2026-08-11</a></li><li><a href="https://www.motir.go.kr/" rel="nofollow">산업통상부, 「전기차 국내생산세액공제 공제액은 현재 검토 중으로 결정된 바 없습니다(설명자료)」, 2026-12-03</a></li><li><a href="https://www.hankyung.com/article/2026120874661" rel="nofollow">한국경제, 「정의선 회장, 기아 화성공장서 조정식 국회의장과 간담회」, 2026-12-08</a></li><li><a href="https://www.hankyung.com/article/202610293474g" rel="nofollow">한국경제, 「현대차, 매출 줄었지만 영업익 증가 연간 목표 판매량 하향」, 2026-10-29</a></li><li><a href="https://biz.heraldcorp.com/article/10958272" rel="nofollow">헤럴드경제, 「정의선 세액공제 혜택은 소비자분들께 자율주행 2년 내 따라잡겠습니다」, 2026-12-03</a></li><li><a href="https://m.sedaily.com/article/20122168" rel="nofollow">서울경제, 「현대차, 울산 EV 공장 준공」, 2026-12-03</a></li><li><a href="https://www.ajunews.com/view/20261203145605944" rel="nofollow">아주경제, 「정의선 자율주행 늦은 건 사실」, 2026-12-03</a></li><li><a href="https://www.yna.co.kr/view/AKR20261207148800004" rel="nofollow">연합뉴스, 「중국산 부품 국산둔갑 의혹 현대차 고발 사건 서초서 배당」, 2026-12-07</a></li><li><a href="https://seoul.co.kr/news/society/2026/12/07/20261207500140" rel="nofollow">서울신문, 「현대차 중국산 무단납품 의혹으로 고발당해」, 2026-12-07</a></li><li><a href="https://www.esgeconomy.com/news/articleView.html?idxno=17692" rel="nofollow">ESG경제, 「정의선 중국산 부품 국산둔갑 의혹에 고발당해」, 2026-12-08</a></li><li><a href="https://mobile.newsis.com/view/NISX20201014_0001197580" rel="nofollow">뉴시스, 「정의선 현대차그룹 회장 선임」, 2020-10-14</a></li><li><a href="https://www.etoday.co.kr/news/view/1950198" rel="nofollow">이투데이, 「정의선 신임 회장 취임 메시지 전문」, 2020-10-14</a></li></ul>
+<p class="src">최종 확인 2026-12-08. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#정의선 #현대차그룹 #현대자동차 #울산EV공장 #전기차 #자율주행 #생산세액공제</p>
+<p style="font-size:12px;color:#888;">사진: Seoul, South Korea skyline with Building 63, 2001 · Matthew T Rader · CC BY-SA 4.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3&amp;text=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3&amp;title=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95&amp;body=%EC%A0%95%EC%9D%98%EC%84%A0%20%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%202%EC%A1%B0%206%2C000%EC%96%B5%20%EC%9B%90%20EV%EA%B3%B5%EC%9E%A5%20%EC%84%B8%EC%9A%B0%EA%B3%A0%20%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%20%27%EB%8A%A6%EC%97%88%EB%8B%A4%27%20%EC%9D%B8%EC%A0%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-01fa54e3">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261207-63936136"><img style="object-position:0% 50%" src="/img/63936136/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조희대 대법원장 탄핵 놓고 대치…민주당 발의 예고, 판사회의는 반대<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261206-46fc52b7"><img style="object-position:100% 50%" src="/img/46fc52b7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가<span class="rc">인물의 스토리 · 2026-12-06</span></span></a></li><li><a href="/posts/2026/20261206-17373aff"><img style="object-position:50% 0%" src="/img/17373aff/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">임광현 비서실장 &quot;&#x27;시가 90% 상한&#x27; 삭제는 대통령 재검토 지시 때문&quot;<span class="rc">인물의 스토리 · 2026-12-06</span></span></a></li><li><a href="/posts/2026/20261206-7ff1f5f8"><img style="object-position:50% 0%" src="/img/7ff1f5f8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">장동혁 국민의힘 대표, 판사 출신 재선 의원에서 제1야당 대표로…재판 재개 요구<span class="rc">인물의 스토리 · 2026-12-06</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
