@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261208-411083d0">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261208-411083d0">
+<meta property="og:title" content="AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="AI 비서 앱 피클은 사용자 대신 전화를 걸고 예약·쇼핑을 처리하는 개인 AI 에이전트로, 11월 국내 신규 설치 548,327건을 기록했다. 여러 언어모델과 원격 브라우저, AI 음성 전화를 엮어 움직이며 한국에서는 하루 한도 안에서 무료다. 개발자의 코드를 다루는 ">
+<meta property="og:description" content="AI 비서 앱 피클은 사용자 대신 전화를 걸고 예약·쇼핑을 처리하는 개인 AI 에이전트로, 11월 국내 신규 설치 548,327건을 기록했다. 여러 언어모델과 원격 브라우저, AI 음성 전화를 엮어 움직이며 한국에서는 하루 한도 안에서 무료다. 개발자의 코드를 다루는 ">
+<meta property="og:image" content="https://thevivatimes.com/img/411083d0/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/411083d0/01.jpg">
+<meta name="twitter:title" content="AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지">
+<meta property="article:published_time" content="2026-12-08T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-08T17:07:12+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지", "description": "AI 비서 앱 피클은 사용자 대신 전화를 걸고 예약·쇼핑을 처리하는 개인 AI 에이전트로, 11월 국내 신규 설치 548,327건을 기록했다. 여러 언어모델과 원격 브라우저, AI 음성 전화를 엮어 움직이며 한국에서는 하루 한도 안에서 무료다. 개발자의 코드를 다루는 ", "datePublished": "2026-12-08T09:00:00+09:00", "dateModified": "2026-12-08T17:07:12+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261208-411083d0"}, "url": "https://thevivatimes.com/posts/2026/20261208-411083d0", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 8728, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/411083d0/01.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지", "item": "https://thevivatimes.com/posts/2026/20261208-411083d0"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261208-411083d0</p><h1>AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 12월 08일 · 약 17분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0&amp;text=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0&amp;title=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80&amp;body=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">AI 비서 앱 피클은 사용자 대신 전화를 걸고 예약·쇼핑을 처리하는 개인 AI 에이전트로, 11월 국내 신규 설치 548,327건을 기록했다. 여러 언어모델과 원격 브라우저, AI 음성 전화를 엮어 움직이며 한국에서는 하루 한도 안에서 무료다. 개발자의 코드를 다루는 클로드 코드와 달리 일상 업무를 맡는 생활 비서지만, 플랫폼 차단과 책임 문제라는 숙제를 안고 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">한 달 만에 AI 앱 신규 설치 3위, 피클에 무슨 일이 있었나</a></li><li><a href="#s2">피클은 어떻게 내 대신 일하나</a></li><li><a href="#s3">실력은 어느 정도인가, 잘하는 일과 서툰 일</a></li><li><a href="#s4">누가 만들었나, 화상회의 아바타에서 생활 비서로</a></li><li><a href="#s5">클로드 코드와 무엇이 다른가</a></li><li><a href="#s6">누구에게 맞나, 피클이 잘 맞는 사람과 덜 맞는 사람</a></li><li><a href="#s7">어떻게 써야 효율적일까, 권한은 좁게 요청은 구체적으로</a></li><li><a href="#s8">이용요금은 얼마인가, 한국은 무료에 하루 한도</a></li><li><a href="#s9">전문가들은 무엇을 걱정하고 무엇을 기대하나</a></li><li><a href="#s10">플랫폼의 빗장과 모두의 AI, 피클의 다음 장면은</a></li><li><a href="#s11">자주 묻는 질문</a></li><li><a href="#s12">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>피클은 사용자 대신 전화·예약·쇼핑·약속 잡기를 하는 스마트폰 AI 에이전트다</li><li>11월 국내 신규 설치 548,327건으로 AI 앱 3위, 월간 이용자는 576,559명이었다</li><li>언어모델(두뇌), 원격 브라우저와 AI 음성 전화(손발), 사용자 승인(브레이크)으로 움직인다</li><li>한국에서는 하루 사용량 한도 안에서 무료이고, 미국 등에서는 유료 요금제를 써야 한다</li><li>한국인 창업팀이 2024년 9월 샌프란시스코에서 세웠고 와이콤비네이터 2025년 겨울 프로그램 출신이다</li><li>클로드 코드는 개발자용 코딩 도구, 피클은 일반인용 생활 비서로 맡는 일이 다르다</li><li>코레일·통신 3사·네이버·쿠팡이 접근을 막으면서 신원 확인과 책임 규칙이 숙제로 떠올랐다</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>AI 에이전트</b>: 질문에 답하는 데 그치지 않고 사용자를 대신해 예약·결제·전화 같은 행동까지 하는 인공지능 프로그램이다.</li><li><b>거대언어모델(LLM)</b>: 방대한 글을 학습해 사람처럼 글을 이해하고 만들어 내는 인공지능 모델이다. 챗GPT·클로드·제미나이의 바탕이 된다.</li><li><b>와이콤비네이터(YC)</b>: 미국 실리콘밸리의 창업 지원 기관이다. 갓 생긴 회사에 투자하고 몇 달 동안 집중적으로 지도한다.</li><li><b>클로드 코드</b>: 미국 AI 회사 앤트로픽이 만든 개발자용 코딩 에이전트다. 터미널과 코드 편집기에서 코드를 읽고 고친다.</li><li><b>환각</b>: AI가 사실이 아닌 내용을 그럴듯하게 지어내 답하는 현상이다.</li></ul></div>
+<figure><img alt="AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지" height="800" loading="lazy" src="/img/411083d0/01.jpg" width="1200"/><figcaption>스마트폰을 쥔 손(사진 Dennis Cortés, CC0, 커먼즈)</figcaption></figure>
+<h2 id="s1">한 달 만에 AI 앱 신규 설치 3위, 피클에 무슨 일이 있었나</h2><p>“AI 비서인데요. 오늘 저녁 3명 예약 가능한지 여쭤보려고 전화드렸습니다.” 전자신문이 전한, AI 비서 앱 피클이 서울의 한 식당에 건 전화의 첫마디다. 피클은 질문에 답하는 데서 그치지 않고 사용자를 대신해 전화를 걸고, 예약하고, 결제까지 하는 스마트폰 앱이다.</p><p>반응은 숫자로 드러난다. 헤럴드경제가 인용한 모바일인덱스 집계를 보면 피클의 11월 국내 신규 설치는 548,327건으로 10월 28,887건의 약 19배였다. 오픈AI의 챗GPT(758,565건), 앤트로픽의 클로드(556,811건)에 이어 AI 앱 가운데 3위였고, 구글 제미나이(141,082건)를 크게 앞섰다. 월간 이용자도 10월 약 34,000명에서 11월 576,559명으로 늘었다.</p><p>코리아헤럴드에 따르면 박채근 대표는 10월 14일 시범 서비스를 연 뒤 국내 이용자가 약 700,000명에 이르렀다고 밝혔다. 하루 이용자는 10월 26일부터 11월 28일 사이 39배 가까이 늘어 221,000명이 됐다. 직원 6명의 작은 회사가 별다른 광고 없이 거둔 성과다. 이 글은 피클의 작동 원리와 실력, 만든 사람들, 요금, 그리고 개발자용 AI인 클로드 코드와의 차이까지 차례로 살펴본다.</p>
+<h2 id="s2">피클은 어떻게 내 대신 일하나</h2><p>AI 연구자들은 거대언어모델을 바탕으로 한 에이전트를 세 부분으로 나눠 설명한다. 2023년 중국 푸단대 연구진이 낸 종설 논문은 이를 두뇌(brain), 감각(perception), 행동(action)의 틀로 정리했다. 두뇌는 요청을 이해하고 계획을 세우는 언어모델, 감각은 글과 말과 화면을 받아들이는 장치, 행동은 실제로 버튼을 누르거나 전화를 거는 손발이다. 피클도 이 틀로 보면 이해하기 쉽다.</p>
+<h3>두뇌: 여러 언어모델을 엮어 쓴다</h3><p>주간경향은 피클이 기존에 나온 거대언어모델을 조합해 사용자의 의도와 맥락을 파악하도록 설계됐다고 전했다. 회사가 직접 만든 모델 하나에 기대지 않고, 일의 종류에 맞춰 여러 회사의 모델을 골라 쓰는 구조다. 메일과 일정을 연결하면 그 안의 정보를 기억해 다음 요청에 활용한다.</p>
+<h3>손발: 원격 브라우저와 AI 음성 전화</h3><p>코리아헤럴드에 따르면 피클은 원격 클라우드 서버에서 브라우저를 띄워 사용자 대신 웹사이트에 로그인하고 서비스를 이용한다. 사용자의 휴대전화가 아니라 회사 서버의 컴퓨터가 화면을 누르는 셈이다. 전화는 AI가 만든 목소리로 거는데, 통화 첫머리에 자신이 AI 비서임을 밝히며 사용자는 이 안내를 끌 수 없다.</p>
+<h3>브레이크: 중요한 일은 사람에게 묻는다</h3><p>앱 장터 설명에 따르면 결제나 예약처럼 중요한 작업은 진행 전에 사용자의 승인을 받고, 전화나 브라우저로 일하는 과정은 실시간으로 볼 수 있다. 주간경향 기자의 체험에서도 비밀번호나 카드번호 입력처럼 본인 확인이 필요한 순간에는 피클이 사용자를 불렀다.</p>
+<h2 id="s3">실력은 어느 정도인가, 잘하는 일과 서툰 일</h2><p>주간경향 기자가 광화문 인근 식당 가운데 지인 3명과 점심을 먹을 곳을 예약해 달라고 하자 5분 만에 예약 확정 메시지가 왔다. 피클은 연결된 메일함 속 요리책 구매 내역과 신선식품 영수증을 보고 취향에 맞는 한정식집을 골랐다고 설명했다. IT커뮤니케이션연구소의 김덕진 소장은 코리아헤럴드에 피클이 공짜라서만이 아니라 한국 서비스와 놀랄 만큼 잘 맞물려 돌아간다고 평가했다.</p><p>서툰 곳도 분명하다. 뉴시스 기자가 피클로 서울의 한 피부과에 시술 비용을 물었을 때, 어색한 말투를 이상하게 여긴 직원이 국적을 묻는 등 대화가 좀처럼 진전되지 않았다. 식당 예약 전화에서도 상대가 사람인지 자동응답인지 헷갈려 하는 직원이 많았다. 주간경향은 메일함의 여권 사본을 찾아 여권번호를 예매 창에 넣거나, 동의 없이 공공문서를 발급받은 사례가 사회관계망서비스(SNS)에 올라왔다고 전했다. 김 소장과 여러 이용자도 가끔 생기는 오류와 환각 때문에 여전히 사람이 지켜봐야 한다고 짚었다.</p>
+<figure><img alt="AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지" height="791" loading="lazy" src="/img/411083d0/02.jpg" width="1200"/><figcaption>피클이 세워진 샌프란시스코 도심 거리(사진 DimiTalen, CC0, 커먼즈)</figcaption></figure>
+<h2 id="s4">누가 만들었나, 화상회의 아바타에서 생활 비서로</h2><p>피클은 한국인 창업팀이 2024년 9월 미국 샌프란시스코에서 세운 같은 이름의 스타트업이 만든다. 코리아헤럴드는 대표를 박채근으로 소개했고, 주간경향은 6명이 운영하는 작은 회사라고 전했다. 머니투데이에 따르면 피클은 경쟁률이 200대 1이 넘는다고 알려진 와이콤비네이터의 2025년 겨울 프로그램(W25)에 뽑혔다. 와이콤비네이터는 에어비앤비·드롭박스 같은 회사를 키워 낸 실리콘밸리의 대표적 창업 지원 기관이다.</p><p>첫 제품은 지금과 전혀 달랐다. 머니투데이 보도를 보면 피클은 처음에 카메라 없이도 사용자의 얼굴과 음성을 실시간으로 재현하는 'AI 셀프' 서비스를 만들었다. 6초 동안 얼굴을 스캔하면 자신의 복제 아바타가 생기고, 이를 줌이나 구글 미트 같은 화상회의에 대신 내보내는 방식이었다. 출시 3개월 만에 유료 고객 1,000명을 모았다.</p><p>투자도 이어졌다. 프리시드 단계에서 국내 크루캐피탈, 실리콘밸리 투자사 NFX, 와이콤비네이터의 투자를 받았고, 2025년 6월에는 베이스벤처스와 실리콘밸리 투자사들로부터 60억원 규모의 시드 투자를 유치했다. 이후 회사는 화상회의 아바타에서 사용자를 대신해 일하는 개인 AI 에이전트로 사업의 중심을 옮겼고, 2026년 10월 한국에서 시범 서비스를 열었다.</p>
+<figure><img alt="AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지" height="840" loading="lazy" src="/img/411083d0/03.jpg" width="1200"/><figcaption>개발자가 다루는 프로그램 코드 화면(사진 Slashme, CC0, 커먼즈)</figcaption></figure>
+<h2 id="s5">클로드 코드와 무엇이 다른가</h2><p>같은 'AI 에이전트'라는 이름을 달았지만 피클과 앤트로픽의 클로드 코드는 일하는 곳과 맡는 일이 전혀 다르다. 클로드 코드는 개발자가 컴퓨터의 터미널이나 코드 편집기에서 쓰는 코딩 도구다. 프로젝트 폴더의 코드를 읽고, 파일을 고치고, 명령을 실행해 프로그램을 만들거나 고친다.</p><p>피클은 스마트폰 채팅창에서 쓰는 생활 비서다. 맡기는 일도 식당 예약, 고객센터 전화, 쇼핑, 친구와 약속 잡기처럼 일상 업무다. 클로드 코드가 주로 사용자의 컴퓨터 안에서 사용자가 허락한 폴더와 명령을 다룬다면, 피클은 회사 서버의 원격 브라우저와 전화 회선으로 바깥 서비스에 접속한다.</p><p>요금 구조도 다르다. 클로드 코드는 앤트로픽의 유료 구독(Pro 이상)이나 개발자용 API 계정으로 쓰고, 피클은 한국에서 무료로 쓰되 하루 사용량에 한도가 있다. 정리하면 클로드 코드는 코드를 대신 짜 주는 개발 동료, 피클은 전화와 예약을 대신 해 주는 생활 비서에 가깝다. 개발을 하지 않는 사람에게 클로드 코드는 쓸 일이 거의 없고, 반대로 프로그램 개발을 피클에 맡기기도 어렵다.</p>
+<h2 id="s6">누구에게 맞나, 피클이 잘 맞는 사람과 덜 맞는 사람</h2><p>가천대 최경진 교수(한국정보법학회장)는 지디넷코리아 칼럼에서 피클 인기의 더 큰 동인으로 세대의 성향 변화를 꼽았다. 디지털에 익숙한 20·30대와 그 아래 세대는 사람보다 화면과 AI를 거치는 쪽을 편하게 여기고, 전화 통화조차 부담스러워하는 이들에게 통화를 대신해 주는 비서는 단순한 도구 이상이라는 것이다.</p><p>코리아헤럴드가 앱 장터 후기 수백 건을 분석한 결과에서도 전화 대신 걸기에 대한 호응이 특히 컸다. 해외 호텔 문제 해결, 관공서 문의, 세금 자료 찾기 같은 일이었다. 다섯 살 아이를 키우는 워킹맘이 피클 덕분에 사업자 등록을 하고 물건을 팔기 시작했다는 후기도 있었다.</p>
+<ul><li>잘 맞는 사람: 전화 문의와 예약이 부담스럽거나 시간이 없는 직장인·자영업자</li><li>잘 맞는 사람: 메일·일정·쇼핑 앱을 여러 개 오가며 처리할 일이 많은 사람</li><li>잘 맞는 사람: AI가 한 일을 다시 확인하는 습관이 있는 사람</li><li>덜 맞는 사람: 금융·의료처럼 민감한 계정을 연결해야만 하는 일이 대부분인 사람</li><li>덜 맞는 사람: 한 글자만 틀려도 곤란한 서류 업무를 맡기려는 사람</li></ul>
+<figure><img alt="AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지" height="863" loading="lazy" src="/img/411083d0/04.jpg" width="1200"/><figcaption>전화 다이얼 화면이 켜진 스마트폰(사진 작자 미상, CC0, 커먼즈)</figcaption></figure>
+<h2 id="s7">어떻게 써야 효율적일까, 권한은 좁게 요청은 구체적으로</h2><p>피클을 잘 쓰는 사람들의 요령은 권한은 좁게, 요청은 구체적으로 주는 것이다. 주간경향이 만난 직장인 A씨(35)는 “민감한 정보가 있는 계정은 연동하지 않고 돈이 나가는 일은 반드시 (나에게) 승인을 받도록 설정하고 쓴다”고 말했다. 회사도 논란이 일자 AI가 알아서 할 수 있는 일의 권한을 3단계로 나누는 업데이트로 안전장치를 늘리고 있다고 밝혔다.</p>
+<ul><li>연결은 필요한 앱만: 메일·캘린더처럼 자주 쓰는 것부터, 금융·의료 계정은 빼기</li><li>결제·예약은 승인 뒤 진행: 돈이 나가는 일은 사람이 마지막에 누르기</li><li>요청은 시간·장소·인원까지: 조건을 넣으면 식당을 찾아 예약하고, 온라인 예약이 안 되면 직접 전화를 건다</li><li>통화는 실시간으로 지켜보기: 인원·시간·금액처럼 잘못 알아듣기 쉬운 숫자는 결과 요약에서 다시 확인</li><li>막힌 곳은 미리 알기: KTX 예매, 통신사 계정 상담, 네이버 고객센터처럼 접근을 막은 곳은 직접 처리</li><li>결과는 끝까지 확인: 앱 설명도 피클이 부정확하거나 예상과 다른 작업을 할 수 있다고 밝힌다</li></ul>
+<h2 id="s8">이용요금은 얼마인가, 한국은 무료에 하루 한도</h2><p>코리아헤럴드에 따르면 피클은 한국에서 사용량 한도가 있는 대신 완전히 무료다. 주간경향도 미국에서는 유료지만 한국에서는 무료로 쓸 수 있다고 전했다. 회사 도움말은 한국 계정은 모두 무료로 쓰고 따로 사는 유료 요금제는 없으며, 하루 사용량 한도가 매일 새벽 4시에 다시 채워진다고 안내한다. 대신 거는 전화는 하루에 걸 수 있는 횟수가 따로 정해져 있다.</p><p>한도를 다 쓴 날을 위해 앱 안에서 한도를 절반 또는 전부 다시 채우는 초기화 티켓을 판다. 다만 12월 8일 확인한 결과 티켓 값은 앱 장터와 회사 도움말의 표기가 서로 달랐다. 산다면 결제 화면에 뜨는 금액을 먼저 확인하는 편이 안전하다. 한때 팔던 월정액 상품 피클 플러스는 판매를 멈췄다.</p>
+<h3>피클 요금 구조(2026년 12월 8일 확인)</h3><table><tr><th>구분</th><th>한국</th><th>미국 등</th></tr><tr><td>기본 이용</td><td>무료</td><td>유료 요금제 가입</td></tr><tr><td>사용 한도</td><td>하루 한도, 새벽 4시 초기화</td><td>요금제별 주간 크레딧</td></tr><tr><td>추가 구매</td><td>한도 초기화 티켓</td><td>요금제 올리기·티켓</td></tr></table>
+<h2 id="s9">전문가들은 무엇을 걱정하고 무엇을 기대하나</h2><p>최경진 교수는 AI가 맺은 계약의 법적 효과가 시스템을 이용한 사람에게 돌아간다는 원칙을 2024년 유엔 국제상거래법위원회(UNCITRAL)의 자동화 계약 모델법이 세웠지만, 그 결과를 소비자가 모두 떠안는 것이 바람직한지는 다루지 못했다고 지적했다. 그는 AI 에이전트를 믿고 쓰려면 위임 증명, 접근 공정, 충실성이라는 세 조건이 필요하다고 제안했다.</p><p>숙명여대 조수영 교수(개인정보법)는 코리아헤럴드에 고객이 비밀번호를 스스로 넘겨줬더라도 플랫폼은 자동화된 에이전트를 막거나 제한할 법적 권리가 있다고 말했다. 확인되지 않은 로그인 때문에 정보 유출이 생기면 판매자가 과징금과 손해배상 책임을 질 수 있어서다. 반면 고려대 AI연구소 최병호 교수는 주간경향에 피클이 수십 분씩 걸리던 민원 연결의 불편을 대신 해결해 AI 활용을 사용자 중심으로 바꿨다고 평가했다.</p><p>해외도 같은 고민을 먼저 겪었다. 미국 연방통신위원회(FCC)는 2024년 2월, 사람 목소리를 만들어 내는 AI 기술도 전화소비자보호법(TCPA)이 규제하는 인공적이거나 미리 녹음된 목소리에 해당한다고 결정했다. 사전 동의 없이 AI 목소리로 거는 전화는 기존 로보콜 규제를 그대로 받는다는 뜻이다. 피클이 통화 첫머리에 AI임을 밝히도록 한 것도 이런 흐름과 맞닿아 있다.</p>
+<h3>피클과 클로드 코드 한눈에</h3><table><tr><th>구분</th><th>피클</th><th>클로드 코드</th></tr><tr><td>만든 곳</td><td>피클(한국인 창업, 샌프란시스코)</td><td>앤트로픽(미국)</td></tr><tr><td>쓰는 곳</td><td>스마트폰 앱 채팅·음성</td><td>터미널·코드 편집기</td></tr><tr><td>맡기는 일</td><td>전화·예약·쇼핑·약속</td><td>코드 읽기·고치기·명령 실행</td></tr><tr><td>요금</td><td>한국 무료(하루 한도)</td><td>유료 구독·API</td></tr><tr><td>주 사용자</td><td>일반 소비자</td><td>개발자</td></tr></table>
+<figure><img alt="AI 비서 피클 해부, 전화 대신 거는 원리부터 요금·만든 사람까지" height="801" loading="lazy" src="/img/411083d0/05.jpg" width="1200"/><figcaption>서울역 승강장의 KTX 열차(사진 Luke Ma, CC BY 2.0, 커먼즈)</figcaption></figure>
+<h2 id="s10">플랫폼의 빗장과 모두의 AI, 피클의 다음 장면은</h2><p>기업들은 문을 걸어 잠그고 있다. 헤럴드경제에 따르면 코레일은 11월 중순 피클 같은 자동화 프로그램의 승차권 예매 접근을 막았고, SK텔레콤·KT·LG유플러스는 고객센터를 통한 AI 대리 상담을 제한했다. 네이버는 대리 상담과 블로그·리뷰 작성을 막은 데 이어 네이버 계정 로그인 연동도 끊었고, 쿠팡은 사전 서면 승인을 받지 않은 외부 AI 에이전트의 접근을 막는 새 정책을 시행했다. 박 대표는 코리아헤럴드에 플랫폼의 차단은 일부 자신들의 잘못이기도 하다고 인정했다.</p><p>정부가 추진하는 국민 AI 서비스도 곧 나온다. 과학기술정보통신부는 우리 인공지능 모델로 개발한 「모두의 AI」 3개 서비스, 곧 SK텔레콤 에이닷올·카카오 톡톡박사·KT 이음큐브를 12월 15일 동시에 내놓는다고 발표했다. 주간경향은 정부가 모두의 AI에 피클의 접근을 허용할지를 참여 기업들과 논의할 예정이라고 전했다.</p><p>앞길은 두 갈래다. 플랫폼과 접근 규칙을 맺는다면 피클은 한국형 생활 비서의 본보기가 될 수 있다. 차단이 이어지면 전화 대행처럼 플랫폼을 거치지 않는 기능에 더 기대야 한다. 어느 쪽이든 AI에게 일을 맡겼을 때 누가 책임지느냐는 질문은 피클 하나의 문제가 아니라 곧 모든 이용자의 문제가 된다.</p>
+<h2 id="s11">자주 묻는 질문</h2><h3>피클은 정말 공짜인가</h3><p>한국에서는 무료다. 다만 하루 사용량 한도가 있어 새벽 4시에 다시 채워지고, 한도를 더 쓰고 싶으면 앱 안에서 유료 초기화 티켓을 사야 한다. 미국 등에서는 유료 요금제에 가입해야 한다.</p><h3>피클이 건 전화인지 받는 사람이 알 수 있나</h3><p>코리아헤럴드에 따르면 피클은 통화 첫머리에 자신이 AI 비서임을 스스로 밝히고, 사용자는 이 안내를 끌 수 없다.</p><h3>개인정보는 안전한가</h3><p>주간경향에 따르면 비밀번호 같은 인증 정보는 암호화되지만, 연결된 서비스에서 가져온 메일과 일정은 AI가 기억해 계속 활용한다. 민감한 계정은 연결하지 않는 편이 안전하다.</p><h3>클로드 코드로 피클 같은 일을 시킬 수 있나</h3><p>목적이 다르다. 클로드 코드는 개발자가 코드를 읽고 고치는 데 쓰는 도구라 식당 예약 전화나 쇼핑 대행 같은 생활 업무용으로 만들어지지 않았다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>AI 비서가 잘못 예약하거나 결제했다면 책임은 누가 져야 할까</li><li>플랫폼이 AI 에이전트를 막는 것은 보안을 위한 것일까, 고객을 놓치지 않으려는 것일까</li></ol></div>
+<h2 id="s12">참고한 자료</h2><ul><li><a href="https://msit.go.kr/bbs/view.do?bbsSeqNo=94&amp;mId=307&amp;mPid=208&amp;nttSeqNo=3188032&amp;sCode=user" rel="nofollow">과학기술정보통신부, 「12월 15일(화), 우리 인공지능 모델로 개발한 「모두의 AI」 3개 서비스 동시 출시」, 2026-12</a></li><li><a href="https://arxiv.org/abs/2309.07864" rel="nofollow">arXiv(푸단대 연구진), 「The Rise and Potential of Large Language Model Based Agents: A Survey」, 2023-09-19</a></li><li><a href="https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf" rel="nofollow">미국 연방통신위원회(FCC), 「Declaratory Ruling FCC 24-17: AI Technologies and Unwanted Robocalls」, 2024-02-08</a></li><li><a href="https://www.koreaherald.com/article/10958329" rel="nofollow">코리아헤럴드, 「Quickly backed by 700,000 users, Silicon Valley startup employs AI to make calls and shop on users' behalf」, 2026-12-03</a></li><li><a href="https://mbiz.heraldcorp.com/article/10959594" rel="nofollow">헤럴드경제, 「AI agent app Pickle surpasses Google's Gemini in South Korea within a month of launch」, 2026-12-05</a></li><li><a href="https://weekly.khan.co.kr/article/202612041429001" rel="nofollow">주간경향, 「보안·책임 공백에 피클 접속 막고 법적 논의 착수」, 2026-12-04</a></li><li><a href="https://etnews.com/20261123000346" rel="nofollow">전자신문, 「AI 에이전트 피클, 앱마켓 상위권」, 2026-11-23</a></li><li><a href="https://www.fnnews.com/news/202612050900514764" rel="nofollow">파이낸셜뉴스(뉴시스), 「이용자 대신 예약·문의 도맡는 'AI 비서'…전화 받는 식당·병원 직원도 '당황'」, 2026-12-05</a></li><li><a href="https://zdnet.co.kr/view?no=20261205102539" rel="nofollow">지디넷코리아(최경진 칼럼), 「피클이 쏘아올린 질문...AI를 무엇으로 믿을까」, 2026-12-05</a></li><li><a href="https://www.mt.co.kr/future/2025/06/07/2025060516512317827" rel="nofollow">머니투데이, 「"10억명이 매일 쓰게" 실리콘밸리 투자사들, 이유있는 60억 베팅」, 2025-06-07</a></li><li><a href="https://apps.apple.com/kr/app/id6795790129" rel="nofollow">애플 앱스토어, 「피클: 나만의 AI 에이전트」, 2026-12-08</a></li></ul>
+<p class="src">최종 확인 2026-12-08. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#피클 #AI비서 #AI에이전트 #클로드코드 #모두의AI #와이콤비네이터 #전화대행 #생활AI</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0&amp;text=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0&amp;title=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80&amp;body=AI%20%EB%B9%84%EC%84%9C%20%ED%94%BC%ED%81%B4%20%ED%95%B4%EB%B6%80%2C%20%EC%A0%84%ED%99%94%20%EB%8C%80%EC%8B%A0%20%EA%B1%B0%EB%8A%94%20%EC%9B%90%EB%A6%AC%EB%B6%80%ED%84%B0%20%EC%9A%94%EA%B8%88%C2%B7%EB%A7%8C%EB%93%A0%20%EC%82%AC%EB%9E%8C%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261208-411083d0">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251228-49bdccac"><img src="/img/49bdccac/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">2026년 기술 예고, 접이식 아이폰은 나왔고 사이버캡은 오스틴에 머물러<span class="rc">시사와 공부(AI·IT) · 2025-12-28</span></span></a></li><li><a href="/posts/2025/20251219-d6d59755"><img src="/img/d6d59755/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 자판기가 속은 이유, 긴 맥락에서 목표 놓치기 쉬운 에이전트 구조<span class="rc">시사와 공부(AI·IT) · 2025-12-19</span></span></a></li><li><a href="/posts/2024/20241115-412668ff"><img src="/img/412668ff/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">직장인 66.5%가 쓰는 AI, 분야 지도와 읽을 책은<span class="rc">시사와 공부(AI·IT) · 2024-11-15</span></span></a></li><li><a href="/posts/2026/20260722-41b02c28"><img src="/img/41b02c28/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">신진서, 두 점 접바둑서 복잡한 싸움 피해 카타고에 2연승<span class="rc">시사와 공부(AI·IT) · 2026-07-22</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
