@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-c8e3f808">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-c8e3f808">
+<meta property="og:title" content="이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="이스라엘 가디 아이젠코트가 2026년 12월 6일 120석 크네세트의 과반에 못 미치는 47석으로 정부를 꾸렸다고 대통령에게 알렸다. 이스라엘 법은 신임투표에서 찬성이 반대보다 많기만 하면 정부를 출범시키므로, 19석을 가진 아랍계 두 정당의 선택이 승부를 가른다. 이">
+<meta property="og:description" content="이스라엘 가디 아이젠코트가 2026년 12월 6일 120석 크네세트의 과반에 못 미치는 47석으로 정부를 꾸렸다고 대통령에게 알렸다. 이스라엘 법은 신임투표에서 찬성이 반대보다 많기만 하면 정부를 출범시키므로, 19석을 가진 아랍계 두 정당의 선택이 승부를 가른다. 이">
+<meta property="og:image" content="https://thevivatimes.com/img/c8e3f808/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/c8e3f808/01.jpg">
+<meta name="twitter:title" content="이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T09:10:36+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범", "description": "이스라엘 가디 아이젠코트가 2026년 12월 6일 120석 크네세트의 과반에 못 미치는 47석으로 정부를 꾸렸다고 대통령에게 알렸다. 이스라엘 법은 신임투표에서 찬성이 반대보다 많기만 하면 정부를 출범시키므로, 19석을 가진 아랍계 두 정당의 선택이 승부를 가른다. 이", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T09:10:36+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-c8e3f808"}, "url": "https://thevivatimes.com/posts/2026/20261209-c8e3f808", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 3502, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/c8e3f808/01.jpg", "width": 1200, "height": 801}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범", "item": "https://thevivatimes.com/posts/2026/20261209-c8e3f808"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-c8e3f808</p><h1>이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 12월 09일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808&amp;text=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808&amp;title=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94&amp;body=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">이스라엘 가디 아이젠코트가 2026년 12월 6일 120석 크네세트의 과반에 못 미치는 47석으로 정부를 꾸렸다고 대통령에게 알렸다. 이스라엘 법은 신임투표에서 찬성이 반대보다 많기만 하면 정부를 출범시키므로, 19석을 가진 아랍계 두 정당의 선택이 승부를 가른다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">이스라엘 새 정부는 지금 어디까지 왔나</a></li><li><a href="#s2">과반이 아닌데 어떻게 정부가 서나</a></li><li><a href="#s3">이스라엘은 이런 정부를 겪어 봤나</a></li><li><a href="#s4">표 계산은 어떻게 갈리나</a></li><li><a href="#s5">이스라엘 소식을 볼 때 무엇을 확인하나</a></li><li><a href="#s6">신임투표 뒤에는 어떻게 되나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>10월 27일 총선에서 네타냐후 진영 53석, 아이젠코트 진영 48석으로 어느 쪽도 61석에 못 미쳤다.</li><li>아이젠코트 연정 47석, 네타냐후에게 남은 의원 46석, 나머지 27석이 캐스팅보트다.</li><li>정부를 세우는 데는 단순 다수, 무너뜨리는 데는 61석 불신임이 필요하다.</li><li>12월 9일 현재 아이젠코트는 총리 지명자이고 네타냐후가 과도 총리다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>크네세트(Knesset)</b>: 이스라엘의 단원제 의회로 의원 120명이며, 총리와 내각은 크네세트의 신임을 받아야 출범한다.</li><li><b>소수 정부</b>: 연정에 참여한 정당의 의석이 의회 과반에 못 미치는 정부로, 연정 밖 정당의 지지나 기권에 기대 유지된다.</li><li><b>건설적 불신임</b>: 정부를 끌어내리려면 단순 반대가 아니라 정해진 과반의 찬성이 필요하도록 한 제도로, 이스라엘은 61석이 기준이다.</li></ul></div>
+<figure><img alt="이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범" height="801" loading="lazy" src="/img/c8e3f808/01.jpg" width="1200"/><figcaption>총리 지명자 가디 아이젠코트 (Yahav Trudler, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s1">이스라엘 새 정부는 지금 어디까지 왔나</h2><p>2026년 10월 27일 총선에서 리쿠드가 27석으로 제1당이 됐지만 네타냐후 진영은 53석, 아이젠코트 진영은 48석에 그쳤다. 아랍계 정당은 사상 최다인 19석을 얻었다. 헤르초그 대통령은 의원 67명의 추천을 받은 아이젠코트에게 정부 구성을 맡겼다. 네타냐후 추천은 46명이었다(알자지라).</p><p>아이젠코트는 마감 몇 시간 전인 12월 6일 밤 정부 구성을 알렸다. 연정은 야샤르!와 예시 아티드, 민주당, 이스라엘 베이테누, 그리고 나프탈리 베네트 전 총리 정당을 떠난 의원 6명으로 이뤄졌다. NPR과 알자지라는 신임투표가 수요일인 12월 9일(현지 시각)에 열릴 것으로 내다봤다.</p>
+<h2 id="s2">과반이 아닌데 어떻게 정부가 서나</h2><p>이스라엘 기본법(정부)은 대통령에게 구성을 맡은 의원에게 28일을 주고, 대통령이 모두 14일 안에서 연장할 수 있게 했다. 정부는 크네세트에 정책 방향과 각료 구성을 밝히고 신임을 요청하며, 크네세트가 신임을 표하는 순간 출범한다(크네세트 기본법 원문).</p><p>신임투표는 출석 의원 가운데 찬성이 반대보다 많으면 통과한다. 반대로 정부를 무너뜨리는 불신임안에는 61명의 절대 과반이 필요하다고 이스라엘민주주의연구소(IDI)의 오페르 케니그 연구원이 설명했다(JTA). 세우기는 쉽고 넘어뜨리기는 어려운 구조라 소수 정부도 버틸 여지가 생긴다.</p>
+<figure><img alt="이스라엘 아이젠코트 47석 소수 정부, 찬성이 반대보다 많으면 출범" height="800" loading="lazy" src="/img/c8e3f808/02.jpg" width="1200"/><figcaption>예루살렘의 크네세트 건물 (Gary Todd, CC0)</figcaption></figure>
+<h2 id="s3">이스라엘은 이런 정부를 겪어 봤나</h2><p>케니그 연구원은 1990년대 시몬 페레스가 정부 구성을 대통령에게 알렸지만 자기 연정 의원 2명이 신임투표에 나타나지 않아 표결이 무산된 일을 들었다(JTA). 통보만으로는 아무것도 보장되지 않는다는 교훈이다.</p><p>아랍계 정당을 끌어들인 정부도 처음이 아니다. 알자지라는 2021~22년 집권한 정부를 비슷한 선례로 꼽았다. 다만 분석가 님로드 플라셴베르크는 그때는 가자 전쟁과 이스라엘 사회의 급진화 이전이었다며 지금은 가 보지 않은 길이라고 평가했다(알자지라).</p>
+<h2 id="s4">표 계산은 어떻게 갈리나</h2><p>JTA에 따르면 연정 47석, 네타냐후에게 남은 의원 46석이고 베네트를 포함한 나머지 27명의 표가 정해지지 않았다. 토라유대교연합(UTJ) 7석이 합류하면 연정은 커지지만, 이 정당은 초정통파 청년의 병역 면제를 조건으로 내걸었다(NPR).</p><p>아랍계 공동명단(11석)과 라암(8석)은 입각하지 않고 밖에서 지지하는 쪽으로 기울었다. NPR은 아랍계 정당들이 불신임 표결을 막아 줄 것이라고 전했다. 리쿠드는 이를 두고 테러를 지지하는 세력이 좌우하는 정부라고 비판했다(JTA).</p>
+<h3>제26대 크네세트 총선 결과 (2026년 10월 27일, 중앙선거관리위원회 최종 집계)</h3><table><tr><th>정당</th><th>의석</th><th>득표율</th></tr><tr><td>리쿠드(네타냐후)</td><td>27</td><td>20.51%</td></tr><tr><td>야샤르!(아이젠코트)</td><td>21</td><td>16.05%</td></tr><tr><td>베야하드(베네트·라피드)</td><td>12</td><td>9.35%</td></tr><tr><td>공동명단(아랍계)</td><td>11</td><td>8.80%</td></tr><tr><td>민주당(골란)</td><td>8</td><td>6.44%</td></tr><tr><td>라암(아랍계)</td><td>8</td><td>5.93%</td></tr><tr><td>이스라엘 베이테누(리베르만)</td><td>7</td><td>5.93%</td></tr><tr><td>오츠마 예후디트(벤그비르)</td><td>7</td><td>5.74%</td></tr><tr><td>토라유대교연합</td><td>7</td><td>5.49%</td></tr><tr><td>샤스</td><td>6</td><td>5.26%</td></tr><tr><td>종교시온주의·제후트</td><td>6</td><td>5.11%</td></tr></table>
+<h2 id="s5">이스라엘 소식을 볼 때 무엇을 확인하나</h2><p>신임투표 전후 쏟아지는 보도를 읽을 때는 몇 가지 기준으로 걸러 보면 흐름이 보인다.</p>
+<ul><li>연정 합의문 공개 여부: 표결 24시간 전까지 공개해야 함</li><li>찬성·반대·기권 숫자: 과반이 아니라 찬성과 반대의 차이</li><li>토라유대교연합의 연정 참여 여부와 병역 면제 합의 내용</li><li>연정 의원 이탈 여부: 페레스 때처럼 불참 2명이 결과를 바꿈</li></ul>
+<h2 id="s6">신임투표 뒤에는 어떻게 되나</h2><p>기본 시나리오는 아랍계 정당의 기권이나 찬성 속에 신임투표를 통과해 아이젠코트가 총리로 취임하는 것이다. 이 경우에도 법안과 예산마다 연정 밖 표를 모아야 해 불안정은 이어진다.</p><p>토라유대교연합이 합류하면 연정은 54석으로 커져 안정도가 높아진다. 신임투표에서 지면 대통령이 다른 의원, 아마도 네타냐후에게 기회를 줄 수 있다(JTA). 그마저 실패하면 기본법에 따라 다시 선거로 갈 수 있다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>아이젠코트는 이미 이스라엘 총리인가</h3><p>아니다. 12월 9일 현재 총리 지명자다. 크네세트 신임투표를 통과하고 충성 선서를 해야 총리가 되며, 그때까지는 네타냐후가 과도 총리다.</p><h3>이번 총선 투표율은 얼마였나</h3><p>중앙선거관리위원회 최종 집계로 선거권자 7,331,981명 가운데 5,717,397명이 투표해 77.98%였다.</p><h3>아랍계 정당이 정부에 들어가나</h3><p>입각하지 않고 연정 밖에서 지지하는 방식이 거론된다. 공동명단 대표 유세프 자바린도 입각 협상을 부인했다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>세우기는 쉽고 무너뜨리기는 어려운 제도는 정치 안정에 도움이 될까</li><li>연정 밖 정당의 지지에 기댄 정부는 어디까지 정책을 밀고 나갈 수 있을까</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://votes26.bechirot.gov.il/" rel="nofollow">이스라엘 중앙선거관리위원회, 「제26대 크네세트 선거 최종 공식 결과」, 2026-11-04</a></li><li><a href="https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheGovernment.pdf" rel="nofollow">크네세트, 「Basic Law: The Government」, 2026-12-09</a></li><li><a href="https://www.npr.org/2026/12/06/nx-s1-6065501/israels-gadi-eisenkot-announces-formation-of-government" rel="nofollow">NPR, 「Israel's Gadi Eisenkot announces formation of government」, 2026-12-06</a></li><li><a href="https://www.aljazeera.com/news/2026/12/6/eisenkot-secures-agreement-to-form-government-in-israel" rel="nofollow">알자지라, 「Eisenkot says Israel emergency government clinched, ousting Netanyahu」, 2026-12-06</a></li><li><a href="https://www.aljazeera.com/news/2026/12/7/gadi-eisenkots-poisoned-chalice" rel="nofollow">알자지라, 「Gadi Eisenkot's incoming Israeli gov't facing myriad challenges」, 2026-12-07</a></li><li><a href="https://www.aljazeera.com/news/2026/11/7/israels-president-picks-eisenkot-over-netanyahu-to-form-next-government" rel="nofollow">알자지라, 「Israel's president picks Eisenkot over Netanyahu to form next government」, 2026-11-07</a></li><li><a href="https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now" rel="nofollow">JTA, 「Eisenkot says he has a government. What happens now?」, 2026-12-07</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#이스라엘새정부 #아이젠코트 #네타냐후 #크네세트 #신임투표 #소수정부 #이스라엘총선</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808&amp;text=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808&amp;title=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94&amp;body=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%95%84%EC%9D%B4%EC%A0%A0%EC%BD%94%ED%8A%B8%2047%EC%84%9D%20%EC%86%8C%EC%88%98%20%EC%A0%95%EB%B6%80%2C%20%EC%B0%AC%EC%84%B1%EC%9D%B4%20%EB%B0%98%EB%8C%80%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%20%EC%B6%9C%EB%B2%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-c8e3f808">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250914-263afd68"><img src="/img/263afd68/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">네팔 Z세대 시위 1년, 소셜미디어 차단 뒤에 쌓여 있던 문제<span class="rc">시사와 공부(AI·IT) · 2025-09-14</span></span></a></li><li><a href="/posts/2026/20260106-6fb5a383"><img src="/img/6fb5a383/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">그린란드 방위협정, 1951년 협정 고쳐 써 나토 동맹 갈등 봉합<span class="rc">시사와 공부(AI·IT) · 2026-01-06</span></span></a></li><li><a href="/posts/2026/20260108-51e1b24b"><img src="/img/51e1b24b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">그린란드 1951년 방위협정, 미국은 주권 대신 방위구역 운영권 얻어<span class="rc">시사와 공부(AI·IT) · 2026-01-08</span></span></a></li><li><a href="/posts/2026/20260909-209e6765"><img src="/img/209e6765/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">오픈AI 나비에-스토크스 증명, 외력 있는 명제 C·D만 풀려… A·B는 아직 열려<span class="rc">시사와 공부(AI·IT) · 2026-09-09</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
