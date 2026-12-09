@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-ef22a647">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-ef22a647">
+<meta property="og:title" content="달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="문화가 있는 날은 2026년 4월 1일부터 매달 마지막 수요일에서 매주 수요일로 넓어졌다. 박물관·궁궐·도서관 같은 공공시설 혜택은 매주 받을 수 있지만, 영화 할인은 매달 둘째와 마지막 수요일 오후 5~9시에만 성인 1만 원, 청소년 8,000원이다. 이 글의 핵심 ">
+<meta property="og:description" content="문화가 있는 날은 2026년 4월 1일부터 매달 마지막 수요일에서 매주 수요일로 넓어졌다. 박물관·궁궐·도서관 같은 공공시설 혜택은 매주 받을 수 있지만, 영화 할인은 매달 둘째와 마지막 수요일 오후 5~9시에만 성인 1만 원, 청소년 8,000원이다. 이 글의 핵심 ">
+<meta property="og:image" content="https://thevivatimes.com/img/ef22a647/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/ef22a647/01.jpg">
+<meta name="twitter:title" content="달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T10:01:46+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일", "description": "문화가 있는 날은 2026년 4월 1일부터 매달 마지막 수요일에서 매주 수요일로 넓어졌다. 박물관·궁궐·도서관 같은 공공시설 혜택은 매주 받을 수 있지만, 영화 할인은 매달 둘째와 마지막 수요일 오후 5~9시에만 성인 1만 원, 청소년 8,000원이다. 이 글의 핵심 ", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T10:01:46+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-ef22a647"}, "url": "https://thevivatimes.com/posts/2026/20261209-ef22a647", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3659, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/ef22a647/01.jpg", "width": 1200, "height": 798}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일", "item": "https://thevivatimes.com/posts/2026/20261209-ef22a647"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-ef22a647</p><h1>달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 09일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647&amp;text=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647&amp;title=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC&amp;body=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">문화가 있는 날은 2026년 4월 1일부터 매달 마지막 수요일에서 매주 수요일로 넓어졌다. 박물관·궁궐·도서관 같은 공공시설 혜택은 매주 받을 수 있지만, 영화 할인은 매달 둘째와 마지막 수요일 오후 5~9시에만 성인 1만 원, 청소년 8,000원이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">오늘 수요일, 무엇이 달라졌나</a></li><li><a href="#s2">왜 영화만 날짜가 다른가</a></li><li><a href="#s3">12년 동안 어떻게 바뀌어 왔나</a></li><li><a href="#s4">같은 시기 다른 나라는 어떻게 하나</a></li><li><a href="#s5">잘 외워서 누구보다 잘 쓰는 요령</a></li><li><a href="#s6">앞으로 무엇을 보면 되나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>문화기본법 시행령 개정안이 3월 3일 국무회의를 통과해 4월 1일부터 매주 수요일이 문화가 있는 날이 됐다.</li><li>영화 할인은 월 1회 7,000원에서 5월부터 월 2회 성인 1만 원·청소년 8,000원으로 바뀌었다.</li><li>국가유산청은 조선왕릉부터 덕수궁, 창덕궁·창경궁·종묘 순으로 수요일 무료 개방을 넓히고 경복궁은 추후 검토한다.</li><li>기억 요령은 '공공은 매주, 영화는 둘째와 끝, 다섯 시부터 아홉 시'다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>문화가 있는 날(문화요일)</b>: 문화기본법 12조에 근거해 수요일마다 전국 2천여 개 문화시설이 할인·무료 개방·연장 개방·특별 프로그램을 여는 제도다.</li><li><b>두 배 대출</b>: 문화가 있는 날 도서관에서 평소의 두 배만큼 책을 빌려주는 서비스다.</li><li><b>자율 운영</b>: 영화관 같은 민간 시설이 할인 날짜와 폭을 경영 여건에 맞춰 스스로 정하는 방식이다.</li></ul></div>
+<figure><img alt="달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일" height="798" loading="lazy" src="/img/ef22a647/01.jpg" width="1200"/><figcaption>수요일 밤까지 문을 여는 국립중앙박물관 (Tristan Surtel, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">오늘 수요일, 무엇이 달라졌나</h2><p>오늘은 이달 둘째 수요일이라 매주 열리는 공공시설 혜택에 영화 할인까지 겹친다. 문화체육관광부는 '문화가 있는 날'을 매달 마지막 수요일에서 매주 수요일로 넓히는 문화기본법 시행령 개정안이 3월 3일 국무회의에서 의결됐다고 밝혔다(문체부 정책브리핑). 시행은 4월 1일부터다.</p><p>지역문화통합정보시스템은 공연장·미술관·도서관·박물관·영화관·스포츠 시설 등 전국 2천여 개 시설이 참여한다고 안내한다. 혜택은 네 갈래다. 국공립 시설 연장 개방, 관람료 할인이나 무료 개방, 도서 두 배 대출, 수요일 특별 프로그램이다.</p>
+<h2 id="s2">왜 영화만 날짜가 다른가</h2><p>정부는 같은 할인을 네 번으로 늘리는 대신 구조를 바꿨다. 국공립 기관은 '수요일 특화 기획 프로그램'을 강화하고, 민간 기관과 업계는 경영 여건과 특성에 맞춰 할인·행사·특별 프로그램을 자율로 기획한다(문체부 정책브리핑).</p><p>그래서 영화관은 매주가 아니라 매달 둘째와 마지막 수요일 오후 5시부터 9시까지만 성인 1만 원, 청소년 8,000원을 받는다. 정책주간지 K-공감은 IMAX·4DX 같은 특별관은 빠질 수 있으니 예매할 때 확인하라고 안내했다.</p>
+<figure><img alt="달라진 문화가 있는 날, 공공시설은 매주 수요일·영화는 둘째와 마지막 수요일" height="800" loading="lazy" src="/img/ef22a647/02.jpg" width="1200"/><figcaption>수요일 무료 개방 대상인 덕수궁 대한문 (lumoplank, CC0)</figcaption></figure>
+<h2 id="s3">12년 동안 어떻게 바뀌어 왔나</h2><p>제도는 2014년 1월 매달 마지막 수요일로 시작했다. 참여율은 도입 초기 28.4%에서 2024년 66.3%로 올랐다(뉴시스). 한 달 한 번이던 시절 영화는 7,000원이었고, 2025년 7월 30일 문화가 있는 날에는 86만 명이 영화관을 찾았다(주간경향).</p><p>2026년에는 변화가 잇달았다. 3월 3일 의결, 4월 1일 매주 시행, 5월 영화 할인 월 2회 전환이다. 국가유산청은 조선왕릉을 5월 27일부터 매주 수요일 무료로 열고, 덕수궁은 8월, 창덕궁·창경궁·종묘는 10월부터 넓히겠다고 밝혔다. 경복궁은 혼잡과 안전 문제로 적용 시기를 추후 검토하기로 했다(경향신문).</p>
+<h2 id="s4">같은 시기 다른 나라는 어떻게 하나</h2><p>프랑스 루브르 박물관은 매달 첫째 금요일 오후 6시 이후 무료로 연다. 7·8월은 빠진다(루브르 누리집). 영국 자연사박물관은 상설 전시관을 늘 무료로 연다(자연사박물관 누리집). 한국은 '매주 같은 요일'에 영화관·궁궐·도서관까지 여러 시설을 묶은 점이 다르다.</p><p>김용섭 문체부 지역문화정책관은 "이번 '문화가 있는 날' 확대 개편은 국민이 언제 어디서든 원하는 문화를 쉽게 누릴 수 있는 '문화 일상화'의 전환점이 될 것"이라고 말했다(뉴시스). 다만 한 달에 한 번 영화만 보던 사람에게는 7,000원이 1만 원이 된 셈이라 체감은 시설마다 다르다.</p>
+<h3>문화가 있는 날 시설별 혜택 비교 (2026년 12월 기준)</h3><table><tr><th>시설</th><th>언제</th><th>무엇</th><th>기억 말</th></tr><tr><td>영화관(멀티플렉스)</td><td>매달 둘째·마지막 수요일 오후 5~9시</td><td>성인 1만 원·청소년 8,000원, 특별관 제외 가능</td><td>둘째·끝, 5~9</td></tr><tr><td>국립중앙박물관</td><td>수·토요일 오후 9시까지</td><td>상설전 무료, 야간 관람</td><td>수·토 밤 9시</td></tr><tr><td>궁궐·조선왕릉</td><td>매주 수요일(시설별 단계 적용)</td><td>무료 개방, 경복궁은 추후 검토</td><td>궁은 공지 확인</td></tr><tr><td>도서관</td><td>매주 수요일(참여 도서관)</td><td>도서 두 배 대출</td><td>많이</td></tr><tr><td>공연장·지역 시설</td><td>매주 수요일</td><td>할인·무료·특별 프로그램</td><td>다양하게</td></tr></table>
+<h2 id="s5">잘 외워서 누구보다 잘 쓰는 요령</h2><p>복잡해 보여도 규칙은 다섯 줄이면 된다.</p>
+<ul><li>수요일은 문화요일: 박물관·궁궐·도서관 같은 공공시설 혜택은 매주 수요일이다.</li><li>영화는 '둘째·끝, 5~9, 만·팔천': 둘째와 마지막 수요일, 오후 5~9시 회차, 성인 1만 원·청소년 8,000원.</li><li>박물관은 '수·토 밤 9시': 국립중앙박물관은 수요일과 토요일 오후 9시까지 열고 상설전은 무료다.</li><li>네 혜택은 '길·쉽·많·다': 길게(연장 개방), 쉽게(할인·무료), 많이(두 배 대출), 다양하게(특별 프로그램).</li><li>달력 표시법: 매달 1일에 수요일 전부 동그라미, 둘째·마지막 수요일엔 별을 그린다. 갈 곳은 지역문화통합정보시스템에서 지역·날짜별로 찾는다.</li></ul>
+<h2 id="s6">앞으로 무엇을 보면 되나</h2><p>남은 갈림길은 경복궁의 수요일 무료 개방 시기와 영화 할인 횟수다. 문체부는 농어촌·산간 같은 문화 소외 지역에서 맞춤 공연을 연간 450여 회 연다고 밝혔다(ZDNet). 혜택은 기관이 자율로 정하므로, 갈 곳의 공지를 수요일 전날 확인하는 습관이 가장 확실하다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>12월에는 언제 영화 할인을 받나</h3><p>규칙대로면 둘째 수요일인 9일과 마지막 수요일인 30일이다. 오후 5시에서 9시 사이 회차가 대상이고 특별관은 빠질 수 있다.</p><h3>신청이나 회원 가입이 필요한가</h3><p>필요 없다. 참여 시설을 찾아 방문하면 된다. 공연·체험 프로그램은 사전 예약이 필요할 수 있다(K-공감).</p><h3>경복궁도 수요일마다 무료인가</h3><p>아직 아니다. 국가유산청은 혼잡과 안전 문제를 이유로 경복궁의 적용 시기를 추후 검토하기로 했다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>공공은 매주, 민간은 자율로 나눈 방식은 혜택을 넓혔을까 좁혔을까</li><li>혜택 날짜가 시설마다 다를 때 정부는 어떻게 알려야 할까</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.culture.go.kr/local/wday/cltrDay.do" rel="nofollow">지역문화통합정보시스템, 「문화가 있는 날 소개」, 2026-12-09</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148960355" rel="nofollow">문화체육관광부 정책브리핑, 「4월부터 매주 수요일은 '문화요일' — 「문화기본법」 시행령 개정」, 2026-03-05</a></li><li><a href="https://m.korea.kr/news/policyNewsView.do?newsId=148969629" rel="nofollow">정책주간지 K-공감, 「매주 수요일은 문화데이! 부담 없이 일상에 예술을!」, 2026-08-07</a></li><li><a href="https://www.mcst.go.kr/site/s_notice/tv/tvView.jsp?pSeq=2633" rel="nofollow">문화체육관광부, 「수요일은 문화가 있는 날···영화관 할인도 확대」, 2026-04-06</a></li><li><a href="https://www.museum.go.kr/ENG/contents/E0101010000.do" rel="nofollow">국립중앙박물관, 「Hours &amp; Admission」, 2026-12-09</a></li><li><a href="https://www.nhm.ac.uk/visit.html" rel="nofollow">영국 자연사박물관, 「Visit」, 2026-12-09</a></li><li><a href="https://www.newsis.com/view/NISX20260303_0003532145" rel="nofollow">뉴시스, 「'문화가 있는 날' 매주 수요일로 확대…민간 할인은 자율 운영 전환」, 2026-03-03</a></li><li><a href="https://www.khan.co.kr/article/202605260926001/" rel="nofollow">경향신문, 「세계유산 조선왕릉, 매주 수요일 무료 개방…궁궐 무료 개방도 확대」, 2026-05-26</a></li><li><a href="https://www.khan.co.kr/article/202508100914011" rel="nofollow">주간경향, 「할인권이 몰고 온 최다 관객 기록…그러나 진짜 문제는 콘텐츠」, 2025-08-10</a></li><li><a href="https://zdnet.co.kr/view/?no=20260401131429" rel="nofollow">ZDNet Korea, 「"이제 매주 즐긴다"… '문화가 있는 날' 전면 확대, 뭐가 달라지나」, 2026-04-01</a></li><li><a href="https://www.louvre.fr/en/visit/hours-admission" rel="nofollow">루브르 박물관, 「Hours &amp; Admission」, 2026-12-09</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#문화가있는날 #문화요일 #매주수요일 #영화할인 #궁궐무료 #국립중앙박물관 #두배대출</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647&amp;text=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647&amp;title=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC&amp;body=%EB%8B%AC%EB%9D%BC%EC%A7%84%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%2C%20%EA%B3%B5%EA%B3%B5%EC%8B%9C%EC%84%A4%EC%9D%80%20%EB%A7%A4%EC%A3%BC%20%EC%88%98%EC%9A%94%EC%9D%BC%C2%B7%EC%98%81%ED%99%94%EB%8A%94%20%EB%91%98%EC%A7%B8%EC%99%80%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%98%EC%9A%94%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-ef22a647">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20260929-6bc02812"><img src="/img/6bc02812/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">매주 수요일 문화가 있는 날, 혜택 시설마다 달라 조건 확인해야<span class="rc">생활정보·비교순위 · 2026-09-29</span></span></a></li><li><a href="/posts/2026/20261208-b1503269"><img src="/img/b1503269/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">GS25 알뜰 이용법, 마감할인 최대 45%·증정품은 앱 냉장고에<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20260803-dbd8c210"><img src="/img/dbd8c210/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">모바일 티머니로 K-패스(모두의카드) 환급받는 법<span class="rc">생활정보·비교순위 · 2026-08-03</span></span></a></li><li><a href="/posts/2026/20261208-52cd27ff"><img src="/img/52cd27ff/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">무빈소 장례 4년 새 60% 늘어… 서울 시립병원 두 곳 전용실 운영<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
