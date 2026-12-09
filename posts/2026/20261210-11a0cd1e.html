@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261210-11a0cd1e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261210-11a0cd1e">
+<meta property="og:title" content="연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 중앙은행 연방준비제도(연준)는 2026년 12월 9일 기준금리를 연 4.00~4.25%로 0.25%포인트 올렸다. 함께 낸 점도표에서 참석자 18명 중 17명은 2027년 말 금리를 지금보다 높게 봤다. 다만 점도표는 약속이 아니며, 석 달마다 새로 내는 전망에서">
+<meta property="og:description" content="미국 중앙은행 연방준비제도(연준)는 2026년 12월 9일 기준금리를 연 4.00~4.25%로 0.25%포인트 올렸다. 함께 낸 점도표에서 참석자 18명 중 17명은 2027년 말 금리를 지금보다 높게 봤다. 다만 점도표는 약속이 아니며, 석 달마다 새로 내는 전망에서">
+<meta property="og:image" content="https://thevivatimes.com/img/11a0cd1e/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/11a0cd1e/photo.jpg">
+<meta name="twitter:title" content="연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체">
+<meta property="article:published_time" content="2026-12-10T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체", "description": "미국 중앙은행 연방준비제도(연준)는 2026년 12월 9일 기준금리를 연 4.00~4.25%로 0.25%포인트 올렸다. 함께 낸 점도표에서 참석자 18명 중 17명은 2027년 말 금리를 지금보다 높게 봤다. 다만 점도표는 약속이 아니며, 석 달마다 새로 내는 전망에서", "datePublished": "2026-12-10T09:00:00+09:00", "dateModified": "2026-12-10T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261210-11a0cd1e"}, "url": "https://thevivatimes.com/posts/2026/20261210-11a0cd1e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 4440, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/11a0cd1e/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체", "item": "https://thevivatimes.com/posts/2026/20261210-11a0cd1e"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261210-11a0cd1e</p><h1>연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 10일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e&amp;text=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e&amp;title=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4&amp;body=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2026년 6월 FOMC 회견의 케빈 워시 의장" height="800" src="/img/11a0cd1e/photo.jpg" width="1200"/><figcaption>2026년 6월 FOMC 회견의 케빈 워시 의장<br/>사진: Federal Reserve · <a href="https://commons.wikimedia.org/wiki/File:Chairman_Warsh_answers_reporters%27_questions_at_the_FOMC_press_conference_on_June_17,_2026_(2).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">미국 중앙은행 연방준비제도(연준)는 2026년 12월 9일 기준금리를 연 4.00~4.25%로 0.25%포인트 올렸다. 함께 낸 점도표에서 참석자 18명 중 17명은 2027년 말 금리를 지금보다 높게 봤다. 다만 점도표는 약속이 아니며, 석 달마다 새로 내는 전망에서 달라질 수 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">12월 FOMC에서 무엇이 정해졌나</a></li><li><a href="#s2">점도표는 어떻게 읽어야 하나</a></li><li><a href="#s3">의장이 바뀌는 동안 점은 어떻게 움직였나</a></li><li><a href="#s4">연준은 앞으로의 금리를 어떻게 보나</a></li><li><a href="#s5">성명과 점도표는 어떤 순서로 보나</a></li><li><a href="#s6">2027년에는 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>연준의 12월 인상은 12대 0 만장일치였고, 9월에 이어 2026년 두 번째 인상이다.</li><li>점도표의 2027년 말 중간값은 9월 4.1%에서 12월 4.6%로 올라갔다.</li><li>케빈 워시 의장은 2026년 5월 취임한 뒤 자신의 점을 내지 않고 있다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>FOMC</b>: 연방공개시장위원회의 약자로, 미국의 기준금리를 정하는 연준의 회의체다.</li><li><b>점도표</b>: FOMC 참석자가 각자 알맞다고 보는 연말 금리를 점 하나로 찍어 모은 그림이다.</li><li><b>중간값</b>: 값을 크기순으로 늘어놓았을 때 한가운데에 오는 값으로, 평균과는 다르다.</li></ul></div>
+<h2 id="s1">12월 FOMC에서 무엇이 정해졌나</h2><p>연준은 2025년 9~12월 금리를 세 번 내렸지만 2026년 9월에는 인상으로 돌아섰다. 12월 8~9일 FOMC는 다시 0.25%포인트를 올렸다.</p><p>성명은 경제가 강한 속도로 커지고 있으며 물가는 여전히 높다고 진단했다. 2027년 첫 회의는 1월 26~27일에 열린다.</p><p>점도표와 경제전망은 보통 3·6·9·12월 회의 때 나온다. 연말 회의의 전망에는 새해 금리를 보는 참석자들의 생각이 담긴다.</p>
+<h2 id="s2">점도표는 어떻게 읽어야 하나</h2><p>점 하나는 참석자 한 명의 의견이다. 세로축은 금리, 가로축은 연도이며 누구의 점인지는 표시되지 않는다. 12월에는 18명이 냈다. 점의 위치는 금리 목표 범위의 가운데 값으로, 4~4.25% 범위는 4.125%에 찍힌다.</p><p>먼저 중간값을 보고 다음에 점이 몰린 곳과 흩어진 폭을 본다. 2027년 말 점은 4.875%에 8개, 4.625%에 9개, 3.625%에 1개다. 중간값 4.6%만 보면 위아래로 갈린 이 모습이 드러나지 않는다. 같은 해 말을 두고 2026년 점 18개는 모두 4.125%에 모였다. 먼 해일수록 점이 흩어지는지 살피면 의견 차이의 크기를 짐작할 수 있다.</p>
+<h2 id="s3">의장이 바뀌는 동안 점은 어떻게 움직였나</h2><p>연준 참석자들이 알맞은 금리 경로를 점으로 내기 시작한 것은 2012년 1월 회의다. 2025년 12월 점도표는 2026년 말 중간값을 3.4%로 제시했고 2026년 3월에도 같았다.</p><p>2026년 5월 22일 워시가 제롬 파월의 뒤를 이어 의장에 취임했다. 첫 회의인 6월에는 금리를 묶었지만 2026년 말 중간값은 3.8%로 올라갔다. 당시 성명은 앞으로의 방향을 미리 알리는 문구를 뺐다.</p><p>7월 동결은 9대 3으로 갈렸고 반대한 3명은 인상을 원했다. 9월에 인상했고 10월에는 10대 2로 동결했다. 12월 실제 금리 범위의 가운데 값은 4.125%다. 1년 전 점도표의 3.4%와 크게 다르다.</p>
+<h2 id="s4">연준은 앞으로의 금리를 어떻게 보나</h2><p>12월 경제전망에서 2026년 물가상승률(개인소비지출 기준) 중간값은 3.7%로 목표 2%를 크게 웃돈다. 2027년 2.4%, 2028년 2.2%, 2029년 2.0%로 낮아지는 그림이다. 2026년 성장률 전망은 9월 2.3%에서 2.9%로 높아졌다. 실업률 중간값은 2026년 4.1%, 2027년 4.2%다.</p><p>워시 의장은 12월 9일 기자회견 모두발언에서 주요 중앙은행도 비슷한 판단을 하는 것으로 보인다며 동시 긴축은 예상할 만하다고 말했다(연준 기자회견 원고). 같은 시점의 네 곳은 모두 2026년 초보다 정책금리가 높다. 미국의 금리 수준이 가장 높고 일본이 가장 낮다.</p>
+<h3>네 중앙은행의 정책금리 비교(2026년 12월 10일 기준, 주요 통화권과 한국)</h3><table><tr><th>중앙은행(기준 지표)</th><th>2026년 초</th><th>현재</th><th>마지막 인상 결정·적용</th></tr><tr><td>미국 연준(연방기금금리)</td><td>3.50~3.75%</td><td>4.00~4.25%</td><td>12월 9일 결정</td></tr><tr><td>한국은행(기준금리)</td><td>2.50%</td><td>3.25%</td><td>11월 26일 결정</td></tr><tr><td>유럽중앙은행(예금금리)</td><td>2.00%</td><td>2.50%</td><td>9월 16일 적용</td></tr><tr><td>일본은행(익일물 콜금리)</td><td>약 0.75%</td><td>약 1.25%</td><td>9월 18일 결정</td></tr></table>
+<h2 id="s5">성명과 점도표는 어떤 순서로 보나</h2><p>성명은 직전 것과 나란히 놓고 바뀐 문장을 찾는 것이 핵심이다. 10월 성명은 정보가 더 쌓이면 정책 판단에 도움이 된다고 했다. 12월 성명은 이번 인상이 물가를 제때 2%로 되돌리는 데 도움이 될 것이라고 적었다.</p>
+<ul><li>금리 범위와 표결 수, 반대한 위원의 방향 확인</li><li>직전 성명과 달라진 경기·물가 표현 찾기</li><li>점도표 중간값을 석 달 전 값과 비교</li><li>점이 몰린 곳과 흩어진 폭 확인</li><li>물가·실업률 전망이 함께 바뀌었는지 확인</li></ul>
+<h2 id="s6">2027년에는 무엇을 지켜봐야 하나</h2><p>중간값대로라면 2027년 말 4.6%까지 오른 뒤 2028년 4.1%, 2029년 3.6%로 낮아진다. 물가가 전망보다 늦게 내리면 경로가 더 높아지고, 고용과 경기가 식으면 낮아질 수 있다.</p><p>점도표 자체도 바뀔 수 있다. 워시 의장은 6월 소통 방식 등 다섯 분야의 검토팀을 꾸렸다. 12월에는 새해에 점도표를 다루는 다른 방식이 정해질 것으로 내다봤다. 다음 확인점은 1월 성명과 3월 16~17일 회의의 새 전망이다.</p><p>연준 밖에서는 유럽중앙은행이 12월 17일, 일본은행이 12월 17~18일에 통화정책회의를 연다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>점도표대로 금리가 정해지나?</h3><p>아니다. 점은 참석자 각자의 판단이며 FOMC의 공식 결정이 아니다. 새 지표가 나오면 다음 전망에서 달라질 수 있다.</p><h3>의장이 점을 내지 않으면 점도표가 없어지나?</h3><p>2026년 12월 현재는 다른 참석자들이 계속 내고 있고 워시 의장이 결과를 설명한다. 앞으로의 방식은 정해지지 않았다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>중간값과 점의 분포 가운데 어느 쪽이 더 많은 것을 알려 주는가?</li><li>중앙은행이 방향을 미리 말하지 않으면 시장은 무엇을 보고 판단해야 하는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" rel="nofollow">미국 연방준비제도, 「Federal Reserve issues FOMC statement」, 2026-12-09</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" rel="nofollow">미국 연방준비제도, 「Summary of Economic Projections, December 2026」, 2026-12-09</a></li><li><a href="https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf" rel="nofollow">미국 연방준비제도, 「Transcript of Chairman Warsh's Press Conference Opening Statement」, 2026-12-09</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="nofollow">미국 연방준비제도, 「Meeting calendars, statements, and minutes」, 2026-12-09</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/other20260522a.htm" rel="nofollow">미국 연방준비제도, 「Kevin Warsh takes oath of office as chairman」, 2026-05-22</a></li><li><a href="https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260617.pdf" rel="nofollow">미국 연방준비제도, 「Transcript of Chairman Warsh's Press Conference, June 17」, 2026-06-17</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm" rel="nofollow">미국 연방준비제도, 「FOMC statement, December 2025」, 2025-12-10</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm" rel="nofollow">미국 연방준비제도, 「FOMC statement, September 2025」, 2025-09-17</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm" rel="nofollow">미국 연방준비제도, 「FOMC statement, October 2025」, 2025-10-29</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20251210.htm" rel="nofollow">미국 연방준비제도, 「Summary of Economic Projections, December 2025」, 2025-12-10</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm" rel="nofollow">미국 연방준비제도, 「Summary of Economic Projections, June 2026」, 2026-06-17</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm" rel="nofollow">미국 연방준비제도, 「FOMC statement, June 2026」, 2026-06-17</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm" rel="nofollow">미국 연방준비제도, 「FOMC statement, July 2026」, 2026-07-29</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm" rel="nofollow">미국 연방준비제도, 「FOMC statement, September 2026」, 2026-09-16</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm" rel="nofollow">미국 연방준비제도, 「FOMC statement, October 2026」, 2026-10-28</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/fomcminutes20120125.htm" rel="nofollow">미국 연방준비제도, 「Minutes of the FOMC, January 24-25, 2012」, 2012-01-25</a></li><li><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&amp;nttId=11067084" rel="nofollow">한국은행, 「통화정책방향(2026.11.26)」, 2026-11-26</a></li><li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643" rel="nofollow">한국은행, 「한국은행 기준금리 추이」, 2026-11-26</a></li><li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html" rel="nofollow">유럽중앙은행(ECB), 「Key ECB interest rates」, 2026-09-16</a></li><li><a href="https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/k260123a.htm" rel="nofollow">일본은행, 「Statement on Monetary Policy, January 2026」, 2026-01-23</a></li><li><a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf" rel="nofollow">일본은행, 「Change in the Guideline for Money Market Operations」, 2026-09-18</a></li><li><a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" rel="nofollow">유럽중앙은행(ECB), 「Schedules for the meetings of the Governing Council」, 2026-12-10</a></li><li><a href="https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm" rel="nofollow">일본은행, 「Monetary Policy Meetings (schedule)」, 2026-12-10</a></li><li><a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf" rel="nofollow">일본은행, 「Statement on Monetary Policy, October 2026」, 2026-10-30</a></li></ul>
+<p class="src">최종 확인 2026-12-10. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#FOMC #점도표 #연준 #기준금리 #케빈워시 #중앙은행</p>
+<p style="font-size:12px;color:#888;">사진: Federal-Reserve-Bank-of-Chicago · Warren LeMay from Chicago, IL, United States · CC BY-SA 2.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e&amp;text=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e&amp;title=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4&amp;body=%EC%97%B0%EC%A4%80%2012%EC%9B%94%20FOMC%2C%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EC%9D%BD%EB%8A%94%20%EC%A0%90%EB%8F%84%ED%91%9C%EC%99%80%20%EC%9D%98%EC%9E%A5%20%EA%B5%90%EC%B2%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-11a0cd1e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261210-47633666"><img src="/img/47633666/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교<span class="rc">투자 · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261018-67def7fa"><img src="/img/67def7fa/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나스닥 급락과 30년 국채 5%대, 금리 오르면 먼 미래 이익의 가치 줄어<span class="rc">투자 · 2026-10-18</span></span></a></li><li><a href="/posts/2026/20261208-5e3f79d5"><img src="/img/5e3f79d5/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 빚도 옥석 가리는 채권시장…현금 부족한 곳 위험값 급등<span class="rc">투자 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261203-47ce8191"><img src="/img/47ce8191/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">룰라 4선 뒤 브라질 국채 금리 15.450%, 환율 손실은 투자자 몫<span class="rc">투자 · 2026-12-03</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261210-47633666">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261210-47633666">
+<meta property="og:title" content="금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="금리가 오르면 이미 발행된 채권은 값이 내리고, 새로 드는 예금은 이자가 높아지며, 배당주는 회사 사정에 따라 갈린다. 2022년에 이어 2026년에도 미국·한국·유럽 중앙은행이 금리를 올렸다. 다만 두 해의 출발점은 크게 다르다. 이 글의 핵심 미국 연방준비제도(연준">
+<meta property="og:description" content="금리가 오르면 이미 발행된 채권은 값이 내리고, 새로 드는 예금은 이자가 높아지며, 배당주는 회사 사정에 따라 갈린다. 2022년에 이어 2026년에도 미국·한국·유럽 중앙은행이 금리를 올렸다. 다만 두 해의 출발점은 크게 다르다. 이 글의 핵심 미국 연방준비제도(연준">
+<meta property="og:image" content="https://thevivatimes.com/img/47633666/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/47633666/photo.jpg">
+<meta name="twitter:title" content="금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교">
+<meta property="article:published_time" content="2026-12-10T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교", "description": "금리가 오르면 이미 발행된 채권은 값이 내리고, 새로 드는 예금은 이자가 높아지며, 배당주는 회사 사정에 따라 갈린다. 2022년에 이어 2026년에도 미국·한국·유럽 중앙은행이 금리를 올렸다. 다만 두 해의 출발점은 크게 다르다. 이 글의 핵심 미국 연방준비제도(연준", "datePublished": "2026-12-10T09:00:00+09:00", "dateModified": "2026-12-10T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261210-47633666"}, "url": "https://thevivatimes.com/posts/2026/20261210-47633666", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 4315, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/47633666/photo.jpg", "width": 1200, "height": 650}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교", "item": "https://thevivatimes.com/posts/2026/20261210-47633666"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261210-47633666</p><h1>금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 10일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666&amp;text=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666&amp;title=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90&amp;body=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="서울의 옛 한국은행 본관(2007년 촬영)" height="650" src="/img/47633666/photo.jpg" width="1200"/><figcaption>서울의 옛 한국은행 본관(2007년 촬영)<br/>사진: Kaflan · <a href="https://commons.wikimedia.org/wiki/File:Bank_of_Korea_20070103.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">금리가 오르면 이미 발행된 채권은 값이 내리고, 새로 드는 예금은 이자가 높아지며, 배당주는 회사 사정에 따라 갈린다. 2022년에 이어 2026년에도 미국·한국·유럽 중앙은행이 금리를 올렸다. 다만 두 해의 출발점은 크게 다르다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년에도 왜 금리가 오르나</a></li><li><a href="#s2">채권·예금·배당주는 무엇이 다른가</a></li><li><a href="#s3">2022년 긴축 뒤 금리는 어떻게 움직였나</a></li><li><a href="#s4">배당주는 금리가 오르면 불리한가</a></li><li><a href="#s5">금리 민감도는 어떻게 읽나</a></li><li><a href="#s6">2022년과 2026년은 어디가 다른가</a></li><li><a href="#s7">한국의 예금자는 무엇을 챙겨야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>미국 연방준비제도(연준)는 2026년 12월 9일(현지시간) 정책금리를 연 4.00~4.25%로 올렸다.</li><li>채권의 금리 민감도는 듀레이션으로 읽는다. 듀레이션이 10이면 금리 1%포인트 상승에 값이 약 10% 내린다.</li><li>한국 예금은행의 1년 정기예금 금리는 2021년 12월 연 1.79%, 2026년 10월 연 3.77%였다.</li><li>모닝스타 인덱스의 2022년 보고서는 금리와 배당의 관계가 나라별로 뚜렷하지 않다고 봤다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>듀레이션</b>: 금리가 변할 때 채권 가격이 얼마나 크게 움직이는지 보여 주는 민감도 값이다.</li><li><b>정책금리</b>: 중앙은행이 정해 예금과 대출 금리의 출발점이 되는 단기 금리다.</li><li><b>배당주</b>: 회사가 번 이익의 일부를 주주에게 나눠 주는 배당이 상대적으로 많은 주식이다.</li></ul></div>
+<h2 id="s1">2026년에도 왜 금리가 오르나</h2><p>연준은 2026년 12월 9일(현지시간) 정책금리를 0.25%포인트 올렸다. 물가가 여전히 높다는 이유다. 한국은행도 11월 26일 기준금리를 연 3.25%로 높였고, 유럽중앙은행(ECB)은 9월에 예금금리를 연 2.50%로 올렸다.</p><p>지금까지의 길은 직선이 아니었다. 세 중앙은행은 2022년에 급하게 올렸고, 2024~2025년에 내렸다가 2026년에 다시 올렸다.</p>
+<h2 id="s2">채권·예금·배당주는 무엇이 다른가</h2><p>채권은 정해진 이자를 주고 만기에 원금을 갚는 증서다. 시장 금리가 오르면 새 채권의 이자가 더 높아져, 낮은 이자의 기존 채권은 값을 깎아야 팔린다. 만기까지 갖고 있고 발행자가 갚으면 중간의 값 변화는 영향이 작지만, 중간에 팔면 손실이 날 수 있다.</p><p>예금은 시장에서 사고파는 값이 없다. 맡긴 원금은 그대로이고, 새로 가입하거나 갈아탈 때 금리가 달라진다. 배당주는 주식이어서 원금도 배당도 정해져 있지 않다.</p>
+<h2 id="s3">2022년 긴축 뒤 금리는 어떻게 움직였나</h2><p>2022년 한 해에 연준은 0~0.25%이던 금리를 4.25~4.50%로, 한국은행은 1.00%에서 3.25%로 올렸다. ECB 예금금리는 마이너스 0.50%에서 2.00%가 됐다. 한국의 1년 정기예금 금리는 2022년 12월 4.63%까지 뛰었다.</p><p>연준은 2024년 9월부터 내리기 시작해 2025년 말 3.50~3.75%까지 낮췄다. 그런데 2024년에는 정책금리를 내리는 동안에도 미국 10년물 국채금리가 9월 17일 3.65%에서 연말 4.58%로 올랐다. 장기금리는 중앙은행의 금리와 늘 같이 움직이지는 않는다.</p>
+<h2 id="s4">배당주는 금리가 오르면 불리한가</h2><p>흔히 불리하다고 본다. 채권과 예금 이자가 높아지면 배당의 매력이 줄고, 빚이 많은 회사는 이자 부담이 커진다는 이유다. 지수 연구기관 모닝스타 인덱스는 2022년 10월 보고서에서 이 통념을 소개한 뒤, 실제 결과는 달랐다고 밝혔다. 각국 중앙은행이 금리를 급하게 올리고 시장 전체가 약 20% 내리는 동안 자사 배당지수 두 개는 플러스였다.</p><p>보고서는 2004~2006년처럼 금리가 오를 때 배당주가 성장주를 크게 앞선 시기도 있었다고 설명했다. 여러 나라를 보면 금리와 배당의 관계는 뚜렷하지 않으므로, 금리 전망보다 배당이 지속될 수 있는지를 보라는 것이 결론이다. 다만 2022년의 결과가 2026년에도 되풀이된다는 뜻은 아니다. 배당주는 주식이어서 회사 실적과 업종에 따라 원금이 크게 움직일 수 있다.</p>
+<h3>10년 만기 국채금리(연 %) 같은 시기 비교: 각 연말(한국 2022년은 12월 29일, 유로 2024년은 12월 30일)과 2026년 12월 8일. 유로는 최고신용등급(AAA) 국채 곡선</h3><table><tr><th>시점</th><th>미국</th><th>한국</th><th>유로지역</th></tr><tr><td>2021년 말</td><td>1.52</td><td>2.25</td><td>-0.19</td></tr><tr><td>2022년 말</td><td>3.88</td><td>3.73</td><td>2.56</td></tr><tr><td>2024년 말</td><td>4.58</td><td>2.86</td><td>2.45</td></tr><tr><td>2025년 말</td><td>4.18</td><td>3.39</td><td>2.95</td></tr><tr><td>2026-12-08</td><td>5.01</td><td>3.84</td><td>3.23</td></tr></table>
+<h2 id="s5">금리 민감도는 어떻게 읽나</h2><p>채권과 채권형 펀드는 듀레이션부터 본다. 미국 금융산업규제국(FINRA)은 듀레이션이 10인 채권은 금리가 1%포인트 오르면 값이 약 10% 내리고, 1%포인트 내리면 약 10% 오를 것으로 본다고 설명한다. 대체로 만기가 길고 표면이자가 낮을수록 값이 크다. 듀레이션이 낮아도 발행자가 돈을 못 갚을 위험과 물가 위험은 남는다.</p>
+<ul><li>돈을 쓸 시점과 상품의 만기 맞춰 보기</li><li>채권형 펀드 설명서에서 듀레이션 확인하기</li><li>예금은 만기와 중도해지 이자, 보호 대상인지 확인하기</li><li>배당주는 배당을 계속 줄 이익과 빚 규모 살피기</li><li>중앙은행 금리와 10년물 금리를 따로 확인하기</li></ul>
+<h2 id="s6">2022년과 2026년은 어디가 다른가</h2><p>2022년은 거의 바닥인 금리에서 출발해 상승 폭이 컸다. 2026년은 이미 높은 곳에서 다시 오르는 국면이다. 예를 들어 한국 10년물은 2022년에 2.25%에서 3.73%로, 2026년에는 12월 8일까지 3.39%에서 3.84%로 올랐다.</p><p>다음 확인 일정은 12월 17일 ECB 회의와 2027년 1월 26~27일 연준 회의다. 앞으로의 금리 방향은 누구도 확정할 수 없다. 결정문에서 물가 판단이 어떻게 바뀌는지, 장기금리가 따라 움직이는지를 함께 보면 된다.</p>
+<h2 id="s7">한국의 예금자는 무엇을 챙겨야 하나</h2><p>예·적금 등 원금보장형 상품은 2025년 9월 1일부터 금융회사별로 원금과 이자를 합쳐 1억 원까지 보호된다. 운용 실적에 따라 지급액이 달라지는 펀드 등은 보호 대상이 아니다. 같은 '금리 상품'처럼 보여도 채권형 펀드는 값이 내릴 수 있다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>금리가 오르면 갖고 있던 정기예금 이자도 오르나요?</h3><p>만기까지 고정금리인 예금은 가입 때 금리가 그대로다. 새 금리는 다시 가입할 때 적용되므로, 갈아탈 때는 중도해지 이자 손실을 함께 따져야 한다.</p><h3>채권을 만기까지 들고 있으면 금리 위험이 없나요?</h3><p>발행자가 갚는다면 만기 때 원금을 받는다. 그러나 중간에 팔면 손실이 날 수 있고, 물가 상승과 발행자의 지급 능력 위험은 남는다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>1년 안에 써야 할 돈이 값이 변하는 상품에 들어 있지는 않은가?</li><li>내가 가진 채권형 펀드의 듀레이션은 얼마인가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" rel="nofollow">미국 연방준비제도, 「FOMC 성명」, 2026-12-09</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm" rel="nofollow">미국 연방준비제도, 「Open Market Operations(정책금리 변경 내역)」, 2026-12-10</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="nofollow">미국 연방준비제도, 「FOMC 회의 일정」, 2026-12-10</a></li><li><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?depth=200690&amp;menuNo=200690&amp;nttId=11067084&amp;programType=newsData&amp;relate=Y" rel="nofollow">한국은행, 「통화정책방향(2026.11.26)」, 2026-11-26</a></li><li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSe=B&amp;menuNo=200643" rel="nofollow">한국은행, 「한국은행 기준금리 추이」, 2026-12-10</a></li><li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html" rel="nofollow">유럽중앙은행, 「Key ECB interest rates」, 2026-12-10</a></li><li><a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" rel="nofollow">유럽중앙은행, 「통화정책회의 일정」, 2026-12-10</a></li><li><a href="https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?startPeriod=2021-12-31&amp;endPeriod=2026-12-08&amp;format=jsondata" rel="nofollow">유럽중앙은행, 「유로지역 AAA 국채 10년 수익률곡선」, 2026-12-10</a></li><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2021&amp;page&amp;_format=csv" rel="nofollow">미국 재무부, 「국채 일별 금리 2021년」, 2021-12-31</a></li><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2022&amp;page&amp;_format=csv" rel="nofollow">미국 재무부, 「국채 일별 금리 2022년」, 2022-12-31</a></li><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2024&amp;page&amp;_format=csv" rel="nofollow">미국 재무부, 「국채 일별 금리 2024년」, 2024-12-31</a></li><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2025&amp;page&amp;_format=csv" rel="nofollow">미국 재무부, 「국채 일별 금리 2025년」, 2025-12-31</a></li><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026&amp;page&amp;_format=csv" rel="nofollow">미국 재무부, 「국채 일별 금리 2026년」, 2026-12-09</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/817Y002/D/20211231/20211231/010210000" rel="nofollow">한국은행 ECOS, 「국고채 10년 금리 2021-12-31」, 2021-12-31</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/817Y002/D/20221229/20221229/010210000" rel="nofollow">한국은행 ECOS, 「국고채 10년 금리 2022-12-29」, 2022-12-29</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/817Y002/D/20241231/20241231/010210000" rel="nofollow">한국은행 ECOS, 「국고채 10년 금리 2024-12-31」, 2024-12-31</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/817Y002/D/20251231/20251231/010210000" rel="nofollow">한국은행 ECOS, 「국고채 10년 금리 2025-12-31」, 2025-12-31</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/817Y002/D/20261208/20261208/010210000" rel="nofollow">한국은행 ECOS, 「국고채 10년 금리 2026-12-08」, 2026-12-08</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y002/M/202112/202112/BEABAA2118" rel="nofollow">한국은행 ECOS, 「예금은행 1년 정기예금 금리 2021-12」, 2021-12-28</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y002/M/202212/202212/BEABAA2118" rel="nofollow">한국은행 ECOS, 「예금은행 1년 정기예금 금리 2022-12」, 2022-12-28</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y002/M/202512/202512/BEABAA2118" rel="nofollow">한국은행 ECOS, 「예금은행 1년 정기예금 금리 2025-12」, 2025-12-28</a></li><li><a href="https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/121Y002/M/202610/202610/BEABAA2118" rel="nofollow">한국은행 ECOS, 「예금은행 1년 정기예금 금리 2026-10」, 2026-10-28</a></li><li><a href="https://www.finra.org/investors/insights/bonds-interest-rate-changes-duration" rel="nofollow">FINRA, 「Brush Up on Bonds: Interest Rate Changes and Duration」, 2024-09-19</a></li><li><a href="https://indexes.morningstar.com/insights/analysis/bltdac5fe89db97bb26/why-havent-rising-rates-sunk-dividend-paying-stocks" rel="nofollow">Morningstar Indexes, 「Why Haven't Rising Rates Sunk Dividend-Paying Stocks?」, 2022-10-27</a></li><li><a href="https://www.fsc.go.kr/edu/news/85077" rel="nofollow">금융위원회, 「25.9.1일부터 예금을 1억원까지 보호합니다」, 2025-07-22</a></li></ul>
+<p class="src">최종 확인 2026-12-10. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#금리인상 #채권 #정기예금 #배당주 #듀레이션 #국채금리</p>
+<p style="font-size:12px;color:#888;">사진: Government House Gateway (BOND 0159) · Frank Bond · Public domain (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666&amp;text=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666&amp;title=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90&amp;body=%EA%B8%88%EB%A6%AC%EA%B0%80%20%EC%98%A4%EB%A5%BC%20%EB%95%8C%20%EC%B1%84%EA%B6%8C%C2%B7%EC%98%88%EA%B8%88%C2%B7%EB%B0%B0%EB%8B%B9%EC%A3%BC%EB%8A%94%20%EC%84%9C%EB%A1%9C%20%EB%8B%AC%EB%9D%BC%3A%202022%EB%85%84%EA%B3%BC%202026%EB%85%84%20%EB%B9%84%EA%B5%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261210-47633666">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261208-5e3f79d5"><img src="/img/5e3f79d5/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 빚도 옥석 가리는 채권시장…현금 부족한 곳 위험값 급등<span class="rc">투자 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261210-11a0cd1e"><img src="/img/11a0cd1e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체<span class="rc">투자 · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261203-47ce8191"><img src="/img/47ce8191/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">룰라 4선 뒤 브라질 국채 금리 15.450%, 환율 손실은 투자자 몫<span class="rc">투자 · 2026-12-03</span></span></a></li><li><a href="/posts/2026/20261018-67dfcee9"><img src="/img/67dfcee9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미국 10년물 금리 6% 경고, 국채 금리가 모든 자산의 할인율이기 때문<span class="rc">투자 · 2026-10-18</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
