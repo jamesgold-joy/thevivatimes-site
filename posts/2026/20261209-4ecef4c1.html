@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-4ecef4c1">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-4ecef4c1">
+<meta property="og:title" content="노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 노벨화학상은 프랑스의 앙리 카강과 일본의 겐소 소아이에게 돌아갔다. 두 사람은 서로 거울에 비친 모습인 분자 가운데 한쪽만 골라 만드는 길을 열었다. 약 성분명 앞의 &#x27;S-&#x27;와 &#x27;에스&#x27;는 두 거울상 가운데 한쪽만 담았다는 표지다. 이 글의 핵심 스웨덴 왕립과">
+<meta property="og:description" content="2026년 노벨화학상은 프랑스의 앙리 카강과 일본의 겐소 소아이에게 돌아갔다. 두 사람은 서로 거울에 비친 모습인 분자 가운데 한쪽만 골라 만드는 길을 열었다. 약 성분명 앞의 &#x27;S-&#x27;와 &#x27;에스&#x27;는 두 거울상 가운데 한쪽만 담았다는 표지다. 이 글의 핵심 스웨덴 왕립과">
+<meta property="og:image" content="https://thevivatimes.com/img/4ecef4c1/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/4ecef4c1/photo-frame.jpg">
+<meta name="twitter:title" content="노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T17:56:48+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자", "description": "2026년 노벨화학상은 프랑스의 앙리 카강과 일본의 겐소 소아이에게 돌아갔다. 두 사람은 서로 거울에 비친 모습인 분자 가운데 한쪽만 골라 만드는 길을 열었다. 약 성분명 앞의 'S-'와 '에스'는 두 거울상 가운데 한쪽만 담았다는 표지다. 이 글의 핵심 스웨덴 왕립과", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T17:56:48+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-4ecef4c1"}, "url": "https://thevivatimes.com/posts/2026/20261209-4ecef4c1", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3644, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/4ecef4c1/photo.jpg", "width": 870, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자", "item": "https://thevivatimes.com/posts/2026/20261209-4ecef4c1"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-4ecef4c1</p><h1>노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 09일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1&amp;text=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1&amp;title=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90&amp;body=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="거울상 분자를 처음 가려낸 프랑스 화학자 루이 파스퇴르의 초상" height="1200" src="/img/4ecef4c1/photo.jpg" width="870"/><figcaption>거울상 분자를 처음 가려낸 프랑스 화학자 루이 파스퇴르의 초상<br/>사진: Paul Nadar · <a href="https://commons.wikimedia.org/wiki/File:Louis_Pasteur,_foto_av_Paul_Nadar,_Crisco_edit.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">2026년 노벨화학상은 프랑스의 앙리 카강과 일본의 겐소 소아이에게 돌아갔다. 두 사람은 서로 거울에 비친 모습인 분자 가운데 한쪽만 골라 만드는 길을 열었다. 약 성분명 앞의 'S-'와 '에스'는 두 거울상 가운데 한쪽만 담았다는 표지다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년 노벨화학상은 무엇을 인정했나</a></li><li><a href="#s2">거울상 분자는 왜 약에서 문제가 되나</a></li><li><a href="#s3">거울상 발견에서 노벨상까지 어떤 길을 걸었나</a></li><li><a href="#s4">각국 규제기관은 거울상 약을 어떻게 다루나</a></li><li><a href="#s5">약 성분명 앞의 'S-'와 '에스'는 무엇을 뜻하나</a></li><li><a href="#s6">다음에 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>스웨덴 왕립과학원은 2026년 10월 7일 카강과 소아이를 공동 수상자로 발표했다.</li><li>카강은 1986년 비선형 효과를, 소아이는 1995년 자가촉매 논문을 냈고 2003년 한쪽만 얻는 반응을 완성했다.</li><li>미국 FDA는 1992년 5월 1일 거울상 약 정책을 채택했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>거울상 이성질체</b>: 원자 구성은 같지만 왼손과 오른손처럼 서로 거울에 비친 모습이어서 포개지지 않는 두 분자를 말한다.</li><li><b>라세미체</b>: 거울상 이성질체 두 가지가 절반씩 섞여 있는 혼합물을 뜻한다.</li></ul></div>
+<h2 id="s1">2026년 노벨화학상은 무엇을 인정했나</h2><p>스웨덴 왕립과학원은 2026년 10월 7일 노벨화학상을 프랑스 파리쉬드대학(Université Paris-Sud)의 앙리 카강(Henri B. Kagan)과 일본 도쿄이과대학(Tokyo University of Science)의 겐소 소아이(Kenso Soai)에게 공동 수여한다고 발표했다. 수상 이유는 비대칭 유기합성에서 비선형 효과와 자가촉매를 발견한 공로다.</p><p>지금까지의 흐름은 이렇다. 19세기 중반 루이 파스퇴르(Louis Pasteur)가 거울상 분자의 존재를 밝혔고, 1986년 카강이 한쪽 거울상을 더 많이 만드는 방법을 찾았다. 1995년 소아이가 스스로를 복제하며 한쪽만 늘리는 반응을 발표했다. 강연은 12월 8일 열렸다.</p>
+<h2 id="s2">거울상 분자는 왜 약에서 문제가 되나</h2><p>일부 분자는 왼손과 오른손처럼 서로 거울에 비친 두 형태로 존재한다. 생명체의 아미노산과 DNA의 당 분자는 한쪽만 쓴다. 노벨위원회는 자물쇠와 열쇠에 비유했다. 열쇠를 만들 때마다 거울상 열쇠가 둘씩 나오는데 자물쇠에 맞는 것은 하나뿐이고 다른 쪽은 자물쇠를 상하게 할 수 있다는 설명이다.</p><p>카강의 착안은 촉매에 있었다. 당시 화학자들은 촉매에 섞은 거울상 분자의 비율이 그대로 생성물에 이어진다고 보았다. 카강은 금속 원자에 거울상 분자 둘이 붙는다고 추론했다. 오른쪽-왼쪽 촉매는 거의 작동하지 않아서, 오른쪽 75%와 왼쪽 25%를 섞어도 실제 반응은 90 대 10으로 오른쪽이 이끈다. 이 곡선형 관계가 비선형 효과다.</p>
+<h2 id="s3">거울상 발견에서 노벨상까지 어떤 길을 걸었나</h2><p>1857년 파스퇴르는 박테리아가 타르타르산 한쪽만 발효시키고 거울상은 건드리지 않는다는 것을 관찰했다. 1953년 영국 브리스틀대학의 찰스 프랭크(Charles Frank)는 스스로를 불리는 반응이 있으면 한쪽 손잡이가 생길 수 있다는 모형을 내놓았다.</p><p>1957년 10월 서독 제약사 케미 그뤼넨탈(Chemie Grünenthal)이 진정제 탈리도마이드를 판매하기 시작했다. 1961년 11월 15일 소아과 의사 비두킨트 렌츠(Widukind Lenz)가 기형과의 연관을 업체에 알렸고, 1962년 3월까지 여러 나라가 판매를 금지했다. 전 세계에서 1만 명이 넘는 아기가 기형으로 태어났다. 노벨위원회는 활성 물질의 거울상이 해를 끼친 것으로 분석됐다고 설명한다.</p><p>소아이는 1995년 논문에서 한쪽 과잉률 2%로 시작해 87%까지 키웠고, 2003년에는 한쪽이 생성물의 99.99%를 차지하는 반응을 냈다.</p>
+<h3>거울상 약 규제 문서 비교(기준 시점 2026년 12월, 고른 기준: 채택·시행 시점)</h3><table><tr><th>지역</th><th>문서·상태</th><th>채택·시행</th></tr><tr><td>미국 FDA</td><td>새 입체이성질체 의약품 개발 정책</td><td>1992-05-01 채택</td></tr><tr><td>유럽</td><td>키랄 활성 물질 조사 지침</td><td>1993-10 채택, 1994-04 시행</td></tr><tr><td>캐나다</td><td>키랄 의약품 개발의 입체화학 안내서</td><td>2000-05-01 시행</td></tr><tr><td>한국</td><td>키랄 요건 미기술(2011년 논문 지적)</td><td>논문 2011-10-31</td></tr></table>
+<h2 id="s4">각국 규제기관은 거울상 약을 어떻게 다루나</h2><p>한국 연구진의 2011년 논문에 따르면 미국 식품의약국(FDA)은 1992년 5월 1일 새 입체이성질체 의약품 개발 정책을 채택했다. 유럽 지침은 1993년 10월 채택되어 1994년 4월 시행됐고, 캐나다 안내서는 2000년 5월 1일 시행됐다. 한국은 신규 단일·라세미체 개발에 필요한 키랄 상호전환 등의 요건이 기술되지 않았다는 지적을 받았다. 현재 규정은 식약처 원문으로 확인해야 한다.</p><p>같은 기준으로 견주면 라세미체로 개발할지 단일 거울상으로 개발할지를 근거를 대고 제약사가 정한다는 큰 흐름은 같고, 문서가 생긴 시점은 미국이 가장 앞섰다.</p>
+<h2 id="s5">약 성분명 앞의 'S-'와 '에스'는 무엇을 뜻하나</h2><p>S와 R은 두 거울상 가운데 어느 쪽인지 구별하는 이름표다. 한국 논문은 라세미체 약에서 한쪽만 남긴 '키랄 변환'의 사례로 (S)-오메프라졸을 든다. 우리말 약 이름의 '에스오메프라졸'이 그 예다. 이름표가 효과의 우열을 말하지는 않는다. FDA 1997년 공지는 바클로펜(baclofen)은 R형이 근육 이완 작용을 하고 S형은 거의 활성이 없다고 예를 들었다. 새 이름의 약을 만나면 다음 순서로 읽는다.</p>
+<ul><li>S·R은 어느 쪽 거울상인지 가리킬 뿐 좋고 나쁨이 아니라고 읽기</li><li>'에스-' 접두어는 라세미체 약에서 한쪽만 남겼다는 표지로 읽기</li><li>단일형이 낫다는 근거는 허가 자료에서 확인하기</li><li>복용 중인 약의 변경은 처방한 의료진과 상의하기</li></ul>
+<h2 id="s6">다음에 무엇을 지켜봐야 하나</h2><p>가장 가까운 일정은 2026년 12월 10일 오후 4시 스톡홀름 콘서트홀에서 열리는 시상식이다. 소아이 반응은 생명의 화학과 다른 인공 반응이지만 아미노산과 당으로 같은 성과를 내려는 연구에 불을 붙였다. 카강의 비선형 효과는 가장 순수한 거울상을 얻도록 반응을 다듬는 도구가 됐다. 판단할 때는 거울상 순도, 허가 문서의 선택 근거 요구, 한국 규정 보완 여부를 본다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>에스오메프라졸의 '에스'는 무슨 뜻인가요?</h3><p>오메프라졸의 두 거울상 가운데 S형 한쪽만 남겼다는 표지다. 다만 S는 구조상 한쪽을 가리키는 이름표일 뿐 효과의 우열을 보장하지 않는다.</p><h3>두 사람의 발견이 이미 나온 약을 바꾸나요?</h3><p>그렇지 않다. 두 사람의 성과는 한쪽 거울상을 만드는 반응을 설계하는 기초 도구이며, 개별 약의 허가는 각국 규제기관의 심사로 정해진다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>약을 고를 때 성분의 거울상 구성까지 확인해 본 적이 있는가?</li><li>생명이 한쪽 손잡이만 쓰게 된 이유는 앞으로 어디까지 밝혀질까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.nobelprize.org/uploads/2026/10/popular-chemistryprize2026.pdf" rel="nofollow">노벨상 공식 누리집(왕립과학원), 「Popular science background: They solved chemistry's asymmetric mystery」, 2026-10-07</a></li><li><a href="https://www.govinfo.gov/content/pkg/FR-1997-01-15/html/97-944.htm" rel="nofollow">미국 연방관보(FDA 공지), 「Policy on Period of Marketing Exclusivity for Newly Approved Drug Products With Enantiomer Active Ingredients」, 1997-01-15</a></li><li><a href="https://www.ema.europa.eu/en/investigation-chiral-active-substances-human-scientific-guideline" rel="nofollow">유럽의약품청(EMA), 「Investigation of chiral active substances (human) - Scientific guideline」, 2026-12-09</a></li><li><a href="https://koreascience.kr/article/JAKO201106737199091.pdf" rel="nofollow">대한약학회 약학회지, 「광학이성질체 의약품 개발에서 안전성과 유효성 평가에 대한 규제 요건」, 2011-10-31</a></li><li><a href="https://embryo.asu.edu/handle/10776/7733" rel="nofollow">ASU 배아 프로젝트, 「US Regulatory Response to Thalidomide (1950-2000)」, 2014-04-01</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#노벨화학상 #앙리카강 #겐소소아이 #거울상분자 #키랄 #탈리도마이드 #에스오메프라졸 #의약품규제</p>
+<p style="font-size:12px;color:#888;">사진: Seoul Metropolitan Library and Seoul City Hall during Seoul  · DtSeoul · CC0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1&amp;text=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1&amp;title=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90&amp;body=%EB%85%B8%EB%B2%A8%ED%99%94%ED%95%99%EC%83%81%20%EC%B9%B4%EA%B0%95%C2%B7%EC%86%8C%EC%95%84%EC%9D%B4%2C%20%EA%B1%B0%EC%9A%B8%EC%83%81%20%EB%B6%84%EC%9E%90%20%EC%88%98%EC%88%98%EA%BB%98%EB%81%BC%EB%A5%BC%20%ED%91%BC%20%EB%91%90%20%ED%99%94%ED%95%99%EC%9E%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-4ecef4c1">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261209-15b5014f"><img style="object-position:50% 30%" src="/img/15b5014f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">남극 얼음 1㎦로 &#x27;유령 입자&#x27;를 잡은 노벨물리학상 할젠<span class="rc">인물의 스토리 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261207-cc6802d1"><img src="/img/cc6802d1/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">&#x27;연못 찌꺼기&#x27;서 이온 통로 찾은 헤게만 교수, 노벨 강연대에<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261208-84993a9e"><img src="/img/84993a9e/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내<span class="rc">인물의 스토리 · 2026-12-08</span></span></a></li><li><a href="/posts/2025/20251007-9018ad78"><img style="object-position:0% 30%" src="/img/9018ad78/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">클라크·드보레·마티니스, 양자컴퓨터의 씨앗을 뿌린 노벨상 3인<span class="rc">인물의 스토리 · 2025-10-07</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

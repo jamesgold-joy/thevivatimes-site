@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 원리 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-5efccac2">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-5efccac2">
+<meta property="og:title" content="캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 원리">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="캐세이퍼시픽과 KLM은 두바이 노선을 2027년 3월 27일까지 운항하지 않는다고 공지했다. 영공이 막히면 항공기가 돌아가야 해 거리와 시간이 늘고, 비용을 감당하기 어려우면 노선이 사라진다. 2022년 러시아 영공 제한 때 헬싱키–서울 비행이 8.5시간에서 12시간이">
+<meta property="og:description" content="캐세이퍼시픽과 KLM은 두바이 노선을 2027년 3월 27일까지 운항하지 않는다고 공지했다. 영공이 막히면 항공기가 돌아가야 해 거리와 시간이 늘고, 비용을 감당하기 어려우면 노선이 사라진다. 2022년 러시아 영공 제한 때 헬싱키–서울 비행이 8.5시간에서 12시간이">
+<meta property="og:image" content="https://thevivatimes.com/img/5efccac2/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/5efccac2/photo.jpg">
+<meta name="twitter:title" content="캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 원리">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T17:59:22+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 원리", "description": "캐세이퍼시픽과 KLM은 두바이 노선을 2027년 3월 27일까지 운항하지 않는다고 공지했다. 영공이 막히면 항공기가 돌아가야 해 거리와 시간이 늘고, 비용을 감당하기 어려우면 노선이 사라진다. 2022년 러시아 영공 제한 때 헬싱키–서울 비행이 8.5시간에서 12시간이", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T17:59:22+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-5efccac2"}, "url": "https://thevivatimes.com/posts/2026/20261209-5efccac2", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3618, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/5efccac2/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 원리", "item": "https://thevivatimes.com/posts/2026/20261209-5efccac2"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 원리</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-5efccac2</p><h1>캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 원리</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 09일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2&amp;text=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2&amp;title=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC&amp;body=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="캐세이퍼시픽의 에어버스 A350-900 여객기" height="800" src="/img/5efccac2/photo.jpg" width="1200"/><figcaption>캐세이퍼시픽의 에어버스 A350-900 여객기<br/>사진: Samson Ng . D201@EAL · <a href="https://commons.wikimedia.org/wiki/File:Airbus_A350-941_Cathay_Pacific_B-LRJ.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">캐세이퍼시픽과 KLM은 두바이 노선을 2027년 3월 27일까지 운항하지 않는다고 공지했다. 영공이 막히면 항공기가 돌아가야 해 거리와 시간이 늘고, 비용을 감당하기 어려우면 노선이 사라진다. 2022년 러시아 영공 제한 때 헬싱키–서울 비행이 8.5시간에서 12시간이 됐다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">캐세이·KLM의 중동 노선 중단은 어디까지 늘었나</a></li><li><a href="#s2">하늘길이 막히면 비행은 왜 길어지고 노선은 왜 사라지나</a></li><li><a href="#s3">2022년 러시아 영공에서 지금까지 무엇이 바뀌었나</a></li><li><a href="#s4">같은 시기 도시와 항공사마다 우회가 왜 다른가</a></li><li><a href="#s5">영공이 닫혔을 때 표 사기와 환불은 어떤 순서로 확인하나</a></li><li><a href="#s6">중단 종료일이 다가오면 무엇을 봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>KLM의 중동 노선 중단 종료일은 2026년 3월 첫 공지 이후 여러 차례 밀려 2027년 3월 27일까지가 됐다.</li><li>유로컨트롤은 2022년 4월 헬싱키–서울 비행이 8.5시간에서 12시간으로 늘었다고 밝혔다.</li><li>우회 거리는 출발 도시와 항공사 국적에 따라 다르며, 프랑크푸르트발 인도·동남아행은 늘지 않았다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>영공 폐쇄</b>: 전쟁이나 안보 위험, 제재 때문에 특정 나라 상공에 항공기가 들어가지 못하게 하는 조치다.</li><li><b>유로컨트롤(EUROCONTROL)</b>: 유럽 항공 교통 관리를 조율하고 운항 통계를 공개하는 국제기구다.</li></ul></div>
+<h2 id="s1">캐세이·KLM의 중동 노선 중단은 어디까지 늘었나</h2><p>지금까지의 흐름은 이렇다. KLM의 보잉 787 한 대가 2026년 2월 28일부터 두바이 공항에 묶였고, KLM은 3월 19일 두바이·리야드·담맘 노선을 5월 16일까지 취소한다고 공지했다(KLM 뉴스룸). 캐세이퍼시픽(Cathay Pacific)도 3월 24일 중단을 5월 31일까지 늘렸고 이는 네 번째 연장이었다(더 스타 보도).</p><p>지금 공지된 종료일은 더 멀다. KLM은 10월 26일 암스테르담–두바이를 2027년 3월 27일까지, 11월 23일에는 리야드·담맘을 2027년 1월 10일까지 취소한다고 밝혔다(KLM 뉴스룸). 캐세이퍼시픽은 12월 4일 갱신한 누리집 공지에서 두바이·리야드 여객편을 2027년 3월 27일까지 취소한다고 밝혔다(캐세이퍼시픽 누리집 공지).</p><p>에티하드항공의 아부다비–리야드·담맘 취소가 12월 31일까지 늘었다는 소식은 호주 여행업계 매체 트래블 모니터가 12월 8일 전했다. 에티하드 누리집과 호주 정부 여행경보 사이트 스마트트래블러는 접속이 되지 않아 원문을 확인하지 못했다.</p>
+<h2 id="s2">하늘길이 막히면 비행은 왜 길어지고 노선은 왜 사라지나</h2><p>항공기는 가장 짧고 바람이 도와주는 경로로 날아 연료와 시간을 아낀다. 그 경로의 상공이 닫히면 돌아가야 하고, 늘어난 거리는 시간과 연료로 이어진다. 유로컨트롤은 1,400km를 더 날면 비행이 1.25시간 늘어난다고 계산했다.</p><p>우회가 길면 노선이 사라지기도 한다. 유로컨트롤은 수요, 추가 연료비, 일정·인력, 공항 제약, 바람 조건의 기종 성능이 겹쳐 항공사가 연결을 접는다고 설명했다.</p>
+<h2 id="s3">2022년 러시아 영공에서 지금까지 무엇이 바뀌었나</h2><p>2022년 2월 27일 영공 제한이 시작됐고, 유로컨트롤이 4월 12일 낸 자료에 따르면 헬싱키–서울은 약 8.5시간에서 12시간이 됐고 핀에어는 헬싱키–베이징 운항을 접었다.</p><p>2023년 10월 중동 분쟁이 시작되며 유럽–아시아태평양 회복이 한 차례 늦춰졌다. 유로컨트롤의 2025년 3월 10일 분석에서 2024년 유럽–중동 하루 운항은 1,357편으로 전년보다 3% 적었다. 러시아 영공을 쓸 수 있는 항공사는 2019년보다 19% 늘었지만 피한 항공사는 18% 줄었다.</p><p>2026년 10월 운영 보고서는 중동 분쟁 지역 권고와 걸프 위험 조치가 유럽–아시아 노선을 더 길게 만들었다고 적었다.</p>
+<h2 id="s4">같은 시기 도시와 항공사마다 우회가 왜 다른가</h2><p>유로컨트롤이 2022년 4월 비교한 도시쌍에서 헬싱키발은 추가 거리가 싱가포르 1,400km에서 서울 4,000km 가까이였다. 코펜하겐은 싱가포르·상하이행이 1,500km쯤 늘었고, 프랑크푸르트는 인도·동남아행에 추가 거리가 없었다. 러시아 영공을 쓰는 중국 항공사는 거의 영향을 받지 않았다.</p><p>더 스타가 2026년 3월 26일 전한 전문가 분석에서는 걸프 항공사가 줄이자 승객이 캐세이퍼시픽 직항으로 옮겨 갔다. 런던행 편도 비즈니스석은 3월 27일 홍콩달러 94,709에서 이틀 뒤 54,209로 크게 흔들렸다.</p>
+<h3>2026년 12월 8일 기준 공지된 중동 노선 중단 종료일(항공사 공지 기준, 에티하드는 업계 매체 전달·원문 미확인)</h3><table><tr><th>항공사</th><th>중단 구간</th><th>공지된 종료일</th><th>공지 갱신일</th></tr><tr><td>캐세이퍼시픽</td><td>홍콩–두바이·리야드 여객</td><td>2027년 3월 27일</td><td>2026년 12월 4일</td></tr><tr><td>KLM</td><td>암스테르담–두바이</td><td>2027년 3월 27일</td><td>2026년 10월 26일</td></tr><tr><td>KLM</td><td>암스테르담–리야드·담맘</td><td>2027년 1월 10일</td><td>2026년 11월 23일</td></tr><tr><td>에티하드항공</td><td>아부다비–리야드·담맘</td><td>2026년 12월 31일</td><td>2026년 12월 8일 전달 보도</td></tr></table>
+<h2 id="s5">영공이 닫혔을 때 표 사기와 환불은 어떤 순서로 확인하나</h2><p>호주 뉴사우스웨일스 정부는 항공권도 소비자 보장 대상이며 항공사가 취소했는데 합리적인 시간 안에 대체편이 없으면 환불을 요구할 수 있다고 안내한다. 환불 권리는 나라마다 달라 한국에서 산 표는 약관과 발권처 규정을 따로 확인해야 한다. 다음 순서가 실용적이다.</p>
+<ul><li>운항 항공사 공지에서 노선·종료일·갱신 날짜 확인(발권사와 운항사가 다를 수 있음)</li><li>표를 사기 전 환불·변경 조건과 수수료 면제 기간 확인</li><li>바우처만 제시하면 현금 환불 가능 여부를 먼저 확인</li><li>대체 경로의 총 비행시간·환승 횟수 비교(1,400km 우회는 1.25시간 기준)</li><li>여행자보험의 전쟁·무력충돌 면책과 사태 이후 가입 여부 확인(보험사마다 다름)</li></ul>
+<h2 id="s6">중단 종료일이 다가오면 무엇을 봐야 하나</h2><p>공식 일정은 에티하드 12월 31일, KLM 리야드·담맘 2027년 1월 10일, 캐세이·KLM 두바이 2027년 3월 27일이다. 다만 KLM 종료일이 3월부터 11월까지 열 번 넘게 바뀐 만큼 종료일은 계획일 뿐이다.</p><p>유로컨트롤의 10월 보고서에서 아시아태평양 흐름은 9% 늘었지만 중동 흐름은 13% 줄었다. 다음에도 우회 거리, 대안 경로, 공지 갱신일 순으로 확인하면 된다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>영공이 닫히면 왜 비행시간이 그렇게 길어지나요?</h3><p>가장 짧은 경로가 막혀 돌아가야 하기 때문이다. 유로컨트롤은 1,400km 우회를 1.25시간으로 계산했다.</p><h3>항공사가 취소했는데 종료일이 계속 밀리면 어떻게 하나요?</h3><p>운항 항공사 공지의 갱신일부터 확인하고 환불·변경 조건과 소비자 보호 규정을 순서대로 따진다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 자주 이용하는 노선은 어느 나라 상공을 지나고 있을까?</li><li>우회가 길어질 때 값싼 표와 안전한 일정 가운데 무엇을 우선해야 할까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://news.klm.com/statement-situation-middle-east/" rel="nofollow">KLM 뉴스룸, 「Statement situation Middle East」, 2026-11-23</a></li><li><a href="https://www.eurocontrol.int/publication/eurocontrol-data-snapshot-29-flights-asia-impacted-invasion-Ukraine" rel="nofollow">EUROCONTROL, 「Data Snapshot #29: flights to Asia impacted by the invasion of Ukraine」, 2022-04-12</a></li><li><a href="https://www.eurocontrol.int/sites/default/files/2025-03/eurocontrol-aviation-trends-evolution-traffic-asia-pacific.pdf" rel="nofollow">EUROCONTROL, 「European Aviation Trends: Evolution of traffic to Asia/Pacific」, 2025-03-10</a></li><li><a href="https://www.eurocontrol.int/sites/default/files/2026-11/eurocontrol-network-operations-report-october-2026.pdf" rel="nofollow">EUROCONTROL, 「Monthly Network Operations Report, October 2026」, 2026-11-13</a></li><li><a href="https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/travel-and-accommodation/flights-cruises-and-tours" rel="nofollow">뉴사우스웨일스 정부, 「Flights, cruises and tours」, 2026-12-09</a></li><li><a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/03/26/cathays-european-flights-could-offset-middle-east-losses-experts-say" rel="nofollow">더 스타(The Star), 「Cathay's European flights could offset Middle East losses, experts say」, 2026-03-26</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#영공폐쇄 #중동노선 #캐세이퍼시픽 #KLM #항공권환불 #우회비행 #유로컨트롤 #여행지식</p>
+<p style="font-size:12px;color:#888;">사진: Deforestation central Europe - Rodungen Mitteleuropa · Alexander Gerst · CC BY-SA 2.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2&amp;text=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2&amp;title=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC&amp;body=%EC%BA%90%EC%84%B8%EC%9D%B4%C2%B7KLM%20%EC%A4%91%EB%8F%99%20%EB%85%B8%EC%84%A0%20%EC%A4%91%EB%8B%A8%202027%EB%85%84%EA%B9%8C%EC%A7%80%20%EC%97%B0%EC%9E%A5%E2%80%A6%ED%95%98%EB%8A%98%EA%B8%B8%20%EB%A7%89%ED%9E%88%EB%A9%B4%20%EC%9C%A0%EB%9F%BD%ED%96%89%20%EB%B9%84%ED%96%89%20%EA%B8%B8%EC%96%B4%EC%A7%80%EB%8A%94%20%EC%9B%90%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-5efccac2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261208-cad67df9"><img src="/img/cad67df9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">13일 유럽 열차 새 시간표…환승 놓치면 통합승차권만 EU 보호<span class="rc">여행과 미식 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261206-aa1c8da7"><img src="/img/aa1c8da7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">2027년부터 미국 국립공원 투어 외국인, 연간 패스로도 100달러 못 면해<span class="rc">여행과 미식 · 2026-12-06</span></span></a></li><li><a href="/posts/2025/20250818-cc6bdb67"><img src="/img/cc6bdb67/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">장쑤성 옌청 골프, 평일 그린피 580위안에 서울서 직항 2시간<span class="rc">여행과 미식 · 2025-08-18</span></span></a></li><li><a href="/posts/2026/20261002-ff65fd7d"><img src="/img/ff65fd7d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">겨울 국립자연휴양림 고르는 법, 폐쇄 시설과 지역별 특징<span class="rc">여행과 미식 · 2026-10-02</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

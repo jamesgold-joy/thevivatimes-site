@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-65dcb733">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-65dcb733">
+<meta property="og:title" content="해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="해동한 고기를 다시 얼리면 안 된다는 말은 조건부로 맞다. 미국 식품안전검사국은 냉장고에서 해동한 육류와 가금류는 익히기 전이나 후에 다시 얼려도 된다고 안내하고, 다른 방법으로 해동했다면 익힌 뒤에 얼리라고 한다. 영국 식품기준청은 해동 뒤 24시간 안에 쓰라고 하며">
+<meta property="og:description" content="해동한 고기를 다시 얼리면 안 된다는 말은 조건부로 맞다. 미국 식품안전검사국은 냉장고에서 해동한 육류와 가금류는 익히기 전이나 후에 다시 얼려도 된다고 안내하고, 다른 방법으로 해동했다면 익힌 뒤에 얼리라고 한다. 영국 식품기준청은 해동 뒤 24시간 안에 쓰라고 하며">
+<meta property="og:image" content="https://thevivatimes.com/img/65dcb733/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/65dcb733/photo.jpg">
+<meta name="twitter:title" content="해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T17:49:12+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전", "description": "해동한 고기를 다시 얼리면 안 된다는 말은 조건부로 맞다. 미국 식품안전검사국은 냉장고에서 해동한 육류와 가금류는 익히기 전이나 후에 다시 얼려도 된다고 안내하고, 다른 방법으로 해동했다면 익힌 뒤에 얼리라고 한다. 영국 식품기준청은 해동 뒤 24시간 안에 쓰라고 하며", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T17:49:12+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-65dcb733"}, "url": "https://thevivatimes.com/posts/2026/20261209-65dcb733", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3428, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/65dcb733/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전", "item": "https://thevivatimes.com/posts/2026/20261209-65dcb733"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-65dcb733</p><h1>해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 09일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733&amp;text=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733&amp;title=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84&amp;body=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="진공 포장 상태로 진열된 날고기" height="900" src="/img/65dcb733/photo.jpg" width="1200"/><figcaption>진공 포장 상태로 진열된 날고기<br/>사진: Bnummer · <a href="https://commons.wikimedia.org/wiki/File:Vacuum_packaged_meat_raw.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">해동한 고기를 다시 얼리면 안 된다는 말은 조건부로 맞다. 미국 식품안전검사국은 냉장고에서 해동한 육류와 가금류는 익히기 전이나 후에 다시 얼려도 된다고 안내하고, 다른 방법으로 해동했다면 익힌 뒤에 얼리라고 한다. 영국 식품기준청은 해동 뒤 24시간 안에 쓰라고 하며, 한국 식약처는 해동과 재냉동을 반복하면 품질이 달라질 수 있다고 본다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">연말 냉동 보관 철, 해동한 고기를 다시 얼려도 될까</a></li><li><a href="#s2">고기를 녹이면 세균에는 무슨 일이 생기나</a></li><li><a href="#s3">재냉동 기준은 언제 어떻게 바뀌어 왔나</a></li><li><a href="#s4">세 기관의 기준은 무엇이 같고 다른가</a></li><li><a href="#s5">집에서는 어떻게 판단하면 되나</a></li><li><a href="#s6">앞으로 남은 쟁점은 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>냉장고에서 해동한 육류와 가금류는 익히기 전이나 후에 다시 얼려도 된다(미국 FSIS).</li><li>찬물이나 전자레인지로 해동했다면 익혀서 얼린다.</li><li>영국 FSA는 해동 뒤 24시간 안에 쓰라고 안내한다.</li><li>식약처는 2022년 10월 25일 제조 현장의 분할 목적 해동 후 재냉동을 허용했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>위험 구간</b>: 영국 식품기준청이 8도에서 63도 사이로 정한 온도 범위로, 세균이 자라 식중독을 일으킬 수 있는 구간이다.</li><li><b>소비기한</b>: 식품에 표시된 보관 방법을 지키면 섭취해도 안전에 이상이 없는 기한이다.</li></ul></div>
+<h2 id="s1">연말 냉동 보관 철, 해동한 고기를 다시 얼려도 될까</h2><p>연말 장보기와 명절 준비로 냉동실이 가득 차는 철에는 한 번 녹인 고기를 다시 얼려도 되는지가 자주 논란이 된다. 흔히 전해지는 말은 해동한 고기는 다시 얼리면 안 된다는 것이다. 지금까지의 공식 안내를 시간순으로 보면, 미국 농무부 식품안전검사국(FSIS)의 안내문은 2011년 6월에 고쳐졌고, 영국 식품기준청(FSA)의 냉동·해동 안내는 2017년 12월 18일에 게시됐다.</p><p>한국에서는 식품의약품안전처(식약처)가 2022년 10월 25일 식품 제조 현장의 해동 후 재냉동 규정을 고쳤고, 같은 해 12월 21일에는 냉장·냉동식품 취급 가이드를 냈다. 이 글은 이 자료들을 읽고, 어떤 조건에서 재냉동이 안전한지 판정한다.</p>
+<h2 id="s2">고기를 녹이면 세균에는 무슨 일이 생기나</h2><p>영국 FSA는 가정용 냉동고의 영하 18도에서는 세균이 멈춘 상태가 될 뿐 죽지는 않으며, 해동되면서 다시 살아날 수 있다고 설명한다. 식품이 8도에서 63도 사이에 머무르는 구간을 위험 구간(Danger Zone)이라 부르는데, 이 구간에서 세균이 자라 식중독을 일으킬 수 있다.</p><p>그래서 핵심은 얼리는 횟수가 아니라 녹는 동안 식품이 어느 온도에 얼마나 머물렀느냐다. 냉장고에서 천천히 녹이면 위험 구간을 거치지 않으므로, FSA는 냉장고에서 하룻밤 해동하는 방식이 가장 안전하다고 권한다.</p>
+<h2 id="s3">재냉동 기준은 언제 어떻게 바뀌어 왔나</h2><p>미국 FSIS는 2011년 6월 개정 안내문에서 냉장고에서 해동한 육류와 가금류는 익히기 전이나 후에 다시 얼려도 되고, 다른 방법으로 해동했다면 익힌 뒤에 얼리라고 밝혔다. 2017년 12월 영국 FSA는 해동 뒤 24시간 안에 쓰고, 익힌 음식은 다시 얼릴 수 있지만 그 뒤 데우는 것은 한 번뿐이라고 안내했다.</p><p>한국은 제조 현장에서 해동한 식품을 다시 얼리는 것을 품질 변화 우려 때문에 원칙적으로 금지해 왔고, 냉동 수산물과 식육을 분할할 때만 예외를 뒀다. 식약처는 2022년 10월 25일 이 기준을 고쳐, 품질 변화가 없도록 작업 뒤 즉시 얼리는 경우에 한해 분할 목적의 해동 후 재냉동을 모든 냉동식품에 허용했다. 식약처는 2022년 12월 21일에는 이듬해 1월 소비기한 표시제 시행을 앞두고 냉장·냉동식품 취급 가이드를 냈다. 다음 개정 일정은 확인한 자료에 없다.</p>
+<h2 id="s4">세 기관의 기준은 무엇이 같고 다른가</h2><p>세 기관 모두 해동 방법을 가장 중요하게 본다. FSIS 안내문은 냉장고 해동을 천천히 안전하게 녹이는 방법으로, 찬물 해동은 비닐봉지에 담가 30분마다 물을 갈고 해동 직후 조리하는 방법으로, 전자레인지 해동도 곧바로 조리하는 방법으로 소개한다. 상온에서는 2시간(기온이 90°F를 넘으면 1시간) 넘게 두지 말라고 한다.</p><p>차이는 재냉동을 말하는 방식이다. FSIS는 냉장 해동품의 재냉동을 명시적으로 허용하고, FSA는 해동 뒤 24시간이라는 사용 시한과 익힌 음식의 재냉동 가능을 안내한다. 식약처의 읽은 자료는 가정이 아니라 제조·분할 현장의 기준이며, 가정의 해동 후 재냉동을 따로 정한 문장은 찾지 못했다.</p>
+<h3>기관별 해동·재냉동 안내 비교(2026년 12월 9일 확인, 기준: 해동 방법·시한·적용 대상)</h3><table><tr><th>기관</th><th>안내 시점</th><th>냉장 해동품 재냉동</th><th>그 밖의 핵심 기준</th></tr><tr><td>미국 FSIS</td><td>2011년 6월 개정</td><td>익히기 전이나 후 가능</td><td>다른 해동법은 익힌 뒤 냉동, 상온 2시간 한도</td></tr><tr><td>영국 FSA</td><td>2017년 12월 18일</td><td>익힌 음식은 재냉동 가능</td><td>해동 뒤 24시간 안에 사용</td></tr><tr><td>한국 식약처</td><td>2022년 10월 25일</td><td>가정 기준은 확인 못 함</td><td>제조 현장은 분할 목적에 한해 해동 후 재냉동 허용</td></tr></table>
+<h2 id="s5">집에서는 어떻게 판단하면 되나</h2><p>정리하면 해동 방법이 재냉동 가능 여부를 가른다. 냉장고에서 녹였고 냉장 온도가 유지됐다면 익히기 전에도 다시 얼릴 수 있다. 다만 식약처가 해동·재냉동 반복에서 품질 변화를 우려한 만큼 육즙이 빠지는 등 품질은 떨어질 수 있으며, 이것은 안전보다 맛의 문제다.</p><p>다음 순서로 확인하면 다음에 비슷한 상황이 와도 스스로 판단할 수 있다.</p>
+<ul><li>해동 방법 확인: 냉장고 해동이면 재냉동 가능</li><li>찬물·전자레인지 해동품은 곧바로 익힌 뒤 냉동</li><li>상온에 2시간 넘게 둔 고기는 재냉동하지 않고 버리기</li><li>냉장고는 0~5°C, 냉동고는 영하 18도 유지 여부 확인</li><li>재냉동품은 한 번에 쓸 양만 나눠 포장</li></ul>
+<h2 id="s6">앞으로 남은 쟁점은 무엇인가</h2><p>남은 쟁점은 두 가지다. 하나는 한국 소비자용 해동 후 재냉동 기준이 제조 현장 기준과 별도로 정리돼 있지 않다는 점이다. 다른 하나는 냉장 해동 시간이 길어질수록 안전한 한계가 어디인지다. FSA는 해동 뒤 24시간, FSIS는 가금류와 생선, 다진 고기는 냉장 2일 이내를 안내한다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>전자레인지로 해동한 고기를 다시 얼려도 되나요?</h3><p>미국 FSIS 안내문은 냉장고 외의 방법으로 해동했다면 익힌 뒤에 다시 얼리라고 한다. 전자레인지 해동품은 곧바로 조리해야 한다.</p><h3>냉장고에서 녹인 고기는 며칠 안에 써야 하나요?</h3><p>영국 FSA는 해동을 마친 식품을 24시간 안에 쓰라고 하고, 미국 FSIS는 가금류와 생선, 다진 고기를 2일 안에 조리하거나 얼리라고 안내한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 냉동실에서 해동 방법을 적어 두면 재냉동 판단이 쉬워질까?</li><li>해동 후 재냉동 때 달라지는 품질은 어디까지 받아들일 수 있을까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.govinfo.gov/content/pkg/GOVPUB-A110-PURL-gpo26772/pdf/GOVPUB-A110-PURL-gpo26772.pdf" rel="nofollow">미국 농무부 식품안전검사국(USDA FSIS), 「Basics for Safe Food Handling (Food Safety Facts, 2011년 6월 개정)」, 2011-06-01</a></li><li><a href="https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely" rel="nofollow">영국 식품기준청(FSA), 「How to chill, freeze and defrost food safely」, 2017-12-18</a></li><li><a href="https://www.mfds.go.kr/brd/m_99/down.do?brd_id=ntc0021&amp;seq=46751&amp;data_tp=A&amp;file_seq=2" rel="nofollow">식품의약품안전처 보도참고자료, 「식약처, 냉동식품 분할 위한 일시적 해동 허용한다」, 2022-10-25</a></li><li><a href="https://www.mfds.go.kr/brd/m_99/down.do?brd_id=ntc0021&amp;seq=46898&amp;data_tp=A&amp;file_seq=2" rel="nofollow">식품의약품안전처 보도참고자료, 「식약처, 유통·소비단계별 냉장·냉동식품 취급방법 제공」, 2022-12-21</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#해동 #재냉동 #냉동식품 #식품안전 #생활꿀팁 #소비기한 #식약처 #냉장해동</p>
+<p style="font-size:12px;color:#888;">사진: Seoul City Hall Plaza 20180518 184741 · H. Y. Shin 000 · CC0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733&amp;text=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733&amp;title=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84&amp;body=%ED%95%B4%EB%8F%99%ED%95%9C%20%EA%B3%A0%EA%B8%B0%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A6%AC%EB%A9%B4%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EB%83%89%EC%9E%A5%EA%B3%A0%EC%97%90%EC%84%9C%20%EB%85%B9%EC%98%80%EB%8B%A4%EB%A9%B4%20%EB%8B%A4%EC%8B%9C%20%EC%96%BC%EB%A0%A4%EB%8F%84%20%EC%95%88%EC%A0%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-65dcb733">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261208-b1503269"><img src="/img/b1503269/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">GS25 알뜰 이용법, 마감할인 최대 45%·증정품은 앱 냉장고에<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261208-d082c8c9"><img src="/img/d082c8c9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">가스보일러 &#x27;계속 켜야 절약&#x27;은 틀려…해외 실험선 낮출수록 덜 써<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li><li><a href="/posts/2025/20251205-0fbc8fb7"><img src="/img/0fbc8fb7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앱 속 가짜 업데이트 팝업, 진짜 업데이트는 공식 스토어에서만<span class="rc">생활정보·비교순위 · 2025-12-05</span></span></a></li><li><a href="/posts/2026/20261206-bef3b74d"><img src="/img/bef3b74d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">식초물 농약 세척은 조건부로 맞아… 시험마다 맹물보다 낫기도 같기도<span class="rc">생활정보·비교순위 · 2026-12-06</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>남극 얼음 1㎦로 &#x27;유령 입자&#x27;를 잡은 노벨물리학상 할젠 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261209-15b5014f">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261209-15b5014f">
+<meta property="og:title" content="남극 얼음 1㎦로 &#x27;유령 입자&#x27;를 잡은 노벨물리학상 할젠">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="스웨덴 왕립과학원은 2026년 10월 6일 노벨물리학상을 프랜시스 할젠 미국 위스콘신대 매디슨 캠퍼스 교수에게 단독으로 수여한다고 밝혔다. 그는 1988년 남극 빙하에 빛 센서를 묻어 우주에서 온 중성미자를 잡자는 구상을 처음 발표했고, 이 구상은 2010년 12월 완">
+<meta property="og:description" content="스웨덴 왕립과학원은 2026년 10월 6일 노벨물리학상을 프랜시스 할젠 미국 위스콘신대 매디슨 캠퍼스 교수에게 단독으로 수여한다고 밝혔다. 그는 1988년 남극 빙하에 빛 센서를 묻어 우주에서 온 중성미자를 잡자는 구상을 처음 발표했고, 이 구상은 2010년 12월 완">
+<meta property="og:image" content="https://thevivatimes.com/img/15b5014f/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/15b5014f/photo.jpg">
+<meta name="twitter:title" content="남극 얼음 1㎦로 &#x27;유령 입자&#x27;를 잡은 노벨물리학상 할젠">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T17:52:40+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "남극 얼음 1㎦로 '유령 입자'를 잡은 노벨물리학상 할젠", "description": "스웨덴 왕립과학원은 2026년 10월 6일 노벨물리학상을 프랜시스 할젠 미국 위스콘신대 매디슨 캠퍼스 교수에게 단독으로 수여한다고 밝혔다. 그는 1988년 남극 빙하에 빛 센서를 묻어 우주에서 온 중성미자를 잡자는 구상을 처음 발표했고, 이 구상은 2010년 12월 완", "datePublished": "2026-12-09T09:00:00+09:00", "dateModified": "2026-12-09T17:52:40+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261209-15b5014f"}, "url": "https://thevivatimes.com/posts/2026/20261209-15b5014f", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3920, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/15b5014f/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "남극 얼음 1㎦로 '유령 입자'를 잡은 노벨물리학상 할젠", "item": "https://thevivatimes.com/posts/2026/20261209-15b5014f"}]}</script>
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 남극 얼음 1㎦로 &#x27;유령 입자&#x27;를 잡은 노벨물리학상 할젠</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261209-15b5014f</p><h1>남극 얼음 1㎦로 &#x27;유령 입자&#x27;를 잡은 노벨물리학상 할젠</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 09일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f&amp;text=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f&amp;title=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0&amp;body=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="남극점 아문센-스콧 기지의 아이스큐브 연구동" height="900" src="/img/15b5014f/photo.jpg" width="1200"/><figcaption>남극점 아문센-스콧 기지의 아이스큐브 연구동<br/>사진: Christopher Michel · <a href="https://commons.wikimedia.org/wiki/File:IceCube_Neutrino_Observatory_in_2023_01.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">스웨덴 왕립과학원은 2026년 10월 6일 노벨물리학상을 프랜시스 할젠 미국 위스콘신대 매디슨 캠퍼스 교수에게 단독으로 수여한다고 밝혔다. 그는 1988년 남극 빙하에 빛 센서를 묻어 우주에서 온 중성미자를 잡자는 구상을 처음 발표했고, 이 구상은 2010년 12월 완공된 아이스큐브로 이어졌다. 거대 장비는 아이디어에서 노벨상까지 38년이 걸렸다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">남극 얼음 1㎦에서 무슨 성과가 나왔나</a></li><li><a href="#s2">중성미자는 왜 얼음 속에서 잡히나</a></li><li><a href="#s3">1930년 예언부터 2018년 블레이자까지 어떻게 이어졌나</a></li><li><a href="#s4">같은 시기 다른 검출기는 어디까지 왔나</a></li><li><a href="#s5">거대 과학 성과를 볼 때 무엇을 확인하나</a></li><li><a href="#s6">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>할젠은 2026년 노벨물리학상 수상자 1명으로, 수상 몫은 전액이다.</li><li>아이스큐브는 줄 86개와 센서 5,160개로 얼음 1㎦를 채웠다.</li><li>2013년 첫 증거, 2018년 블레이자 TXS 0506+056 후보 발생원이 이어졌다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>중성미자</b>: 전하가 없고 질량이 거의 없어 물질을 거의 통과하는 기본 입자로, 별과 우주 현상에서 생긴다.</li><li><b>블레이자</b>: 활동성 은하핵에서 나온 제트가 지구 쪽을 향한 천체로, 중성미자 발생원 후보로 연구된다.</li><li><b>TeV·PeV</b>: 입자 에너지 단위로, 1PeV는 1,000TeV에 해당한다.</li></ul></div>
+<h2 id="s1">남극 얼음 1㎦에서 무슨 성과가 나왔나</h2><p>스웨덴 왕립과학원은 2026년 10월 6일 노벨물리학상을 미국 위스콘신대 매디슨 캠퍼스의 프랜시스 할젠(Francis Halzen) 교수에게 단독으로 수여한다고 발표했다. 1944년 벨기에 티넨에서 태어난 그는 아이스큐브(IceCube) 중성미자 관측소에 대한 결정적 공헌과 천체물리학적 기원의 고에너지 중성미자 발견으로 상을 받는다(노벨상 위원회 보도자료). 시상식은 12월 10일 스톡홀름에서 열리고, 12월 13일에는 웁살라대학교가 수상자 강연을 연다(웁살라대학교 안내).</p><p>지금까지의 경과는 이렇다. 중성미자는 1930년 12월 예언됐고 1956년 6월에야 검출됐다. 우주에서 온 고에너지 중성미자의 첫 증거는 2013년에 나왔고, 할젠이 남극 구상을 처음 발표한 1988년으로부터 노벨상까지 38년이 걸렸다.</p>
+<h2 id="s2">중성미자는 왜 얼음 속에서 잡히나</h2><p>중성미자는 전하가 없고 질량이 거의 없어 물질을 거의 그대로 통과하는 입자다. 아주 드물게 원자핵과 부딪치면 빛이 나므로, 투명한 매질에 센서를 촘촘히 박아 두면 그 빛으로 중성미자가 온 방향을 알 수 있다. 우주에서 오는 고에너지 중성미자는 극히 드물어 거대한 부피가 필요하다. 할젠은 남극의 천연 빙하를 쓰자고 했다. 남극점에는 이미 연구기지가 있고, 빙하는 안정적이며 지진이 없다(노벨상 위원회).</p>
+<h2 id="s3">1930년 예언부터 2018년 블레이자까지 어떻게 이어졌나</h2><p>볼프강 파울리는 1930년 12월 4일 방사능 학회에 보낸 공개 편지에서 중성미자를 제안했고, 프레더릭 라이너스와 클라이드 코완은 1956년 6월 14일 원자로 곁 실험의 성공을 전보로 알렸다(역사 조사 논문). 할젠은 1988년 구상을 내놓았다. 시험 장비 아만다(AMANDA)는 1993~94년 첫 줄을 설치한 뒤 2000년 1월까지 단계적으로 확장됐다(스피링 논문). 미국립과학재단은 아이스큐브가 2010년 12월 18일 뉴질랜드 시각으로 완공됐다고 밝혔다. 노벨상 위원회는 완성 시점을 2011년으로 적었다.</p><p>2013년 연구팀은 28건의 사건이 대기 배경만으로는 설명되지 않는다고 4시그마 수준에서 보고했다. 2017년 9월 22일 약 290TeV 중성미자가 잡혔고, 같은 방향의 블레이자 TXS 0506+056이 불꽃을 내고 있었다는 관측이 2018년 7월 정리됐다.</p>
+<h3>중성미자 검출기 비교(2026-12-09 기준 정리, 기준: 위치·매질·규모·상태, KM3NeT·바이칼은 각 논문 시점)</h3><table><tr><th>검출기</th><th>위치·매질</th><th>규모</th><th>상태</th></tr><tr><td>아이스큐브</td><td>남극점 얼음</td><td>줄 86개, 센서 5,160개, 1㎦</td><td>2010년 12월 완공</td></tr><tr><td>KM3NeT-ARCA</td><td>지중해 해저, 바닷물</td><td>완공 시 검출선 230개, 센서 4,140개</td><td>건설 중(2023년 2월 검출선 21개)</td></tr><tr><td>바이칼-GVD</td><td>바이칼호, 호숫물</td><td>물 부피 약 0.6㎦</td><td>건설 중(2016년 첫 묶음)</td></tr><tr><td>덤반드(DUMAND)</td><td>하와이 앞바다, 바닷물</td><td>1978년 1.26㎦ 구상, 1988년 0.002㎦로 축소</td><td>1995년 종료</td></tr></table>
+<h2 id="s4">같은 시기 다른 검출기는 어디까지 왔나</h2><p>공간으로 견주면 아이스큐브만 1㎦ 규모를 완성했다. 지중해의 KM3NeT-ARCA는 2023년 2월 13일 검출선 21개, 부피 약 0.15㎦ 상태에서 중성미자 에너지 중간값 220PeV 사건을 잡았다(네이처 논문). 완공하면 검출선 230개, 센서 4,140개가 된다. 바이칼호의 바이칼-GVD는 2016년 첫 묶음을 설치한 뒤 한두 개씩 늘려 물 부피 약 0.6㎦에 이르렀다(바이칼 논문).</p><p>더 작은 장비의 한계는 컸다. 면적 약 1,000㎡ 규모의 슈퍼카미오칸데 등은 대기 중성미자를 넘는 초과를 보이지 못했다(스피링 논문). 규모가 발견 속도를 가른다.</p>
+<h2 id="s5">거대 과학 성과를 볼 때 무엇을 확인하나</h2><p>할젠의 길은 다른 거대 장비에도 쓸 판단 틀을 준다. 먼저 작은 시험기로 기술 문제를 푼 뒤 본 장비로 넓혔는지 본다. 스피링 논문에 따르면 하와이 앞바다의 덤반드(DUMAND)는 1978년 1.26㎦ 구상이 1988년 0.002㎦로 줄었다. 다음으로 필요한 규모를 사건 발생률로 따진다. 이 에너지대 우주 중성미자는 1㎦당 한 해 십여 건 수준이다(바이칼 논문). 마지막으로 첫 신호가 통계 수준과 후속 관측으로 확인됐는지 본다.</p>
+<ul><li>건설 시작·완공·첫 성과를 연표로 나란히 놓기</li><li>필요한 부피와 사건 발생률 확인하기</li><li>첫 보고의 통계 수준(시그마)과 후속 확인 보기</li><li>경쟁 장비를 같은 기준(부피·가동 비율)으로 비교하기</li></ul>
+<h2 id="s6">앞으로 무엇을 지켜봐야 하나</h2><p>아이스큐브 연구단은 센서 750개를 더 넣는 업그레이드를 마쳤고, 부피를 약 8㎦로 키우는 아이스큐브-젠2를 준비 중이다. 이후 KM3NeT와 바이칼-GVD의 완공 속도, 그리고 220PeV 사건의 기원이 가려지는지가 갈림길이다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>2026년 노벨물리학상은 누가 받았나?</h3><p>위스콘신대 매디슨 캠퍼스의 프랜시스 할젠이 단독으로 받았다.</p><h3>아이스큐브는 언제 어떻게 완공됐나?</h3><p>2010년 12월 18일 뉴질랜드 시각으로 86번째 구멍까지 마쳤다. 센서 5,160개가 얼음 1㎦를 이룬다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>큰 장비를 짓기 전에 작은 시험기를 먼저 만드는 일은 왜 중요한가?</li><li>첫 증거와 확정 사이에는 어떤 확인이 필요한가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.nobelprize.org/prizes/physics/2026/press-release/" rel="nofollow">노벨상 위원회(스웨덴 왕립과학원), 「The Nobel Prize in Physics 2026 press release」, 2026-10-06</a></li><li><a href="https://www.nsf.gov/news/nsf-university-wisconsin-madison-complete-construction" rel="nofollow">미국립과학재단(NSF), 「NSF, University of Wisconsin-Madison Complete Construction of the World's Largest Neutrino Observatory」, 2010-12-10</a></li><li><a href="https://arxiv.org/abs/1311.5238" rel="nofollow">아이스큐브 연구단(arXiv), 「Evidence for High-Energy Extraterrestrial Neutrinos at the IceCube Detector」, 2013-11-20</a></li><li><a href="https://arxiv.org/abs/1807.08816" rel="nofollow">아이스큐브 등 공동연구단(arXiv), 「Multi-messenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A」, 2018-07-23</a></li><li><a href="https://www.nature.com/articles/s41586-024-08543-1" rel="nofollow">KM3NeT 공동연구단(Nature), 「Observation of an ultra-high-energy cosmic neutrino with KM3NeT」, 2025-02-12</a></li><li><a href="https://arxiv.org/pdf/2412.00164" rel="nofollow">바이칼-GVD 연구단(arXiv), 「Neutrino astronomy at Lake Baikal」, 2024-11-29</a></li><li><a href="https://arxiv.org/pdf/1903.11481" rel="nofollow">크리스티안 스피링(arXiv), 「History of high-energy neutrino astronomy」, 2019-03-27</a></li><li><a href="https://arxiv.org/pdf/1812.11629" rel="nofollow">중성미자 역사 조사(arXiv), 「Neutrino, parity violation, V-A: a historical survey」, 2018-12-30</a></li><li><a href="https://icecube.wisc.edu/science/beyond/" rel="nofollow">아이스큐브 연구단, 「Beyond IceCube: IceCube-Gen2」, 2026-12-09</a></li></ul>
+<p class="src">최종 확인 2026-12-09. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#노벨물리학상 #할젠 #아이스큐브 #중성미자 #남극 #KM3NeT #슈퍼카미오칸데 #바이칼GVD</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f&amp;text=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f&amp;title=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0&amp;body=%EB%82%A8%EA%B7%B9%20%EC%96%BC%EC%9D%8C%201%E3%8E%A6%EB%A1%9C%20%27%EC%9C%A0%EB%A0%B9%20%EC%9E%85%EC%9E%90%27%EB%A5%BC%20%EC%9E%A1%EC%9D%80%20%EB%85%B8%EB%B2%A8%EB%AC%BC%EB%A6%AC%ED%95%99%EC%83%81%20%ED%95%A0%EC%A0%A0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261209-15b5014f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261209-4ecef4c1"><img src="/img/4ecef4c1/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">노벨화학상 카강·소아이, 거울상 분자 수수께끼를 푼 두 화학자<span class="rc">인물의 스토리 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261207-cc6802d1"><img src="/img/cc6802d1/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">&#x27;연못 찌꺼기&#x27;서 이온 통로 찾은 헤게만 교수, 노벨 강연대에<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261206-46fc52b7"><img style="object-position:100% 30%" src="/img/46fc52b7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나비 필레이, 변호사에서 노벨평화상까지…르완다 판결로 국제법 넓힌 85세 법률가<span class="rc">인물의 스토리 · 2026-12-06</span></span></a></li><li><a href="/posts/2026/20261207-63936136"><img style="object-position:0% 30%" src="/img/63936136/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조희대 대법원장 탄핵 놓고 대치…민주당 발의 예고, 판사회의는 반대<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
