@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>노종면 국회의원(인천 부평구갑) — 프로필·약력·최근 동향 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/who/noh-jong-myeon/">
+<meta property="og:url" content="https://thevivatimes.com/who/noh-jong-myeon/">
+<meta property="og:title" content="노종면 국회의원(인천 부평구갑) — 프로필·약력·최근 동향">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta name="description" content="노종면(국회의원(인천 부평구갑), 더불어민주당, 現 제22대 국회의원(인천 부평구갑, 2024년 5월~)) 인물 카드: 약력·학력과 최근 발언·결정·인사를 출처와 함께 날짜순으로 정리합니다.">
+<meta property="og:description" content="노종면(국회의원(인천 부평구갑), 더불어민주당, 現 제22대 국회의원(인천 부평구갑, 2024년 5월~)) 인물 카드: 약력·학력과 최근 발언·결정·인사를 출처와 함께 날짜순으로 정리합니다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="노종면 국회의원(인천 부평구갑) — 프로필·약력·최근 동향">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<style>
+.who h1{font-family:var(--serif,serif);font-size:30px;line-height:1.3;margin:6px 0 4px;word-break:keep-all}
+.who h1 .hj{font-size:18px;color:var(--muted,#666);font-weight:400;margin-left:6px}
+.who .role{font-size:17px;margin:0 0 16px;color:var(--ink,#111)}
+.who .glance{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15px}
+.who .glance th{width:110px;text-align:left;vertical-align:top;padding:7px 10px 7px 0;color:var(--muted,#666);font-weight:600;border-top:1px solid var(--line,#ddd)}
+.who .glance td{padding:7px 0;border-top:1px solid var(--line,#ddd);word-break:keep-all}
+.who h2{font-size:19px;margin:28px 0 10px;padding-top:12px;border-top:2px solid var(--ink,#111)}
+.who .ev{list-style:none;padding:0;margin:0}.who .ev li{padding:10px 0;border-bottom:1px solid var(--line,#ddd);line-height:1.6}
+.who .ev time{font-weight:700;margin-right:6px}.who .ev .ty{display:inline-block;font-size:12px;padding:1px 6px;border:1px solid var(--line,#ccc);border-radius:2px;margin-right:6px;color:var(--muted,#555)}
+.who .ev q{display:block;margin:4px 0 0 10px;color:var(--muted,#444);font-style:normal}
+.who ol.flow{border-left:3px solid var(--line,#ccc);padding-left:12px}.who .flow-note{font-size:14px;color:var(--muted,#555);margin:0 0 6px}
+.who ul.ev .src{font-size:13px;color:var(--muted,#666)}
+.who ul.cv{margin:0;padding-left:18px;line-height:1.75}
+.who .note{font-size:13px;color:var(--muted,#666);margin-top:26px;line-height:1.7;border-top:1px solid var(--line,#ddd);padding-top:12px}
+.who .story{display:block;margin:6px 0 18px;padding:12px 14px;border:1px solid var(--line,#ddd);text-decoration:none;color:inherit}
+.who .story b{color:var(--accent,#1f5fbf)}
+.who .rel{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.who .top{display:flex;gap:18px;align-items:flex-start;margin:8px 0 22px}.who .top .glance{flex:1;margin:0}
+.who .pph{flex:0 0 168px;width:168px;margin:0}
+.who .pph img{display:block;width:168px;height:210px;object-fit:cover;object-position:50% 20%;border:1px solid var(--line,#ddd);background:#f3f3f3}
+.who .pph figcaption{font-size:11px;line-height:1.45;color:var(--muted,#777);margin-top:4px;word-break:break-all}
+.who .pph figcaption a{color:inherit}
+@media(max-width:560px){.who .top{gap:12px}.who .pph{flex-basis:112px;width:112px}.who .pph img{width:112px;height:140px}}
+.whoidx h2{font-size:19px;margin:26px 0 8px;border-top:2px solid var(--ink,#111);padding-top:10px}
+.whoidx h3{font-size:15px;margin:14px 0 6px;color:var(--muted,#555)}
+.whoidx .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px;font-size:15px}
+.whoidx .grid a{text-decoration:none}.whoidx .grid span{color:var(--muted,#666);font-size:13px;margin-left:4px}
+.whoidx .lead{font-size:16px;line-height:1.75}
+.whoidx.new h1{font-family:var(--serif,serif);font-size:34px;font-weight:800;margin:6px 0 2px}
+.whoidx .kick{margin:0 0 12px;font-size:15px;font-weight:700;color:#c0392b}
+.whoidx .jump{font-size:14px;margin:6px 0 4px}
+.whoidx .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 14px}
+.whoidx .pc{display:flex;gap:10px;align-items:center;padding:6px;border:1px solid var(--line,#e3e3e3);text-decoration:none;color:inherit;min-width:0}
+.whoidx .pc:hover b{text-decoration:underline}
+.whoidx .pc img,.whoidx .pc .ini{flex:0 0 56px;width:56px;height:70px;object-fit:cover;object-position:50% 20%;display:block;background:#eef0f3}
+.whoidx .pc .ini{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#9aa3ad}
+.whoidx .pc .tx{display:flex;flex-direction:column;min-width:0}.whoidx .pc b{font-size:15.5px}
+.whoidx .pc .tx span{font-size:12.5px;color:var(--muted,#666);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.whoidx .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "dateModified": "2026-12-10", "mainEntity": {"@type": "Person", "name": "노종면", "jobTitle": "국회의원(인천 부평구갑)", "url": "https://thevivatimes.com/who/noh-jong-myeon/", "alternateName": "盧宗勉", "worksFor": {"@type": "Organization", "name": "더불어민주당"}, "affiliation": {"@type": "Organization", "name": "더불어민주당"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "살아 있는 인물 정보", "item": "https://thevivatimes.com/who/"}, {"@type": "ListItem", "position": 3, "name": "노종면 국회의원(인천 부평구갑)", "item": "https://thevivatimes.com/who/noh-jong-myeon/"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://thevivatimes.com/brand/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://thevivatimes.com/brand/share.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/" target="_blank" rel="noopener">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<article class="who"><p class="crumbs"><a href="/who/">살아 있는 인물 정보</a> › 정치 › 노종면</p><h1>노종면<span class="hj" lang="zh">盧宗勉</span></h1><p class="role">국회의원(인천 부평구갑)</p><table class="glance"><tbody><tr><th>현재</th><td>국회의원(인천 부평구갑) · 더불어민주당</td></tr><tr><th>정당</th><td>더불어민주당</td></tr><tr><th>국회의원</th><td>제22대 · 초선 · 인천 부평구갑</td></tr><tr><th>위원회</th><td>문화체육관광위원회</td></tr><tr><th>출생</th><td>1967년</td></tr></tbody></table><h2>최근 동향</h2><p>아직 기록된 주요 동향이 없습니다. 중요한 발언·결정·인사가 확인되면 이곳에 날짜순으로 쌓입니다.</p><h2>경력</h2><ul class="cv"><li>現 제22대 국회의원(인천 부평구갑, 2024년 5월~)</li><li>前 스픽스 TV부문 대표</li><li>前 YTN 디지털센터장</li><li>前 YTN 기획조정실장</li><li>前 YTN 더뉴스 CP 겸 앵커</li><li>前 일파만파 대표</li><li>前 국민TV 방송제작국장</li><li>前 뉴스타파 앵커 겸 PD</li><li>前 전국언론노조 YTN지부장</li><li>前 YTN 돌발영상 PD</li><li>前 YTN 기자·PD·앵커</li></ul><h2>학력</h2><ul class="cv"><li>부평고 졸업</li><li>고려대 법학과 졸업(법학사)</li></ul><h2>함께 보는 인물</h2><div class="rel"><a href="/who/kim-min-seok/">김민석</a><a href="/who/han-byeong-do/">한병도</a><a href="/who/park-hong-geun/">박홍근</a><a href="/who/yoon-ho-jung/">윤호중</a><a href="/who/seo-yeong-gyo/">서영교</a><a href="/who/lee-so-yeong/">이소영</a><a href="/who/choo-mi-ae/">추미애</a><a href="/who/kwon-chil-seung/">권칠승</a><a href="/who/kim-seong-hwan-minister/">김성환</a><a href="/who/yoo-dong-su/">유동수</a></div><p class="note">이 인물 카드는 공식 자료와 언론 보도에서 확인한 사실만 담습니다. 평가나 추측은 싣지 않습니다. 약력 출처: <a href="https://www.newsis.com/view/NISX20240202_0002614356" rel="nofollow noopener" target="_blank">뉴시스(더불어민주당 제공 약력)</a>, <a href="https://www.assembly.go.kr/members/22nd/NOHJONGMYUN" rel="nofollow noopener" target="_blank">www.assembly.go.kr</a>. 최근 동향은 매일 저녁 갱신합니다(마지막 갱신 2026년 12월 10일). 바로잡을 내용은 <a href="/contact/">문의</a>로 알려 주세요.</p></article>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · wealthnet.co.kr · 같은 글을 네이버 블로그·티스토리·블로거에도 올립니다. 이 사이트가 원문입니다. · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/" target="_blank" rel="noopener">뉴스레터 구독</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

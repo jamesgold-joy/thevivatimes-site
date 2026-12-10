@@ -4,6 +4,10 @@
 // 비밀: NL_ADMIN_TOKEN — 발송 도구(vt_newsletter.py)가 명단을 읽고 지울 때만 쓴다. 사용자가 Cloudflare 화면에서 직접 넣는다.
 // 수신 거부하면 기록을 바로 지운다(개인정보처리방침: 해지 시 지체 없이 삭제).
 const NL_SITE = "더 비바 타임즈";
+// 2026-12-10: 신청 즉시 환영 메일(Resend). 틀(NL_WELCOME)은 vt_build.py 가 넣는다 — 자기 도메인 발송·환영 메일 승인이 모두 있을 때만, 아니면 null.
+// 비밀 RESEND_API_KEY 는 사용자가 Cloudflare 화면에서 직접 넣는다. 없거나 실패하면 PC 의 1시간마다 작업이 대신 보낸다.
+const NL_WELCOME = null;
+const NL_CONTACT = "the.viva.times@gmail.com";
 const NL_EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
 
 function nlPage(title, msg, extra = "", status = 200) {
@@ -43,6 +47,29 @@ async function nlForm(request) {
   return o;
 }
 
+function nlNextLabel(dow, hour) {
+  const k = new Date(Date.now() + 9 * 3600 * 1000);                    // 한국 시각
+  let add = (dow - k.getUTCDay() + 7) % 7;
+  if (add === 0 && k.getUTCHours() >= hour) add = 7;
+  const d = new Date(k.getTime() + add * 86400 * 1000);
+  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`;
+}
+
+async function nlWelcome(env, rec, url) {
+  if (!NL_WELCOME || !env.RESEND_API_KEY) return false;
+  const un = `${url.origin}/api/newsletter/unsubscribe?e=${encodeURIComponent(rec.e)}&t=${encodeURIComponent(rec.t)}`;
+  const nx = nlNextLabel(NL_WELCOME.dow, NL_WELCOME.hour);
+  const fill = (s, u) => s.split("%%NEXT%%").join(nx).split("%%UNSUB%%").join(u);
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "authorization": "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({ from: NL_WELCOME.from, to: [rec.e], subject: NL_WELCOME.subject,
+      html: fill(NL_WELCOME.html, nlEsc(un)), text: fill(NL_WELCOME.text, un),
+      headers: { "List-Unsubscribe": `<${un}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }),
+  });
+  return r.ok;
+}
+
 async function newsletterRoute(request, env, url) {
   const p = url.pathname.replace(/\/+$/, "");
   const wantsJson = (request.headers.get("accept") || "").includes("application/json");
@@ -70,6 +97,12 @@ async function newsletterRoute(request, env, url) {
     if (!(await KV.get(key))) {
       const rec = { e: email, j: new Date().toISOString(), t: crypto.randomUUID().replace(/-/g, ""), src: "site" };
       await KV.put(key, JSON.stringify(rec), { metadata: rec });
+      try {
+        if (await nlWelcome(env, rec, url)) {                            // 보냈으면 표시(PC 작업이 두 번 보내지 않게)
+          rec.wl = new Date().toISOString();
+          await KV.put(key, JSON.stringify(rec), { metadata: rec });
+        }
+      } catch (e) { /* 실패하면 PC 작업이 보낸다 */ }
     }
     return done(true, "구독 신청을 받았습니다. 이번 주 토요일 아침부터 보내 드립니다.");
   }
@@ -81,7 +114,7 @@ async function newsletterRoute(request, env, url) {
     const raw = email ? await KV.get("s:" + email) : null;
     const rec = raw ? JSON.parse(raw) : null;
     if (!rec || rec.t !== tok) {
-      return nlPage("이미 처리됐습니다", "이 주소는 구독 명단에 없습니다. 이미 수신 거부가 됐거나 링크 주소가 바뀐 경우입니다. 그래도 메일이 계속 오면 the.viva.times@gmail.com 으로 알려 주세요.");
+      return nlPage("이미 처리됐습니다", "이 주소는 구독 명단에 없습니다. 이미 수신 거부가 됐거나 링크 주소가 바뀐 경우입니다. 그래도 메일이 계속 오면 ${NL_CONTACT} 으로 알려 주세요.");
     }
     if (request.method === "POST") {
       await KV.delete("s:" + email);
