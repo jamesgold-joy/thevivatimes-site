@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261211-bea35be0">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261211-bea35be0">
+<meta property="og:title" content="스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="보건복지부는 2026년 9월 10일 「발달장애인 돌봄 국가책임제 추진방안」을 발표하며 국내 발달장애인이 2025년 말 기준 28만 8000여 명이라고 밝혔다. 몸을 지그시 눌러 불안을 달래려는 조끼가 쓰이지만 독립 연구의 근거는 아직 제한적이어서, 전문가 상담·체험 기">
+<meta property="og:description" content="보건복지부는 2026년 9월 10일 「발달장애인 돌봄 국가책임제 추진방안」을 발표하며 국내 발달장애인이 2025년 말 기준 28만 8000여 명이라고 밝혔다. 몸을 지그시 눌러 불안을 달래려는 조끼가 쓰이지만 독립 연구의 근거는 아직 제한적이어서, 전문가 상담·체험 기">
+<meta property="og:image" content="https://thevivatimes.com/img/bea35be0/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/bea35be0/01.jpg">
+<meta name="twitter:title" content="스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림">
+<meta property="article:published_time" content="2026-12-11T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-11T14:13:06+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림", "description": "보건복지부는 2026년 9월 10일 「발달장애인 돌봄 국가책임제 추진방안」을 발표하며 국내 발달장애인이 2025년 말 기준 28만 8000여 명이라고 밝혔다. 몸을 지그시 눌러 불안을 달래려는 조끼가 쓰이지만 독립 연구의 근거는 아직 제한적이어서, 전문가 상담·체험 기", "datePublished": "2026-12-11T09:00:00+09:00", "dateModified": "2026-12-11T14:13:06+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261211-bea35be0"}, "url": "https://thevivatimes.com/posts/2026/20261211-bea35be0", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 4192, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/bea35be0/01.jpg", "width": 1200, "height": 500}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "톡톡 스타트업 알짜 서비스", "url": "https://thevivatimes.com/series/톡톡-스타트업-알짜-서비스/"}, "position": 21}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "톡톡 스타트업 알짜 서비스", "item": "https://thevivatimes.com/series/톡톡-스타트업-알짜-서비스/"}, {"@type": "ListItem", "position": 4, "name": "스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림", "item": "https://thevivatimes.com/posts/2026/20261211-bea35be0"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a> › 스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261211-bea35be0</p><p class="series"><a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a> · 21편 / 24편</p><h1>스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 11일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0&amp;text=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0&amp;title=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC&amp;body=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">보건복지부는 2026년 9월 10일 「발달장애인 돌봄 국가책임제 추진방안」을 발표하며 국내 발달장애인이 2025년 말 기준 28만 8000여 명이라고 밝혔다. 몸을 지그시 눌러 불안을 달래려는 조끼가 쓰이지만 독립 연구의 근거는 아직 제한적이어서, 전문가 상담·체험 기간·가격을 함께 따지는 것이 합리적이다. 돌봄드림의 '허기'는 무거운 추 대신 공기로 상체를 감싸는 조끼다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">발달장애인 돌봄, 정부는 무엇을 늘리나</a></li><li><a href="#s2">꼭 안아 주는 압력은 어떻게 작용한다고 보나</a></li><li><a href="#s3">공기 조끼 '허기'는 어떻게 나왔나</a></li><li><a href="#s4">조끼형 압박 도구, 연구는 무엇을 보여 주나</a></li><li><a href="#s5">공기 조끼는 어떻게 골라 쓰면 좋을까</a></li><li><a href="#s6">돌봄 조끼는 노인 돌봄으로 어떻게 넓어지나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>국내 발달장애인은 2025년 말 기준 28만 8000여 명으로 전체 장애인의 11.0%다.</li><li>심부압박은 1992년 논문부터 연구됐지만, 체계적 문헌고찰은 중량 조끼의 근거를 제한적으로 봤다.</li><li>허기 공식몰 가격은 495,000원이고, 구매 완료일부터 30일 안에 교환·환불할 수 있다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>발달장애인</b>: 지적장애인과 자폐성장애인을 함께 이르는 말로, 2025년 말 등록 인원은 지적장애 236,635명, 자폐성장애 51,689명이다.</li><li><b>심부압박(Deep Touch Pressure)</b>: 꼭 안아 주듯 몸의 넓은 면적에 부드럽지만 단단한 압력을 주는 감각 자극 방법이다.</li><li><b>보조공학기기</b>: 장애인의 직업생활에 필요한 기기로, 한국장애인고용공단이 사업주에게 비용을 지원한다.</li></ul></div>
+<figure><img alt="스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림" height="500" loading="lazy" src="/img/bea35be0/01.jpg" width="1200"/><figcaption>손펌프와 함께 쓰는 공기주입식 조끼 허기 세 가지 색상(사진: 돌봄드림 홈페이지)</figcaption></figure>
+<h2 id="s1">발달장애인 돌봄, 정부는 무엇을 늘리나</h2><p>보건복지부는 2026년 9월 10일 관계부처 합동으로 「발달장애인 돌봄 국가책임제 추진방안」을 발표했다. 성인 발달장애인 주간활동서비스 대상자를 2026년 1만 5000명에서 2027년 2만 명으로 늘릴 예정이고, 최중증 발달장애인의 24시간 1대1 돌봄도 주말까지 넓힌다.</p><p>복지부는 10월 23일 장애인 부모단체와 간담회를 열어 이 대책의 이행을 논의했다. 하루하루의 불안을 달래는 일은 여전히 가정과 교실의 몫이다. 그 도구 가운데 하나가 몸을 지그시 눌러 주는 조끼다.</p>
+<h2 id="s2">꼭 안아 주는 압력은 어떻게 작용한다고 보나</h2><p>심부압박은 몸의 넓은 면적에 부드럽지만 단단한 압력을 주는 방법이다. 돌봄드림 등 업계는 이 압력이 몸을 쉬게 하는 부교감신경을 자극해 마음을 가라앉힌다고 설명한다.</p><p>자폐가 있는 사람 가운데에는 촉각과 소리에 지나치게 예민한 경우가 많다. 그동안은 무게가 수 kg에 이르는 중량 조끼가 쓰였지만, 무거워서 오래 입기 어려웠다.</p>
+<figure><img alt="스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림" height="416" loading="lazy" src="/img/bea35be0/02.jpg" width="918"/><figcaption>손펌프로 조끼 안쪽 튜브에 공기를 넣는 모습(사진: 돌봄드림 홈페이지)</figcaption></figure>
+<h2 id="s3">공기 조끼 '허기'는 어떻게 나왔나</h2><p>심부압박 연구의 고전으로 꼽히는 것은 자폐 당사자인 미국 학자 템플 그랜딘이 1992년 학술지에 낸 논문이다. 그는 폼 패드 두 장 사이에 몸을 끼워 양옆에서 누르는 '압박 기계'를 직접 만들어 쓴 경험을 정리했다.</p><p>돌봄드림은 2020년 김지훈 대표가 세운 회사다. KAIST에서 기술경영을 공부한 김 대표는 무게 대신 부풀어 오르는 튜브로 압력을 내는 조끼를 구상했다. 튜브 재질과 배치를 바꾸느라 금형을 수십 번 고친 끝에 같은 해 손펌프식 조끼 '허기(HUGgy)'를 내놓았다.</p><p>허기는 2023년 기준 전국 100개 이상의 특수학교·특수학급·사립 치료기관에서 쓰였고, 한국장애인고용공단의 보조공학기기 연구개발 사업에서 성공 판정을 받았다(동아일보, 2023년 12월).</p>
+<h2 id="s4">조끼형 압박 도구, 연구는 무엇을 보여 주나</h2><p>회사는 조끼를 입고 치료 수업을 받은 아이들의 수업 참여도가 28% 늘고, 일반인 조사에서 호르몬 수치가 57% 줄었다고 밝혔다. 회사가 공개한 자체 측정치다.</p><p>독립 연구의 평가는 신중하다. 미국작업치료협회 학술지(AJOT)에 2018년 실린 체계적 문헌고찰은 초록 11,436편 가운데 기준을 충족한 연구 8편을 분석해 중량 조끼의 근거를 '제한적'으로 판정했다. 국제 학술지 「오티즘(Autism)」의 2015년 체계적 문헌고찰도 연구 19편을 살핀 뒤 중량 조끼 같은 교실형 감각 중재에서 긍정적 효과가 적었다고 정리했다. 두 고찰이 평가한 조끼는 무게로 누르는 중량 조끼이고, 그랜딘도 더 많은 임상 연구가 필요하다고 썼다.</p>
+<h3>조끼형 압박 도구에 대한 근거 비교</h3><table><tr><th>자료</th><th>무엇을 봤나</th><th>결론</th></tr><tr><td>그랜딘 논문(1992)</td><td>압박 기계 관찰·대학생 자료</td><td>진정 효과 관찰, 임상 연구 더 필요</td></tr><tr><td>AJOT 체계적 문헌고찰(2018)</td><td>기준을 충족한 연구 8편</td><td>중량 조끼 근거 제한적</td></tr><tr><td>「오티즘」 체계적 문헌고찰(2015)</td><td>감각 중재 연구 19편</td><td>교실형 감각 중재 효과 적음</td></tr><tr><td>돌봄드림 자체 측정</td><td>수업 참여도와 호르몬 수치</td><td>참여도 28% 증가, 호르몬 57% 감소</td></tr></table>
+<figure><img alt="스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부터… 돌봄드림" height="416" loading="lazy" src="/img/bea35be0/03.jpg" width="918"/><figcaption>몸에 밀착하도록 측면 단추를 맞춘 허기 조끼(사진: 돌봄드림 홈페이지)</figcaption></figure>
+<h2 id="s5">공기 조끼는 어떻게 골라 쓰면 좋을까</h2><p>공식 판매 정보와 정부 지원 제도를 바탕으로 확인 순서를 정리했다.</p>
+<ul><li>담당 작업치료사·의료진과 사전 상의(조끼는 진료·치료의 대체 수단이 아님)</li><li>줄자로 잰 가슴둘레에 맞춘 사이즈 선택(아동용 1-A호 50~55cm부터 9호 116~121cm까지)</li><li>얇은 옷 위에 입고 지퍼·측면 단추를 맞춘 뒤 손펌프로 공기 주입</li><li>처음엔 짧게 입히며 보호자가 곁에서 반응 관찰, 싫어하면 공기 빼고 벗기기</li><li>공식몰 가격 495,000원(배송비 무료), 구매 완료일부터 30일 이내 교환·환불, 보증기간 1년</li><li>발달장애인 근로자는 사업주를 통해 한국장애인고용공단 보조공학기기 지원 가능 여부 확인(130만 원 이하 기기는 가격의 90% 지원)</li></ul>
+<h2 id="s6">돌봄 조끼는 노인 돌봄으로 어떻게 넓어지나</h2><p>등록장애인 가운데 65세 이상 비율은 2025년 말 56.9%로 꾸준히 높아지고 있다. 돌봄드림은 심박수와 호흡수를 재는 센서를 단 스마트 조끼를 바탕으로 노인 돌봄으로 사업을 넓히고 있다. 이 조끼의 시제품은 2022년 미국 소비자가전전시회(CES) 혁신상을 받았다(동아일보, 2023년 12월).</p><p>회사는 2026년 4월 중소벤처기업부 '딥테크 팁스'에 선정됐고, 몸에 센서를 붙이지 않고 생체신호를 살피는 돌봄 플랫폼 '케얼리'를 키우고 있다(머니투데이, 2026년 4월). 센서의 정확도와 생체 정보 보호 방식은 기관과 가족이 따져 볼 대목이다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>중량 조끼와 공기 조끼는 무엇이 다른가요?</h3><p>중량 조끼는 무게가 수 kg에 이르러 오래 입기 어려웠다. 공기 조끼는 튜브에 공기를 넣어 압력을 내므로 가볍고 손펌프로 세기를 조절한다. 효과 자료는 아직 회사 자체 측정치가 중심이다.</p><h3>조끼를 입으면 약이나 치료를 줄여도 되나요?</h3><p>그렇지 않다. 조끼는 진료나 치료를 대신하지 않는다. 약 복용과 치료 계획은 반드시 담당 의료진과 상의해 정한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>가족이나 학생이 불안해할 때 지금은 어떤 방법으로 진정을 돕고 있습니까?</li><li>회사 자체 측정치와 독립 연구 결과가 다를 때 무엇을 기준으로 판단하겠습니까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.donga.com/news/It/article/all/20231229/122832731/1" rel="nofollow">동아일보(허진석의 톡톡 스타트업), 「불안 감지하면 팽창해서 안정감 주는 조끼… “실버케어로도 확장”」, 2023-12-30</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971664" rel="nofollow">대한민국 정책브리핑(보건복지부), 「발달장애인 돌봄 국가책임제 추진…지역사회 자립 지원 강화」, 2026-09-10</a></li><li><a href="https://mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1492312&amp;mid=a10503000000" rel="nofollow">보건복지부 보도자료, 「발달장애인과 가족의 일상 변화 위해 발달장애인 돌봄 국가책임제, 현장과 함께한다」, 2026-10-23</a></li><li><a href="https://mohw.go.kr/boardDownload.es?bid=0027&amp;list_no=1490145&amp;seq=2" rel="nofollow">보건복지부 보도자료, 「2025년 등록장애인 262만 8천 명, 전체 인구 대비 5.1%」, 2026-04-19</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=19630623&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(J Child Adolesc Psychopharmacol), 「Calming effects of deep touch pressure in patients with autistic disorder, college students, and animals」, 1992-03-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=29280714&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Am J Occup Ther), 「Specific Sensory Techniques and Sensory Environmental Modifications for Children and Youth With Sensory Integration Difficulties: A Systematic Review」, 2018-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=24477447&amp;rettype=abstract&amp;retmode=text" rel="nofollow">PubMed(Autism), 「A systematic review of sensory processing interventions for children with autism spectrum disorders」, 2014-01-29</a></li><li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1005/2-1-3-21/parsed/content.view.html" rel="nofollow">찾기쉬운 생활법령정보(법제처), 「보조공학기기 지원」, 2026-12-11</a></li><li><a href="https://www.mt.co.kr/industry/2026/04/27/2026042713142228798" rel="nofollow">머니투데이, 「비침습 헬스케어 '돌봄드림', 중기부 '딥테크 팁스' 선정」, 2026-04-27</a></li><li><a href="https://huggy.co.kr/product/%EB%B0%9C%EB%8B%AC%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%9D%84-%EC%9C%84%ED%95%9C-%ED%8F%AC%EC%98%B9%EC%A1%B0%EB%81%BC-huggy/30/" rel="nofollow">돌봄드림 허기 공식몰, 「발달장애인을 위한 HUGgy」, 2026-12-11</a></li></ul>
+<p class="src">최종 확인 2026-12-11. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#톡톡스타트업 #스타트업알짜서비스 #돌봄드림 #허기 #발달장애인 #심부압박 #돌봄기술 #보조공학기기</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0&amp;text=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0&amp;title=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC&amp;body=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%95%8C%EC%A7%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%E3%89%91%20%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EC%95%88%EC%95%84%20%EC%A3%BC%EB%8A%94%20%EC%A1%B0%EB%81%BC%2C%20%EA%B7%BC%EA%B1%B0%C2%B7%EA%B0%80%EA%B2%A9%C2%B7%EC%B2%B4%ED%97%98%20%EA%B8%B0%EA%B0%84%EB%B6%80%ED%84%B0%E2%80%A6%20%EB%8F%8C%EB%B4%84%EB%93%9C%EB%A6%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-bea35be0">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261211-c1882553" rel="prev">← 스타트업 알짜 서비스 ⑳ 집에서 쓰는 하이푸, 의료기기 여부·</a><a href="/posts/2026/20261211-6ebd4f06" rel="next">스타트업 알짜 서비스 ㉒ 공기 넣으면 패딩, 빼면 얇은 겉옷… →</a></div><aside class="series-box"><strong><a href="/series/톡톡-스타트업-알짜-서비스/">톡톡 스타트업 알짜 서비스</a></strong> 전체 24편 중 21편<ol class="eps" start="19"><li><a href="/posts/2026/20261211-a14631b9">19편 · 스타트업 알짜 서비스 ⑲ 1.6㎏ 입는 보행 로봇, 사기 전 걸어 보고 </a></li><li><a href="/posts/2026/20261211-c1882553">20편 · 스타트업 알짜 서비스 ⑳ 집에서 쓰는 하이푸, 의료기기 여부·금지 부위부</a></li><li><strong><a href="/posts/2026/20261211-bea35be0">21편 · 스타트업 알짜 서비스 ㉑ 공기로 안아 주는 조끼, 근거·가격·체험 기간부</a></strong></li><li><a href="/posts/2026/20261211-6ebd4f06">22편 · 스타트업 알짜 서비스 ㉒ 공기 넣으면 패딩, 빼면 얇은 겉옷… 커버써먼 </a></li><li><a href="/posts/2026/20261211-1712348d">23편 · 스타트업 알짜 서비스 ㉓ 쇼핑앱 열면 카드 혜택 알림, 정보는 폰 안에만</a></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/톡톡-스타트업-알짜-서비스/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261211-a14631b9"><img src="/img/a14631b9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">스타트업 알짜 서비스 ⑲ 1.6㎏ 입는 보행 로봇, 사기 전 걸어 보고 골라… 위로보틱<span class="rc">생활정보·비교순위 · 2026-12-11</span></span></a></li><li><a href="/posts/2026/20261211-1712348d"><img src="/img/1712348d/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">스타트업 알짜 서비스 ㉓ 쇼핑앱 열면 카드 혜택 알림, 정보는 폰 안에만… 페어리테크<span class="rc">생활정보·비교순위 · 2026-12-11</span></span></a></li><li><a href="/posts/2025/20251205-f1208b95"><img src="/img/f1208b95/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">악성 앱, 문자 링크로 설치시켜 접근성 권한으로 돈 빼 가<span class="rc">생활정보·비교순위 · 2025-12-05</span></span></a></li><li><a href="/posts/2026/20261208-b1503269"><img src="/img/b1503269/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">GS25 알뜰 이용법, 마감할인 최대 45%·증정품은 앱 냉장고에<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
