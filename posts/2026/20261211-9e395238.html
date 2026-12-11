@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261211-9e395238">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261211-9e395238">
+<meta property="og:title" content="구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="유튜브 제작사 솔파스튜디오의 윤성원 대표가 여러 인터뷰에서 되풀이한 핵심은 &#x27;구독자가 0명이라고 생각하라&#x27;는 것이다. 출연자도 맥락도 모르는 사람이 제목과 첫 장면만 보고 들어와 끝까지 즐길 수 있어야 한다는 뜻이다. 그는 알고리즘에 비밀은 없고 결국 콘텐츠가 좋아야 ">
+<meta property="og:description" content="유튜브 제작사 솔파스튜디오의 윤성원 대표가 여러 인터뷰에서 되풀이한 핵심은 &#x27;구독자가 0명이라고 생각하라&#x27;는 것이다. 출연자도 맥락도 모르는 사람이 제목과 첫 장면만 보고 들어와 끝까지 즐길 수 있어야 한다는 뜻이다. 그는 알고리즘에 비밀은 없고 결국 콘텐츠가 좋아야 ">
+<meta property="og:image" content="https://thevivatimes.com/img/9e395238/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/9e395238/photo.jpg">
+<meta name="twitter:title" content="구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질">
+<meta property="article:published_time" content="2026-12-11T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-11T21:44:24+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질", "description": "유튜브 제작사 솔파스튜디오의 윤성원 대표가 여러 인터뷰에서 되풀이한 핵심은 '구독자가 0명이라고 생각하라'는 것이다. 출연자도 맥락도 모르는 사람이 제목과 첫 장면만 보고 들어와 끝까지 즐길 수 있어야 한다는 뜻이다. 그는 알고리즘에 비밀은 없고 결국 콘텐츠가 좋아야 ", "datePublished": "2026-12-11T09:00:00+09:00", "dateModified": "2026-12-11T21:44:24+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261211-9e395238"}, "url": "https://thevivatimes.com/posts/2026/20261211-9e395238", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3624, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/9e395238/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질", "item": "https://thevivatimes.com/posts/2026/20261211-9e395238"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261211-9e395238</p><h1>구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 11일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238&amp;text=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238&amp;title=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88&amp;body=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure><img alt="구독자 0명이라고 생각하라…윤성원 PD가 말하는 유튜브 콘텐츠의 본질" height="900" src="/img/9e395238/photo.jpg" width="1200"/></figure>
+<p class="lead">유튜브 제작사 솔파스튜디오의 윤성원 대표가 여러 인터뷰에서 되풀이한 핵심은 '구독자가 0명이라고 생각하라'는 것이다. 출연자도 맥락도 모르는 사람이 제목과 첫 장면만 보고 들어와 끝까지 즐길 수 있어야 한다는 뜻이다. 그는 알고리즘에 비밀은 없고 결국 콘텐츠가 좋아야 한다고 말한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">왜 지금 윤성원인가</a></li><li><a href="#s2">본질은 무엇인가: 구독자가 0명이라고 생각하라</a></li><li><a href="#s3">어떻게 여기까지 왔나</a></li><li><a href="#s4">알고리즘에 비밀이 있나</a></li><li><a href="#s5">만드는 사람이 확인할 것은</a></li><li><a href="#s6">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>윤성원은 시청자가 출연자를 모른다는 전제로 기획해야 맥락을 몰라도 재미있는 영상이 나온다고 말했다(위버스 매거진).</li><li>그는 썸네일과 제목으로 진입장벽을 낮춰 한 번에 맥락을 이해시키는 일을 가장 중요한 일로 꼽았다(씨네21).</li><li>그는 새로운 소재는 없고 사람들이 참신하다고 느끼는 감정만 있다며, 그 감정을 좇으려 소비자로서 미디어를 관찰한다고 했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>솔파스튜디오</b>: 윤성원이 2020년 4월 세운 영상 제작사로, Solfa·ODG·안원잘부 채널을 만들었다.</li><li><b>안원잘부</b>: 걸그룹 리센느 멤버 원이를 내세운 유튜브 채널의 줄임말로, 원이의 첫인사를 그대로 채널 이름으로 썼다.</li><li><b>진입장벽</b>: 처음 보는 시청자가 영상을 누르고 내용을 이해하기까지 넘어야 하는 부담을 말한다.</li></ul></div>
+<h2 id="s1">왜 지금 윤성원인가</h2><p>윤성원은 영상 제작사 솔파스튜디오 대표이자 유튜브 채널 '안원잘부'를 만든 PD다. 이 채널이 올린 '갸루와 거제에 왔습니다(거제 1편)'는 약 3개월 만에 조회 수 1,339만 회를 넘었고, '거제야호'라는 유행어를 낳았다(위버스 매거진 인터뷰).</p><p>2024년 3월 데뷔한 걸그룹 리센느의 노래는 이 채널의 인기에 힘입어 7월 멜론 1위에 올랐다(뉴스S 인물파일). 소속사가 아닌 외부 제작사의 채널 하나가 2년 넘게 무명이던 그룹을 끌어올린 셈이다. 그는 앞서 어린이 채널 ODG로도 큰 인기를 얻은 사람이어서, 그가 말하는 제작법에 관심이 쏠린다.</p>
+<h2 id="s2">본질은 무엇인가: 구독자가 0명이라고 생각하라</h2><p>그가 가장 자주 꺼내는 말은 "구독자가 0명이라고 생각하면 돼요"다. 출연자 이름을 아는 팬만 보게 만들면 볼 사람이 처음부터 줄어든다. 그래서 '하루종일 사투리만 써봤습니다' 편은 멤버 이름 대신 '사투리 쓰는 아이돌'이라는 특징을 앞세웠고, 그는 이 편이 채널이 자리 잡는 계기였다고 했다.</p><p>가수 존박의 베를린 클럽 영상을 만들 때도 팀원들에게 "베를린 클럽을 아는 사람은 대한민국의 1%도 안 된다"고 말했다. 이미 아는 사람에게 기대지 말고 더 많은 사람이 볼 수 있게 짜라는 뜻이다. 그는 썸네일이나 제목으로 진입장벽을 낮추는 일이 "가장 중요하다"며, 한 번에 맥락을 이해시켜 호기심을 일으켜야 한다고 했다(씨네21).</p>
+<h2 id="s3">어떻게 여기까지 왔나</h2><p>그는 2013년 대학 재학 중 Solfa 채널을 열었다. 여러 나라 학생을 인터뷰한 영상이 퍼지며, 올린 영상 50개 가운데 5개가 조회 수 1,000만 회를 넘었다(뉴스S). 2019년에는 아이들의 시선을 담은 ODG를 열었고, '한국아이가 미국아이를 처음 만나면 하는 말' 편은 예상한 300만 뷰를 훌쩍 넘어 6천만 뷰에 이르렀다(씨네21).</p><p>실패도 있었다. 음악 채널 HUP!는 2년여 동안 구독자 20만 명을 모았지만 그는 "비즈니스 측면에선 완전한 실패"라고 평가했다. 원이를 호스트로 넣은 외부 기획안이 유명하지 않다는 이유로 떨어지자, 그는 오히려 직접 채널을 열었다. 그는 유튜브 '미미미누'의 「N수의 신」 82화에 나와 '이거 안 되면 내가 해야겠다'고 생각하고 있었다고 말했다.</p>
+<h3>한눈에 보는 정리</h3><table><tr><th>연도</th><th>일</th></tr><tr><td>2013년</td><td>대학 재학 중 Solfa 채널 개설</td></tr><tr><td>2019년</td><td>어린이 시선을 담은 ODG 채널 개설</td></tr><tr><td>2020년</td><td>4월 영상 제작사 솔파스튜디오 법인 설립</td></tr><tr><td>2021년</td><td>6월 tvN '유 퀴즈 온 더 블럭' 출연</td></tr><tr><td>2024년</td><td>ODG 연출을 이희철 감독에게 넘김(씨네21 인터뷰)</td></tr><tr><td>2026년</td><td>2월 안원잘부 개설, 7월 리센느 노래 멜론 1위</td></tr></table>
+<h2 id="s4">알고리즘에 비밀이 있나</h2><p>그는 위버스 매거진 인터뷰에서 알고리즘의 비밀을 묻는 사람이 많지만 "그냥 자연 현상"이라고 답했다. 학교에서 인기 많은 친구에게 비밀이 없듯, 사람들이 좋아하는 영상이 퍼질 뿐이라는 설명이다. 그의 표현대로라면 "콘텐츠가 좋으면 장땡"이다.</p><p>새로움에 대해서도 같은 태도다. 그는 "새로운 건 없고 사람들이 참신하다고 느끼는 것만 있죠"라고 말했다. 특정 형식이 많아지면 사람들이 피로해하고 누군가 새것을 가져오는 일이 늘 반복됐다며, 지금 사람들이 즐겨 보는 것을 소비자로서 관찰한다고 했다. 유행하는 형식을 좇기보다 사람들이 무엇을 새롭다고 느끼는지를 읽으라는 말이다.</p>
+<h2 id="s5">만드는 사람이 확인할 것은</h2><p>그의 말을 제작 점검표로 옮기면 다음과 같다. 구독으로 이어지게 하려면 '이걸 왜 구독하지?'를 거꾸로 생각해야 한다고 그는 말한다. 그 기대값은 인물일 수도, 영상의 감성일 수도 있다.</p>
+<ul><li>출연자 이름 대신 누구나 알아듣는 특징(출신·직업·상황)으로 소개했는가</li><li>제목과 썸네일만으로 무슨 영상인지 한 번에 알 수 있는가</li><li>이미 아는 사람용 정보에만 기대지 않았는가</li><li>다음 영상을 기다리게 할 기대값이 있는가</li></ul>
+<h2 id="s6">앞으로 무엇을 지켜봐야 하나</h2><p>고점에서 멈추는 판단도 그의 방식이다. 리센느의 일본인 멤버 미나미의 갸루 캐릭터가 한창 화제일 때, 그는 이미 보여 줄 만큼 보여 줬다며 본모습으로 방향을 틀었다. 시즌 2 첫 영상에서도 두 멤버를 이름 대신 '경주에서 올라온 아이돌'로 소개했다.</p><p>그가 타협하지 않겠다고 밝힌 것은 주체성이다. 해 달라는 대로만 하면 이 일을 할 이유가 없고, 마음대로 했을 때는 결과로 증명해야 한다는 것이다(위버스 매거진). 모르는 사람도 보게 만든다는 원칙이 고정 출연자의 서사를 쌓는 채널에서도 계속 통할지가 다음 관심사다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>윤성원 PD는 누구인가요?</h3><p>1989년생으로 연세대 언론홍보영상학부를 다녔고, 영상 제작사 솔파스튜디오 대표다. 리센느 멤버들이 붙인 '피디니무'라는 별명으로도 불린다(뉴스S).</p><h3>유튜브 알고리즘에 비밀이 있나요?</h3><p>그는 비밀이 있다는 말은 말이 안 된다고 했다. 좋은 콘텐츠가 사람들 사이에서 퍼지는 자연 현상이라는 것이다.</p><h3>채널을 처음 여는 사람은 무엇부터 해야 하나요?</h3><p>그의 원칙대로라면 구독자가 0명이라는 전제에서, 출연자와 맥락을 모르는 사람도 제목만 보고 이해할 수 있게 짜는 것부터다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 만든 영상의 제목을 출연자를 전혀 모르는 사람이 본다면 눌러 볼 이유가 있는가</li><li>지금 내 채널을 구독할 이유, 곧 다음 영상에 대한 기대값은 무엇인가</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.youtube.com/watch?v=fHyoq5it0R4" rel="nofollow">유튜브 '미미미누' 「N수의 신」 82화(윤성원 PD 본인 출연), 「"미나미 님한테 일본어 할 줄 아냐고 물어봤어요" 연세대학교 출신 '안원잘부' PD | N수의 신 82화」, 2026-07-07</a></li><li><a href="https://www.youtube.com/watch?v=NS7tSrMrWsc" rel="nofollow">안원잘부 공식 유튜브 채널(솔파스튜디오 제작), 「하루종일 사투리만 써봤습니다」, 2026-05-01</a></li><li><a href="https://magazine.weverse.io/article/view/1943?lang=ko" rel="nofollow">위버스 매거진, 「윤성원 영상 감독 “사람들이 새롭다고 느끼는 감정을 좇는 거예요”(본인 인터뷰)」, 2026-09-01</a></li><li><a href="https://cine21.com/news/view/?mag_id=104934" rel="nofollow">씨네21, 「[인터뷰] “오랜 클래식 채널이 되고자 했다”, 솔파 스튜디오 윤성원 대표, 이희철 감독」, 2024-04-26</a></li><li><a href="https://www.xportsnews.com/article/2169482" rel="nofollow">엑스포츠뉴스, 「'유퀴즈' 출연했던 '안원잘부' PD, 리센느 띄웠는데..."원이, 유명하지 않아 처음엔 탈락"(미미미누 82화 발언 정리)」, 2026-07-07</a></li><li><a href="https://www.suwonilbo.kr/view.html?id=L26101311082821b8" rel="nofollow">뉴스S, 「[인물파일] 윤성원 솔파스튜디오 대표, 리센느를 1위로 올린 유튜브 PD」, 2026-10-14</a></li></ul>
+<p class="src">최종 확인 2026-12-11. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#윤성원 #솔파스튜디오 #안원잘부 #유튜브제작 #콘텐츠기획</p>
+<p style="font-size:12px;color:#888;">사진: Seoul night skyline 2018 · Takipoint123 · CC BY-SA 4.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238&amp;text=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238&amp;title=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88&amp;body=%EA%B5%AC%EB%8F%85%EC%9E%90%200%EB%AA%85%EC%9D%B4%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%9D%BC%E2%80%A6%EC%9C%A4%EC%84%B1%EC%9B%90%20PD%EA%B0%80%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EC%BD%98%ED%85%90%EC%B8%A0%EC%9D%98%20%EB%B3%B8%EC%A7%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261211-9e395238">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261208-84993a9e"><img src="/img/84993a9e/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">노벨문학상 앤 카슨, 호메로스 속 ‘이름 없는 사람들’ 불러내<span class="rc">인물의 스토리 · 2026-12-08</span></span></a></li><li><a href="/posts/2025/20250827-6e0966aa"><img src="/img/6e0966aa/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">테일러 스위프트, 열다섯 살 계약에서 그래미 14회 수상까지<span class="rc">인물의 스토리 · 2025-08-27</span></span></a></li><li><a href="/posts/2026/20260205-49e6e873"><img style="object-position:0% 30%" src="/img/49e6e873/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">루시 궈, 떠난 뒤에도 지킨 스케일 AI 지분이 자수성가 억만장자 만들어<span class="rc">인물의 스토리 · 2026-02-05</span></span></a></li><li><a href="/posts/2026/20260309-0bf20c60"><img src="/img/0bf20c60/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하정우, 정규 교육 없이 스스로 익힌 반복의 습관이 배우·감독·화가 이어<span class="rc">인물의 스토리 · 2026-03-09</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
