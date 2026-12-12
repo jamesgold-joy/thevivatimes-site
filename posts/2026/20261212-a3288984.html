@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261212-a3288984">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261212-a3288984">
+<meta property="og:title" content="세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="여행 시장조사기관 포커스라이트(Phocuswright)는 2026년 12월 10일 세계 여행 총예약액이 2027년 말 1.85조 달러에 이를 것이라고 발표했다. 온라인으로 예약하는 비중은 2019년 49%에서 2027년 66%로 오른다. 항공권과 호텔은 팔리는 길이 달">
+<meta property="og:description" content="여행 시장조사기관 포커스라이트(Phocuswright)는 2026년 12월 10일 세계 여행 총예약액이 2027년 말 1.85조 달러에 이를 것이라고 발표했다. 온라인으로 예약하는 비중은 2019년 49%에서 2027년 66%로 오른다. 항공권과 호텔은 팔리는 길이 달">
+<meta property="og:image" content="https://thevivatimes.com/img/a3288984/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/a3288984/photo.jpg">
+<meta name="twitter:title" content="세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화">
+<meta property="article:published_time" content="2026-12-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-12T18:27:24+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화", "description": "여행 시장조사기관 포커스라이트(Phocuswright)는 2026년 12월 10일 세계 여행 총예약액이 2027년 말 1.85조 달러에 이를 것이라고 발표했다. 온라인으로 예약하는 비중은 2019년 49%에서 2027년 66%로 오른다. 항공권과 호텔은 팔리는 길이 달", "datePublished": "2026-12-12T09:00:00+09:00", "dateModified": "2026-12-12T18:27:24+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261212-a3288984"}, "url": "https://thevivatimes.com/posts/2026/20261212-a3288984", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3633, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/a3288984/photo.jpg", "width": 1200, "height": 802}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화", "item": "https://thevivatimes.com/posts/2026/20261212-a3288984"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261212-a3288984</p><h1>세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 12일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984&amp;text=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984&amp;title=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94&amp;body=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="코로나19 위기 때 텅 빈 독일 브레멘 공항 체크인 구역" height="802" src="/img/a3288984/photo.jpg" width="1200"/><figcaption>코로나19 위기 때 텅 빈 독일 브레멘 공항 체크인 구역<br/>사진: Jacek Rużyczka · <a href="https://commons.wikimedia.org/wiki/File:Bremen_Airport_Terminal_1_Check-In_during_Covid-19_Crisis.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">여행 시장조사기관 포커스라이트(Phocuswright)는 2026년 12월 10일 세계 여행 총예약액이 2027년 말 1.85조 달러에 이를 것이라고 발표했다. 온라인으로 예약하는 비중은 2019년 49%에서 2027년 66%로 오른다. 항공권과 호텔은 팔리는 길이 달라서, 여행사·직접 예약·플랫폼 가운데 무엇이 싸고 안전한지는 상품별로 따로 따져야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">세계 여행 예약은 지금 얼마나 되나</a></li><li><a href="#s2">여행 예약은 어떤 길로 팔리나</a></li><li><a href="#s3">예약 방식은 언제 어떻게 바뀌어 왔나</a></li><li><a href="#s4">같은 해 지역별 여행 수요는 어떻게 다른가</a></li><li><a href="#s5">여행사·직접 예약·플랫폼 중 무엇이 안전한가</a></li><li><a href="#s6">앞으로 예약 시장은 어떻게 갈리나</a></li><li><a href="#s7">한국 여행자는 무엇을 확인해야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>세계 여행 총예약액은 2025년 6.3% 늘어 1.68조 달러로 역대 최대였고, 2027년 말 1.85조 달러로 전망된다.</li><li>온라인 예약 비중은 2019년 49%에서 2027년 66%로 오르며, 온라인 예약의 63%는 공급자가 직접 판다.</li><li>국민 해외여행객은 2019년 28,714천 명에서 2020년 4,276천 명으로 85.1% 줄었다.</li><li>한국소비자원에 최근 5년간 접수된 여행 관련 피해구제 신청 3,922건 가운데 계약 문제가 66.0%였다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>총예약액(gross bookings)</b>: 여행자가 항공·숙박 등을 예약하며 지불한 금액의 합계로, 실제 매출과는 다르다.</li><li><b>온라인 여행사(OTA)</b>: 아고다·트립닷컴처럼 항공권과 숙박을 여러 공급자에게서 모아 인터넷으로 중개해 파는 업체를 말한다.</li></ul></div>
+<h2 id="s1">세계 여행 예약은 지금 얼마나 되나</h2><p>포커스라이트는 2026년 12월 10일 연례 보고서 「트래블 포워드 2027」을 공개했다. 세계 여행 총예약액은 2025년 6.3% 늘어 1.68조 달러로 역대 최대였고, 2019년보다 17% 많다. 2026년에는 중동 분쟁으로 걸프 지역 허브 공항이 닫히면서 증가율이 4.5%로 예측 기간 중 가장 낮지만, 2027년에는 5%로 돌아와 1.85조 달러에 이를 전망이다.</p><p>규모보다 구성이 중요하다. 2027년에는 세계 여행의 66%가 온라인으로 예약되고, 온라인 예약의 63%는 항공사·호텔 같은 공급자가 직접 판다.</p>
+<h2 id="s2">여행 예약은 어떤 길로 팔리나</h2><p>여행 상품은 판매 경로가 셋이다. 항공사·호텔이 직접 파는 길, 온라인 여행사(OTA)처럼 여러 상품을 모아 파는 길, 오프라인 여행사와 전화 같은 사람 상담이 그것이다. 포커스라이트에 따르면 온라인 여행사가 공급자를 앞서는 분야는 호텔 하나뿐이다.</p><p>직접 예약은 취소·환불 문의처가 하나이고, 중개 예약은 중개업체와 공급자 두 곳을 거쳐야 하는 경우가 많다.</p>
+<h2 id="s3">예약 방식은 언제 어떻게 바뀌어 왔나</h2><p>2019년 세계 여행 온라인 비중은 49%였고, 한국 국민 해외여행객은 28,714천 명으로 정점이었다. 2020년 코로나19로 국경이 닫히자 4,276천 명으로 85.1% 줄었고, 2021년에는 1,223천 명까지 내려갔다. 2022년에는 6,554천 명으로 늘며 회복이 시작됐다(e-나라지표).</p><p>UN 관광기구(UN Tourism)는 2024년 국제 관광객이 14억 명으로 팬데믹 이전의 99%를 회복했고, 2025년에는 15억 2천만 명으로 4% 늘었다고 밝혔다. 세계 총예약액은 같은 2025년 1.68조 달러로 최대를 찍었다. 다음 일정은 2027년 1월 13일 포커스라이트 분석가 설명회이고, 총예약액 1.85조 달러와 온라인 66%는 2027년 말의 전망이다.</p>
+<h2 id="s4">같은 해 지역별 여행 수요는 어떻게 다른가</h2><p>UN 관광기구가 2026년 1월 20일 낸 자료에서 2025년 유럽 국제 관광객은 7억 9,300만 명으로 2019년보다 6% 많았다. 아시아태평양은 3억 3,100만 명으로 아직 2019년보다 9% 적었고, 중동은 1억 명에 근접해 2019년보다 39% 많았다.</p><p>같은 해라도 회복 속도가 지역마다 달라서, 평균 증가율만으로 내가 갈 곳의 사정을 짐작하기 어렵다.</p>
+<h3>2025년 지역별 국제 관광객과 2019년 대비 증감(UN 관광기구 기준)</h3><table><tr><th>지역</th><th>2025년 국제 관광객</th><th>2019년 대비</th></tr><tr><td>유럽</td><td>7억 9,300만 명</td><td>6% 많음</td></tr><tr><td>아시아태평양</td><td>3억 3,100만 명</td><td>9% 적음</td></tr><tr><td>중동</td><td>1억 명 근접</td><td>39% 많음</td></tr></table>
+<h2 id="s5">여행사·직접 예약·플랫폼 중 무엇이 안전한가</h2><p>포커스라이트 조사에서 미국 여행자의 58%는 무료 취소를 위해 더 낼 용의가 있었고, 값이 싼 환불 불가 예약을 고르겠다는 응답은 11%였다. 결제 신뢰도는 은행·카드사 여행 포털 64%, OTA 57%, 인공지능 플랫폼 35% 순이었다. 한국소비자원은 환급 불이행 같은 피해가 늘자 여행사 영업보증보험 가입 정보와 위약금 규정 확인, 카드 할부 결제를 권했다. 판단 순서는 다음과 같다.</p>
+<ul><li>항공권은 항공사 누리집 가격과 먼저 비교하기</li><li>제휴 여부가 불분명한 해외 OTA는 환불·변경 창구 확인하기</li><li>위약금 규정과 무료 취소 기한을 결제 전에 저장해 두기</li><li>패키지 여행사는 영업보증보험 가입 정보 확인하기</li><li>대금은 신용카드 할부로 결제해 항변권 남기기</li></ul>
+<h2 id="s6">앞으로 예약 시장은 어떻게 갈리나</h2><p>기본 시나리오는 포커스라이트 전망대로 2027년 5% 성장과 온라인 비중 66%다. 이 전망은 걸프 지역 영공이 열려 있고 항공사가 2027년 초까지 노선망을 복구한다는 가정에 기댄다. 가정이 깨지면 중동 허브를 거치는 장거리 항공부터 흔들린다.</p><p>UN 관광기구는 2026년 1월부터 9월까지 국제 관광객이 1.3% 늘었고, 관광 서비스 물가 상승률은 6.3%로 전체 물가보다 높다고 밝혔다. 가격이 오르는 시기에는 같은 상품을 여러 경로에서 견주는 일이 중요하다.</p>
+<h2 id="s7">한국 여행자는 무엇을 확인해야 하나</h2><p>한국소비자원에 최근 5년간 접수된 여행 관련 피해구제 신청은 3,922건이고 해외여행 관련이 85.6%였다. 과다한 위약금 청구와 환급 불이행·지연 같은 계약 문제가 66.0%, 일정 변경과 숙소 불만 같은 품질 문제가 25.4%였다. 진에어·에어부산 등 저비용항공사는 제휴하지 않은 해외 OTA에서 산 항공권은 환불·변경이 구매처에서만 가능하다고 공지했다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>여행 예약은 직접 하는 것이 항상 더 싼가요?</h3><p>그렇지 않다. 온라인 예약의 63%는 공급자가 직접 팔지만 호텔은 온라인 여행사가 앞서는 유일한 분야다. 상품마다 같은 날짜를 직접 예약가와 견주어야 한다.</p><h3>여행 예약에서 피해를 줄이는 방법은 무엇인가요?</h3><p>한국소비자원은 영업보증보험 가입 정보와 위약금 규정을 확인하고 신용카드 할부로 결제해 항변권을 남기라고 권한다. 결제 전 규정 화면을 저장해 두면 분쟁 때 근거가 된다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 최근 산 항공권과 숙소는 어느 경로로 예약했는가?</li><li>환불 규정을 결제 전에 확인하는 습관이 있는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://tradearabia.com/News/491094/Global-travel-bookings-to-reach-%241.85-trillion-in-2027" rel="nofollow">포커스라이트 보도자료(트레이드아라비아 게재), 「Global travel bookings to reach $1.85 trillion in 2027」, 2026-12-10</a></li><li><a href="https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world" rel="nofollow">UN 관광기구(UN Tourism), 「International tourist arrivals up 4% in 2025」, 2026-01-20</a></li><li><a href="https://www.untourism.int/unwto-world-tourism-barometer-data" rel="nofollow">UN 관광기구(UN Tourism), 「World Tourism Barometer 자료실」, 2026-11-30</a></li><li><a href="https://www.untourism.int/news/international-tourism-recovers-pre-pandemic-levels-in-2024" rel="nofollow">UN 관광기구(UN Tourism), 「International tourism recovers pre-pandemic levels in 2024」, 2025-01-21</a></li><li><a href="https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1655" rel="nofollow">국가데이터처 e-나라지표(해외여행자수), 「해외여행자수 지표」, 2022-12-31</a></li><li><a href="https://www.newsis.com/view/NISX20250425_0003154425" rel="nofollow">한국소비자원(뉴시스 전달), 「소비자원, 5년간 여행 관련 피해구제 3922건 접수」, 2025-04-27</a></li><li><a href="https://www.etoday.co.kr/news/view/2448975" rel="nofollow">이투데이, 「온라인 항공권 구매 피해주의보…공식 사이트 이용하세요」, 2025-03-02</a></li></ul>
+<p class="src">최종 확인 2026-12-12. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#여행예약 #포커스라이트 #온라인여행사 #항공권 #여행피해 #UN관광기구 #한국소비자원</p>
+<p style="font-size:12px;color:#888;">사진: 100 (US) Dollar Bill · Chioma Mbakwe (Tinuke) · CC BY-SA 4.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984&amp;text=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984&amp;title=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94&amp;body=%EC%84%B8%EA%B3%84%20%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%202027%EB%85%84%201.85%EC%A1%B0%20%EB%8B%AC%EB%9F%AC%2C%20%EC%98%A8%EB%9D%BC%EC%9D%B8%2066%25%E2%80%A6%EC%97%AC%ED%96%89%20%EC%98%88%EC%95%BD%20%EB%B0%A9%EC%8B%9D%20%EB%B3%80%ED%99%94%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-a3288984">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261209-5efccac2"><img src="/img/5efccac2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">캐세이·KLM 중동 노선 중단 2027년까지 연장…하늘길 막히면 유럽행 비행 길어지는 <span class="rc">여행과 미식 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261207-cc74b54b"><img src="/img/cc74b54b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥<span class="rc">여행과 미식 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261206-aa1c8da7"><img src="/img/aa1c8da7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">2027년부터 미국 국립공원 투어 외국인, 연간 패스로도 100달러 못 면해<span class="rc">여행과 미식 · 2026-12-06</span></span></a></li><li><a href="/posts/2025/20250815-f9797ddf"><img src="/img/f9797ddf/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">크로아티아 로빈, 외국인 숙박 1위 도시서 베네치아 시대 흔적 걸어서 읽어<span class="rc">여행과 미식 · 2025-08-15</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

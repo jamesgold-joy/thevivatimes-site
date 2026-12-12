@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261212-3e871e25">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261212-3e871e25">
+<meta property="og:title" content="창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="창문에 단열 에어캡(뽁뽁이)을 붙이면 난방비가 준다는 말은 조건부로 맞다. 2015년 부산대 시험에서 홑유리 창의 창틀에 붙인 뽁뽁이는 열관류율을 1.092 낮췄고 이중 유리 창에서는 개선 폭이 더 작았다. 다만 난방비 절감액을 잰 실측 자료는 찾지 못했다. 이 글의 ">
+<meta property="og:description" content="창문에 단열 에어캡(뽁뽁이)을 붙이면 난방비가 준다는 말은 조건부로 맞다. 2015년 부산대 시험에서 홑유리 창의 창틀에 붙인 뽁뽁이는 열관류율을 1.092 낮췄고 이중 유리 창에서는 개선 폭이 더 작았다. 다만 난방비 절감액을 잰 실측 자료는 찾지 못했다. 이 글의 ">
+<meta property="og:image" content="https://thevivatimes.com/img/3e871e25/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3e871e25/photo.jpg">
+<meta name="twitter:title" content="창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니">
+<meta property="article:published_time" content="2026-12-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-12T18:27:10+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니", "description": "창문에 단열 에어캡(뽁뽁이)을 붙이면 난방비가 준다는 말은 조건부로 맞다. 2015년 부산대 시험에서 홑유리 창의 창틀에 붙인 뽁뽁이는 열관류율을 1.092 낮췄고 이중 유리 창에서는 개선 폭이 더 작았다. 다만 난방비 절감액을 잰 실측 자료는 찾지 못했다. 이 글의 ", "datePublished": "2026-12-12T09:00:00+09:00", "dateModified": "2026-12-12T18:27:10+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261212-3e871e25"}, "url": "https://thevivatimes.com/posts/2026/20261212-3e871e25", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3661, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3e871e25/photo.jpg", "width": 1200, "height": 960}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니", "item": "https://thevivatimes.com/posts/2026/20261212-3e871e25"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261212-3e871e25</p><h1>창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 12일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25&amp;text=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25&amp;title=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88&amp;body=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="사각 방울 모양의 에어캡 시트" height="960" src="/img/3e871e25/photo.jpg" width="1200"/><figcaption>사각 방울 모양의 에어캡 시트<br/>사진: Easysayg · <a href="https://commons.wikimedia.org/wiki/File:Square-shaped_bubble_wrap_(126wiki).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">창문에 단열 에어캡(뽁뽁이)을 붙이면 난방비가 준다는 말은 조건부로 맞다. 2015년 부산대 시험에서 홑유리 창의 창틀에 붙인 뽁뽁이는 열관류율을 1.092 낮췄고 이중 유리 창에서는 개선 폭이 더 작았다. 다만 난방비 절감액을 잰 실측 자료는 찾지 못했다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">뽁뽁이를 붙이면 정말 난방비가 줄까</a></li><li><a href="#s2">창문으로 열은 어떤 길로 빠져나가나</a></li><li><a href="#s3">창 단열 기준은 언제 어떻게 바뀌어 왔나</a></li><li><a href="#s4">공식 시험은 무엇을 확인했나</a></li><li><a href="#s5">우리 집 창에는 어떻게 붙이면 되나</a></li><li><a href="#s6">남은 쟁점은 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>판정은 조건부로 맞다. 열 손실은 줄지만 난방비 절감액을 잰 공식 실측은 찾지 못했다.</li><li>부산대 시험에서 홑유리 창의 창틀에 붙였을 때 열관류율이 가장 많이 낮아졌다(1.092 감소).</li><li>유리 위보다 창틀까지 덮어 붙이는 쪽이, 한 겹보다 두 겹이 효과가 컸다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>열관류율</b>: 창이나 벽이 열을 얼마나 통과시키는지 나타내는 값으로, 낮을수록 단열이 잘된다.</li><li><b>창호 에너지소비효율등급</b>: 창의 열관류율과 기밀성을 재서 1~5등급으로 라벨에 표시하는 제도다.</li></ul></div>
+<h2 id="s1">뽁뽁이를 붙이면 정말 난방비가 줄까</h2><p>난방이 본격화하는 12월이면 창문에 에어캡을 붙이라는 말이 다시 돈다. 기후에너지환경부는 2025년 12월 2일 겨울철 에너지절약 캠페인 출범식을 열고 실내 난방온도 20도 유지를 중심으로 한 실천 방법을 소개했다. 창문 단열 에어캡은 안쪽에, 두 겹으로, 창틀 전체를 덮어 붙이라는 안내가 들어 있다(정책브리핑, 2025년 12월 18일).</p><p>지금까지의 흐름은 이렇다. 뽁뽁이는 깨지기 쉬운 물건의 포장재와 건설 현장 콘크리트 양생시트로 쓰이다가 겨울철 창 단열용으로 수요가 급격히 늘었다. 창 자체의 성능은 2012년 7월 한국에너지공단이 등급 표시제를 시행하면서 숫자로 드러나기 시작했다. 이 글의 판정은 조건부로 맞다. 열이 새는 것을 줄이는 효과는 시험으로 확인됐지만, 난방비가 얼마 준다는 실측은 찾지 못했다.</p>
+<h2 id="s2">창문으로 열은 어떤 길로 빠져나가나</h2><p>미국 코넬대 협동조합 확장 자료는 일반 단독주택에서 열의 25~35%가 창으로 빠진다고 설명한다. 홑유리 창은 단열이 잘된 벽 같은 면적보다 열을 20배, 이중 유리 창은 10배 잃는다. 열은 유리를 직접 통과하는 전도, 틈새로 드나드는 찬 공기의 대류, 차가운 유리를 향한 복사로 빠져나간다.</p><p>뽁뽁이는 유리 앞에 공기층을 만들어 전도를 줄이고, 창틀까지 덮으면 틈새 바람도 일부 막는다. 효과를 가르는 변수는 창 종류, 붙이는 위치, 겹 수다.</p>
+<h2 id="s3">창 단열 기준은 언제 어떻게 바뀌어 왔나</h2><p>창의 에너지 등급은 1990년대 초 캐나다에서 처음 시작됐고, 2000년대 초 영국과 덴마크가 뒤를 이었다. 한국은 2012년 7월 한국에너지공단이 창호 에너지소비효율등급 표시제를 의무로 시행해 열관류율과 기밀성에 따라 1~5등급을 매긴다. 1등급은 열관류율 1.0 이하, 5등급은 2.8 초과 3.4 이하(W/㎡K)다.</p><p>뽁뽁이의 효과는 2015년에야 시험으로 가려졌다. 부산대 연구진이 그해 대한설비공학회 학술지에 낸 논문이다. 정부는 2025년 12월 겨울철 캠페인에서 에어캡 부착 요령을 안내했다. 기준이 먼저 생기고 제품 시험이 뒤따랐으며 생활 안내는 그 뒤에 나온 셈이다.</p>
+<h2 id="s4">공식 시험은 무엇을 확인했나</h2><p>부산대 연구진은 한국산업표준 KS F 2278에 맞춘 시험장치에서 실내 쪽 20±1℃, 바깥 쪽 0±1℃ 조건으로 5mm 단일 유리와 5mm·6mm 공기층·5mm 이중 유리 창을 시험했다. 에어캡은 공기 방울 면적이 25.1%, 28.0%, 34.8%인 세 종류였다.</p><p>아무것도 붙이지 않은 홑유리 창의 열관류율은 3.592, 이중 유리 창은 2.908이었다. 뽁뽁이를 창틀에 붙이면 유리에 붙일 때보다 0.475~0.539 더 낮았고, 홑유리 창의 창틀에 붙였을 때 1.092가 낮아져 개선 폭이 가장 컸다. 실내 쪽 유리에 두 겹을 붙이면 안팎에 한 겹씩 붙이는 것보다 0.370 낮았다. 연구진은 단열 효과가 이중창보다 홑창에서 컸다고 결론지었다.</p>
+<h3>홑유리 창 기준 방법별 열손실 비교(2015년 부산대 시험과 코넬대 자료, 단위가 달라 크기를 직접 견줄 수 없음)</h3><table><tr><th>방법</th><th>시험·설명 조건</th><th>확인된 효과</th></tr><tr><td>뽁뽁이를 창틀에 부착</td><td>5mm 홑유리, 시험장치</td><td>열관류율 1.092 감소(3.592에서)</td></tr><tr><td>롤 블라인드</td><td>창틀 안쪽, 옆 간격 1/4인치 이하</td><td>열 손실 약 27% 감소, 옆 레일 달면 45%</td></tr><tr><td>일반 커튼</td><td>틈을 막지 않고 걸었을 때</td><td>열 손실 10% 이하 감소</td></tr><tr><td>밀폐한 안감 커튼</td><td>위·양옆을 막고 바닥까지</td><td>최대 25% 효과</td></tr><tr><td>이중 유리</td><td>홑유리와 비교</td><td>열 손실이 절반</td></tr></table>
+<h2 id="s5">우리 집 창에는 어떻게 붙이면 되나</h2><p>판단 순서는 세 단계다. 먼저 창이 홑유리인지 이중 유리인지 본다. 홑유리 창일수록 뽁뽁이의 개선 폭이 크다. 다음으로 틈새 바람을 막는다. 코넬대 자료는 코킹과 문풍지가 비용 대비 효과가 큰 조치라고 설명한다. 마지막으로 덮개를 붙이거나 단다. 가장자리를 빈틈없이 막아 공기를 가둬야 효과가 난다.</p>
+<ul><li>창 종류 확인: 홑유리인지 이중 유리인지, 창 라벨의 열관류율과 등급</li><li>틈새 먼저 막기: 문풍지와 창호 기밀 테이프로 찬 바람 차단</li><li>뽁뽁이는 안쪽에, 유리만이 아니라 창틀까지 덮어 두 겹으로</li><li>커튼은 위와 양옆을 막고 바닥까지 내려 공기 흐름 차단</li><li>붙인 뒤 창 아래쪽 결로를 점검, 결로가 심하면 물기 닦기</li></ul>
+<h2 id="s6">남은 쟁점은 무엇인가</h2><p>가장 큰 빈칸은 난방비 실측이다. 미국 로런스버클리 국립연구소는 창 덮개류의 성능이 창 자체보다 덜 알려져 있고 측정이 한정적이라고 밝혔다. 미국 태평양북서부국립연구소(PNNL)는 2016년 11월 보고서에서 같은 구조의 주택 두 채로 벌집 모양 셀룰러 블라인드를 시험해, 가장 알맞게 여닫은 경우 2015~2016년 겨울 난방 에너지가 14.4±2.0% 줄었다고 밝혔다. 뽁뽁이는 이런 현장 실측을 찾지 못했다.</p><p>2026년 겨울에 새로 나온 공식 시험은 확인하지 못했다. 비슷한 말을 들으면 시험 조건이 홑창인지 이중창인지, 열손실을 쟀는지 난방비를 쟀는지 확인하면 된다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>뽁뽁이는 유리와 창틀 가운데 어디에 붙여야 하나요?</h3><p>부산대 시험에서는 창틀까지 덮어 붙일 때 열관류율이 더 많이 낮아졌다. 창틈으로 들어오는 찬 공기도 일부 막기 때문이라고 연구진은 설명했다.</p><h3>이중창에도 뽁뽁이가 효과가 있나요?</h3><p>같은 시험에서 이중 유리 창은 홑유리 창보다 개선 폭이 작았다. 효과는 있을 수 있으나 홑유리 창만큼 크지 않다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 창은 홑유리인가, 이중 유리인가.</li><li>뽁뽁이보다 먼저 막아야 할 틈새 바람은 어디인가.</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.koreascience.or.kr/article/JAKO201536449292634.pdf" rel="nofollow">대한설비공학회 설비저널, 「단열시트(뽁뽁이)의 종류 및 부착 위치에 따른 창호의 단열성능 평가」, 2015-11-01</a></li><li><a href="https://koreascience.kr/article/JAKO201535258426113.pdf" rel="nofollow">한국공조냉동공학회(SAREK), 「Thermal Performance Evaluation of the Window Systems with Air-bubble Sheets」, 2015-09-01</a></li><li><a href="https://koreascience.kr/article/JAKO201614652758416.pdf" rel="nofollow">한국생태환경건축학회, 「국내외 창호 에너지평가시스템 비교 연구」, 2016-04-01</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148956664" rel="nofollow">정책브리핑(기후에너지환경부 캠페인), 「'난방온도 20도' 함께 절약하는 겨울 에너지」, 2025-12-18</a></li><li><a href="https://monroe.cce.cornell.edu/resources/energy-saving-window-treatment" rel="nofollow">코넬대 협동조합 확장(Cornell Cooperative Extension), 「Energy Saving Window Treatments」, 2026-12-12</a></li><li><a href="https://windows.lbl.gov/node/16" rel="nofollow">미국 로런스버클리 국립연구소(LBNL), 「Residential Windows &amp; Attachments」, 2026-12-12</a></li><li><a href="https://www.pnnl.gov/main/publications/external/technical_reports/pnnl-24857rev2.pdf" rel="nofollow">미국 태평양북서부국립연구소(PNNL), 「Evaluation of Cellular Shades in the PNNL Lab Homes」, 2016-11-01</a></li></ul>
+<p class="src">최종 확인 2026-12-12. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#뽁뽁이 #창문단열 #난방비 #단열시트 #창호등급 #겨울철에너지절약</p>
+<p style="font-size:12px;color:#888;">사진: A stack of newspapers · Daniel R. Blume from Orange County,  California, USA · CC BY-SA 2.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25&amp;text=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25&amp;title=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88&amp;body=%EC%B0%BD%EB%AC%B8%EC%97%90%20%EB%BD%81%EB%BD%81%EC%9D%B4%EB%A5%BC%20%EB%B6%99%EC%9D%B4%EB%A9%B4%20%EB%82%9C%EB%B0%A9%EB%B9%84%EA%B0%80%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EB%A7%90%2C%20%EA%B2%80%EC%A6%9D%ED%95%B4%20%EB%B3%B4%EB%8B%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-3e871e25">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261208-d082c8c9"><img src="/img/d082c8c9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">가스보일러 &#x27;계속 켜야 절약&#x27;은 틀려…해외 실험선 낮출수록 덜 써<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261212-31db7f77"><img src="/img/31db7f77/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">눈길에서는 타이어 공기압을 낮추면 덜 미끄러진다는 말, 검증해 보니<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261209-65dcb733"><img src="/img/65dcb733/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전<span class="rc">생활정보·비교순위 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261206-bef3b74d"><img src="/img/bef3b74d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">식초물 농약 세척은 조건부로 맞아… 시험마다 맹물보다 낫기도 같기도<span class="rc">생활정보·비교순위 · 2026-12-06</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
