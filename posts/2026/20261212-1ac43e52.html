@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261212-1ac43e52">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261212-1ac43e52">
+<meta property="og:title" content="무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="맑고 담백한 동태국의 맛은 비싼 재료보다 손질과 넣는 순서에서 갈린다. 핏물과 검은 막을 씻어 내고, 무를 먼저 끓인 뒤 국물이 끓을 때 동태를 넣고, 간은 국간장과 소금으로만 하면 비린내 없는 국물을 얻는다. 이 글의 핵심 냉동 동태는 냉장실이나 찬물에서 녹이고 흐르">
+<meta property="og:description" content="맑고 담백한 동태국의 맛은 비싼 재료보다 손질과 넣는 순서에서 갈린다. 핏물과 검은 막을 씻어 내고, 무를 먼저 끓인 뒤 국물이 끓을 때 동태를 넣고, 간은 국간장과 소금으로만 하면 비린내 없는 국물을 얻는다. 이 글의 핵심 냉동 동태는 냉장실이나 찬물에서 녹이고 흐르">
+<meta property="og:image" content="https://thevivatimes.com/img/1ac43e52/01-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/1ac43e52/01-frame.jpg">
+<meta name="twitter:title" content="무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라">
+<meta property="article:published_time" content="2026-12-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-12T13:06:04+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라", "description": "맑고 담백한 동태국의 맛은 비싼 재료보다 손질과 넣는 순서에서 갈린다. 핏물과 검은 막을 씻어 내고, 무를 먼저 끓인 뒤 국물이 끓을 때 동태를 넣고, 간은 국간장과 소금으로만 하면 비린내 없는 국물을 얻는다. 이 글의 핵심 냉동 동태는 냉장실이나 찬물에서 녹이고 흐르", "datePublished": "2026-12-12T09:00:00+09:00", "dateModified": "2026-12-12T13:06:04+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261212-1ac43e52"}, "url": "https://thevivatimes.com/posts/2026/20261212-1ac43e52", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 2986, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/1ac43e52/01.jpg", "width": 900, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라", "item": "https://thevivatimes.com/posts/2026/20261212-1ac43e52"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261212-1ac43e52</p><h1>무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 12일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52&amp;text=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52&amp;title=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC&amp;body=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">맑고 담백한 동태국의 맛은 비싼 재료보다 손질과 넣는 순서에서 갈린다. 핏물과 검은 막을 씻어 내고, 무를 먼저 끓인 뒤 국물이 끓을 때 동태를 넣고, 간은 국간장과 소금으로만 하면 비린내 없는 국물을 얻는다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">동태 값은 얼마나 올랐나</a></li><li><a href="#s2">동태국 비린내는 왜 생기나</a></li><li><a href="#s3">명태는 언제부터 국거리였나</a></li><li><a href="#s4">명태 살은 어떤 영양을 담았나</a></li><li><a href="#s5">맑은 동태국은 어떻게 끓이나</a></li><li><a href="#s6">더 간편하게 끓이려면 무엇을 바꾸나</a></li><li><a href="#s7">국산 명태는 왜 식탁에서 사라졌나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>냉동 동태는 냉장실이나 찬물에서 녹이고 흐르는 물에 씻는다.</li><li>비린내의 주범은 생선이 상하며 생기는 트리메틸아민이라 신선도와 손질이 먼저다.</li><li>무를 먼저 끓여 단맛을 낸 뒤 동태를 넣고, 고춧가루·고추장 없이 국간장과 소금으로 간한다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>동태</b>: 얼린 명태를 부르는 이름이다. 얼리지 않은 것은 생태, 말린 것은 북어, 얼고 녹기를 되풀이하며 말린 것은 황태라고 한다.</li><li><b>트리메틸아민</b>: 생선이 상하면서 세균이 만들어 내는 물질로, 흔히 말하는 비린내의 대표 성분이다.</li></ul></div>
+<figure><img alt="무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라" height="1200" loading="lazy" src="/img/1ac43e52/01.jpg" width="900"/><figcaption>두부와 애호박을 넣어 끓인 집밥 동태국 (사진 허진석)</figcaption></figure>
+<h2 id="s1">동태 값은 얼마나 올랐나</h2><p>한국농수산식품유통공사 집계로 11월 27일 냉동 명태(대) 소비자가격은 한 마리 4398원으로 1년 전보다 10.6% 올랐다. 국내 바다의 명태 포획이 2019년부터 연중 금지돼 식탁의 명태는 대부분 러시아 수역 원양산과 수입산이다.</p><p>값이 올라도 한 마리에 무와 두부를 더하면 온 가족이 먹는 국 한 냄비가 된다. 그래서 같은 동태로 더 맑고 깔끔한 맛을 내는 방법이 쓸모 있다.</p>
+<h2 id="s2">동태국 비린내는 왜 생기나</h2><p>유엔식량농업기구(FAO)의 생선 품질 해설에 따르면 갓 잡은 흰살생선은 달고 순한 맛을 낸다. 상하기 시작하면 세균이 살 속 트리메틸아민옥사이드를 트리메틸아민으로 바꾸고, 이 물질이 특유의 비린내를 낸다.</p><p>그래서 비린내는 양념으로 덮기보다 생기지 않게 막는 편이 낫다. 녹을 때 상온에 오래 두지 않고, 비린 맛이 몰린 핏물·지느러미·배 속 검은 막을 걷어 내는 것이 첫 단계다.</p><p>무는 국물의 단맛과 시원한 맛을 맡는다. 무를 먼저 넣어 충분히 우려 두면 동태는 짧게 익혀도 국물 맛이 깊어지고, 오래 끓여 살이 풀어지며 국물이 탁해지는 일도 줄어든다.</p>
+<figure><img alt="무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라" height="900" loading="lazy" src="/img/1ac43e52/02.jpg" width="1200"/><figcaption>포장해 파는 냉동 명태 살코기 (사진 TiagoLubiana, CC0)</figcaption></figure>
+<h2 id="s3">명태는 언제부터 국거리였나</h2><p>한국민족문화대백과사전에 따르면 명태라는 이름은 승정원일기 1652년 기록에 보인다. 조선 후기 서유구의 난호어목지는 생것을 명태, 말린 것을 북어라 부르며 청어와 함께 가장 많이 나는 생선으로 꼽았다.</p><p>이름의 유래로는 이유원의 임하필기가 전하는 이야기가 널리 알려져 있다. 함경도 명천에 사는 태씨 성의 어부가 잡은 물고기를 도백이 맛보고, 고장 이름과 어부의 성을 따 명태라 불렀다는 내용이다.</p><p>냉장 기술이 없던 시절에는 먼 곳까지 북어로 말려 날랐다. 얼린 동태가 전국 장바구니에 오른 것은 냉동 유통이 자리 잡은 뒤의 일이다.</p>
+<h2 id="s4">명태 살은 어떤 영양을 담았나</h2><p>미국 해양대기청(NOAA)은 명태를 대구와 비슷한 순한 맛의 흰살생선으로 소개한다. 날것 100g에 열량 81kcal, 단백질 17.18g, 지방 0.8g이라고 밝혔다.</p><p>지방이 적어 국물에 기름이 거의 뜨지 않는 것이 맑은 국에 잘 맞는 이유다. 다만 생선이 담백해도 간을 세게 하면 나트륨이 늘어 국물보다 건더기 위주로 먹는 편이 낫다.</p>
+<h3>명태 이름과 상태 비교</h3><table><tr><th>이름</th><th>상태</th><th>주로 쓰는 요리</th></tr><tr><td>생태</td><td>얼리지 않은 명태</td><td>생태탕</td></tr><tr><td>동태</td><td>얼린 명태</td><td>동태국·동태찌개</td></tr><tr><td>북어</td><td>말린 명태</td><td>북엇국</td></tr><tr><td>황태</td><td>얼고 녹기를 되풀이하며 말린 명태</td><td>황태해장국</td></tr><tr><td>코다리</td><td>내장을 빼고 반쯤 말린 명태</td><td>코다리조림</td></tr></table>
+<h2 id="s5">맑은 동태국은 어떻게 끓이나</h2><p>재료는 동태 한 마리, 무 한 토막, 두부 반 모, 대파, 다진 마늘, 국간장과 소금이면 된다. 조리 순서는 아래와 같다.</p><p>동태를 넣은 뒤에는 센 불로 오래 끓이지 않는다. 한소끔 끓어오르면 불을 줄여 살이 익을 만큼만 끓여야 국물이 맑게 남는다. 간은 국간장으로 색과 감칠맛을 조금 더하고, 나머지는 소금으로 맞추면 국물 빛이 흐려지지 않는다.</p>
+<ul><li>전날 냉장실 해동, 급하면 봉지째 찬물 해동</li><li>흐르는 물에 핏물·지느러미·검은 막 제거</li><li>물에 나박썬 무를 먼저 넣고 끓이기</li><li>무가 반쯤 익고 국물이 끓을 때 동태 넣기</li><li>떠오르는 거품은 숟가락으로 걷어 내기</li><li>두부·마늘 넣고 국간장·소금으로 간하기</li><li>불 끄기 직전 대파·쑥갓 올리기</li></ul>
+<h2 id="s6">더 간편하게 끓이려면 무엇을 바꾸나</h2><p>손질이 번거로우면 토막 내 판매하는 손질 동태를 고르면 해동과 씻기만 남는다. 멸치 육수 대신 맹물에 무만 넣어도 단맛이 나 국물이 충분히 깊다.</p><p>남은 동태는 다시 얼리지 말고 바로 조리하는 것이 좋다. 얼큰한 맛이 당기는 날에는 같은 국물에 고춧가루만 더하면 동태찌개로 바뀐다.</p>
+<h2 id="s7">국산 명태는 왜 식탁에서 사라졌나</h2><p>국립수산과학원에 따르면 살아 있는 명태를 잡으면 즉시 바다에 놓아줘야 한다. 어긴 어업인은 2년 이하 징역이나 2000만원 이하 벌금, 비어업인과 낚시인은 80만원 과태료를 물 수 있다.</p><p>해양수산부 집계로 2025년 냉동 명태 공급량은 원양산 2만8000t, 수입산 11만9000t이었다. 장을 볼 때 원산지 표시를 보면 우리 식탁의 동태가 어디서 오는지 알 수 있다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>동태를 처음부터 찬물에 넣고 끓이면 안 되나요?</h3><p>무를 먼저 끓여 국물이 뜨거울 때 넣어야 살이 빨리 익어 부서지지 않고, 거품도 한꺼번에 올라와 걷어 내기 쉽다.</p><h3>비린내가 남으면 무엇을 더하나요?</h3><p>청주나 맛술을 조금 넣고 뚜껑을 연 채 끓이면 냄새가 날아간다. 그래도 남으면 해동과 손질 단계를 다시 살펴야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>집에서 끓이는 국의 간은 얼마나 싱겁게 할 수 있을까.</li><li>국내 바다에서 명태가 다시 잡히는 날은 언제 올까.</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.segye.com/newsView/20261130503756" rel="nofollow">세계일보, 「생태·동태·황태·코다리…가공 방식 따라 이름도 맛도 제각각」, 2026-11-30</a></li><li><a href="https://encykorea.aks.ac.kr/Contents/Index?contents_id=E0018416" rel="nofollow">한국민족문화대백과사전(한국학중앙연구원), 「명태」, 2023-02-07</a></li><li><a href="https://www.fisheries.noaa.gov/species/alaska-pollock" rel="nofollow">미국 해양대기청 수산청(NOAA Fisheries), 「Alaska Pollock」, 2026-12-12</a></li><li><a href="https://www.fao.org/4/v7180e/v7180e06.htm" rel="nofollow">유엔식량농업기구(FAO), 「Quality and quality changes in fresh fish — Sensory changes」, 1995-01-01</a></li></ul>
+<p class="src">최종 확인 2026-12-12. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#동태국 #동태국끓이는법 #맑은동태국 #명태 #겨울국 #집밥 #생선손질 #비린내제거</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52&amp;text=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52&amp;title=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC&amp;body=%EB%AC%B4%20%EB%A8%BC%EC%A0%80%C2%B7%EB%8F%99%ED%83%9C%EB%8A%94%20%EB%81%93%EC%9D%84%20%EB%95%8C%2C%20%EB%A7%91%EC%9D%80%20%EB%8F%99%ED%83%9C%EA%B5%AD%EC%9D%80%20%EC%88%9C%EC%84%9C%EA%B0%80%20%EB%A7%9B%20%EA%B0%88%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261212-1ac43e52">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261209-65dcb733"><img src="/img/65dcb733/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">해동한 고기를 다시 얼리면 안 된다는 말, 냉장고에서 녹였다면 다시 얼려도 안전<span class="rc">생활정보·비교순위 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261208-b1503269"><img src="/img/b1503269/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">GS25 알뜰 이용법, 마감할인 최대 45%·증정품은 앱 냉장고에<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li><li><a href="/posts/2025/20250829-36726b35"><img src="/img/36726b35/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">피싱 링크, 누르기 전 확인법과 눌렀을 때 대처 순서<span class="rc">생활정보·비교순위 · 2025-08-29</span></span></a></li><li><a href="/posts/2026/20261208-d082c8c9"><img src="/img/d082c8c9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">가스보일러 &#x27;계속 켜야 절약&#x27;은 틀려…해외 실험선 낮출수록 덜 써<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
