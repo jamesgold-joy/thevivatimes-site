@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261213-304d65e5">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261213-304d65e5">
+<meta property="og:title" content="인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="질병관리청은 2026년 12월 11일 인도 텔랑가나주의 니파바이러스 확진자가 6명이고 이 가운데 5명이 숨졌다며 방문객에게 주의를 당부했다. 이 바이러스는 주로 오염된 음식, 감염된 동물, 환자와의 밀접 접촉을 거쳐 옮으며, 질병관리청은 국내 일반 국민의 위험이 높지 ">
+<meta property="og:description" content="질병관리청은 2026년 12월 11일 인도 텔랑가나주의 니파바이러스 확진자가 6명이고 이 가운데 5명이 숨졌다며 방문객에게 주의를 당부했다. 이 바이러스는 주로 오염된 음식, 감염된 동물, 환자와의 밀접 접촉을 거쳐 옮으며, 질병관리청은 국내 일반 국민의 위험이 높지 ">
+<meta property="og:image" content="https://thevivatimes.com/img/304d65e5/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/304d65e5/photo.jpg">
+<meta name="twitter:title" content="인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로">
+<meta property="article:published_time" content="2026-12-13T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-13T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로", "description": "질병관리청은 2026년 12월 11일 인도 텔랑가나주의 니파바이러스 확진자가 6명이고 이 가운데 5명이 숨졌다며 방문객에게 주의를 당부했다. 이 바이러스는 주로 오염된 음식, 감염된 동물, 환자와의 밀접 접촉을 거쳐 옮으며, 질병관리청은 국내 일반 국민의 위험이 높지 ", "datePublished": "2026-12-13T09:00:00+09:00", "dateModified": "2026-12-13T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261213-304d65e5"}, "url": "https://thevivatimes.com/posts/2026/20261213-304d65e5", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 3746, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/304d65e5/photo.jpg", "width": 1200, "height": 801}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로", "item": "https://thevivatimes.com/posts/2026/20261213-304d65e5"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261213-304d65e5</p><h1>인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 13일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5&amp;text=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5&amp;title=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C&amp;body=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="하늘을 나는 과일박쥐의 한 종인 인도날여우박쥐" height="801" src="/img/304d65e5/photo.jpg" width="1200"/><figcaption>하늘을 나는 과일박쥐의 한 종인 인도날여우박쥐<br/>사진: Charles J. Sharp · <a href="https://commons.wikimedia.org/wiki/File:Indian_flying_fox_(Pteropus_giganteus_giganteus)_in_flight.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">질병관리청은 2026년 12월 11일 인도 텔랑가나주의 니파바이러스 확진자가 6명이고 이 가운데 5명이 숨졌다며 방문객에게 주의를 당부했다. 이 바이러스는 주로 오염된 음식, 감염된 동물, 환자와의 밀접 접촉을 거쳐 옮으며, 질병관리청은 국내 일반 국민의 위험이 높지 않다고 판단했다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">인도에서 지금 무슨 일이 벌어졌나</a></li><li><a href="#s2">니파바이러스는 어떤 길로 사람에게 오나</a></li><li><a href="#s3">말레이시아에서 인도까지 어떻게 이어졌나</a></li><li><a href="#s4">사람 사이 전파는 얼마나 쉽게 일어나나</a></li><li><a href="#s5">연말 여행자는 무엇을 확인해야 하나</a></li><li><a href="#s6">앞으로 지켜볼 신호는 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>텔랑가나주의 6명은 의심 환자가 아닌 확진자이며, 2026년 12월 9일 인도 보건당국 발표를 기준으로 한 수치다.</li><li>세계보건기구(WHO)가 집계한 니파바이러스 치명률은 40~75%이고, 허가된 백신과 치료제는 없다.</li><li>질병관리청 자료에 따르면 2026년 12월 11일까지 국내 유입 사례는 없다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>인수공통감염병</b>: 동물과 사람이 같은 병원체에 감염될 수 있는 병을 말한다.</li><li><b>치명률</b>: 어떤 병에 걸린 것으로 확인된 환자 가운데 그 병으로 숨진 사람의 비율이다.</li><li><b>팜 토디</b>: 야자나무에서 받은 생 수액을 가열하거나 살균하지 않고 자연 발효한 술이다.</li></ul></div>
+<h2 id="s1">인도에서 지금 무슨 일이 벌어졌나</h2><p>니파바이러스는 2001년부터 인도에서 산발적으로 환자를 냈고, 2026년에도 서벵골주와 케랄라주에 이어 텔랑가나주에서 발생이 확인됐다.</p><p>질병관리청 발표를 보면 12월 초 보고가 시작된 텔랑가나주에서는 12월 9일까지 6명이 확진되고 5명이 사망했다. 접촉자 692명은 격리 관찰을 받고 있다. 발효 야자술과의 연관성이 제기됐지만 감염원은 아직 조사 중이다. 2026년 인도 전체로는 환자 9명, 사망자 6명이다.</p>
+<h2 id="s2">니파바이러스는 어떤 길로 사람에게 오나</h2><p>자연 숙주는 과일박쥐다. 첫째 길은 음식이다. 박쥐의 침이나 소변이 묻은 생 대추야자 수액과 과일을 먹어 감염된다. 둘째는 동물이다. 박쥐, 돼지, 말처럼 감염된 동물에 직접 닿을 때 옮는다. 셋째는 사람이다. 환자를 돌보는 가족과 의료진처럼 가까이에서 체액과 비말에 노출되는 경우다.</p><p>초기에는 발열, 두통, 근육통이 나타나고 심하면 뇌염으로 번진다. WHO는 잠복기를 3~14일로 보며, 드물게 45일까지 보고됐다고 설명한다.</p>
+<h2 id="s3">말레이시아에서 인도까지 어떻게 이어졌나</h2><p>1998년 말레이시아 돼지농장에서 처음 확인됐고, 감염된 돼지가 옮겨지며 1999년 싱가포르까지 번졌다. 두 나라에서는 1999년 뒤 새 유행이 보고되지 않았다.</p><p>2001년에는 방글라데시와 인도에서 발생이 확인됐다. 그 뒤 방글라데시에서는 거의 해마다 환자가 나왔다. 2014년에는 필리핀에서 말을 거친 전파가 보고됐다.</p><p>2018년 인도 케랄라주 유행에서는 환자 23명 가운데 18명이 실험실에서 확진됐다. 한국은 2025년 9월 이 병을 제1급 법정감염병으로 지정했고, 2026년 2월부터 인도와 방글라데시를 중점검역관리지역으로 정했다.</p>
+<h2 id="s4">사람 사이 전파는 얼마나 쉽게 일어나나</h2><p>국제 의학지 뉴잉글랜드저널오브메디신(NEJM)에 2019년 실린 방글라데시 14년 조사는 환자 248명 가운데 82명이 사람에게서 옮았다고 분석했다. 환자 한 명이 평균적으로 낳은 2차 환자는 0.33명이었다. 다만 나이가 많고 호흡곤란이 있는 환자는 전파력이 더 컸다.</p><p>감염 위험은 노출 시간이 길수록, 체액에 닿을수록 높았다. 2018년 케랄라 유행을 분석한 감염병 학술지(Journal of Infectious Diseases) 논문도 환자를 만지거나 먹이거나 간호하는 밀접 접촉을 위험 요인으로 꼽았다. 질병관리청이 국내 위험을 낮게 본 배경에는 발생이 일부 지역에 국한되고 전파가 주로 밀접 접촉을 거친다는 점이 있다.</p>
+<h3>니파바이러스 발생 5개국의 누적 환자·사망자와 전파 경로 (2025년까지의 누적으로 2026년 환자 제외, 질병관리청 2026년 12월 11일 자료)</h3><table><tr><th>나라(기간)</th><th>환자·사망(치명률)</th><th>확인된 주요 경로</th></tr><tr><td>말레이시아(1998~1999)</td><td>283명·109명(39%)</td><td>감염된 돼지</td></tr><tr><td>싱가포르(1999)</td><td>11명·1명(9%)</td><td>말레이시아에서 온 감염 돼지</td></tr><tr><td>필리핀(2014)</td><td>17명·9명(53%)</td><td>말에서 사람, 사람에서 사람</td></tr><tr><td>방글라데시(2001~2025)</td><td>347명·249명(72%)</td><td>생 대추야자 수액, 사람 간 접촉</td></tr><tr><td>인도(2001~2025)</td><td>102명·72명(71%)</td><td>오염 식품, 환자 밀접 접촉</td></tr></table>
+<h2 id="s5">연말 여행자는 무엇을 확인해야 하나</h2><p>나라별 비교가 보여 주듯 경로는 지역의 식습관, 가축, 병원 환경에 따라 달랐다. 여행지 소식을 볼 때는 환자 수보다 먼저 지역, 확진 여부, 기준일, 감염원, 밀접 접촉 전파를 차례로 확인하면 된다. 인도와 방글라데시 방문객이 살필 항목은 다음과 같다.</p>
+<ul><li>출발 전 방문 지역의 유행 정보를 질병관리청에서 확인하기</li><li>생 대추야자 수액과 팜 토디, 길거리 음료 피하기</li><li>껍질이 상했거나 박쥐가 문 자국이 있거나 바닥에 떨어진 과일 먹지 않기</li><li>박쥐, 돼지 같은 동물과 환자의 체액에 접촉하지 않기</li><li>비누와 물로 30초 이상 손 씻기</li><li>입국할 때 Q-CODE나 건강상태질문서로 신고하기</li><li>귀국 뒤 14일 안에 발열, 두통, 근육통이 생기면 병원에 가기 전 1339나 보건소에 문의하기</li></ul>
+<h2 id="s6">앞으로 지켜볼 신호는 무엇인가</h2><p>첫째는 텔랑가나주의 감염원 조사 결과와 접촉자 가운데 새 확진자가 나오는지다. 둘째는 발생 지역이 넓어지는지다. 셋째는 계절이다. WHO는 방글라데시 유행이 대추야자 수액을 받아 마시는 12월부터 4월 사이에 몰리는 경향이 있다고 설명한다.</p><p>질병관리청은 확보한 정보가 아직 제한적이라며, 상황이 달라지면 국내 위험도를 다시 평가하겠다고 밝혔다. 높은 치명률은 조심할 이유지만 널리 쉽게 퍼진다는 뜻은 아니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>6명은 확진자인가, 의심 환자인가?</h3><p>확진자다. 2026년 12월 9일 인도 보건당국 발표 기준으로 텔랑가나주에서 6명이 확진됐고 이 가운데 5명이 숨졌다.</p><h3>인도 여행을 취소해야 하나?</h3><p>질병관리청은 일반 여행객의 감염 가능성이 높지는 않다고 설명하면서 예방수칙 준수를 당부했다. 출발 전 최신 발생 지역을 확인해야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>감염병 뉴스에서 치명률과 전파력을 구분해 읽고 있는가?</li><li>여행지에서 가열하지 않은 음료를 마시기 전에 무엇을 확인하겠는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.kdca.go.kr/bbs/kdca/42/313800/artclView.do" rel="nofollow">질병관리청, 「인도 니파바이러스 감염 환자 6명 발생, 연말 연시 방문객 각별한 주의 당부」, 2026-12-11</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/311381/download.do" rel="nofollow">질병관리청, 「12월 11일 보도참고자료 원문(PDF, 나라별 발생 현황 붙임)」, 2026-12-11</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/nipah-virus" rel="nofollow">세계보건기구(WHO), 「Nipah virus (Fact sheet)」, 2026-12-13</a></li><li><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON594" rel="nofollow">세계보건기구(WHO), 「Nipah virus infection - Bangladesh」, 2026-02-06</a></li><li><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON609" rel="nofollow">세계보건기구(WHO), 「Nipah virus disease - India」, 2026-06-25</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=31067370&amp;rettype=abstract&amp;retmode=text" rel="nofollow">New England Journal of Medicine(PubMed), 「Transmission of Nipah Virus - 14 Years of Investigations in Bangladesh」, 2019-05-09</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=30364984&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Infectious Diseases(PubMed), 「Outbreak Investigation of Nipah Virus Disease in Kerala, India, 2018」, 2019-05-24</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=25626011&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Emerging Infectious Diseases(PubMed), 「Outbreak of henipavirus infection, Philippines, 2014」, 2015-02-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=12637075&amp;rettype=abstract&amp;retmode=text" rel="nofollow">Journal of Clinical Virology(PubMed), 「Nipah virus outbreak in Malaysia」, 2003-04-01</a></li></ul>
+<p class="src">최종 확인 2026-12-13. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#니파바이러스 #인도여행 #감염병 #질병관리청 #과일박쥐 #해외여행건강 #검역</p>
+<p style="font-size:12px;color:#888;">사진: Healthy food promotes wellness · Temitope1985 · CC BY-SA 4.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5&amp;text=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5&amp;title=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C&amp;body=%EC%9D%B8%EB%8F%84%20%EB%8B%88%ED%8C%8C%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4%20%ED%99%98%EC%9E%90%206%EB%AA%85%E2%80%A6%EC%B9%98%EB%AA%85%EB%A5%A0%20%EB%86%92%EC%9D%80%20%EA%B0%90%EC%97%BC%EB%B3%91%EC%9D%B4%20%ED%8D%BC%EC%A7%80%EB%8A%94%20%EA%B2%BD%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261213-304d65e5">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261207-e469720c"><img src="/img/e469720c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">올해 홍역 6,943명 나온 미국, 환자 97%는 미접종·이력 불명<span class="rc">건강과 의학 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261210-c29d481f"><img src="/img/c29d481f/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">코로나·독감 동시접종, 근거와 나라별 권고 차이<span class="rc">건강과 의학 · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261002-09c204d7"><img src="/img/09c204d7/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">돼지간 샐러드, E형 간염 바이러스는 속 71℃로 20분 가열해야 비활성화<span class="rc">건강과 의학 · 2026-10-02</span></span></a></li><li><a href="/posts/2026/20261209-2783ca3f"><img src="/img/2783ca3f/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고<span class="rc">건강과 의학 · 2026-12-09</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
