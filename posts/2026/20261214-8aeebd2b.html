@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>나경원 — 판사 출신 5선 의원, 대법원장 탄핵 반대의 맨 앞에 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261214-8aeebd2b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261214-8aeebd2b">
+<meta property="og:title" content="나경원 — 판사 출신 5선 의원, 대법원장 탄핵 반대의 맨 앞에">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="나경원 국민의힘 의원은 12월 9일 국회의장에게 조희대 대법원장 탄핵안을 표결하지 말고 폐기해 달라는 공개서한을 보냈고, 13일에는 헌재에 김상환 소장과 마은혁·정계선 재판관의 회피를 촉구했다. 판사 출신으로 5선이다. 재판관이 사건에서 빠지는 제척·기피·회피 제도와 ">
+<meta property="og:description" content="나경원 국민의힘 의원은 12월 9일 국회의장에게 조희대 대법원장 탄핵안을 표결하지 말고 폐기해 달라는 공개서한을 보냈고, 13일에는 헌재에 김상환 소장과 마은혁·정계선 재판관의 회피를 촉구했다. 판사 출신으로 5선이다. 재판관이 사건에서 빠지는 제척·기피·회피 제도와 ">
+<meta property="og:image" content="https://thevivatimes.com/img/8aeebd2b/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/8aeebd2b/photo-frame.jpg">
+<meta name="twitter:title" content="나경원 — 판사 출신 5선 의원, 대법원장 탄핵 반대의 맨 앞에">
+<meta property="article:published_time" content="2026-12-14T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-14T18:25:06+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "나경원 — 판사 출신 5선 의원, 대법원장 탄핵 반대의 맨 앞에", "description": "나경원 국민의힘 의원은 12월 9일 국회의장에게 조희대 대법원장 탄핵안을 표결하지 말고 폐기해 달라는 공개서한을 보냈고, 13일에는 헌재에 김상환 소장과 마은혁·정계선 재판관의 회피를 촉구했다. 판사 출신으로 5선이다. 재판관이 사건에서 빠지는 제척·기피·회피 제도와 ", "datePublished": "2026-12-14T09:00:00+09:00", "dateModified": "2026-12-14T18:25:06+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261214-8aeebd2b"}, "url": "https://thevivatimes.com/posts/2026/20261214-8aeebd2b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3594, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/8aeebd2b/photo.jpg", "width": 374, "height": 494}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "나경원 — 판사 출신 5선 의원, 대법원장 탄핵 반대의 맨 앞에", "item": "https://thevivatimes.com/posts/2026/20261214-8aeebd2b"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 나경원 — 판사 출신 5선 의원, 대법원장 탄핵 반대의 맨 앞에</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261214-8aeebd2b</p><h1>나경원 — 판사 출신 5선 의원, 대법원장 탄핵 반대의 맨 앞에</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 14일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b&amp;text=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b&amp;title=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90&amp;body=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2019년 촬영된 나경원 의원 사진" height="494" src="/img/8aeebd2b/photo.jpg" width="374"/><figcaption>2019년 촬영된 나경원 의원 사진<br/>사진: Office of U.S. National Security Advisor · <a href="https://commons.wikimedia.org/wiki/File:Na_Kyung-won_2019.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · Public domain</figcaption></figure>
+<p class="lead">나경원 국민의힘 의원은 12월 9일 국회의장에게 조희대 대법원장 탄핵안을 표결하지 말고 폐기해 달라는 공개서한을 보냈고, 13일에는 헌재에 김상환 소장과 마은혁·정계선 재판관의 회피를 촉구했다. 판사 출신으로 5선이다. 재판관이 사건에서 빠지는 제척·기피·회피 제도와 정족수 규정이 쟁점으로 떠올랐다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">12월 9일부터 13일까지 무슨 일이 있었나</a></li><li><a href="#s2">재판관의 제척·기피·회피는 무엇이 다른가</a></li><li><a href="#s3">어떻게 여기까지 왔나: 판사에서 5선 의원까지</a></li><li><a href="#s4">평가와 숙제: 같은 제도를 두 번 꺼내 든 사람</a></li><li><a href="#s5">어떻게 말해 왔나: 서한과 SNS, 그리고 조문</a></li><li><a href="#s6">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>12월 9일 국회의장에게 탄핵안을 표결에 부치지 말고 폐기되게 해 달라고 요구했다.</li><li>13일 헌재에 재판관 3명의 회피와 주심 공개를 촉구했다.</li><li>회피는 재판장의 허가가 필요하다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>제척</b>: 법이 정한 사유가 있는 재판관이 사건 직무에서 당연히 배제되는 제도다.</li><li><b>기피</b>: 공정한 심판을 기대하기 어려울 때 당사자가 재판관을 빼 달라고 신청하는 제도다.</li></ul></div>
+<h2 id="s1">12월 9일부터 13일까지 무슨 일이 있었나</h2><p>나경원 국민의힘 의원(서울 동작구을)은 12월 9일 조정식 국회의장에게 공개서한을 보냈다. 같은 날 더불어민주당 등 범여권 의원 180명이 조희대 대법원장 탄핵소추안을 발의해 본회의에 보고했다. 나 의원은 “탄핵안을 아예 표결에 부치지 말고 본회의 보고 후 72시간이 지나 폐기되게 해달라”고 요구했다(한국경제가 전한 공개서한). 법제사법위원회에 회부되지 않은 탄핵안은 보고 24시간 뒤부터 72시간 이내에 표결해야 한다.</p><p>국회는 10일 소추안을 가결했고, 헌법재판소는 사건에 '2026헌나1' 번호를 붙였다. 결정 기한은 접수일부터 180일째인 내년 6월 8일이다(주간경향). 11일 외신기자 간담회도 열었다(뉴시스). 13일에는 페이스북 '헌법재판소에 보내는 공개서한'에서 김상환 헌재소장과 마은혁·정계선 재판관이 스스로 회피해야 한다고 촉구했다(뉴스1이 전한 본인 페이스북 글).</p>
+<h2 id="s2">재판관의 제척·기피·회피는 무엇이 다른가</h2><p>재판관이 사건에서 빠지는 길은 헌법재판소법 제24조가 세 가지로 정한다. 제척은 재판관이 당사자의 배우자나 친족이거나 사건의 증인·대리인이었던 경우처럼 법이 정한 사유가 있으면 직무에서 당연히 배제되는 제도다. 기피는 공정한 심판을 기대하기 어려울 때 당사자가 신청하며, 한 사건에서 2명 이상은 기피할 수 없다. 회피는 재판관 스스로 빠지는 것으로, 재판장의 허가가 필요하다(위키문헌에 실린 헌법재판소법).</p><p>나 의원 같은 제3자의 촉구는 이 절차에 없는 정치적 요구다. 결정 권한은 재판관 본인과 재판장에게 있다. 여기에 정족수가 겹친다. 법 제23조는 재판관 7명 이상의 출석으로 사건을 심리한다고 정하는데, 재판관은 모두 9명이다. 나 의원은 “6인으로도 심리와 평의는 가능하다”고 썼다. 3명이 회피할 때 7명 출석 요건과 어떻게 맞출지에 대한 헌재의 공식 입장은 확인되지 않았다. 파면에는 재판관 6명 이상의 찬성이 필요하다(헌법재판소).</p>
+<h2 id="s3">어떻게 여기까지 왔나: 판사에서 5선 의원까지</h2><p>나 의원은 1963년 12월 6일생이다(국회 열린국회정보). 서울대 법대에 1986년 입학해 1992년 사법시험에 합격했고, 부산과 인천의 지방법원에서 판사를 지냈다(코리아헤럴드, 2011년 기사).</p><p>전환점은 2002년이다. 이회창 한나라당 총재의 정책특보로 정계에 들어왔고, 2004년 제17대 총선에서 비례대표로 국회에 들어갔다. 2011년 10월 의원직을 떠났다가 2014년 7월 보궐선거로 돌아와 20대까지 이어 갔다. 제22대는 2024년 5월 30일 시작해 5선이 됐고, 기후에너지환경노동위원회와 예산결산특별위원회에서 일한다(국회 의원 소개 페이지).</p>
+<h3>나경원 의원 약력 연표</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1963년 12월 6일</td><td>출생</td></tr><tr><td>1992년</td><td>사법시험 합격</td></tr><tr><td>2002년</td><td>한나라당 총재 정책특보</td></tr><tr><td>2004년 5월</td><td>제17대 국회 입성(비례대표)</td></tr><tr><td>2014년 7월</td><td>서울 동작을 보궐선거로 국회 복귀</td></tr><tr><td>2024년 5월 30일</td><td>제22대 국회 개원, 5선</td></tr><tr><td>2025년 1월 29일</td><td>윤 대통령 탄핵심판 재판관 회피 촉구</td></tr><tr><td>2026년 12월 13일</td><td>헌재에 공개서한, 재판관 3명 회피 촉구</td></tr></table>
+<h2 id="s4">평가와 숙제: 같은 제도를 두 번 꺼내 든 사람</h2><p>회피 요구는 이번이 처음이 아니다. 2025년 1월 29일 나 의원은 윤석열 대통령 탄핵심판을 맡은 문형배 소장 권한대행과 이미선·정계선 재판관에게 즉각 회피하라고 페이스북에 썼다. “법관의 제척, 기피, 회피제도는 재판의 공정성 담보에 꼭 필요한 제도”라며, 헌재가 정계선 재판관 기피신청을 2주 전 기각했다고 비판했다(뉴데일리가 전한 본인 페이스북 글).</p><p>강점은 법관 출신으로 조문을 근거로 든다는 점이다. 숙제도 있다. 김상환 소장이 소추안 공동발의 의원의 동생이라는 주장은 본인 글의 내용이며 이 글이 읽은 자료에서는 별도로 확인되지 않았다. 재판관을 낸 정당이 제척이나 기피 사유가 되는지는 조문이 정하지 않아 헌재가 판단할 몫이다. 반대편에서는 김민석 민주당 대표가 9일 탄핵 개시를 선언했고(한국경제), 조 대법원장은 10일 담화에서 소추 사유 6가지를 반박했다(뉴스1). 회피 요구에 대한 민주당과 헌재의 공식 반응은 확인한 자료에 없다.</p>
+<h2 id="s5">어떻게 말해 왔나: 서한과 SNS, 그리고 조문</h2><p>이번 닷새 동안 나 의원은 국회의장에게는 국회법의 표결 시한을, 헌재에는 재판관 구성과 일정을 근거로 들었다. 말투는 “깜깜이 재판, 꿍꿍이 재판은 안 된다”처럼 강하다(뉴스1). 이런 요구는 근거가 조문인지 정치적 판단인지 가르고 헌재 결정문과 대조하면 된다.</p>
+<h2 id="s6">앞으로 무엇을 지켜봐야 하나</h2><p>첫째는 헌재가 주심을 공개하는지, 재판관이 회피하는지다. 둘째는 심리 속도다. 조 대법원장의 임기는 6월 5일에 끝나고 결정 기한은 6월 8일이다(주간경향). 셋째는 나 의원이 필요하다고 한 제도 개선, 곧 소추안 가결과 동시에 대법원장 직무가 정지되는 규정의 손질이다(뉴시스).</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>나경원 의원의 나이와 학력은?</h3><p>1963년 12월 6일생으로 만 63세다. 서울대 법대를 나와 1992년 사법시험에 합격했다.</p><h3>나 의원이 회피를 촉구한 재판관은 누구인가?</h3><p>13일 공개서한에서 김상환 헌재소장과 마은혁·정계선 재판관을 지목했다.</p><h3>재판관 3명이 회피하면 심판이 가능한가?</h3><p>확인되지 않았다. 헌법재판소법은 재판관 7명 이상 출석으로 심리한다고 정하며, 헌재의 공식 입장은 나오지 않았다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>재판관 회피 요구는 누가 결정하는가?</li><li>주요 사건의 주심 재판관은 공개돼야 하는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://open.assembly.go.kr/portal/openapi/nwvrqwxyaytdsfvhu?Type=json&amp;MONA_CD=SLW27496" rel="nofollow">국회 열린국회정보(국회의원 인적사항), 「나경원 의원 인적사항」, 2026-12-06</a></li><li><a href="https://www.assembly.go.kr/members/22nd/NAKYUNGWON" rel="nofollow">국회 의원 소개(나경원), 「나경원 의원 소개와 의정 활동」, 2026-12-14</a></li><li><a href="https://www.ccourt.go.kr/site/kor/03/10302030000002020100508.jsp" rel="nofollow">헌법재판소, 「헌법재판 안내: 탄핵심판」, 2026-12-14</a></li><li><a href="https://ko.wikisource.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95%EC%9E%AC%ED%8C%90%EC%86%8C%EB%B2%95" rel="nofollow">위키문헌(헌법재판소법 조문), 「헌법재판소법」, 2026-12-14</a></li><li><a href="https://www.hankyung.com/article/2026120901491" rel="nofollow">한국경제, 「범여 5당, 41년 만에 사법부 수장 탄핵 시도」, 2026-12-09</a></li><li><a href="https://www.news1.kr/politics/assembly/6385044" rel="nofollow">뉴스1, 「주심 공개하라…시간이 곧 민주당의 전략」, 2026-12-13</a></li><li><a href="https://www.newsis.com/view/NISX20261211_0003905523" rel="nofollow">뉴시스, 「헌법재판소에 신속한 판결 내려달라」, 2026-12-11</a></li><li><a href="https://weekly.khan.co.kr/article/202612101946001" rel="nofollow">주간경향, 「헌재, 헌정사상 첫 대법원장 탄핵심판 개시」, 2026-12-10</a></li><li><a href="https://www.news1.kr/society/court-prosecution/6383209" rel="nofollow">뉴스1, 「조희대 대법원장 대국민 담화 전문」, 2026-12-10</a></li><li><a href="https://www.newdaily.co.kr/site/data/html/2025/01/29/2025012900014.html" rel="nofollow">뉴데일리, 「나경원 탄핵사건 회피가 최소한의 윤리적 양심 지키는 길」, 2025-01-29</a></li><li><a href="https://www.koreaherald.com/article/10349313" rel="nofollow">코리아헤럴드, 「Seoul-born, SNU law graduate, former judge」, 2011-10-01</a></li></ul>
+<p class="src">최종 확인 2026-12-14. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#나경원 #조희대 #대법원장탄핵 #탄핵심판 #헌법재판소 #재판관회피 #국민의힘</p>
+<p style="font-size:12px;color:#888;">사진: Supreme Court of Korea (2020) · Seoul Institute · CC BY 4.0 (위키미디어 커먼즈)</p><div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b&amp;text=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b&amp;title=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90&amp;body=%EB%82%98%EA%B2%BD%EC%9B%90%20%E2%80%94%20%ED%8C%90%EC%82%AC%20%EC%B6%9C%EC%8B%A0%205%EC%84%A0%20%EC%9D%98%EC%9B%90%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%EC%9D%98%20%EB%A7%A8%20%EC%95%9E%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261214-8aeebd2b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261212-036362e7"><img src="/img/036362e7/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한동훈 — 검사에서 법무장관·당대표를 거쳐 무소속 의원으로<span class="rc">인물의 스토리 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261207-63936136"><img style="object-position:0% 30%" src="/img/63936136/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조희대 대법원장 탄핵 놓고 대치…민주당 발의 예고, 판사회의는 반대<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261208-175c3cc6"><img src="/img/175c3cc6/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">정점식 국민의힘 원내대표, 대법원장 탄핵 기각 땐 의원직 총사퇴 약속 요구<span class="rc">인물의 스토리 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261206-7ff1f5f8"><img src="/img/7ff1f5f8/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">장동혁 국민의힘 대표, 판사 출신 재선 의원에서 제1야당 대표로…재판 재개 요구<span class="rc">인물의 스토리 · 2026-12-06</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
