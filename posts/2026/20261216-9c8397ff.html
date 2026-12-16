@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261216-9c8397ff">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261216-9c8397ff">
+<meta property="og:title" content="스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="네이버 스마트스토어가 2026년 12월 23일 개인도메인 지원을 끝낼 예정이다. 스토어와 상품은 그대로 있지만, 판매자가 따로 산 주소로는 스토어에 들어갈 수 없게 된다. 종료 전에 연결을 해제하고, 도메인 등록업체의 포워딩(자동 이동)을 걸고, 외부에 뿌린 링크를 고">
+<meta property="og:description" content="네이버 스마트스토어가 2026년 12월 23일 개인도메인 지원을 끝낼 예정이다. 스토어와 상품은 그대로 있지만, 판매자가 따로 산 주소로는 스토어에 들어갈 수 없게 된다. 종료 전에 연결을 해제하고, 도메인 등록업체의 포워딩(자동 이동)을 걸고, 외부에 뿌린 링크를 고">
+<meta property="og:image" content="https://thevivatimes.com/img/9c8397ff/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/9c8397ff/photo.jpg">
+<meta name="twitter:title" content="스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려">
+<meta property="article:published_time" content="2026-12-16T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T15:03:36+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려", "description": "네이버 스마트스토어가 2026년 12월 23일 개인도메인 지원을 끝낼 예정이다. 스토어와 상품은 그대로 있지만, 판매자가 따로 산 주소로는 스토어에 들어갈 수 없게 된다. 종료 전에 연결을 해제하고, 도메인 등록업체의 포워딩(자동 이동)을 걸고, 외부에 뿌린 링크를 고", "datePublished": "2026-12-16T09:00:00+09:00", "dateModified": "2026-12-16T15:03:36+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261216-9c8397ff"}, "url": "https://thevivatimes.com/posts/2026/20261216-9c8397ff", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 2933, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/9c8397ff/photo.jpg", "width": 1200, "height": 799}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려", "item": "https://thevivatimes.com/posts/2026/20261216-9c8397ff"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261216-9c8397ff</p><h1>스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 16일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff&amp;text=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff&amp;title=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4&amp;body=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="노트북으로 작업하는 모습(자료 사진)" height="799" src="/img/9c8397ff/photo.jpg" width="1200"/><figcaption>노트북으로 작업하는 모습(자료 사진)<br/>사진: Glenn Carstens-Peters · <a href="https://commons.wikimedia.org/wiki/File:Laptop_and_hands_and_wrists.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure>
+<p class="lead">네이버 스마트스토어가 2026년 12월 23일 개인도메인 지원을 끝낼 예정이다. 스토어와 상품은 그대로 있지만, 판매자가 따로 산 주소로는 스토어에 들어갈 수 없게 된다. 종료 전에 연결을 해제하고, 도메인 등록업체의 포워딩(자동 이동)을 걸고, 외부에 뿌린 링크를 고치면 손님이 길을 잃는 일을 막을 수 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">12월 23일에 무엇이 끝나나</a></li><li><a href="#s2">주소가 끊겨도 스토어는 왜 그대로인가</a></li><li><a href="#s3">이름과 위치를 나눈 인터넷의 설계</a></li><li><a href="#s4">웹 표준 기구는 끊긴 링크를 어떻게 보나</a></li><li><a href="#s5">판매자는 무엇부터 해야 하나</a></li><li><a href="#s6">앞으로 주소는 어떻게 관리해야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>없어지는 것은 스토어가 아니라 개인도메인과 스토어를 잇는 연결 기능이다.</li><li>종료 뒤에는 smartstore.naver.com 뒤에 스토어 이름이 붙은 기본 주소로만 접속된다.</li><li>개인도메인을 연결한 적이 없는 판매자는 따로 할 일이 없다.</li><li>도메인은 계속 내 것이므로 포워딩을 걸면 옛 주소를 스토어 입구로 쓸 수 있다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>개인도메인</b>: 판매자가 등록업체에서 돈을 내고 빌려 쓰는 나만의 인터넷 주소로, mydomain.com 같은 꼴이다.</li><li><b>포워딩</b>: 어떤 주소로 들어온 방문자를 미리 정해 둔 다른 주소로 자동으로 옮겨 주는 기능이다.</li><li><b>네임서버</b>: 도메인 이름을 실제 서버 위치로 바꿔 알려 주는 인터넷의 전화번호부 같은 서버다.</li></ul></div>
+<h2 id="s1">12월 23일에 무엇이 끝나나</h2><p>스마트스토어는 네이버가 운영하는 온라인 상점 서비스다. 스마트스토어센터는 12월 15일 기준으로 개인도메인을 연결해 둔 판매자에게 문자를 보내, 23일 이 기능의 지원을 종료할 예정이라고 최종 안내했다.</p><p>안내에 따르면 종료 뒤에는 쓰던 개인도메인으로 스토어에 접속할 수 없고 스마트스토어 기본 주소만 열린다. 도메인 등록업체 후이즈도 네이버의 정책 변경으로 연결 서비스가 2026년 4월 종료됐다고 공지했다. 새 연결이 먼저 막히고, 남아 있던 기존 연결이 이번에 끊기는 순서다.</p>
+<h2 id="s2">주소가 끊겨도 스토어는 왜 그대로인가</h2><p>도메인은 가게가 아니라 간판에 가깝다. 컴퓨터는 숫자로 된 IP 주소로 서로를 찾는데, 숫자는 외우기 어려워 사람이 읽을 수 있는 이름을 붙인 것이 도메인이다.</p><p>개인도메인 연결은 내 간판을 네이버 건물에 걸어 두는 일이었다. 네이버가 그 간판을 더는 받지 않을 뿐, 건물 안의 상품은 기본 주소에 남는다. 도메인의 사용권도 등록업체와 맺은 계약이라 이번 종료로 사라지지 않는다. 포워딩은 간판을 내 손에 든 채, 그 앞에 선 손님을 새 입구로 안내하는 셈이다.</p>
+<h2 id="s3">이름과 위치를 나눈 인터넷의 설계</h2><p>초기 인터넷은 컴퓨터 이름과 주소를 파일 하나에 적어 모두가 내려받았다. 컴퓨터가 급증하자 이 방식은 한계에 부딪혔고, 1987년 11월 공개된 표준 문서 RFC 1034가 이름을 여러 서버가 나눠 관리하는 도메인 체계를 정리했다.</p><p>이 설계 덕분에 이름은 그대로 두고 가리키는 곳만 바꿀 수 있다. 입주한 플랫폼의 정책이 달라져도 도메인 주인이 방향을 다시 정할 수 있는 이유다.</p>
+<h2 id="s4">웹 표준 기구는 끊긴 링크를 어떻게 보나</h2><p>웹 표준을 만드는 국제기구 W3C는 좋은 주소의 조건으로 '바뀌지 않는 것'을 꼽는다. 링크를 눌렀다가 열리지 않으면 방문자는 대개 그 사이트의 주인에 대한 신뢰를 잃는다는 설명이다.</p><p>주소를 꼭 옮겨야 할 때 쓰는 방법이 자동 이동이다. 웹 기술 문서 MDN에 따르면 영구 이동을 뜻하는 301 신호는 원래 주소 대신 새 주소를 쓰라는 표시이고, 검색 로봇도 이를 보고 저장해 둔 주소를 고친다. 일시 이동인 302는 검색 로봇이 새 주소를 기억하지 않는다.</p>
+<h3>내 상황별로 할 일</h3><table><tr><th>상황</th><th>종료 뒤 생기는 일</th><th>할 일</th></tr><tr><td>개인도메인 연결 중</td><td>옛 주소로 접속 불가</td><td>연결 해제, 포워딩, 링크 교체</td></tr><tr><td>기본 주소만 사용</td><td>변화 없음</td><td>없음</td></tr><tr><td>이미 해제하고 교체함</td><td>변화 없음</td><td>남은 옛 링크만 점검</td></tr><tr><td>도메인을 더 안 씀</td><td>옛 주소는 쓰이지 않음</td><td>링크 교체 뒤 자동 갱신 여부 결정</td></tr></table>
+<h2 id="s5">판매자는 무엇부터 해야 하나</h2><p>먼저 해당 여부를 확인한다. 스마트스토어센터의 스토어 관리 &gt; 스토어설정 &gt; 기본정보 관리 &gt; 스토어 URL에 개인도메인이 적혀 있으면 대상이다. 후이즈는 연결을 해제한 뒤 포워딩을 신청하라고 안내한다. 순서는 다음과 같다.</p>
+<ul><li>스토어 URL 화면에서 기본 주소를 복사해 두고 개인도메인 연결 해제</li><li>도메인을 산 업체의 관리 화면에서 포워딩 신청, 목적지는 스토어 기본 주소</li><li>방식을 고를 수 있으면 영구 이동(301) 선택</li><li>휴대전화와 컴퓨터에서 옛 주소를 각각 눌러, 보안 경고 없이 스토어로 이동하는지 확인</li><li>블로그·SNS 소개란·광고·명함·QR코드의 링크를 기본 주소로 교체</li><li>같은 도메인으로 메일을 쓰면 네임서버 변경 전 등록업체에 메일 영향 문의</li></ul>
+<h2 id="s6">앞으로 주소는 어떻게 관리해야 하나</h2><p>가장 나은 경우는 23일 전에 포워딩과 링크 교체를 모두 마치는 것이다. 포워딩만 걸어도 대문 주소는 살지만, 상품별 옛 링크까지 제자리로 가는지는 업체마다 달라 직접 눌러 봐야 한다. 아무것도 하지 않으면 옛 링크를 누른 손님은 스토어에 닿지 못한다.</p><p>일정은 예정이어서 바뀔 수 있으니 스마트스토어센터 공지를 다시 확인하는 편이 안전하다. 도메인을 계속 쓸 생각이면 만료일도 함께 챙겨야 한다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>상품과 후기, 주문 내역도 사라지나?</h3><p>안내된 종료 대상은 개인도메인 연결이다. 스토어 자체는 기본 주소에서 그대로 운영된다.</p><h3>문자 속 링크를 바로 눌러도 되나?</h3><p>기관을 사칭한 문자가 많으므로 링크 대신 스마트스토어센터에 직접 접속해 공지사항과 스토어 URL 화면을 확인하는 편이 안전하다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 명함과 포장지에는 어떤 주소가 적혀 있나</li><li>플랫폼이 정책을 바꿔도 손님이 나를 찾을 길이 남아 있나</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://smartstore.whoisdomain.kr/" rel="nofollow">후이즈, 「네이버 스마트스토어 개인 도메인 연결 서비스 변경 안내」, 2026-12-16</a></li><li><a href="https://www.w3.org/Provider/Style/URI" rel="nofollow">W3C, 「Cool URIs don't change」, 2026-12-16</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1034.html" rel="nofollow">RFC 편집자(인터넷 표준 문서), 「RFC 1034: Domain Names - Concepts and Facilities」, 1987-11-01</a></li><li><a href="https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Redirections" rel="nofollow">MDN, 「HTTP 리다이렉션」, 2026-12-16</a></li><li><a href="https://developer.mozilla.org/ko/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name" rel="nofollow">MDN, 「도메인 이름이란 무엇인가」, 2026-12-16</a></li></ul>
+<p class="src">최종 확인 2026-12-16. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#스마트스토어 #개인도메인 #도메인포워딩 #온라인판매 #네이버 #소상공인</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff&amp;text=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff&amp;title=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4&amp;body=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B0%9C%EC%9D%B8%EB%8F%84%EB%A9%94%EC%9D%B8%2023%EC%9D%BC%20%EC%A2%85%EB%A3%8C%2C%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%EA%B1%B8%EB%A9%B4%20%EC%98%9B%20%EC%A3%BC%EC%86%8C%20%EC%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-9c8397ff">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261129-2cf35542"><img src="/img/2cf35542/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">404·403·500·502·503·504 웹 오류 코드의 뜻과 대처법<span class="rc">생활정보·비교순위 · 2026-11-29</span></span></a></li><li><a href="/posts/2025/20251205-d806037d"><img src="/img/d806037d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">백신 앱 하나로 악성 앱을 막을 수 없는 이유와 겹겹이 방어하는 법<span class="rc">생활정보·비교순위 · 2025-12-05</span></span></a></li><li><a href="/posts/2025/20250829-36726b35"><img src="/img/36726b35/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">피싱 링크, 누르기 전 확인법과 눌렀을 때 대처 순서<span class="rc">생활정보·비교순위 · 2025-08-29</span></span></a></li><li><a href="/posts/2025/20251205-0fbc8fb7"><img src="/img/0fbc8fb7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">앱 속 가짜 업데이트 팝업, 진짜 업데이트는 공식 스토어에서만<span class="rc">생활정보·비교순위 · 2025-12-05</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

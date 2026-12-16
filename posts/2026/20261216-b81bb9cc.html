@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261216-b81bb9cc">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261216-b81bb9cc">
+<meta property="og:title" content="광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="서울 광화문 KT 건물 지하 1층 난포는 쌈밥·전·국수 같은 익숙한 한식을 작고 깔끔하게 다시 빚어내는 식당이다. 음식은 담백하고 정갈하지만 매장이 밝고 소리가 울려 조용한 대화에는 맞지 않는다. 대표 메뉴 몇 가지는 집에서도 만들 수 있다. 이 글의 핵심 대표 메뉴는">
+<meta property="og:description" content="서울 광화문 KT 건물 지하 1층 난포는 쌈밥·전·국수 같은 익숙한 한식을 작고 깔끔하게 다시 빚어내는 식당이다. 음식은 담백하고 정갈하지만 매장이 밝고 소리가 울려 조용한 대화에는 맞지 않는다. 대표 메뉴 몇 가지는 집에서도 만들 수 있다. 이 글의 핵심 대표 메뉴는">
+<meta property="og:image" content="https://thevivatimes.com/img/b81bb9cc/01-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/b81bb9cc/01-frame.jpg">
+<meta name="twitter:title" content="광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법">
+<meta property="article:published_time" content="2026-12-16T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T15:04:00+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법", "description": "서울 광화문 KT 건물 지하 1층 난포는 쌈밥·전·국수 같은 익숙한 한식을 작고 깔끔하게 다시 빚어내는 식당이다. 음식은 담백하고 정갈하지만 매장이 밝고 소리가 울려 조용한 대화에는 맞지 않는다. 대표 메뉴 몇 가지는 집에서도 만들 수 있다. 이 글의 핵심 대표 메뉴는", "datePublished": "2026-12-16T09:00:00+09:00", "dateModified": "2026-12-16T15:04:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261216-b81bb9cc"}, "url": "https://thevivatimes.com/posts/2026/20261216-b81bb9cc", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3419, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/b81bb9cc/01.jpg", "width": 900, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법", "item": "https://thevivatimes.com/posts/2026/20261216-b81bb9cc"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261216-b81bb9cc</p><h1>광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 16일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc&amp;text=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc&amp;title=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95&amp;body=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">서울 광화문 KT 건물 지하 1층 난포는 쌈밥·전·국수 같은 익숙한 한식을 작고 깔끔하게 다시 빚어내는 식당이다. 음식은 담백하고 정갈하지만 매장이 밝고 소리가 울려 조용한 대화에는 맞지 않는다. 대표 메뉴 몇 가지는 집에서도 만들 수 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">난포는 어떤 식당인가</a></li><li><a href="#s2">메뉴마다 무엇이 다른가</a></li><li><a href="#s3">쌈과 전은 언제부터 먹었나</a></li><li><a href="#s4">강된장쌈밥, 집에서 만드는 법</a></li><li><a href="#s5">묵은지말이와 국수, 집에서 만드는 법</a></li><li><a href="#s6">감자전과 육전, 바삭함과 부드러움의 원리</a></li><li><a href="#s7">언제, 누구와 가면 좋은가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>대표 메뉴는 한입 크기로 나오는 강된장쌈밥이다</li><li>밝고 시끄러운 편이라 깊은 이야기보다 가벼운 식사에 맞다</li><li>강된장쌈밥·묵은지말이·감자전·육전은 집에서도 된다</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>강된장</b>: 된장에 두부와 채소를 넣고 물을 적게 잡아 되직하게 졸인 장이다.</li><li><b>묵은지</b>: 오래 익혀 신맛과 감칠맛이 깊어진 김장 김치다.</li><li><b>거피 들깨가루</b>: 들깨 껍질을 벗겨 곱게 간 가루로 색이 희고 맛이 부드럽다.</li></ul></div>
+<figure><img alt="광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법" height="1200" loading="lazy" src="/img/b81bb9cc/01.jpg" width="900"/><figcaption>광화문 KT 건물 지하 난포 입구 <em style="font-style:italic;color:#999;font-size:.92em;">사진=JamesGold</em></figcaption></figure>
+<h2 id="s1">난포는 어떤 식당인가</h2><p>난포는 서울 종로구 세종대로 178, KT 광화문빌딩 웨스트 지하 1층에 있다. 서울 성수동과 한남동에서 먼저 알려진 한식당이다. 입구 메뉴판에는 옛날 외할머니가 손녀를 위해 차려 주던 그리운 음식이라는 글이 적혀 있다. 유리벽에는 식당 안내서 블루리본서베이의 2025년과 2026년 스티커가 붙어 있다.</p><p>직접 가 보니 한식을 제대로 해석해 깔끔하고 먹을 만하게 만든다는 인상을 받았다. 재료는 된장·묵은지·들깨처럼 낯익은데 담는 방식이 새롭다. 다만 조명이 무척 밝고 말소리가 크게 울린다. 친한 사람과 즐겁게 먹기에는 좋지만, 긴밀한 이야기를 나누기에는 어색하다.</p>
+<h2 id="s2">메뉴마다 무엇이 다른가</h2><p>값은 메뉴판 사진에서 볼 수 있다. 강된장쌈밥은 잎채소로 동그랗게 싼 밥을 강된장 위에 올린다. 제철회묵은지말이는 묵은지로 밥을 말고 회를 얹고, 투뿔 육회 묵은지말이는 육회와 달걀노른자를 곁들인다.</p><p>국수는 세 가지다. 돌문어간장국수는 초록 잎채소와 얇게 썬 문어를 올린 간장 양념 국수이고, 제철회국수는 매콤달콤하다. 전복들깨국수는 들깨의 고소함이 중심이다. 요리로는 새우감자전, 대구전, 문어숙회와 한우 육전·수육·전골이 있다.</p>
+<h3>난포 메뉴와 집에서 살리는 요령</h3><table><tr><th>메뉴</th><th>맛의 중심</th><th>집에서 할 때 핵심</th></tr><tr><td>강된장쌈밥</td><td>구수한 장과 잎채소</td><td>장을 되직하게 졸이기</td></tr><tr><td>제철회묵은지말이</td><td>신맛과 담백한 회</td><td>찬물에 30분 담가 짠맛 빼기</td></tr><tr><td>전복들깨국수</td><td>고소한 들깨</td><td>거피 들깨가루 쓰기</td></tr><tr><td>돌문어간장국수</td><td>간장과 향긋한 채소</td><td>자숙 문어로 간단하게</td></tr><tr><td>새우감자전</td><td>바삭한 감자</td><td>채 썬 감자와 간 감자 섞기</td></tr></table>
+<figure><img alt="광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법" height="1048" loading="lazy" src="/img/b81bb9cc/02.jpg" width="1200"/><figcaption>난포 입구에 놓인 메뉴판 <em style="font-style:italic;color:#999;font-size:.92em;">사진=JamesGold</em></figcaption></figure>
+<h2 id="s3">쌈과 전은 언제부터 먹었나</h2><p>한국민족문화대백과사전은 쌈을 푸성귀에 밥과 양념장을 얹어 싸서 먹는 음식으로 풀이한다. 고려 말 원나라에 끌려간 여성들이 궁중 뜰에 상추를 심어 밥을 싸 먹으며 고향을 그리워했다는 이야기도 전한다. 조선 시대에는 정월 대보름에 나물 잎으로 밥을 싸 먹으며 복을 빌었고 이를 복쌈이라 했다.</p><p>전은 재료를 얇게 썰어 밀가루와 달걀을 묻혀 기름에 지진 음식이다. 궁중에서는 전유화라고 쓰고 전유어라고 읽었다. 대구와 민어처럼 살이 희고 담백한 생선이 예부터 좋은 전감이었다.</p>
+<h2 id="s4">강된장쌈밥, 집에서 만드는 법</h2><p>아래 조리법은 난포의 비법이 아니라 식품의약품안전처의 공개 조리법과 일반적인 집밥 방식을 바탕으로 맛의 방향을 살린 것이다. 2인분 기준으로 된장 2큰술, 고추장 반 큰술, 두부 반 모, 애호박과 양파 각 4분의 1개, 표고버섯 2개를 준비한다.</p><p>먼저 냄비에 들기름을 두르고 다진 마늘과 잘게 썬 채소를 볶는다. 된장과 고추장을 넣어 1분쯤 더 볶고 물 반 컵을 붓는다. 끓으면 두부를 으깨 넣고 숟가락으로 떠서 흐르지 않을 때까지 졸인다. 된장은 짠맛이 저마다 달라 조금 덜 넣고 맛을 보며 더한다.</p><p>쌈 잎은 호박잎·아욱·케일·근대 가운데 구하기 쉬운 것을 쓴다. 김이 오른 찜기에 숨이 죽을 만큼만 찌고 식혀 물기를 닦는다. 밥에 참기름과 깨를 조금 섞어 한입 크기로 뭉친 뒤 잎으로 감싼다. 접시에 강된장을 펴고 그 위에 올린다.</p>
+<figure><img alt="광화문 난포, 할머니 밥상을 한입 크기로…강된장쌈밥 집에서 해 먹는 법" height="1200" loading="lazy" src="/img/b81bb9cc/03.jpg" width="1125"/><figcaption>밝은 나무 벽으로 꾸민 난포 매장 <em style="font-style:italic;color:#999;font-size:.92em;">사진=JamesGold</em></figcaption></figure>
+<h2 id="s5">묵은지말이와 국수, 집에서 만드는 법</h2><p>묵은지말이는 짠맛 빼기가 핵심이다. 묵은지를 흐르는 물에 헹궈 양념을 없애고 찬물에 30분 담근다. 물기를 꼭 짜고 참기름을 살짝 바른다. 잎을 펴서 밥을 얇게 깔고 돌돌 말아 한입 크기로 썬 뒤 회를 올린다. 회는 횟감으로 파는 것을 사서 바로 먹는다. 날것이 부담스러우면 구운 연어나 참치 통조림으로 바꾼다. 임신부나 어린이, 면역력이 약한 사람은 익힌 재료가 낫다.</p><p>들깨국수는 메밀면을 삶아 찬물에 헹구고 거피 들깨가루 3큰술, 들기름 2큰술, 간장 1큰술로 버무린다. 전복은 솔로 문질러 씻고 내장과 이빨을 떼어 얇게 썬 뒤 참기름에 살짝 볶아 올린다. 문어 간장국수는 삶아 파는 자숙 문어를 쓰면 쉽다. 소면에 간장·식초·설탕·참기름을 섞은 양념을 두르고 미나리나 참나물을 넉넉히 얹는다.</p>
+<h2 id="s6">감자전과 육전, 바삭함과 부드러움의 원리</h2><p>감자전은 감자를 두 가지로 손질하면 식감이 산다. 식약처 조리법처럼 하나는 채를 썰어 물에 담갔다 건지고, 하나는 강판에 갈아 물기를 뺀 건더기만 쓴다. 둘을 섞어 소금으로 간하고 얇게 펴서 기름을 넉넉히 두른 팬에 부친다. 전분기와 물기가 줄어 더 바삭해진다. 다진 새우 살을 넣으면 새우감자전이 된다.</p><p>육전은 부챗살을 3mm 두께로 썰어 후춧가루를 뿌리고 밀가루, 달걀물 순서로 입힌다. 중간 불에서 앞뒤로 4분가량 굽는다. 달걀옷은 낮은 온도에서도 굳으므로 센 불을 쓰지 않는다. 간장에 식초를 섞은 초간장과 향긋한 나물을 곁들이면 느끼함이 줄어든다.</p>
+<h2 id="s7">언제, 누구와 가면 좋은가</h2><p>예약과 포장이 되고 유아 의자도 있다. 영업시간과 오후 쉬는 시간은 바뀔 수 있으므로 가기 전에 전화로 확인하는 편이 좋다.</p><p>부모님을 모신 점심, 외국인 손님과의 식사, 광화문 나들이 뒤 한 끼에 어울린다. 중요한 이야기는 식사를 마치고 다른 곳으로 옮겨 나누는 편이 낫다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>난포 광화문점은 어디에 있나요?</h3><p>서울 종로구 세종대로 178, KT 광화문빌딩 웨스트 지하 1층이다. 광화문역과 가깝다.</p><h3>조용히 대화하기 좋은가요?</h3><p>조명이 밝고 소리가 크게 울리는 편이다. 가벼운 식사에는 좋지만 긴밀한 대화에는 어색하다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>익숙한 집밥은 어떻게 식당 요리가 될까.</li><li>맛과 분위기 가운데 무엇이 다시 찾게 할까.</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://polle.com/place/4TgAIK/%EB%82%9C%ED%8F%AC" rel="nofollow">폴레, 「난포 광화문 위치·영업정보와 방문 후기」, 2026-12-16</a></li><li><a href="https://openapi.foodsafetykorea.go.kr/api/sample/COOKRCP01/json/1/5/RCP_NM=%EC%8C%88%EB%B0%A5" rel="nofollow">식품의약품안전처 식품안전나라, 「조리식품 레시피 DB '겨자아욱쌈밥'」, 2026-12-16</a></li><li><a href="https://openapi.foodsafetykorea.go.kr/api/sample/COOKRCP01/json/1/5/RCP_NM=%EA%B0%90%EC%9E%90%EC%A0%84" rel="nofollow">식품의약품안전처 식품안전나라, 「조리식품 레시피 DB '카레감자전'」, 2026-12-16</a></li><li><a href="https://openapi.foodsafetykorea.go.kr/api/sample/COOKRCP01/json/1/5/RCP_NM=%EB%AC%B5%EC%9D%80%EC%A7%80" rel="nofollow">식품의약품안전처 식품안전나라, 「조리식품 레시피 DB '묵은지 밀푀유나베'」, 2026-12-16</a></li><li><a href="https://openapi.foodsafetykorea.go.kr/api/sample/COOKRCP01/json/1/5/RCP_NM=%EC%9C%A1%EC%A0%84" rel="nofollow">식품의약품안전처 식품안전나라, 「조리식품 레시피 DB '소고기육전과 전복내장소스'」, 2026-12-16</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0034065" rel="nofollow">한국민족문화대백과사전, 「쌈」, 2023-02-07</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0049203" rel="nofollow">한국민족문화대백과사전, 「전」, 2023-02-07</a></li></ul>
+<p class="src">최종 확인 2026-12-16. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#광화문난포 #난포 #광화문맛집 #광화문한식 #강된장쌈밥 #묵은지말이 #감자전 #집밥레시피</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc&amp;text=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc&amp;title=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95&amp;body=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%82%9C%ED%8F%AC%2C%20%ED%95%A0%EB%A8%B8%EB%8B%88%20%EB%B0%A5%EC%83%81%EC%9D%84%20%ED%95%9C%EC%9E%85%20%ED%81%AC%EA%B8%B0%EB%A1%9C%E2%80%A6%EA%B0%95%EB%90%9C%EC%9E%A5%EC%8C%88%EB%B0%A5%20%EC%A7%91%EC%97%90%EC%84%9C%20%ED%95%B4%20%EB%A8%B9%EB%8A%94%20%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261216-b81bb9cc">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261212-1ac43e52"><img src="/img/1ac43e52/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261212-ba436a4b"><img src="/img/ba436a4b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">새우젓·생새우·소금, 넣는 짝 따라 김장 김치 맛 다섯 갈래로 갈라<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261216-9c8397ff"><img src="/img/9c8397ff/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">스마트스토어 개인도메인 23일 종료, 포워딩 걸면 옛 주소 살려<span class="rc">생활정보·비교순위 · 2026-12-16</span></span></a></li><li><a href="/posts/2026/20261206-bef3b74d"><img src="/img/bef3b74d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">식초물 농약 세척은 조건부로 맞아… 시험마다 맹물보다 낫기도 같기도<span class="rc">생활정보·비교순위 · 2026-12-06</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/badminton/">배드민턴</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
