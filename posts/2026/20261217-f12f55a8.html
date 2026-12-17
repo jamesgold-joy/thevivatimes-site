@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261217-f12f55a8">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261217-f12f55a8">
+<meta property="og:title" content="장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="장인화 포스코그룹 회장이 2026년 12월 16일 시작된 차기 회장 선임 절차에 참여해 연임에 도전한다. 현직 회장 우선심사제가 폐지돼 다른 내외부 후보와 같은 조건으로 심사받고, 내년 2월 초 최종 후보 1명이 추천돼 3월 주주총회에서 확정된다. 이 글의 핵심 포스코">
+<meta property="og:description" content="장인화 포스코그룹 회장이 2026년 12월 16일 시작된 차기 회장 선임 절차에 참여해 연임에 도전한다. 현직 회장 우선심사제가 폐지돼 다른 내외부 후보와 같은 조건으로 심사받고, 내년 2월 초 최종 후보 1명이 추천돼 3월 주주총회에서 확정된다. 이 글의 핵심 포스코">
+<meta property="og:image" content="https://thevivatimes.com/img/f12f55a8/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/f12f55a8/photo.jpg">
+<meta name="twitter:title" content="장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차">
+<meta property="article:published_time" content="2026-12-17T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-17T18:23:12+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차", "description": "장인화 포스코그룹 회장이 2026년 12월 16일 시작된 차기 회장 선임 절차에 참여해 연임에 도전한다. 현직 회장 우선심사제가 폐지돼 다른 내외부 후보와 같은 조건으로 심사받고, 내년 2월 초 최종 후보 1명이 추천돼 3월 주주총회에서 확정된다. 이 글의 핵심 포스코", "datePublished": "2026-12-17T09:00:00+09:00", "dateModified": "2026-12-17T18:23:12+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261217-f12f55a8"}, "url": "https://thevivatimes.com/posts/2026/20261217-f12f55a8", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3317, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/f12f55a8/photo.jpg", "width": 500, "height": 333}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차", "item": "https://thevivatimes.com/posts/2026/20261217-f12f55a8"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261217-f12f55a8</p><h1>장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 17일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8&amp;text=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8&amp;title=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8&amp;body=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="서울 강남구 포스코센터 전경" height="333" src="/img/f12f55a8/photo.jpg" width="500"/><figcaption>서울 강남구 포스코센터 전경<br/>사진: oimo · <a href="https://commons.wikimedia.org/wiki/File:Seoul_Posco_Building_-_panoramio.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">장인화 포스코그룹 회장이 2026년 12월 16일 시작된 차기 회장 선임 절차에 참여해 연임에 도전한다. 현직 회장 우선심사제가 폐지돼 다른 내외부 후보와 같은 조건으로 심사받고, 내년 2월 초 최종 후보 1명이 추천돼 3월 주주총회에서 확정된다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">연임 도전은 어떻게 공식화됐나</a></li><li><a href="#s2">포스코 회장은 누가 어떤 순서로 뽑나</a></li><li><a href="#s3">연구원에서 회장까지 어떤 길을 걸었나</a></li><li><a href="#s4">숫자로 본 2년: 철강과 이차전지소재는 어떻게 달랐나</a></li><li><a href="#s5">평가와 숙제는 무엇인가</a></li><li><a href="#s6">어떻게 일하고 말해 왔나</a></li><li><a href="#s7">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>포스코홀딩스 이사회는 12월 16일 임시이사회에서 독립이사 7명 전원으로 회장후보추천위원회를 꾸렸다.</li><li>3분기 영업이익은 9450억 원으로 전년 동기보다 47.9% 늘었지만 이차전지소재 부문은 영업손실로 돌아섰다.</li><li>포스코 철강 부문은 4개 분기 만에 영업이익 4000억 원대를 회복했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>우선심사제</b>: 현직 회장이 연임을 원하면 다른 후보보다 먼저 적격 여부를 심사하던 제도로 2023년 12월 폐지됐다.</li><li><b>트리플 코어</b>: 철강, 리튬 등 전략자원, LNG 등 에너지자원을 세 축으로 삼은 포스코그룹의 성장 전략이다.</li></ul></div>
+<h2 id="s1">연임 도전은 어떻게 공식화됐나</h2><p>포스코홀딩스 이사회는 12월 16일 임시이사회를 열어 회장후보추천위원회(회추위) 운영을 의결했다. 이어 열린 회추위 1차 회의에서 유진녕 이사회 의장이 위원장을 맡았다. 포스코홀딩스는 장 회장이 선임 절차에 참여하겠다는 의사를 밝혔고, 우선심사제가 폐지돼 내외부 후보군과 동등한 조건으로 심사받는다고 발표했다(포스코 뉴스룸).</p><p>이 제도는 2023년 12월 19일 이사회가 확정한 ‘포스코형 신지배구조’의 일부다(비즈워치). 이사회는 이때 임기 만료 3개월 전에 선임 절차를 시작하도록 바꿨다. 장 회장은 이 규칙으로 뽑힌 첫 회장이고, 이번이 규칙 아래 현직 회장 임기가 끝나는 첫 선임이다.</p>
+<h2 id="s2">포스코 회장은 누가 어떤 순서로 뽑나</h2><p>독립이사 7명이 후보를 심사한다. 내부 후보는 ‘회장 후보 육성 프로그램’을 거친 임원 전원이다. 외부 후보는 지분 0.5% 이상 주주와 서치펌 8곳으로 추천받는다. 평가는 경영 역량, 산업 전문성, 글로벌 역량, 리더십, 윤리의식 5대 역량과 13개 세부 기준으로 한다(포스코 뉴스룸).</p><p>일정은 12월 말 후보군 확정, 두 차례 롱리스트 압축, 숏리스트 선정, 심층 면접, 2월 초 최종 1인 추천, 3월 주총 확정이다. 2024년 선임 때는 1월 17일 롱리스트 18명, 1월 24일 숏리스트 12명, 1월 31일 파이널리스트 6명을 거쳐 2월 8일 후보가 확정됐다(비즈워치).</p>
+<h2 id="s3">연구원에서 회장까지 어떤 길을 걸었나</h2><p>장 회장은 서울대 조선공학과에서 학사와 석사를, 미국 MIT에서 해양공학 박사를 받았다. 1988년 포항산업과학연구원(RIST)에 입사했고, 포스코에서 신사업실장과 기술투자본부장, 철강생산본부장 등을 지냈다. 2018년에는 철강부문장(대표이사 사장)을 맡았다.</p><p>2024년 2월 8일 후보로 확정됐고 3월 21일 정기 주총을 거쳐 회장에 올랐다. 후보추천위원회는 그를 “미래의 도전을 치밀하게 준비하고 과감하게 실행할 수 있는 역량을 갖추고”라고 평가했다(비즈워치).</p>
+<h3>장인화 회장 약력 연표</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1988년</td><td>포항산업과학연구원 입사</td></tr><tr><td>2018년</td><td>포스코 철강부문장</td></tr><tr><td>2024년 3월 21일</td><td>포스코홀딩스 회장 취임</td></tr><tr><td>2026년 7월 2일</td><td>트리플 코어 전략 발표</td></tr><tr><td>2026년 12월 16일</td><td>회추위 출범, 연임 도전</td></tr></table>
+<h2 id="s4">숫자로 본 2년: 철강과 이차전지소재는 어떻게 달랐나</h2><p>2026년 3분기 포스코홀딩스 연결 매출은 19조1410억 원, 영업이익은 9450억 원이다. 영업이익은 전년 동기보다 47.9% 늘었다. 포스코는 판매가격 상승과 판매량 증가로 4개 분기 만에 영업이익 4000억 원대를 회복했다. 반면 이차전지소재 부문은 리튬 가격 하락과 포스코아르헨티나의 겨울철 생산 감소로 영업손실로 돌아섰다(아시아경제).</p><p>철강 업황은 어렵다. 정부는 2025년 11월 공급과잉 품목의 설비 조정과 특수탄소강 등 고부가 전환을 담은 ‘철강산업 고도화 방안’을 내놨다(정책브리핑). 포스코경영연구원은 한국 철강 수요가 2026~2027년 4500만 톤 안팎에 그칠 것으로 보고, 인도는 8% 안팎 성장하며 중국은 2027년까지 7년 연속 줄 것으로 전망했다(POSRI).</p>
+<h2 id="s5">평가와 숙제는 무엇인가</h2><p>2026년 3월 주총에서 장 회장은 철강과 이차전지소재를 두 축으로 한 사업의 성과를 내겠다고 밝히고 성장의 전제조건이 안전이라고 말했다(비즈워치). 7월에는 철강을 넘어 리튬과 에너지로 사업을 넓히는 트리플 코어를 내놨다. 숙제는 이 전략이 실적으로 이어지는 속도다. 이차전지소재는 분기마다 리튬 가격의 영향을 받는다.</p>
+<h2 id="s6">어떻게 일하고 말해 왔나</h2><p>공개 발언을 보면 목표를 연도와 숫자로 내놓는다. 7월 CEO 인베스터데이에서 2035년 매출 187조 원, 영업이익 13조1000억 원, 2033년까지 연 17만3000t 리튬 생산체제를 구축하는 목표를 제시했다(아시아경제).</p>
+<ul><li>큰 방향은 하나의 전략 이름으로 묶어 설명</li><li>목표는 연도와 수치로 제시</li><li>안전을 성장의 전제로 반복 강조</li></ul>
+<h2 id="s7">앞으로 무엇을 지켜봐야 하나</h2><p>가까운 일정은 12월 말 후보군 확정과 내년 2월 초 최종 후보 추천, 3월 주총이다. 지표는 이차전지소재의 흑자 전환과 호주 리튬광산 지분 인수 효과다. 포스코홀딩스는 12월 11일 미네랄리소스 중간지주회사 지분 30%를 약 7억6500만 달러에 확보하는 절차를 끝냈다(동아일보).</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>장인화 회장의 학력은?</h3><p>서울대 조선공학과에서 학사와 석사를, 미국 MIT에서 해양공학 박사를 받았다.</p><h3>차기 회장은 언제 확정되나?</h3><p>내년 2월 초 최종 후보 1명을 이사회에 추천하고, 3월 주주총회에서 확정한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우선심사제 폐지는 후보 경쟁을 실제로 넓히는가?</li><li>철강 반등과 이차전지소재 부진이 엇갈릴 때 회장은 어떤 지표로 평가해야 하는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%99%80%EB%94%A9%EC%8A%A4-%ED%9A%8C%EC%9E%A5%ED%9B%84%EB%B3%B4%EC%B6%94%EC%B2%9C%EC%9C%84%EC%9B%90%ED%9A%8C-%EC%B0%A8%EA%B8%B0-%ED%9A%8C%EC%9E%A5-%EC%84%A0%EC%9E%84/" rel="nofollow">포스코 뉴스룸, 「포스코홀딩스 회장후보추천위원회, 차기 회장 선임 절차 개시」, 2026-12-16</a></li><li><a href="https://view.asiae.co.kr/article/2026121617165236230" rel="nofollow">아시아경제, 「장인화 포스코 회장, 연임 도전…회추위 본격 가동」, 2026-12-16</a></li><li><a href="https://m.sedaily.com/article/20127619" rel="nofollow">서울경제, 「장인화 연임 도전 공식화…회추위원장에 유진녕」, 2026-12-16</a></li><li><a href="https://news.bizwatch.co.kr/article/industry/2024/02/08/0041" rel="nofollow">비즈워치, 「포스코 CEO후추위 "장 후보, 미래의 도전 실행 역량 갖춰"」, 2024-02-08</a></li><li><a href="https://news.bizwatch.co.kr/article/industry/2026/03/24/0026" rel="nofollow">비즈워치, 「포스코홀딩스 주총…"올해 철강·이차전지 성과"」, 2026-03-24</a></li><li><a href="https://view.asiae.co.kr/article/2026070214011989221" rel="nofollow">아시아경제, 「포스코그룹, '트리플 코어' 전략 제시…2035년 매출 187조 목표」, 2026-07-02</a></li><li><a href="https://view.asiae.co.kr/article/2026110214313879305" rel="nofollow">아시아경제, 「포스코홀딩스, 3분기 영업익 9400억…전년비 48% 증가」, 2026-11-02</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148953928" rel="nofollow">정책브리핑, 「철강산업 구조 재편…과잉설비 줄이고 특수탄소강 등 경쟁력 키운다」, 2025-11-04</a></li><li><a href="https://www.posri.re.kr/kor/bbs/bbs_view.do?mmcd=&amp;cate=&amp;sortby=&amp;bbstype=&amp;s_hash=%EC%B2%A0%EA%B0%95%EC%8B%9C%EC%9E%A5&amp;s_ato=&amp;sd=&amp;ed=&amp;col=&amp;sw=&amp;page=&amp;num=9080" rel="nofollow">포스코경영연구원, 「2027년 세계 철강수요 전망」, 2026-11-30</a></li><li><a href="https://www.donga.com/news/Economy/article/all/20261211/135184025/1" rel="nofollow">동아일보, 「포스코홀딩스, 호주 리튬광산 지분 인수 마무리」, 2026-12-11</a></li></ul>
+<p class="src">최종 확인 2026-12-17. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#장인화 #포스코홀딩스 #포스코그룹 #회장후보추천위원회 #연임 #트리플코어 #철강 #리튬</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8&amp;text=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8&amp;title=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8&amp;body=%EC%9E%A5%EC%9D%B8%ED%99%94%20%ED%8F%AC%EC%8A%A4%EC%BD%94%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%EC%97%B0%EC%9E%84%20%EB%8F%84%EC%A0%84%20%EA%B3%B5%EC%8B%9D%ED%99%94%20%E2%80%94%20%EC%B2%A0%EA%B0%95%20%EB%B6%88%ED%99%A9%20%EC%86%8D%202%EB%85%84%20%EC%84%B1%EA%B3%BC%EC%99%80%20%EC%84%A0%EC%9E%84%20%EC%A0%88%EC%B0%A8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-f12f55a8">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261217-89c5f845"><img style="object-position:50% 0%" src="/img/89c5f845/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">이재현 CJ그룹 회장 — &#x27;하고잡이&#x27; 인재론과 AI·M&amp;A 투자 확대<span class="rc">인물의 스토리 · 2026-12-17</span></span></a></li><li><a href="/posts/2026/20261212-871dc878"><img src="/img/871dc878/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조원태 — 대한항공·아시아나 통합과 한진칼 최대주주 탈환<span class="rc">인물의 스토리 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261214-e8ed7d42"><img src="/img/e8ed7d42/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김기문 — 16년 만에 물러나는 중소기업중앙회장, 제이에스티나에서 &#x27;중통령&#x27;까지<span class="rc">인물의 스토리 · 2026-12-14</span></span></a></li><li><a href="/posts/2026/20261208-01fa54e3"><img src="/img/01fa54e3/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">정의선 현대차그룹 회장, 2조 6,000억 원 EV공장 세우고 자율주행 &#x27;늦었다&#x27; 인정<span class="rc">인물의 스토리 · 2026-12-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
