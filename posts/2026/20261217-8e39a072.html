@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261217-8e39a072">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261217-8e39a072">
+<meta property="og:title" content="① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="국가데이터처가 12월 9일 발표한 2025년 생명표에서 한국인의 기대수명은 84.0년으로 늘었다. 그러나 가장 최근 집계인 2024년 출생아 기준으로 질병이나 부상 없이 지내는 건강수명은 65.5년에 그쳐, 기대수명 83.7년과 18년 넘게 벌어진다. 「오래, 건강하게">
+<meta property="og:description" content="국가데이터처가 12월 9일 발표한 2025년 생명표에서 한국인의 기대수명은 84.0년으로 늘었다. 그러나 가장 최근 집계인 2024년 출생아 기준으로 질병이나 부상 없이 지내는 건강수명은 65.5년에 그쳐, 기대수명 83.7년과 18년 넘게 벌어진다. 「오래, 건강하게">
+<meta property="og:image" content="https://thevivatimes.com/img/8e39a072/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/8e39a072/01.jpg">
+<meta name="twitter:title" content="① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아">
+<meta property="article:published_time" content="2026-12-17T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-17T21:14:22+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아", "description": "국가데이터처가 12월 9일 발표한 2025년 생명표에서 한국인의 기대수명은 84.0년으로 늘었다. 그러나 가장 최근 집계인 2024년 출생아 기준으로 질병이나 부상 없이 지내는 건강수명은 65.5년에 그쳐, 기대수명 83.7년과 18년 넘게 벌어진다. 「오래, 건강하게", "datePublished": "2026-12-17T09:00:00+09:00", "dateModified": "2026-12-17T21:14:22+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261217-8e39a072"}, "url": "https://thevivatimes.com/posts/2026/20261217-8e39a072", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 5907, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/8e39a072/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 1}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아", "item": "https://thevivatimes.com/posts/2026/20261217-8e39a072"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261217-8e39a072</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 1편 / 1편</p><h1>① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 17일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072&amp;text=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072&amp;title=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84&amp;body=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">국가데이터처가 12월 9일 발표한 2025년 생명표에서 한국인의 기대수명은 84.0년으로 늘었다. 그러나 가장 최근 집계인 2024년 출생아 기준으로 질병이나 부상 없이 지내는 건강수명은 65.5년에 그쳐, 기대수명 83.7년과 18년 넘게 벌어진다. 「오래, 건강하게」 연재는 이 간격을 줄이는 방법 가운데 과학이 확인한 것과 아직 확인하지 못한 것을 가려 본다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">한국인은 몇 살까지, 몇 살까지 건강하게 사나</a></li><li><a href="#s2">기대수명과 건강수명은 어떻게 계산하나</a></li><li><a href="#s3">한국 여성은 오래 살지만 아픈 기간도 길다</a></li><li><a href="#s4">수명이 늘면 아픈 기간도 늘어날까, 40년 넘은 논쟁</a></li><li><a href="#s5">세계적으로 건강수명과 기대수명의 간격은 얼마나 벌어졌나</a></li><li><a href="#s6">아픈 기간을 미룰 수 있다는 증거는 있나</a></li><li><a href="#s7">연재는 무엇을 차례로 다루나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2025년 출생아 기대수명은 84.0년으로 전년보다 0.3년 늘었다(국가데이터처).</li><li>2024년 출생아의 건강수명(유병기간 제외 기대수명)은 65.5년이다.</li><li>유병기간은 남자 16.2년, 여자 20.2년으로 여자가 오래 사는 만큼 아픈 기간도 길다.</li><li>메이오 클리닉 연구진이 183개국을 분석한 결과 기대수명과 건강수명의 간격은 세계적으로 9.6년까지 벌어졌다.</li><li>1980년 제임스 프라이스가 내놓은 '질병 압축' 가설은 노화를 늦춰 아픈 기간을 생애 끝으로 몰 수 있다고 봤다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>기대수명</b>: 지금의 연령별 사망 수준이 그대로 이어진다고 가정할 때 0세 아기가 앞으로 살 것으로 기대되는 평균 햇수다.</li><li><b>건강수명</b>: 기대수명에서 질병이나 부상으로 고통받는 기간을 뺀, 건강한 상태로 사는 기간이다.</li><li><b>유병기간</b>: 평생 가운데 질병이나 부상을 안고 지내는 기간으로, 기대수명에서 건강수명을 뺀 값이다.</li><li><b>질병 압축</b>: 만성질환이 시작되는 나이를 늦춰 아픈 기간을 생의 마지막 짧은 구간으로 몰 수 있다는 가설이다.</li></ul></div>
+<figure><img alt="① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아" height="900" loading="lazy" src="/img/8e39a072/01.jpg" width="1200"/><figcaption>서울 종묘 앞 공원에서 바둑을 두는 어르신들 (Isaac Crumm 촬영, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s1">한국인은 몇 살까지, 몇 살까지 건강하게 사나</h2><p>국가데이터처가 12월 9일 발표한 2025년 생명표에 따르면 2025년에 태어난 아이의 기대수명은 84.0년이다. 전년보다 0.3년 늘어 역대 가장 길다. 남자는 81.2년, 여자는 86.9년으로 경제협력개발기구(OECD) 평균보다 각각 2.5년, 3.1년 길다.</p><p>숫자가 말하지 않는 부분이 있다. 같은 기관이 함께 집계하는 건강수명이다. 2024년 출생아 기준 건강수명은 65.5년이다. 같은 해 기대수명 83.7년과 견주면 18년 넘는 기간을 질병이나 부상을 안고 산다는 뜻이다.</p><p>이 연재 「오래, 건강하게 — 과학이 확인한 것들」은 그 18년을 줄이는 방법을 다룬다. 유전학과 의학이 지금까지 밝혀 낸 사실을 근거의 무게에 따라 확립된 것, 유망하지만 사람에게서 아직 확인되지 않은 것, 과장된 것으로 나눠 20편에 걸쳐 살핀다. 첫 회는 출발점인 두 숫자, 기대수명과 건강수명을 읽는 법이다.</p>
+<h2 id="s2">기대수명과 건강수명은 어떻게 계산하나</h2><p>기대수명은 생명표로 계산한다. 국가데이터처는 생명표를 '현재의 연령별 사망수준이 유지된다면 특정 연령의 사람이 향후 몇 세까지 살 수 있는지 추정한 통계표'라고 설명한다. 2025년에 태어난 아이가 실제로 84년을 산다는 예언이 아니라, 올해의 사망 위험을 한 사람의 일생에 겹쳐 본 가상의 평균이다.</p><p>건강수명은 여기서 아픈 기간을 뺀다. 국가데이터처는 건강수명을 두 방식으로 만든다. 하나는 질병이나 부상으로 고통받은 기간을 빼는 유병기간 제외 기대수명이고, 다른 하나는 스스로 건강하다고 답한 기간만 세는 주관적 건강평가 기대수명이다. 국가지표체계에 실리는 숫자는 앞의 것이다.</p><p>따라서 두 숫자의 차이는 '평균적으로 몇 년을 아픈 채 사는가'를 보여 준다. 수명이 늘어도 이 차이가 함께 늘면 늘어난 시간의 상당 부분이 병상이나 통원으로 채워진다.</p>
+<h2 id="s3">한국 여성은 오래 살지만 아픈 기간도 길다</h2><p>2024년 생명표를 보면 남자의 기대수명은 80.8년, 여자는 86.6년이다. 건강수명은 남자 64.6년, 여자 66.4년이다. 여자가 6년 가까이 더 살지만 건강하게 사는 기간의 차이는 2년이 채 안 된다.</p><p>그 결과 유병기간은 남자 16.2년, 여자 20.2년이다. 기대수명 가운데 건강하게 보내는 비율은 남자 79.9%, 여자 76.7%로 여자가 낮다. 건강수명은 2022년보다 남자 0.5년, 여자 0.2년 줄었다. 기대수명은 늘었는데 건강수명은 뒷걸음질한 것이다.</p><p>지금 60세인 사람에게도 남은 시간은 길다. 2024년 기준 60세 남자의 기대여명은 23.7년, 여자는 28.4년이다. 그 시간을 어떤 몸으로 보낼지가 이 연재의 질문이다.</p>
+<h2 id="s4">수명이 늘면 아픈 기간도 늘어날까, 40년 넘은 논쟁</h2><p>이 질문은 1970년대 말 미국 의학계에서 정면으로 다뤄졌다. 미국의 정신의학 역학자 어니스트 그루엔버그(Ernest Gruenberg)는 1977년 「성공의 실패(The failures of success)」라는 논문에서 비관적인 그림을 그렸다. 의학이 죽음을 미루는 데 성공할수록 만성질환을 안고 사는 사람이 늘어난다는 것이다.</p><p>3년 뒤 스탠퍼드대 의대 제임스 프라이스(James Fries)는 세계적 의학 학술지 「뉴잉글랜드 의학저널(NEJM)」에 반대 가설을 실었다. 20세기 동안 평균 수명은 47세에서 73세로 늘었지만 최대 수명은 늘지 않았으니, 만성질환이 시작되는 나이를 늦추면 아픈 기간이 생의 끝으로 압축된다는 주장이다. 그는 이상적인 평균 수명을 약 85세로 계산했다. 이른바 '질병 압축(compression of morbidity)' 가설이다.</p><p>두 가설은 그 뒤 40년 넘게 맞서 왔다. 한국의 최근 숫자, 즉 기대수명은 늘고 건강수명은 줄어든 모습은 아직은 그루엔버그 쪽에 가깝다.</p>
+<h2 id="s5">세계적으로 건강수명과 기대수명의 간격은 얼마나 벌어졌나</h2><p>미국 메이오 클리닉(Mayo Clinic)의 아민 가머니(Armin Garmany)와 안드레 테르지치(Andre Terzic)는 2024년 12월 미국의사협회가 내는 학술지 「JAMA 네트워크 오픈」에 세계보건기구(WHO) 회원국 183곳을 분석한 연구를 실었다. 20년 동안의 자료를 따라가 보니 기대수명과 건강수명의 간격이 세계적으로 넓어져 9.6년에 이르렀다.</p><p>여성의 간격은 남성보다 평균 2.4년 넓었다. 간격이 가장 큰 나라는 미국으로 12.4년이었다. 연구진은 미국의 간격이 비감염성 질환(심장병·암·당뇨처럼 옮지 않는 만성질환) 부담이 커진 것과 맞물려 있다고 분석했다. 간격은 비감염성 질환 부담이 클수록 넓었고, 사망률이 높을수록 좁았다.</p><p>연구진의 결론은 '오래 사는 것'과 '건강하게 오래 사는 것'이 세계적으로 갈라지고 있다는 것이다. 나라별 통계를 모아 비교한 단면 연구여서 무엇이 간격을 벌렸는지 원인까지 가려내지는 못한다. 그래도 수명만 보는 지표로는 사람들의 삶을 다 설명할 수 없다는 점은 분명히 보여 준다.</p>
+<h3>2024년 출생아의 성별 기대수명과 건강수명 (국가데이터처 2024년 생명표)</h3><table><tr><th>구분</th><th>남자</th><th>여자</th></tr><tr><td>기대수명</td><td>80.8년</td><td>86.6년</td></tr><tr><td>건강수명(유병기간 제외)</td><td>64.6년</td><td>66.4년</td></tr><tr><td>유병기간</td><td>16.2년</td><td>20.2년</td></tr><tr><td>건강하게 보내는 비율</td><td>79.9%</td><td>76.7%</td></tr><tr><td>60세 기대여명</td><td>23.7년</td><td>28.4년</td></tr></table>
+<figure><img alt="① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아" height="800" loading="lazy" src="/img/8e39a072/02.jpg" width="1200"/><figcaption>달리기 대회를 마치고 두 팔을 든 노인 참가자 (Shixart1985 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s6">아픈 기간을 미룰 수 있다는 증거는 있나</h2><p>프라이스는 자기 가설을 직접 시험했다. 그의 연구팀은 1984년부터 50세 이상 달리기 동호회 회원 538명과 건강한 대조군 423명에게 해마다 설문지를 보내 일상생활 장애 정도를 쟀다. 결과는 2008년 「미국의사협회 내과학회지(Archives of Internal Medicine)」에 21년 추적 연구로 실렸다.</p><p>19년 시점에 달리기 회원은 15%가 숨졌고 대조군은 34%가 숨졌다. 장애 점수는 두 집단 모두 나이가 들며 올랐지만 달리기 회원 쪽이 덜 올랐고, 두 집단의 곡선은 참가자들이 80대에 가까워질 때까지 계속 벌어졌다. 장애가 시작되는 시점이 뒤로 밀린 것이다.</p><p>다만 이 연구는 무작위 배정 실험이 아니다. 처음부터 달리기 회원이 더 젊고 마르고 담배를 덜 피웠다. 연구진은 이런 차이를 통계로 보정했지만 '달리기가 원인'이라고 단정할 수는 없다. 이 연재는 이런 한계까지 함께 적는다. 독자가 앞으로 건강 연구를 읽을 때 쓸 점검표는 다음과 같다.</p>
+<ul><li>무작위 배정 실험인지, 관찰 연구인지 확인</li><li>사람을 대상으로 했는지, 동물·세포 실험인지 확인</li><li>몇 명을 몇 년 동안 추적했는지 확인</li><li>여러 연구를 모은 메타분석이나 진료지침이 있는지 확인</li><li>연구비를 댄 곳과 이해관계 확인</li></ul>
+<h2 id="s7">연재는 무엇을 차례로 다루나</h2><p>1부는 수명이 어떻게 정해지는지를 본다. 수명에서 유전이 차지하는 몫, 장수 유전자로 불리는 APOE와 FOXO3, 학계가 정리한 노화의 특징, 몸의 나이를 재는 후성유전 시계가 차례로 나온다.</p><p>2부는 근거가 가장 단단한 영역이다. 담배, 심폐 체력, 근력, 혈압·콜레스테롤·혈당, 식사, 잠, 사람과의 관계를 대규모 추적 연구와 무작위 시험으로 살핀다. 3부는 칼로리 제한, 라파마이신과 메트포르민, 노화 세포를 없애는 약, 비만약, 유전자 편집처럼 아직 실험실과 초기 시험 단계에 있는 최전선을 다룬다. 4부는 젊어진다는 영양제와 장수 마을 이야기의 과장을 따진다.</p><p>모든 회차는 약이나 영양제를 권하지 않는다. 연구가 사람에게서 무엇을 보여 줬는지, 무엇을 아직 보여 주지 못했는지를 구분해 전한다. 건강 문제는 반드시 의사와 상의해야 한다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>2024년 출생아 기대수명과 건강수명의 차이: 83.7 − 65.5 = 18.2 (단위는 년, 남녀 전체)</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>기대수명 84세는 2025년에 태어난 아이가 84살까지 산다는 뜻인가요?</h3><p>아니다. 2025년의 연령별 사망 위험이 앞으로도 그대로라고 가정한 평균값이다. 의료와 생활이 바뀌면 실제 수명은 달라진다.</p><h3>건강수명은 어떻게 재나요?</h3><p>국가데이터처는 기대수명에서 질병이나 부상으로 고통받는 기간을 빼서 유병기간 제외 기대수명을 만든다. 스스로 건강하다고 답한 기간으로 계산하는 방식도 따로 있다.</p><h3>여자가 남자보다 아픈 기간이 긴 이유는 무엇인가요?</h3><p>여자는 더 오래 살지만 건강수명 차이는 그보다 작아 유병기간이 길어진다. 메이오 클리닉의 183개국 연구에서도 여성의 간격이 평균 2.4년 넓었다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나는 몇 살까지 일상생활을 혼자 해낼 수 있기를 바라는가</li><li>수명을 늘리는 것과 아픈 기간을 줄이는 것 가운데 사회는 어디에 더 투자해야 하는가</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2758" rel="nofollow">국가데이터처(국가지표체계), 「기대수명(0세 기대여명) 및 유병기간 제외 기대수명(건강수명)」, 2026-12-09</a></li><li><a href="https://www.news1.kr/economy/trend/5996254" rel="nofollow">뉴스1(국가데이터처 2024년 생명표 전달), 「한국인 기대수명 83.7세 역대 최고…'건강하게' 사는 기간은 줄어」, 2025-12-03</a></li><li><a href="https://www.hankyung.com/article/202612099459i" rel="nofollow">한국경제(국가데이터처 2025년 생명표 전달), 「한국인 기대수명 84세로 역대 최고…암 제외시 3.3년 증가」, 2026-12-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39661386+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA Network Open(메이오 클리닉, Europe PMC 초록), 「Global Healthspan-Lifespan Gaps Among 183 World Health Organization Member States」, 2024-12-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11635540/fullTextXML" rel="nofollow">JAMA Network Open(메이오 클리닉, Europe PMC 본문), 「Global Healthspan-Lifespan Gaps Among 183 World Health Organization Member States (full text)」, 2024-12-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A7383070+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Aging, natural death, and the compression of morbidity (Fries JF)」, 1980-07-17</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A18695077+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Archives of Internal Medicine(Europe PMC 초록), 「Reduced disability and mortality among aging runners: a 21-year longitudinal study」, 2008-08-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A141009+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Milbank Quarterly(Europe PMC), 「The failures of success (Gruenberg EM, 1977)」, 1977-01-01</a></li></ul>
+<p class="src">최종 확인 2026-12-17. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#건강수명 #기대수명 #생명표 #유병기간 #질병압축 #노화 #장수 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072&amp;text=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072&amp;title=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84&amp;body=%E2%91%A0%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%2065.5%EB%85%84%2C%20%EA%B8%B0%EB%8C%80%EC%88%98%EB%AA%85%EB%B3%B4%EB%8B%A4%2018%EB%85%84%20%EC%A7%A7%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261217-8e39a072">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><span></span><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 1편 중 1편<ol class="eps" start="1"><li><strong><a href="/posts/2026/20261217-8e39a072">1편 · ① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250904-66f370e9"><img src="/img/66f370e9/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">일본 100세 인구 10만 명 돌파, 검증된 인간 수명 기록은 여전히 122세<span class="rc">건강과 의학 · 2025-09-04</span></span></a></li><li><a href="/posts/2026/20260101-ad40b854"><img src="/img/ad40b854/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">미니-EAT 아홉 문항, 긴 식사 조사와 상관 0.71로 식단 질 가늠<span class="rc">건강과 의학 · 2026-01-01</span></span></a></li><li><a href="/posts/2026/20260102-d618d8ba"><img src="/img/d618d8ba/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">기분을 지키는 생활 습관, 연구가 확인한 것과 한계는<span class="rc">건강과 의학 · 2026-01-02</span></span></a></li><li><a href="/posts/2026/20261006-91a730d2"><img src="/img/91a730d2/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">VO2max 50, 남성 중간값 넘고 30대 이상 여성은 상위 5%<span class="rc">건강과 의학 · 2026-10-06</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
