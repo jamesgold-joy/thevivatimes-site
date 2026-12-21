@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261221-1e3705cd">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261221-1e3705cd">
+<meta property="og:title" content="③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="유럽·미국 연구진이 장수한 사람 11,262명과 대조군 25,483명의 유전체를 모아 분석한 2019년 메타분석에서도 이전 연구들처럼 APOE가 수명과 연관된 유전자로 확인됐다. FOXO3도 일본계 남성과 독일 100세인에게서 거듭 장수와 연관됐다. 그러나 이 유전자들">
+<meta property="og:description" content="유럽·미국 연구진이 장수한 사람 11,262명과 대조군 25,483명의 유전체를 모아 분석한 2019년 메타분석에서도 이전 연구들처럼 APOE가 수명과 연관된 유전자로 확인됐다. FOXO3도 일본계 남성과 독일 100세인에게서 거듭 장수와 연관됐다. 그러나 이 유전자들">
+<meta property="og:image" content="https://thevivatimes.com/img/1e3705cd/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/1e3705cd/01.jpg">
+<meta name="twitter:title" content="③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해">
+<meta property="article:published_time" content="2026-12-21T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-21T14:06:06+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해", "description": "유럽·미국 연구진이 장수한 사람 11,262명과 대조군 25,483명의 유전체를 모아 분석한 2019년 메타분석에서도 이전 연구들처럼 APOE가 수명과 연관된 유전자로 확인됐다. FOXO3도 일본계 남성과 독일 100세인에게서 거듭 장수와 연관됐다. 그러나 이 유전자들", "datePublished": "2026-12-21T09:00:00+09:00", "dateModified": "2026-12-21T14:06:06+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261221-1e3705cd"}, "url": "https://thevivatimes.com/posts/2026/20261221-1e3705cd", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 5634, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/1e3705cd/01.jpg", "width": 1200, "height": 908}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 3}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해", "item": "https://thevivatimes.com/posts/2026/20261221-1e3705cd"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261221-1e3705cd</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 3편 / 3편</p><h1>③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 21일 · 약 11분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd&amp;text=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd&amp;title=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4&amp;body=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">유럽·미국 연구진이 장수한 사람 11,262명과 대조군 25,483명의 유전체를 모아 분석한 2019년 메타분석에서도 이전 연구들처럼 APOE가 수명과 연관된 유전자로 확인됐다. FOXO3도 일본계 남성과 독일 100세인에게서 거듭 장수와 연관됐다. 그러나 이 유전자들은 장수한 사람 모두에게 있지 않고, 유전자 검사로 한 사람의 수명을 예측하는 방법은 확인되지 않았다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">장수 유전자는 실제로 찾았나</a></li><li><a href="#s2">장수 유전자는 어떻게 찾나</a></li><li><a href="#s3">벌레 실험에서 사람의 FOXO3까지, 어떻게 이어졌나</a></li><li><a href="#s4">FOXO3 연관은 다른 나라에서도 확인됐나</a></li><li><a href="#s5">APOE는 수명·치매와 어떻게 이어지나</a></li><li><a href="#s6">유전자 검사로 내 수명을 알 수 있을까</a></li><li><a href="#s7">장수 유전자 연구는 어디로 가나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2019년 유전체 메타분석에서 APOE ε4는 90세 이상 장수 확률을 낮추고 ε2는 그 반대였다.</li><li>1993년 「사이언스」 가족 연구에서 APOE ε4가 많을수록 알츠하이머병 위험이 20%에서 90%로 올랐다.</li><li>FOXO3 변이는 2008년 일본계 장수 남성에서 처음 연관이 보고됐고 2009년 독일 100세인에서 재현됐다.</li><li>미국 국립노화연구소(NIA)는 유전자 검사를 알츠하이머병 진단·예측에 일상적으로 쓰지 않는다고 설명한다.</li><li>110세 넘게 산 사람들도 보통 사람과 같은 질병 위험 변이를 갖고 있었다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>대립유전자</b>: 같은 유전자의 서로 다른 형태로, 사람은 부모에게서 하나씩 두 개를 물려받는다.</li><li><b>유전체 연관 분석</b>: 수많은 사람의 유전체 전체를 훑어 특정 형질을 가진 집단에 더 많은 변이를 찾는 연구 방법이다.</li><li><b>오즈비</b>: 어떤 변이를 가진 집단에서 결과가 나타날 가능성이 그렇지 않은 집단의 몇 배인지 나타내는 값이다.</li></ul></div>
+<figure><img alt="③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해" height="908" loading="lazy" src="/img/1e3705cd/01.jpg" width="1200"/><figcaption>100세 생일에 가족과 함께한 세라 울퍼드 (Norton and Peel 촬영, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s1">장수 유전자는 실제로 찾았나</h2><p>지난 회에 다룬 2026년 「사이언스」 논문은 사고·감염 같은 바깥 요인의 죽음을 걸러 내면 수명 차이의 약 절반을 유전으로 설명할 수 있다고 추정했다. 그렇다면 어떤 유전자가 그 몫을 차지하는지가 다음 질문이 된다.</p><p>지금까지 가장 큰 답은 2019년 학술지 「네이처 커뮤니케이션스(Nature Communications)」에 실린 국제 공동 메타분석이다. 요리스 델런(Joris Deelen) 등 여러 나라 연구진은 같은 또래 가운데 상위 10% 안에 들 만큼 오래 산 11,262명, 상위 1%에 든 3,484명을 하위 60% 안에서 숨진 25,483명과 비교했다. 이전 연구들과 마찬가지로 APOE 유전자의 형태에 따라 장수 확률이 달랐다.</p><p>이번 회의 근거 등급은 유전자마다 다르다. APOE와 장수·치매의 연관은 여러 대규모 연구에서 되풀이된 확립된 사실이다. FOXO3는 여러 나라에서 재현됐지만 효과의 크기와 작동 방식이 아직 연구 중인 '유망' 단계다. 유전자 검사로 개인 수명을 예측하는 일은 확인되지 않았다.</p>
+<h2 id="s2">장수 유전자는 어떻게 찾나</h2><p>방법은 비교다. 아주 오래 산 사람들과 평균 수명 즈음에 숨진 사람들의 유전체를 견줘, 장수 집단에 유난히 많거나 적은 변이를 찾는다. 변이가 장수 집단에 많으면 수명을 늘리는 쪽, 적으면 줄이는 쪽과 연관됐다고 본다.</p><p>이렇게 찾은 결과는 '연관'이다. 그 변이가 수명을 늘리는 원인인지, 원인 유전자 근처에 함께 붙어 다니는 표지인지는 따로 밝혀야 한다. 또 한 변이가 바꾸는 장수 확률은 대개 작아서 수천 명 이상을 모아야 우연과 구별된다. 델런 연구진도 논문 첫머리에서 수명은 유전되지만 유전체 연관 분석은 지금까지 성과가 제한적이었다고 적었다.</p>
+<figure><img alt="③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해" height="395" loading="lazy" src="/img/1e3705cd/02.jpg" width="1200"/><figcaption>다 자란 예쁜꼬마선충 (Kbradnam 촬영, CC BY-SA)</figcaption></figure>
+<h2 id="s3">벌레 실험에서 사람의 FOXO3까지, 어떻게 이어졌나</h2><p>출발점은 실험실에서 흔히 쓰는 작은 벌레 예쁜꼬마선충이었다. 미국의 신시아 케니언(Cynthia Kenyon) 연구진은 1993년 「네이처(Nature)」에 다프-2라는 유전자에 돌연변이가 생긴 선충이 정상보다 두 배 넘게 산다고 보고했다. 연구진은 당시까지 어떤 생물에서 보고된 것보다 큰 수명 연장이었다고 적었다. 이 효과에는 다프-16이라는 두 번째 유전자가 필요했다. 다프-16은 사람의 FOXO 계열 유전자와 같은 계통이다.</p><p>이 경로는 인슐린·IGF-1 신호 경로로, 동물 실험에서 노화와 수명에 영향을 준다는 증거가 쌓였다. 다만 이것은 선충·초파리·쥐 같은 동물의 결과다. 사람에게서도 통하는지는 따로 확인해야 했다.</p><p>사람 자료는 2008년에 나왔다. 미국의 브래들리 윌콕스(B. J. Willcox) 연구진은 「미국국립과학원회보(PNAS)」에 일본계 장수 남성 집단에서 후보 유전자 5개를 조사한 결과를 실었다. FOXO3 변이 두 개를 모두 가진 사람은 반대 형태를 가진 사람보다 장수 집단에 속할 오즈비가 2.75였다. 장수한 남성들은 암과 심혈관질환이 적었고 인슐린 감수성도 좋았다.</p>
+<h2 id="s4">FOXO3 연관은 다른 나라에서도 확인됐나</h2><p>한 집단에서 나온 연관은 다른 집단에서 재현돼야 믿을 수 있다. 플라흐스바르트(F. Flachsbart) 등 독일 연구진은 2009년 같은 학술지에 독일의 100세인·90대와 젊은 대조군 1,762명을 분석해 FOXO3 변이와 장수의 연관을 확인했다.</p><p>연관은 90대보다 100세인에서 훨씬 강했다. 일본계 남성에게서 나온 결과가 여성에게도 같이 나타났고, 프랑스 100세인 자료에서도 같은 방향의 경향이 보였다. 연구진은 FOXO3를 사람의 장수에 관여하는 유전자로 판단했다. 그래도 두 연구는 모두 연관을 보인 관찰 연구이고, FOXO3 변이가 사람의 수명을 얼마나 늘리는지는 아직 숫자로 정해지지 않았다.</p>
+<h3>장수와 연관된 주요 유전자와 근거 (각 논문 초록, NIA)</h3><table><tr><th>유전자</th><th>하는 일</th><th>확인된 연관</th><th>근거 수준</th></tr><tr><td>APOE ε4</td><td>핏속 콜레스테롤·지방 운반</td><td>알츠하이머병 위험 높임, 장수 확률 낮춤</td><td>확립(여러 대규모 연구)</td></tr><tr><td>APOE ε2</td><td>같음</td><td>장수 확률 높임, 알츠하이머병 늦게 발병</td><td>확립</td></tr><tr><td>FOXO3</td><td>인슐린·IGF-1 신호 경로 조절</td><td>일본계 남성·독일 100세인에서 장수와 연관</td><td>유망(재현된 관찰 연구)</td></tr><tr><td>다프-2·다프-16</td><td>선충의 인슐린 신호 경로</td><td>돌연변이 선충 수명 두 배 넘게</td><td>동물 실험</td></tr></table>
+<h2 id="s5">APOE는 수명·치매와 어떻게 이어지나</h2><p>APOE는 핏속에서 콜레스테롤과 지방을 나르는 단백질을 만드는 유전자다. 사람은 부모에게서 하나씩 두 개를 물려받는데, 흔한 형태로 ε2·ε3·ε4가 있다. 미국 국립노화연구소(NIA)에 따르면 ε4를 가진 사람은 15~25%, 두 개 가진 사람은 2~5%이고 ε2를 가진 사람은 5~10%다.</p><p>ε4의 무게는 1993년 코더(E. H. Corder) 등 미국 연구진이 「사이언스」에 실은 연구에서 드러났다. 늦게 발병하는 알츠하이머병 가족 42곳을 분석하자 ε4가 0개에서 2개로 늘수록 발병 위험은 20%에서 90%로 오르고 평균 발병 나이는 84세에서 68세로 낮아졌다. 2019년 메타분석에서도 ε4는 장수 확률을 낮추고 ε2는 높이는 쪽으로 나타났다.</p><p>그렇다고 ε4가 곧 병이나 짧은 수명을 뜻하지는 않는다. NIA는 ε4를 물려받아도 알츠하이머병에 걸리지 않는 사람이 있다고 설명한다. 위험을 높이는 요인이지 운명을 정하는 유전자가 아니라는 뜻이다.</p>
+<figure><img alt="③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해" height="800" loading="lazy" src="/img/1e3705cd/03.jpg" width="1200"/><figcaption>유전자 분석 실험실의 다채널 피펫 (미국 농무부 촬영, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s6">유전자 검사로 내 수명을 알 수 있을까</h2><p>현재로서는 알 수 없다. 미국 국립의학도서관 메드라인플러스(MedlinePlus)는 APOE·FOXO3·CETP 같은 유전자의 장수 관련 변이가 아주 오래 산 사람 모두에게서 발견되지는 않는다고 설명한다. 110세 이상 산 사람들의 유전체 분석에서도 평균 수명을 산 사람과 같은 질병 위험 변이가 발견됐다. 여러 유전자, 아직 찾지 못한 유전자가 함께 작용할 가능성이 크다는 것이다.</p><p>NIA는 유전자 검사가 알츠하이머병 진단이나 위험 예측에 일상적으로 쓰이지 않으며, APOE 검사 결과로도 누가 병에 걸릴지 완전히 예측할 수 없다고 밝힌다. 소비자 대상 유전자 검사를 고려한다면 의사나 유전 상담 전문가와 결과의 뜻을 상의하는 것이 좋다고 권한다. 검사를 앞두고 확인할 점은 다음과 같다.</p>
+<ul><li>검사 결과가 '진단'인지 '위험도 추정'인지 확인</li><li>그 변이의 위험이 내 조상 집단에서도 같은지 확인</li><li>결과를 알았을 때 바꿀 수 있는 일이 있는지 확인</li><li>의사나 유전 상담 전문가와 결과 해석 상의</li></ul>
+<h2 id="s7">장수 유전자 연구는 어디로 가나</h2><p>NIA에 따르면 알츠하이머병과 연관된 유전 영역은 2010년 10곳에서 지금 최소 80곳으로 늘었다. 수명도 비슷한 길을 걷고 있다. 한두 개의 '장수 유전자'보다 작은 효과를 내는 수많은 변이의 합으로 보는 쪽으로 연구가 옮겨 가고 있다. 델런 연구진도 장수와 여러 질병의 유전적 바탕이 겹친다고 보고했다.</p><p>메드라인플러스는 생애 처음 70~80년 동안은 생활 습관이 유전보다 건강과 수명을 더 강하게 좌우한다는 과학자들의 추정을 전한다. 다음 회는 세포 안에서 무엇이 망가지며 늙어 가는지, 학계가 정리한 '노화의 특징'을 다룬다. 이 연재는 유전자 검사나 약을 권하지 않으며, 가족력이 걱정되면 의사와 상의하는 것이 먼저다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>APOE ε4 두 개를 가진 가족의 알츠하이머병 평균 발병 나이가 앞당겨진 정도: 84 − 68 = 16 (단위는 년, 1993년 「사이언스」 연구)</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>APOE ε4가 있으면 반드시 치매에 걸리나요?</h3><p>아니다. 미국 국립노화연구소는 ε4를 물려받아도 알츠하이머병에 걸리지 않는 사람이 있다고 설명한다. 위험을 높이는 요인일 뿐 병을 확정하지 않는다.</p><h3>FOXO3 장수형 변이를 가지면 오래 사나요?</h3><p>장수 집단에 더 많다는 연관이 여러 나라에서 확인됐지만 한 사람의 수명을 얼마나 늘리는지는 정해지지 않았다. 장수한 사람 모두가 그 변이를 가진 것도 아니다.</p><h3>유전자 검사를 받아 볼 만한가요?</h3><p>현재 유전자 검사로 개인 수명을 예측하는 방법은 확인되지 않았다. 검사를 고려한다면 의사나 유전 상담 전문가와 결과의 뜻을 먼저 상의하는 것이 좋다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>치매 위험 유전자를 가졌는지 미리 알고 싶은가</li><li>유전 정보가 보험이나 취업에 쓰이지 않도록 사회는 무엇을 해야 하는가</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31413261+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Communications(Europe PMC 초록), 「A meta-analysis of genome-wide association studies identifies multiple longevity genes」, 2019-08-14</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A18765803+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">PNAS(Europe PMC 초록), 「FOXO3A genotype is strongly associated with human longevity」, 2008-09-02</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A19196970+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">PNAS(Europe PMC 초록), 「Association of FOXO3A variation with human longevity confirmed in German centenarians」, 2009-02-05</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A8346443+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Science(Europe PMC 초록), 「Gene dose of apolipoprotein E type 4 allele and the risk of Alzheimer's disease in late onset families」, 1993-08-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A8247153+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature(Europe PMC 초록), 「A C. elegans mutant that lives twice as long as wild type」, 1993-12-01</a></li><li><a href="https://www.nia.nih.gov/health/alzheimers-causes-and-risk-factors/alzheimers-disease-genetics-fact-sheet" rel="nofollow">미국 국립노화연구소(NIA), 「Alzheimer's Disease Genetics Fact Sheet」, 2026-12-21</a></li><li><a href="https://medlineplus.gov/genetics/understanding/traits/longevity/" rel="nofollow">미국 국립의학도서관 MedlinePlus Genetics, 「Is longevity determined by genetics?」, 2026-12-21</a></li></ul>
+<p class="src">최종 확인 2026-12-21. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#장수유전자 #APOE #FOXO3 #알츠하이머 #유전자검사 #100세인 #노화 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd&amp;text=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd&amp;title=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4&amp;body=%E2%91%A2%20%EC%9E%A5%EC%88%98%20%EC%9C%A0%EC%A0%84%EC%9E%90%20APOE%C2%B7FOXO3%20%EC%B0%BE%EC%95%98%EC%A7%80%EB%A7%8C%E2%80%A6%20%EA%B0%9C%EC%9D%B8%20%EC%88%98%EB%AA%85%20%EC%98%88%EC%B8%A1%EC%9D%80%20%EC%95%84%EC%A7%81%20%EB%AA%BB%20%ED%95%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-1e3705cd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261221-b687b72d" rel="prev">← ② 수명 유전율 6%에서 50%까지… 쌍둥이·가계도 연구 엇갈</a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 3편 중 3편<ol class="eps" start="1"><li><a href="/posts/2026/20261217-8e39a072">1편 · ① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아</a></li><li><a href="/posts/2026/20261221-b687b72d">2편 · ② 수명 유전율 6%에서 50%까지… 쌍둥이·가계도 연구 엇갈려</a></li><li><strong><a href="/posts/2026/20261221-1e3705cd">3편 · ③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261217-8e39a072"><img src="/img/8e39a072/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아<span class="rc">건강과 의학 · 2026-12-17</span></span></a></li><li><a href="/posts/2026/20261218-675382ac"><img src="/img/675382ac/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 콜레스테롤, 달걀보다 LDL 숫자…낮출수록 좋다는 증거와 2026년 새 지침<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20260209-a3733817"><img src="/img/a3733817/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">디카페인 커피, 대장암 환자 사망 위험 0.71이지만 관찰 연구라 인과 단정 못 해<span class="rc">건강과 의학 · 2026-02-09</span></span></a></li><li><a href="/posts/2026/20261218-3d327af2"><img src="/img/3d327af2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 당화혈색소 5.7%부터 당뇨 전단계…단 음식보다 체중·운동이 발생 58% 줄여<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
