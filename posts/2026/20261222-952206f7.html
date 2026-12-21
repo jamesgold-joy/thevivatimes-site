@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261222-952206f7">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261222-952206f7">
+<meta property="og:title" content="④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="학계는 노화를 세포 안에서 일어나는 변화 12가지로 나눠 본다. 2013년 세계적 학술지 「셀(Cell)」에 9가지가 제안됐고 2023년 3가지가 더해졌다. 이 틀은 노화 연구의 지도 구실을 하지만 근거 상당 부분이 동물 실험이어서, 사람의 노화를 늦추는 방법이 입증된">
+<meta property="og:description" content="학계는 노화를 세포 안에서 일어나는 변화 12가지로 나눠 본다. 2013년 세계적 학술지 「셀(Cell)」에 9가지가 제안됐고 2023년 3가지가 더해졌다. 이 틀은 노화 연구의 지도 구실을 하지만 근거 상당 부분이 동물 실험이어서, 사람의 노화를 늦추는 방법이 입증된">
+<meta property="og:image" content="https://thevivatimes.com/img/952206f7/01-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/952206f7/01-frame.jpg">
+<meta name="twitter:title" content="④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심">
+<meta property="article:published_time" content="2026-12-22T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-22T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심", "description": "학계는 노화를 세포 안에서 일어나는 변화 12가지로 나눠 본다. 2013년 세계적 학술지 「셀(Cell)」에 9가지가 제안됐고 2023년 3가지가 더해졌다. 이 틀은 노화 연구의 지도 구실을 하지만 근거 상당 부분이 동물 실험이어서, 사람의 노화를 늦추는 방법이 입증된", "datePublished": "2026-12-22T09:00:00+09:00", "dateModified": "2026-12-22T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261222-952206f7"}, "url": "https://thevivatimes.com/posts/2026/20261222-952206f7", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 5908, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/952206f7/01.jpg", "width": 500, "height": 654}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 4}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심", "item": "https://thevivatimes.com/posts/2026/20261222-952206f7"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261222-952206f7</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 4편 / 4편</p><h1>④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 22일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7&amp;text=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7&amp;title=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC&amp;body=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">학계는 노화를 세포 안에서 일어나는 변화 12가지로 나눠 본다. 2013년 세계적 학술지 「셀(Cell)」에 9가지가 제안됐고 2023년 3가지가 더해졌다. 이 틀은 노화 연구의 지도 구실을 하지만 근거 상당 부분이 동물 실험이어서, 사람의 노화를 늦추는 방법이 입증된 것은 아니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">노화를 12가지로 나누는 지도, 근거는 어느 정도인가</a></li><li><a href="#s2">무엇을 '노화의 특징'이라 부르나</a></li><li><a href="#s3">암 연구의 틀을 빌려 와 10년 만에 고친 목록</a></li><li><a href="#s4">특징 12가지 가운데 근거가 비교적 두터운 것들</a></li><li><a href="#s5">이 틀이 사람의 건강에 주는 것과 주지 못하는 것</a></li><li><a href="#s6">이 틀에 대한 비판과 남은 질문</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2013년 「셀」 논문은 노화의 특징 9가지를 제안했고, 2023년 개정판은 3가지를 더해 12가지로 늘렸다.</li><li>특징으로 인정하려면 나이와 함께 나타나고, 실험으로 키우면 노화가 빨라지며, 개입하면 노화를 늦추거나 되돌릴 수 있어야 한다.</li><li>특징 12가지는 서로 얽혀 있어 하나를 바꾸면 다른 것도 따라 움직인다.</li><li>근거는 효모·선충·초파리에서 시작해 생쥐로 넓어졌고, 사람에게서 노화를 늦춘다는 증거는 아직 없다.</li><li>일부 연구자는 이 틀이 노화의 원인을 설명하는 이론은 못 된다고 비판한다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>노화의 특징(hallmarks of aging)</b>: 여러 생물의 노화에서 공통으로 나타나는 세포·분자 수준의 변화를 정리한 목록이다.</li><li><b>텔로미어</b>: 염색체 끝을 보호하는 덮개 부위로, 세포가 분열할 때마다 짧아진다.</li><li><b>후성유전</b>: DNA 염기서열은 그대로인 채 유전자가 켜지고 꺼지는 방식을 바꾸는 표시와 구조 변화다.</li><li><b>노화 세포(세포 노화)</b>: 분열을 멈추고도 사라지지 않은 채 주변 조직에 영향을 주는 세포다.</li><li><b>세놀리틱스</b>: 노화 세포만 골라 없애도록 만든 약물 후보의 총칭이다.</li></ul></div>
+<figure><img alt="④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심" height="654" loading="lazy" src="/img/952206f7/01.jpg" width="500"/><figcaption>산책로에서 보행 보조기를 짚고 걷는 어르신 (Bluegheena 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s1">노화를 12가지로 나누는 지도, 근거는 어느 정도인가</h2><p>이 회차가 다루는 내용의 근거 등급은 '유망' 단계다. 노화의 특징 12가지는 최상위 학술지 「셀」에 실린 종설(여러 연구를 모아 정리한 글)이 제안한 틀이다. 틀을 이루는 개별 실험은 효모·선충·초파리·생쥐에서 나온 것이 많아, 사람의 노화를 늦추는 방법이 확립됐다는 뜻은 아니다.</p><p>2023년 1월 19일자 「셀」 186권에 「노화의 특징: 확장하는 우주(Hallmarks of aging: An expanding universe)」가 실렸다. 카를로스 로페스오틴(Carlos López-Otín)과 린다 파트리지(Linda Partridge) 등 다섯 명이 썼다. 이들은 2013년 같은 학술지에서 제안한 9가지에 3가지를 더해 12가지로 개정했다.</p><p>이번 회는 나이가 들 때 세포에서 무엇이 망가지는지를 학계가 어떻게 정리하는지 본다.</p>
+<h2 id="s2">무엇을 '노화의 특징'이라 부르나</h2><p>저자들은 어떤 변화를 노화의 특징으로 인정하는 기준을 세 가지로 제시했다. 첫째, 나이가 들면서 나타난다. 둘째, 실험으로 그 변화를 키우면 노화가 빨라진다. 셋째, 가장 결정적인 기준으로, 치료적 개입으로 그 변화를 늦추거나 멈추거나 되돌릴 수 있다.</p><p>2013년의 9가지는 유전체 불안정, 텔로미어 마모, 후성유전 변화, 단백질 항상성 상실, 영양 감지 이상, 미토콘드리아 기능 이상, 세포 노화, 줄기세포 고갈, 세포 간 소통 변화였다. 2023년 개정판은 여기에 자가포식 장애, 만성 염증, 장내 미생물 불균형(dysbiosis) 3가지를 더했다. 자가포식은 처음에는 단백질 항상성의 한 사례로 다뤘으나 단백질뿐 아니라 세포소기관 전체를 처리하므로 따로 떼었고, 범위가 너무 넓던 '세포 간 소통 변화'에서 만성 염증과 장내 미생물 불균형이 분리됐다.</p><p>저자들은 이 구분이 본래 흐릿하다고 스스로 인정한다. 특징끼리 영향을 주고받아 분류는 불가피하게 임의적이라는 것이다. 한 특징을 실험으로 바꾸면 다른 특징도 대개 함께 움직인다. 그래서 각 특징은 탐구와 약 개발의 '입구'일 뿐이라고 썼다.</p>
+<h2 id="s3">암 연구의 틀을 빌려 와 10년 만에 고친 목록</h2><p>이 틀은 2000년 한나핸(Hanahan)과 와인버그(Weinberg)가 정리한 '암의 특징' 논문을 본보기로 삼았다. 2013년 로페스오틴 연구진은 9가지 특징을 원발성·길항성·통합성의 세 묶음으로 나눠 제시했다.</p><p>2023년 논문에 따르면 2013년 이후 노화를 다룬 논문이 약 30만 편 나와, 그 앞 한 세기에 쌓인 양과 맞먹는다. 2013년에는 근거 대부분이 효모·선충·초파리 같은 하등 생물에서 나왔지만, 이후 생쥐와 일부 영장류 실험이 대다수 특징의 타당성을 뒷받침했다고 저자들은 평가한다.</p><p>다만 이 평가는 틀을 만든 사람들이 쓴 것이다. 2024년 「프런티어스 인 에이징」에 로페스오틴 교수 등이 두 판의 인용 문헌을 검토해, 이 틀이 관련 분야에서도 개념 틀로 쓰였다고 결론 냈다. 이것도 저자가 자기 작업을 돌아본 종설이다.</p>
+<figure><img alt="④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물 실험이 중심" height="433" loading="lazy" src="/img/952206f7/02.jpg" width="640"/><figcaption>포유류 폐 조직 안의 미토콘드리아 투과전자현미경 사진 (Louisa Howard 촬영, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s4">특징 12가지 가운데 근거가 비교적 두터운 것들</h2><p>12가지 모두가 같은 정도로 입증된 것은 아니다. 종설이 인용한 실험 가운데 몇 가지를 보면 다음과 같다. 사람이 아니라 생쥐나 모델 생물의 결과가 대부분이다.</p><p>유전체 불안정은 사람의 조직에서도 확인된다. 2023년 종설은 젊은 사람의 정상 식도 상피세포에도 이미 수백 개의 돌연변이가 있고, 중년에는 세포당 2,000개를 넘기도 한다고 전한다. 포유류 종을 비교하면 체세포 돌연변이가 쌓이는 속도가 느린 종이 오래 산다. 그러나 저자들은 정상적인 돌연변이 축적이 노화의 원인이라는 분명한 증거는 아직 없다고 적었다. DNA 수리 능력이 모자라면 생쥐의 노화가 빨라지고, 세포분열 점검 단백질(BubR1)을 늘린 생쥐는 건강한 수명이 길어졌다는 보고가 있다.</p><p>텔로미어를 유지하는 효소인 텔로머라아제가 없는 생쥐는 일찍 늙는다. 영양 감지 경로의 중심인 MTORC1을 억제하면 모델 생물의 수명이 늘어난다. 노화 세포만 없애는 세놀리틱스는 생쥐의 신체 기능을 개선하고 수명을 늘렸다. 몸속 세포를 초기화하는 인자를 일부 작동시키는 '부분 재프로그래밍'은 조로증 생쥐의 수명을 늘렸다. 사진의 미토콘드리아도 한 특징이다. 나이가 들면 손상된 미토콘드리아가 쌓여 활성산소를 내놓고 염증과 세포 사멸을 부를 수 있다. 다만 젊을 때 약하게 일어나는 이 스트레스는 오히려 세포의 적응을 돕는 것으로 알려져 있다.</p>
+<ul><li>원발성: 유전체 불안정, 텔로미어 마모, 후성유전 변화, 단백질 항상성 상실</li><li>길항성: 영양 감지 이상, 미토콘드리아 기능 이상, 세포 노화(적을 때는 보호, 많아지면 해로움)</li><li>통합성: 줄기세포 고갈, 세포 간 소통 변화 (2013년 분류)</li></ul>
+<h3>노화의 특징 12가지와 2013년·2023년 목록 (López-Otín 등, Cell 2013·2023)</h3><table><tr><th>특징</th><th>2013년 목록</th><th>2023년 목록</th><th>동물 실험 사례(종설 인용)</th></tr><tr><td>유전체 불안정</td><td>있음</td><td>있음</td><td>DNA 수리 결함 시 생쥐 노화 가속, BubR1 과발현 시 건강수명 연장</td></tr><tr><td>텔로미어 마모</td><td>있음</td><td>있음</td><td>텔로머라아제 없는 생쥐 조기 노화</td></tr><tr><td>후성유전 변화</td><td>있음</td><td>있음</td><td>히스톤 아세틸화 조절로 생쥐 노화 완화</td></tr><tr><td>단백질 항상성 상실</td><td>있음</td><td>있음</td><td>단백질 합성 오류 유도 시 생쥐 조기 노화</td></tr><tr><td>자가포식 장애</td><td>단백질 항상성에 포함</td><td>별도 추가</td><td>세포소기관 전체까지 처리 대상</td></tr><tr><td>영양 감지 이상</td><td>있음</td><td>있음</td><td>MTORC1 억제로 모델 생물 수명 연장</td></tr><tr><td>미토콘드리아 기능 이상</td><td>있음</td><td>있음</td><td>손상 미토콘드리아 축적, 활성산소 증가</td></tr><tr><td>세포 노화</td><td>있음</td><td>있음</td><td>세놀리틱스로 생쥐 기능·수명 개선</td></tr><tr><td>줄기세포 고갈</td><td>있음</td><td>있음</td><td>부분 재프로그래밍으로 조로증 생쥐 수명 연장</td></tr><tr><td>세포 간 소통 변화</td><td>있음</td><td>있음</td><td>2023년판에서 범위를 좁힘</td></tr><tr><td>만성 염증</td><td>소통 변화에 포함</td><td>별도 추가</td><td>-</td></tr><tr><td>장내 미생물 불균형</td><td>소통 변화에 포함</td><td>별도 추가</td><td>-</td></tr></table>
+<h2 id="s5">이 틀이 사람의 건강에 주는 것과 주지 못하는 것</h2><p>이 틀에서 사람이 바로 가져갈 수 있는 실천 지침은 없다. 특징 하나를 겨냥한 약이 사람의 노화를 늦춘다는 증거는 지금 확인되지 않았다. 생쥐에서 수명이 늘어난 것과 사람의 건강수명이 늘어난다는 것 사이에는 큰 간격이 있다. 3부에서 이 약물 후보들의 현황을 따로 다룬다.</p><p>그래도 임상과 닿는 대목은 있다. 2023년 종설은 사람의 노화 관련 질환이 같은 특징에 원인이 닿을 때 함께 나타나고 유전적 특징도 공유할 확률이 통계적으로 더 높다고 전한다. 질환을 장기별로 따로 보지 말고 공통 뿌리에서 보자는 시각을 뒷받침하는 결과다. 다만 이것은 연관을 본 분석이며 치료 효과를 보인 것은 아니다.</p><p>약이나 영양제로 노화의 특징을 바꾸려는 시도는 이 글이 권하는 일이 아니다. 개인의 건강 문제는 반드시 의사와 상의해야 한다. 미국 국립노화연구소(NIA)가 2004년부터 운영하는 '개입 검증 프로그램'은 후보 물질이 생쥐의 수명을 정말 늘리는지 세 연구소에서 따로 검증한다.</p>
+<h2 id="s6">이 틀에 대한 비판과 남은 질문</h2><p>이 틀이 노화를 설명하는 이론이냐는 물음에는 반론이 있다. 데이비드 젬스(David Gems)와 주앙 페드루 지 마갈량이스(João Pedro de Magalhães)는 2021년 「노화 연구 리뷰(Ageing Research Reviews)」에 낸 글에서 이 틀이 암의 특징처럼 원인을 설명하는 패러다임은 못 된다고 비판했다. 이들은 여러 연구 주제를 훑는 점검표로는 유용하다고 인정하면서도, 틀이 진짜 패러다임의 필요를 가릴 수 있다고 우려했다.</p><p>노화가 유전자에 짜인 프로그램인지, 손상이 쌓인 결과인지에 대해서도 학계의 합의는 없다. 「프런티어스 인 에이징」 종설은 두 견해가 맞서고 있으며 절충안도 나와 있다고 적었다. 특징 12가지가 무엇의 결과이고 무엇의 원인인지는 열린 질문이다.</p><p>다음 회는 이 틀이 임상에서 쓰는 도구로 이어지는 대목, 곧 몸의 나이를 재는 후성유전 시계가 무엇을 재고 어디까지 믿을 만한지를 다룬다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>2013년 대비 2023년 추가된 특징 수: 12 − 9 = 3 (단위는 개)</li></ul></div>
+<h2 id="s7">자주 묻는 질문</h2><h3>노화의 특징 12가지를 관리하면 오래 살 수 있나요?</h3><p>그렇게 말할 근거는 없다. 특징을 건드려 수명이 늘어난 결과는 대부분 생쥐 같은 동물 실험이며, 사람에게서 확인된 방법은 아직 없다.</p><h3>12가지는 과학계가 합의한 정설인가요?</h3><p>널리 쓰이는 개념 틀이지만 정설은 아니다. 2021년에는 원인을 설명하는 이론이 못 된다는 비판이 나왔고, 노화가 프로그램인지 손상 누적인지도 합의가 없다.</p><h3>2013년 이후 무엇이 달라졌나요?</h3><p>자가포식 장애, 만성 염증, 장내 미생물 불균형 3가지가 추가돼 12가지가 됐고, 생쥐와 일부 영장류 실험이 근거를 보탰다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>노화를 '병'처럼 치료 대상으로 보는 시각과 자연스러운 과정으로 보는 시각 가운데 나는 어느 쪽에 가까운가</li><li>동물 실험에서 수명이 늘어난 결과를 사람에게 적용하기까지 어떤 확인이 더 필요하다고 생각하는가</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23746838+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Cell(Europe PMC 초록), 「The hallmarks of aging (López-Otín 등)」, 2013-06-06</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36599349+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Cell(Europe PMC 초록), 「Hallmarks of aging: An expanding universe (López-Otín 등)」, 2023-01-19</a></li><li><a href="https://repisalud.isciii.es/bitstreams/780dba48-787c-4150-96f7-027f4aebe5ad/download" rel="nofollow">Cell 2023 종설 본문(스페인 국립보건원 기관 저장소 공개본), 「Hallmarks of aging: An expanding universe (full text)」, 2023-01-19</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10824251/fullTextXML" rel="nofollow">Frontiers in Aging(Europe PMC 본문), 「The hallmarks of aging as a conceptual framework for health and longevity research (Tartiere, Freije, López-Otín)」, 2024-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34271186+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Ageing Research Reviews(Europe PMC 초록), 「The hoverfly and the wasp: A critique of the hallmarks of aging as a paradigm (Gems, de Magalhães)」, 2021-07-01</a></li><li><a href="https://www.nia.nih.gov/research/dab/interventions-testing-program-itp" rel="nofollow">미국 국립노화연구소(NIA), 「Interventions Testing Program (ITP)」, 2026-07-09</a></li></ul>
+<p class="src">최종 확인 2026-12-22. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#노화 #노화의특징 #텔로미어 #미토콘드리아 #세포노화 #생쥐실험 #장수 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7&amp;text=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7&amp;title=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC&amp;body=%E2%91%A3%20%EB%85%B8%ED%99%94%EC%9D%98%20%ED%8A%B9%EC%A7%95%2012%EA%B0%80%EC%A7%80%2C%2010%EB%85%84%20%EB%A7%8C%EC%97%90%209%EA%B0%9C%EC%97%90%EC%84%9C%203%EA%B0%9C%20%EB%8A%98%EC%96%B4%E2%80%A6%20%EA%B7%BC%EA%B1%B0%EB%8A%94%20%EB%8F%99%EB%AC%BC%20%EC%8B%A4%ED%97%98%EC%9D%B4%20%EC%A4%91%EC%8B%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-952206f7">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261221-1e3705cd" rel="prev">← ③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측</a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 4편 중 4편<ol class="eps" start="2"><li><a href="/posts/2026/20261221-b687b72d">2편 · ② 수명 유전율 6%에서 50%까지… 쌍둥이·가계도 연구 엇갈려</a></li><li><a href="/posts/2026/20261221-1e3705cd">3편 · ③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못</a></li><li><strong><a href="/posts/2026/20261222-952206f7">4편 · ④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261221-b687b72d"><img src="/img/b687b72d/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 수명 유전율 6%에서 50%까지… 쌍둥이·가계도 연구 엇갈려<span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261217-8e39a072"><img src="/img/8e39a072/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 한국인 건강수명 65.5년, 기대수명보다 18년 짧아<span class="rc">건강과 의학 · 2026-12-17</span></span></a></li><li><a href="/posts/2026/20261218-3d327af2"><img src="/img/3d327af2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 당화혈색소 5.7%부터 당뇨 전단계…단 음식보다 체중·운동이 발생 58% 줄여<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20261221-b721791d"><img src="/img/b721791d/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">④ 오십견 &#x27;저절로 완치&#x27; 근거 약해…수술도 물리치료보다 뚜렷이 낫지 않아<span class="rc">건강과 의학 · 2026-12-21</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
