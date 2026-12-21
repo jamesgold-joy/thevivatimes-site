@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261221-4e05522f">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261221-4e05522f">
+<meta property="og:title" content="③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="고혈압은 진료실에서 잰 혈압이 140/90mmHg 이상인 상태로, 대부분 증상이 없어 재 보지 않으면 알 수 없다. 48개 무작위 시험의 개인 자료를 모은 메타분석에서 수축기 혈압을 5mmHg 낮출 때마다 심근경색·뇌졸중 같은 주요 심혈관 사건이 약 10% 줄었다. 대">
+<meta property="og:description" content="고혈압은 진료실에서 잰 혈압이 140/90mmHg 이상인 상태로, 대부분 증상이 없어 재 보지 않으면 알 수 없다. 48개 무작위 시험의 개인 자료를 모은 메타분석에서 수축기 혈압을 5mmHg 낮출 때마다 심근경색·뇌졸중 같은 주요 심혈관 사건이 약 10% 줄었다. 대">
+<meta property="og:image" content="https://thevivatimes.com/img/4e05522f/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/4e05522f/01.jpg">
+<meta name="twitter:title" content="③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어">
+<meta property="article:published_time" content="2026-12-21T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-21T11:48:40+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어", "description": "고혈압은 진료실에서 잰 혈압이 140/90mmHg 이상인 상태로, 대부분 증상이 없어 재 보지 않으면 알 수 없다. 48개 무작위 시험의 개인 자료를 모은 메타분석에서 수축기 혈압을 5mmHg 낮출 때마다 심근경색·뇌졸중 같은 주요 심혈관 사건이 약 10% 줄었다. 대", "datePublished": "2026-12-21T09:00:00+09:00", "dateModified": "2026-12-21T11:48:40+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261221-4e05522f"}, "url": "https://thevivatimes.com/posts/2026/20261221-4e05522f", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6456, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/4e05522f/01.jpg", "width": 1200, "height": 758}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 3}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어", "item": "https://thevivatimes.com/posts/2026/20261221-4e05522f"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261221-4e05522f</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 3편 / 3편</p><h1>③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 21일 · 약 13분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f&amp;text=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f&amp;title=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4&amp;body=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">고혈압은 진료실에서 잰 혈압이 140/90mmHg 이상인 상태로, 대부분 증상이 없어 재 보지 않으면 알 수 없다. 48개 무작위 시험의 개인 자료를 모은 메타분석에서 수축기 혈압을 5mmHg 낮출 때마다 심근경색·뇌졸중 같은 주요 심혈관 사건이 약 10% 줄었다. 대한고혈압학회의 2026년 진료지침은 심혈관 위험이 높은 사람의 목표를 130/80mmHg 미만으로 통일했다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">한국 성인 1,260만 명, 조절률은 62%</a></li><li><a href="#s2">혈압이 높으면 몸속에서 무슨 일이 생기나</a></li><li><a href="#s3">내 혈압은 어느 칸에 있나, 집에서는 어떻게 재나</a></li><li><a href="#s4">9,361명의 시험이 목표를 바꿨다</a></li><li><a href="#s5">흔한 오해 다섯 가지, 지금 의학의 답</a></li><li><a href="#s6">치료 선택지, 약은 무엇이 있고 무엇이 바뀌었나</a></li><li><a href="#s7">생활 처방, 효과가 확인된 것과 아직 약한 것</a></li><li><a href="#s8">아직 모르는 것, 띠 없는 혈압계와 약 줄이기</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2026년 한국 지침의 분류: 120/80 미만 정상, 130~139/80~89는 고혈압 전단계, 140/90 이상은 고혈압이다.</li><li>집에서 잰 혈압은 135/85 이상이면 높은 것으로 본다(영국 국민보건서비스).</li><li>SPRINT 시험에서 수축기 혈압 목표를 120 미만으로 잡은 무리는 140 미만 무리보다 모든 원인 사망 위험이 27% 낮았다.</li><li>소금의 일부를 칼륨으로 바꾼 대체 소금은 2만 995명 시험에서 뇌졸중을 14% 줄였다.</li><li>2023년 한국 고혈압 환자의 혈압 조절률은 62%지만, 20~39세는 인지율·치료율이 50%에 못 미친다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>수축기·이완기 혈압</b>: 심장이 피를 짜낼 때 혈관이 받는 가장 높은 압력이 수축기, 심장이 쉬는 사이의 가장 낮은 압력이 이완기 혈압이다.</li><li><b>고혈압 전단계</b>: 수축기 130~139mmHg 또는 이완기 80~89mmHg로, 고혈압은 아니지만 정상보다 높은 구간이다.</li><li><b>가정혈압</b>: 병원이 아닌 집에서 위팔 혈압계로 아침·저녁에 재서 기록하는 혈압으로, 진료실 혈압보다 기준이 조금 낮다.</li><li><b>단일 복합제</b>: 성분이 다른 혈압약 두세 가지를 알약 하나에 담은 약으로, 먹는 알약 수를 줄여 꾸준히 먹도록 돕는다.</li></ul></div>
+<figure><img alt="③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어" height="758" loading="lazy" src="/img/4e05522f/01.jpg" width="1200"/><figcaption>위팔에 감는 띠와 전자 혈압계 (Jacek Halicki 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">한국 성인 1,260만 명, 조절률은 62%</h2><p>대한고혈압학회 역학연구회가 2026년 학회지 「클리니컬 하이퍼텐션(Clinical Hypertension)」에 낸 「고혈압 팩트시트 2025」에 따르면 2023년 한국 성인(20세 이상)의 29%, 약 1,260만 명이 고혈압이다. 고혈압인 줄 아는 비율(인지율)은 79%, 약을 먹는 비율(치료율)은 76%, 혈압이 목표 안에 든 비율(조절률)은 62%였다. 다만 20~39세 젊은 환자의 인지율과 치료율은 아직 50%에 못 미친다.</p><p>같은 학회는 2026년 진료지침을 새로 내고 그 요점을 2026년 5월 학회지에 정리했다. 「2026 의학 노트」 세 번째 회는 고혈압이다. 근거 등급은 '확립'이다. 혈압을 낮추면 심근경색과 뇌졸중이 줄어든다는 사실은 수십 건의 대규모 무작위 시험으로 거듭 확인됐다.</p>
+<h2 id="s2">혈압이 높으면 몸속에서 무슨 일이 생기나</h2><p>혈압은 두 숫자로 적는다. 앞 숫자는 심장이 수축해 피를 내보낼 때 혈관이 받는 가장 높은 압력(수축기), 뒤 숫자는 심장이 쉬는 사이의 가장 낮은 압력(이완기)이다. 세계보건기구(WHO)는 높은 압력이 동맥을 딱딱하게 만들어 심장으로 가는 피가 줄면 심근경색·심부전이 생기고, 뇌혈관이 막히거나 터지면 뇌졸중이, 콩팥이 상하면 신부전이 올 수 있다고 설명한다.</p><p>문제는 이 과정이 조용하다는 점이다. WHO는 고혈압이 있는 사람 대부분이 증상을 느끼지 못하며, 2024년 전 세계 30~79세 고혈압 환자의 44%는 자신이 고혈압인 줄 모른다고 밝힌다. 질병관리청 국가건강정보포털도 조절하지 않으면 심장·뇌·콩팥에 치명적인 손상을 일으킬 수 있다고 적었다.</p>
+<h2 id="s3">내 혈압은 어느 칸에 있나, 집에서는 어떻게 재나</h2><p>2026년 지침의 분류는 아래 표와 같다. 진료실에서 잰 혈압이 120/80mmHg 미만이면 정상, 수축기 120~129에 이완기 80 미만이면 '주의 혈압', 130~139 또는 80~89면 고혈압 전단계, 140 또는 90 이상이면 고혈압이다. 수축기는 140 미만인데 이완기만 90 이상인 경우를 '이완기 단독 고혈압'으로 새로 넣었다.</p><p>WHO는 서로 다른 두 날에 잰 혈압이 모두 140/90 이상일 때 고혈압으로 진단한다고 설명한다. 2026년 한국 지침은 집에서 스스로 혈압을 재는 것을 혈압 조절을 돕는 방법으로 가장 강한 등급(1등급)으로 권한다. 영국 국민보건서비스(NHS)는 위팔에 띠를 감는 혈압계로 잰 뒤 숫자를 적고, 1분 기다렸다 한 번 더 재는 일을 아침과 저녁에 한 번씩 하라고 안내한다. 집에서 잰 혈압은 135/85 이상이면 높은 것으로 본다.</p>
+<figure><img alt="③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어" height="1200" loading="lazy" src="/img/4e05522f/02.jpg" width="923"/><figcaption>1906년 무렵 영국 런던에서 만든 초기 수은 혈압계와 팔띠 (웰컴 컬렉션 제공, CC BY 4.0)</figcaption></figure>
+<h2 id="s4">9,361명의 시험이 목표를 바꿨다</h2><p>미국 SPRINT 시험은 2015년 「뉴잉글랜드저널오브메디슨(NEJM)」에 결과를 실었다. 수축기 혈압이 130 이상이고 심혈관 위험이 높지만 당뇨병은 없는 9,361명을 무작위로 나눠, 한 무리는 수축기 120 미만, 다른 무리는 140 미만을 목표로 치료했다.</p><p>심근경색·뇌졸중·심부전·심혈관 사망을 묶은 위험은 집중 치료 무리에서 25% 낮았고, 모든 원인 사망도 27% 낮았다. 대가도 있었다. 혈압이 지나치게 떨어지는 저혈압, 실신, 전해질 이상, 급성 콩팥 손상은 집중 치료 무리에서 더 많았다.</p><p>영국 옥스퍼드대가 이끈 혈압강하치료 연구자 협력단은 2021년 의학 학술지 「랜싯(Lancet)」에 48개 무작위 시험 참가자의 개인 자료를 모은 메타분석을 실었다. 수축기 혈압을 5mmHg 낮출 때마다 주요 심혈관 사건이 약 10% 줄었고, 심혈관 질환을 앓은 사람과 아닌 사람 모두 비슷했다. 2026년 한국 지침은 이런 근거를 바탕으로 심혈관 위험이 높거나 이미 심혈관 질환이 있는 고혈압 환자의 목표를 130/80mmHg 미만으로 통일했다.</p>
+<h2 id="s5">흔한 오해 다섯 가지, 지금 의학의 답</h2><p>약을 끊는 문제는 코크란 연합이 2025년 다시 정리한 체계적 고찰이 있다. 50세 이상이 혈압약을 끊거나 줄인 무작위 시험 6건, 1,073명을 모은 결과 약을 끊은 무리의 수축기 혈압이 계속 먹은 무리보다 평균 9.75mmHg 높았다. 사망·뇌졸중 차이는 연구가 작아 결론을 내리지 못했다.</p>
+<ul><li>증상이 없으니 괜찮다(오해) → 고혈압 대부분은 증상 없이 혈관을 상하게 한다(사실)</li><li>혈압약은 한번 먹으면 중독돼 못 끊는다(오해) → 중독이 아니라, 끊으면 약이 누르던 혈압이 다시 오를 뿐이다(사실)</li><li>130/80을 넘으면 무조건 약부터 먹어야 한다(오해) → 고혈압 전단계는 심혈관 위험이 높을 때만 약을 고려한다(사실)</li><li>혈압은 낮을수록 무조건 좋다(오해) → 지나치게 낮추면 저혈압·실신이 늘어, 지침은 노인의 목표를 쇠약 정도에 따라 정한다(사실)</li><li>소금은 맛의 문제일 뿐이다(오해) → 소금 일부를 칼륨으로 바꾼 대체 소금이 뇌졸중과 사망을 줄였다(사실)</li></ul>
+<h3>진료실 혈압 분류 (대한고혈압학회 2026년 진료지침 요약, 「클리니컬 하이퍼텐션」 2026년 5월)</h3><table><tr><th>분류</th><th>수축기(mmHg)</th><th>조건</th><th>이완기(mmHg)</th></tr><tr><td>정상 혈압</td><td>120 미만</td><td>그리고</td><td>80 미만</td></tr><tr><td>주의 혈압</td><td>120~129</td><td>그리고</td><td>80 미만</td></tr><tr><td>고혈압 전단계</td><td>130~139</td><td>또는</td><td>80~89</td></tr><tr><td>고혈압 1기</td><td>140~159</td><td>또는</td><td>90~99</td></tr><tr><td>고혈압 2기</td><td>160 이상</td><td>또는</td><td>100 이상</td></tr><tr><td>이완기 단독 고혈압</td><td>140 미만</td><td>그리고</td><td>90 이상</td></tr></table>
+<h2 id="s6">치료 선택지, 약은 무엇이 있고 무엇이 바뀌었나</h2><p>2026년 한국 지침이 첫 단계 약으로 권하는 것은 다섯 계열이다. 안지오텐신 전환효소 억제제, 안지오텐신 수용체 차단제, 베타차단제, 칼슘통로차단제, 이뇨제다. 2023년 한국에서는 두 가지를 함께 먹는 처방(44%)이 한 가지만 먹는 처방(40%)보다 많았다(고혈압 팩트시트 2025).</p><p>새 지침은 심부전 약인 안지오텐신 수용체·네프릴리신 억제제, 당뇨병 약인 SGLT2 억제제 등 혈압을 낮추는 효과가 확인된 새 계열도 들였고, 여러 성분을 알약 하나에 담은 단일 복합제를 용량별로 정리했다. 알약 수를 줄여 꾸준히 먹게 하려는 것이다. 어떤 약을 쓸지는 다른 질환과 부작용을 보고 의사가 정하며, 약을 바꾸거나 끊는 일은 반드시 의사와 상의해야 한다.</p>
+<figure><img alt="③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% 줄어" height="995" loading="lazy" src="/img/4e05522f/03.jpg" width="1200"/><figcaption>식탁용 소금병과 소금 (Poyraz 72 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s7">생활 처방, 효과가 확인된 것과 아직 약한 것</h2><p>2026년 한국 지침은 체중 조절, 소금(나트륨) 줄이기, 술 줄이기, 금연, 규칙적인 운동, 건강한 식사를 고혈압 환자와 일반인 모두에게 강하게 권한다. 이번 지침은 전자담배도 끊어야 할 대상에 넣었다. WHO는 일주일에 중간 강도 유산소 운동 150분 이상을 권한다.</p><p>소금의 효과는 대규모 시험으로 확인됐다. 중국 농촌 600개 마을의 2만 995명이 참여해 2021년 NEJM에 실린 SSaSS 시험은 마을 단위로 나눠 한쪽에 염화나트륨 75%와 염화칼륨 25%를 섞은 대체 소금을 쓰게 했다. 평균 4.74년 동안 뇌졸중은 14%, 사망은 12% 줄었고, 칼륨이 지나치게 높아지는 심각한 부작용은 뚜렷하게 늘지 않았다. 대체 소금에는 칼륨이 들어 있어 콩팥병이 있거나 칼륨을 올릴 수 있는 약을 먹는 사람은 먼저 의사와 상의해야 한다.</p><p>지침이 새로 넣은 호흡 운동·명상은 메타분석에서 확인된 혈압 저하가 약 4/2mmHg로 작아 보조 수단이다. 병원에서는 ① 내 혈압 단계와 가정혈압 목표 ② 내 심혈관 위험 정도 ③ 약을 하나로 합칠 수 있는지를 물어보면 좋다. WHO는 혈압이 180/120 이상으로 매우 높으면서 심한 두통, 가슴 통증, 어지럼, 숨이 참, 시야 흐림, 정신이 흐려짐 같은 증상이 있으면 곧바로 진료를 받으라고 권한다.</p>
+<h2 id="s8">아직 모르는 것, 띠 없는 혈압계와 약 줄이기</h2><p>2026년 한국 지침은 반지처럼 띠 없이 혈압을 계산하는 기기를 병원 밖 측정에 고려할 수 있다(2b등급)고 처음 적었지만, 기기마다 정확도가 달라 검증 표준이 더 필요하다고 덧붙였다. 쇠약한 노인이나 약을 많이 먹는 사람에게 혈압약을 줄이는 것이 득인지도 코크란 고찰이 밝혔듯 근거가 부족하다. 이 연재는 개인 진단·처방을 대신하지 않는다. 다음 회는 어깨가 굳는 오십견이다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>집에서 잰 혈압과 병원 혈압이 다르면 어느 쪽을 믿어야 하나요?</h3><p>집에서는 긴장이 덜해 낮게 나오는 경우가 많아 기준도 135/85로 더 낮다. 아침·저녁 기록을 들고 가 의사와 함께 판단하는 것이 좋다.</p><h3>혈압이 정상으로 내려왔으면 약을 끊어도 되나요?</h3><p>약 덕분에 내려간 경우가 많다. 코크란 고찰에서 약을 끊은 무리의 수축기 혈압은 9.75mmHg 높았다. 줄이거나 끊는 일은 의사와 상의해 정한다.</p><h3>고혈압 전단계면 약을 먹어야 하나요?</h3><p>2026년 한국 지침은 생활 습관 개선을 먼저 권하고, 심혈관 위험이 높거나 심혈관 질환이 있을 때만 약을 고려하도록 했다. 내 위험도는 의사에게 물어 확인하는 것이 좋다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 진료실 혈압과 집에서 잰 혈압은 각각 어느 단계에 있는가</li><li>소금·술·운동 가운데 내가 이번 달 바꿀 수 있는 것은 무엇인가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42183028+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Clinical Hypertension(대한고혈압학회 진료지침위원회, Europe PMC 전문), 「Highlights of the 2026 Korean Society of Hypertension guidelines for the management of hypertension: what's new and what has changed」, 2026-05-22</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41953287+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Clinical Hypertension(대한고혈압학회 역학연구회, Europe PMC 초록), 「Korea Hypertension Fact Sheet 2025: national trends in hypertension with a special analysis of hypertensive disorders of pregnancy」, 2026-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A26551272+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(SPRINT 연구단, Europe PMC 초록), 「A Randomized Trial of Intensive versus Standard Blood-Pressure Control」, 2015-11-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33933205+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(혈압강하치료 연구자 협력단, Europe PMC 초록), 「Pharmacological blood pressure lowering for primary and secondary prevention of cardiovascular disease across different levels of blood pressure: an individual participant-level data meta-analysis」, 2021-05-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34459569+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(SSaSS 연구단, Europe PMC 초록), 「Effect of Salt Substitution on Cardiovascular Events and Death」, 2021-09-16</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40162571+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">코크란 체계적 고찰(Europe PMC 초록), 「Withdrawal of antihypertensive drugs in older people」, 2025-03-31</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/hypertension" rel="nofollow">세계보건기구(WHO), 「Hypertension fact sheet」, 2025-09-25</a></li><li><a href="https://www.nhs.uk/conditions/blood-pressure-test/" rel="nofollow">영국 국민보건서비스(NHS), 「Blood pressure test」, 2025-11-25</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" rel="nofollow">질병관리청 국가건강정보포털, 「고혈압」, 2026-01-01</a></li></ul>
+<p class="src">최종 확인 2026-12-21. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#고혈압 #가정혈압 #혈압기준 #SPRINT #대체소금 #혈압약 #고혈압전단계 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f&amp;text=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f&amp;title=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4&amp;body=%E2%91%A2%20%EA%B3%A0%ED%98%88%EC%95%95%2C%20%EC%A6%9D%EC%83%81%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%98%88%EA%B4%80%EC%9D%80%20%EC%83%81%ED%95%B4%E2%80%A6%EC%88%98%EC%B6%95%EA%B8%B0%205mmHg%20%EB%82%AE%EC%B6%94%EB%A9%B4%20%EC%8B%AC%ED%98%88%EA%B4%80%20%EC%82%AC%EA%B1%B4%20%EC%95%BD%2010%25%20%EC%A4%84%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-4e05522f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261218-3d327af2" rel="prev">← ② 당화혈색소 5.7%부터 당뇨 전단계…단 음식보다 체중·운동</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 3편 중 3편<ol class="eps" start="1"><li><a href="/posts/2026/20261218-675382ac">1편 · ① 콜레스테롤, 달걀보다 LDL 숫자…낮출수록 좋다는 증거와 2026년 </a></li><li><a href="/posts/2026/20261218-3d327af2">2편 · ② 당화혈색소 5.7%부터 당뇨 전단계…단 음식보다 체중·운동이 발생 5</a></li><li><strong><a href="/posts/2026/20261221-4e05522f">3편 · ③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261218-675382ac"><img src="/img/675382ac/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 콜레스테롤, 달걀보다 LDL 숫자…낮출수록 좋다는 증거와 2026년 새 지침<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20260522-11b1fdc5"><img src="/img/11b1fdc5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">수박 속 시트룰린과 혈압, 수축기 5.53mmHg 낮췄지만 근거 확실성 매우 낮아<span class="rc">건강과 의학 · 2026-05-22</span></span></a></li><li><a href="/posts/2026/20261006-91a730d2"><img src="/img/91a730d2/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">VO2max 50, 남성 중간값 넘고 30대 이상 여성은 상위 5%<span class="rc">건강과 의학 · 2026-10-06</span></span></a></li><li><a href="/posts/2026/20261209-2783ca3f"><img src="/img/2783ca3f/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">물·화장실·비누 개선이 380만 명 살려…WHO, 속도 둔화 경고<span class="rc">건강과 의학 · 2026-12-09</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
