@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>구광모 LG그룹 회장, &#x27;AI 시대 준비해 온 시간&#x27;과 LG가 걸어온 길 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261221-877e2f1f">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261221-877e2f1f">
+<meta property="og:title" content="구광모 LG그룹 회장, &#x27;AI 시대 준비해 온 시간&#x27;과 LG가 걸어온 길">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="구광모 ㈜LG 대표이사 회장은 2026년 12월 21일 2027년 신년사 영상에서 AI 시대를 &quot;우리가 준비해 온 시간이자, 반드시 잡아야 할 기회&quot;라고 말했다. 2018년 대표이사 회장에 오른 그는 올해 엔비디아·마이크로소프트(MS)와 협력 협약을 맺었다. 이 글의 ">
+<meta property="og:description" content="구광모 ㈜LG 대표이사 회장은 2026년 12월 21일 2027년 신년사 영상에서 AI 시대를 &quot;우리가 준비해 온 시간이자, 반드시 잡아야 할 기회&quot;라고 말했다. 2018년 대표이사 회장에 오른 그는 올해 엔비디아·마이크로소프트(MS)와 협력 협약을 맺었다. 이 글의 ">
+<meta property="og:image" content="https://thevivatimes.com/img/877e2f1f/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/877e2f1f/photo.jpg">
+<meta name="twitter:title" content="구광모 LG그룹 회장, &#x27;AI 시대 준비해 온 시간&#x27;과 LG가 걸어온 길">
+<meta property="article:published_time" content="2026-12-21T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-21T18:38:20+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "구광모 LG그룹 회장, 'AI 시대 준비해 온 시간'과 LG가 걸어온 길", "description": "구광모 ㈜LG 대표이사 회장은 2026년 12월 21일 2027년 신년사 영상에서 AI 시대를 \"우리가 준비해 온 시간이자, 반드시 잡아야 할 기회\"라고 말했다. 2018년 대표이사 회장에 오른 그는 올해 엔비디아·마이크로소프트(MS)와 협력 협약을 맺었다. 이 글의 ", "datePublished": "2026-12-21T09:00:00+09:00", "dateModified": "2026-12-21T18:38:20+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261221-877e2f1f"}, "url": "https://thevivatimes.com/posts/2026/20261221-877e2f1f", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3618, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/877e2f1f/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "구광모 LG그룹 회장, 'AI 시대 준비해 온 시간'과 LG가 걸어온 길", "item": "https://thevivatimes.com/posts/2026/20261221-877e2f1f"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 구광모 LG그룹 회장, &#x27;AI 시대 준비해 온 시간&#x27;과 LG가 걸어온 길</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261221-877e2f1f</p><h1>구광모 LG그룹 회장, &#x27;AI 시대 준비해 온 시간&#x27;과 LG가 걸어온 길</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 21일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f&amp;text=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f&amp;title=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8&amp;body=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="미국 뉴저지주 실밴 애비뉴 111번지의 LG전자 건물, 2019년 10월 촬영" height="800" src="/img/877e2f1f/photo.jpg" width="1200"/><figcaption>미국 뉴저지주 실밴 애비뉴 111번지의 LG전자 건물, 2019년 10월 촬영<br/>사진: Jim.henderson · <a href="https://commons.wikimedia.org/wiki/File:LG_Electronics_111_Sylvan_Av_from_Hudson_Ter_jeh.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">구광모 ㈜LG 대표이사 회장은 2026년 12월 21일 2027년 신년사 영상에서 AI 시대를 "우리가 준비해 온 시간이자, 반드시 잡아야 할 기회"라고 말했다. 2018년 대표이사 회장에 오른 그는 올해 엔비디아·마이크로소프트(MS)와 협력 협약을 맺었다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2027년 신년사에서 구광모 대표는 무엇을 말했나</a></li><li><a href="#s2">신년사 영상에서 구성원과 파트너사는 무슨 말을 했나</a></li><li><a href="#s3">2006년 입사부터 2018년 회장 선임까지 어떤 길을 걸었나</a></li><li><a href="#s4">2026년 한 해 동안 LG는 어떤 협력을 맺었나</a></li><li><a href="#s5">평가와 숙제: 계획이 성과로 이어지는지가 관건</a></li><li><a href="#s6">해마다 신년사로 본 구광모 대표의 일하는 방식</a></li><li><a href="#s7">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>구광모 대표는 12월 21일 2027년 신년사 영상을 전 세계 LG 구성원에게 이메일로 전했다(LG 보도자료).</li><li>핵심은 AI를 효율적으로 만들고 현실 세계로 확장하는 일과 계열사·외부 선도기업 협력이다.</li><li>올해 8월 엔비디아와 양해각서(MOU), 9월 MS와 전략적 파트너십을 맺었다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>피지컬 AI</b>: 로봇이나 기계에 인공지능을 넣어 공장과 집 같은 현실 공간에서 움직이게 하는 기술이다.</li><li><b>AI 데이터센터(AIDC)</b>: 인공지능 계산용 고성능 반도체를 대량으로 모아 운영하는 시설이다. 전력과 냉각 기술이 운영의 핵심이다.</li></ul></div>
+<h2 id="s1">2027년 신년사에서 구광모 대표는 무엇을 말했나</h2><p>구광모 ㈜LG 대표는 12월 21일 전 세계 LG 구성원에게 이메일로 2027년 신년사 영상을 보냈다. 구 대표는 "AI를 효율적으로 만들고 현실 세계로 확장해, 산업 현장과 일상 곳곳에 차별적 가치를 더하는 일은 LG가 누구보다 잘할 수 있는 혁신"이라고 말했다(LG 보도자료).</p><p>이어 "새롭게 열리는 AI 시대는 우리가 준비해 온 시간이자, 반드시 잡아야 할 기회"라고 밝혔다. "필요한 역량이 우리 안에 있다면 주저 없이 협력하고, 외부에 있다면 과감히 손을 잡아야 한다"며 계열사 협업(One LG)과 글로벌 선도기업과의 협력도 강조했다(LG 보도자료). LG는 2022년 신년사부터 연초가 아닌 연말에 신년사를 전하고 있다.</p>
+<h2 id="s2">신년사 영상에서 구성원과 파트너사는 무슨 말을 했나</h2><p>이광원 LG전자 에코솔루션본부 영업담당은 "LG는 AI 인프라의 3대 핵심 분야인 냉각, 전력, IT에 필요한 솔루션을 모두 갖추고 있다"고 말했다. 송시용 LG전자 로보틱스사업센터장은 일상의 모든 공간을 "제로 레이버(Zero-labor) 환경으로 구현할 것"이라고 했다. MS의 카티아 그로호프스카야(Katia Grokhovskaya) 총괄은 LG의 냉각·에너지·전자기기·네트워크 솔루션을 "검토하고 있다"고 말했다(LG 보도자료).</p>
+<h2 id="s3">2006년 입사부터 2018년 회장 선임까지 어떤 길을 걸었나</h2><p>구 대표는 1978년생이다. 2006년 LG전자 재경 부문에 대리로 입사했고, 2007년 미국 스탠퍼드대 경영대학원(MBA) 과정에 들어갔다. 2009년 12월 LG전자 미국 뉴저지 법인으로 돌아왔고, 2013년 귀국해 LG전자 HE사업본부 부장이 됐다. 2015년 ㈜LG 상무가 됐다(아주경제). 영동고와 미국 로체스터공대(RIT)를 졸업했다(서울신문).</p><p>전환점은 2018년 6월 29일이다. ㈜LG는 임시 주주총회에서 당시 LG전자 ID사업부장이던 구 상무를 등기이사로 선임하고, 이사회에서 대표이사 회장 직함을 부여했다. 만 40세였다(아주경제). 2025년 12월 31일 기준 전자공시는 그를 상근 대표이사, 보유 주식 25,096,717주, 임기 만료일 2027년 3월 26일로 적고 있다(㈜LG 사업보고서).</p>
+<h3>구광모 대표 약력과 2026년 주요 일정</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1978년</td><td>출생</td></tr><tr><td>2006년</td><td>LG전자 입사</td></tr><tr><td>2015년</td><td>㈜LG 상무</td></tr><tr><td>2018년 6월 29일</td><td>㈜LG 대표이사 회장 선임</td></tr><tr><td>2026년 8월 13일</td><td>엔비디아와 MOU 체결</td></tr><tr><td>2026년 9월 21일</td><td>MS와 전략적 파트너십</td></tr><tr><td>2026년 12월 21일</td><td>2027년 신년사 영상 전달</td></tr></table>
+<h2 id="s4">2026년 한 해 동안 LG는 어떤 협력을 맺었나</h2><p>올해 4월 구 대표는 실리콘밸리에서 팔란티어 경영진과 만났고, 6월 서울에서 엔비디아 젠슨 황(Jensen Huang) CEO와 협업을 논의했다(LG 보도자료). 8월 13일(현지시간)에는 엔비디아 본사에서 로봇·AI 팩토리·모빌리티 협력 MOU를 체결했다. LG는 2027년 1분기 공개를 목표로 휴머노이드 로봇을 개발하고, 2028년 상반기 충남 천안에 80MW 규모 데이터센터를 짓겠다고 밝혔다(코리아타임스).</p><p>9월 21일(현지시간)에는 미국 MS 본사에서 사티아 나델라(Satya Nadella) CEO 등과 만났다. AI 데이터센터에 냉각·전력·IT 인프라를 공급할 기회를 모색하고, 전사 사무직에 코파일럿을 도입하기로 했다(서울신문이 전한 LG 발표).</p>
+<h2 id="s5">평가와 숙제: 계획이 성과로 이어지는지가 관건</h2><p>신년사의 사업은 대부분 2027년 이후 목표다. 휴머노이드 로봇 공개는 2027년 1분기, 천안 데이터센터는 2028년 상반기가 목표이고, MS는 LG 솔루션을 검토하는 단계다. 협약이 실제 수주와 매출로 이어지는지는 이후 공시와 실적에서 확인할 일이다.</p>
+<h2 id="s6">해마다 신년사로 본 구광모 대표의 일하는 방식</h2><p>구 대표는 2019년 신년사에서 '고객'을 핵심 방향으로 제시한 뒤 해마다 메시지를 바꿨다. 2020년 고객 페인 포인트, 2021년 고객 초세분화, 2022년 가치 있는 고객경험, 2025년 도전과 변화의 DNA였다(뉴시스). 2026년 신년사에서는 "남들이 불가능하다고 여기는 수준까지 파고들어야 한다"고 말했다(뉴시스). 2027년에는 그 집중이 AI로 모였다.</p>
+<ul><li>해마다 고객가치 위에서 메시지를 바꿔 왔다</li><li>2026년 '선택과 집중'에서 2027년 AI로 좁혔다</li><li>내부(One LG)와 외부 협력을 함께 말한다</li></ul>
+<h2 id="s7">앞으로 무엇을 지켜봐야 하나</h2><p>첫째는 2027년 1분기 엔비디아 기반 휴머노이드 로봇 공개 여부다. 둘째는 2027년 상반기 AI 팩토리 구축과 2028년 상반기 천안 확대 일정이다. 셋째는 MS 데이터센터에 LG 솔루션이 실제 공급되는지다. LG 같은 대기업집단은 공정거래위원회가 해마다 자산 5조 원 이상 집단을 지정하는데, 2026년에는 4월 29일 102개 집단이 지정됐다(공정거래위원회 보도자료). 구축 일정과 공급 계약 공시를 같은 기준으로 견주는 것이 판단 틀이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>구광모 대표는 몇 년생이고 학력은?</h3><p>1978년생이며 영동고와 미국 로체스터공대(RIT)를 졸업했다.</p><h3>임기는 언제까지인가?</h3><p>전자공시는 ㈜LG 사내이사 임기 만료일을 2027년 3월 26일로 적고 있다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>MOU와 실제 공급 계약은 어떻게 다른가?</li><li>AI 데이터센터에서 냉각 기술이 중요한 이유는 무엇인가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://lg.co.kr/media/release/30914" rel="nofollow">LG 보도자료(2027년 신년사), 「구광모 ㈜LG 대표 "AI 시대는 우리가 준비해 온 시간, 반드시 잡아야 할 기회"」, 2026-12-21</a></li><li><a href="https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318001025&amp;dcmNo=11139557&amp;eleId=119&amp;offset=6723328&amp;length=64446&amp;dtd=dart4.xsd" rel="nofollow">전자공시시스템(㈜LG 사업보고서), 「LG 사업보고서(2025.12) 임원 및 직원 등의 현황」, 2026-03-18</a></li><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=280329" rel="nofollow">공정거래위원회 보도자료(KDI 경제정보센터 게재), 「2026년도 공시대상기업집단 102개 지정」, 2026-04-29</a></li><li><a href="https://www.koreatimes.co.kr/business/companies/20260814/lg-to-unveil-nvidia-powered-humanoid-robot-in-q1-next-year" rel="nofollow">코리아타임스(LG 발표 전달), 「LG Chairman Koo, Nvidia CEO Huang sign MOU for strategic partnership」, 2026-08-14</a></li><li><a href="https://www.seoul.co.kr/news/economy/industry/2026/09/22/20260922500070" rel="nofollow">서울신문(LG 발표 전달), 「구광모 LG그룹 회장, MS와 최고경영진회」, 2026-09-22</a></li><li><a href="https://www.newsis.com/view/NISX20251222_0003449910" rel="nofollow">뉴시스, 「구광모 2026년 신년사 영상 전달」, 2025-12-22</a></li><li><a href="https://www.ajunews.com/view/20180629104020510" rel="nofollow">아주경제, 「구광모 ㈜LG 대표이사 회장 선임···향후 과제는?」, 2018-06-29</a></li><li><a href="https://m.seoul.co.kr/news/2018/11/15/20181115500160" rel="nofollow">서울신문, 「구광모 ㈜LG 대표이사 회장 인물 소개」, 2018-11-15</a></li></ul>
+<p class="src">최종 확인 2026-12-21. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#구광모 #LG #신년사 #AI #피지컬AI #엔비디아 #마이크로소프트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f&amp;text=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f&amp;title=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8&amp;body=%EA%B5%AC%EA%B4%91%EB%AA%A8%20LG%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5%2C%20%27AI%20%EC%8B%9C%EB%8C%80%20%EC%A4%80%EB%B9%84%ED%95%B4%20%EC%98%A8%20%EC%8B%9C%EA%B0%84%27%EA%B3%BC%20LG%EA%B0%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261221-877e2f1f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261221-e587c514"><img src="/img/e587c514/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">배경훈 부총리 2030 피지컬 AI 1강 구상, 데이터 실증랩에 중점 투자<span class="rc">인물의 스토리 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261218-afe93a19"><img style="object-position:100% 30%" src="/img/afe93a19/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">곽노정 — 엔지니어 출신 SK하이닉스 사장, &#x27;AI 투자 불확실성&#x27; 속 호실적 다음을 <span class="rc">인물의 스토리 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20261214-e2b93d9b"><img src="/img/e2b93d9b/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">최태원 SK 회장 겸 대한상의 회장, &#x27;자산 규모로 대기업 정하는 규제&#x27; 재검토 제안<span class="rc">인물의 스토리 · 2026-12-14</span></span></a></li><li><a href="/posts/2026/20261217-89c5f845"><img style="object-position:50% 0%" src="/img/89c5f845/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">이재현 CJ그룹 회장 — &#x27;하고잡이&#x27; 인재론과 AI·M&amp;A 투자 확대<span class="rc">인물의 스토리 · 2026-12-17</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
