@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261222-08e392d4">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261222-08e392d4">
+<meta property="og:title" content="1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="그날, 지구에서는 · 12월 22일 오늘의 역사 1938년 12월 22일, 남아프리카공화국의 항구 도시 이스트런던에서 작은 박물관의 학예사가 처음 보는 물고기 한 마리를 건졌다. 약 7,000만 년 전에 사라진 줄 알았던 실러캔스였다. 이 발견이 남은 것은 값을 알아볼">
+<meta property="og:description" content="그날, 지구에서는 · 12월 22일 오늘의 역사 1938년 12월 22일, 남아프리카공화국의 항구 도시 이스트런던에서 작은 박물관의 학예사가 처음 보는 물고기 한 마리를 건졌다. 약 7,000만 년 전에 사라진 줄 알았던 실러캔스였다. 이 발견이 남은 것은 값을 알아볼">
+<meta property="og:image" content="https://thevivatimes.com/img/08e392d4/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/08e392d4/01.jpg">
+<meta name="twitter:title" content="1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다">
+<meta property="article:published_time" content="2026-12-22T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-22T14:46:54+09:00">
+<meta property="article:section" content="시사와 공부(AI·IT)">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부(AI·IT) RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다", "description": "그날, 지구에서는 · 12월 22일 오늘의 역사 1938년 12월 22일, 남아프리카공화국의 항구 도시 이스트런던에서 작은 박물관의 학예사가 처음 보는 물고기 한 마리를 건졌다. 약 7,000만 년 전에 사라진 줄 알았던 실러캔스였다. 이 발견이 남은 것은 값을 알아볼", "datePublished": "2026-12-22T09:00:00+09:00", "dateModified": "2026-12-22T14:46:54+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261222-08e392d4"}, "url": "https://thevivatimes.com/posts/2026/20261222-08e392d4", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부(AI·IT)", "wordCount": 2883, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/08e392d4/01.jpg", "width": 745, "height": 506}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부(AI·IT)", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다", "item": "https://thevivatimes.com/posts/2026/20261222-08e392d4"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="자매지 웰스넷 저널: 퇴직연금·배당 데이터 저널">자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부(AI·IT)</a> › 1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261222-08e392d4</p><h1>1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다</h1><p class="meta"><a href="/news/">시사와 공부(AI·IT)</a> · 2026년 12월 22일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4&amp;text=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4&amp;title=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4&amp;body=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="kick-line"><strong>그날, 지구에서는</strong> · 12월 22일 오늘의 역사</p>
+<p>1938년 12월 22일, 남아프리카공화국의 항구 도시 이스트런던에서 작은 박물관의 학예사가 처음 보는 물고기 한 마리를 건졌다. 약 7,000만 년 전에 사라진 줄 알았던 실러캔스였다. 이 발견이 남은 것은 값을 알아볼 학자가 곧바로 와서가 아니었다. 이름도 모르는 물고기를 버리지 않으려고 한 사람이 애를 쓴 덕분이었다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">부두에서 만난 물고기</a></li><li><a href="#s2">무슨 일이었나</a></li><li><a href="#s3">몰랐던 사실</a></li><li><a href="#s4">오늘의 실러캔스</a></li><li><a href="#s5">참고한 자료</a></li></ol></nav>
+<figure><img alt="1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다" height="506" loading="lazy" src="/img/08e392d4/01.jpg" width="745"/><figcaption>박제한 실러캔스와 함께 선 마저리 코트니래티머. 몸통에 두꺼운 비늘이 덮여 있고 지느러미가 다리처럼 뻗어 있다.<br/><small>사진: 작가 미상 · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s1">부두에서 만난 물고기</h2>
+<p>마저리 코트니래티머는 이스트런던 박물관의 학예사였다. 평소 어부들에게 특이한 것이 걸리면 알려 달라고 부탁해 두었다. 그는 1931년에 학예사가 됐는데, 식물과 야생동물을 좀 알았을 뿐 박물관 일을 따로 배운 적은 없었다. 부탁을 받은 어부 가운데 한 사람이 헨드릭 구센 선장이었다. 구센은 칼룸나강 어귀 바다에 차가운 물이 솟아오를 때면 낯선 생물이 자주 올라온다는 것을 알았고, 그런 것은 대개 박물관 몫으로 남겨 두었다. 그날 아침 저인망(바닥을 끄는 그물) 어선에서 연락이 왔고, 그는 택시를 타고 부두로 갔다.</p>
+<p>갑판에는 상어와 불가사리, 해초가 뒤섞여 있었다. 그 더미 속에 길이 1.5미터쯤 되는 물고기가 있었다. 옅은 보랏빛이 도는 푸른 몸에 흰 점이 반짝였고, 지느러미 네 개는 짐승의 다리처럼 생겼다. 그는 훗날 커다란 도자기 장식품 같았다고 떠올렸다. 무슨 물고기인지는 몰랐지만 전문가에게 보여야 한다고 생각했다. 그는 물고기를 택시에 싣고 박물관으로 돌아왔다.</p>
+<h2 id="s2">무슨 일이었나</h2>
+<p>그는 가까운 로즈 대학의 물고기 학자 제임스 스미스에게 전화를 걸었다. 답이 없었다. 다음 날 생김새를 적은 편지에 그림까지 그려 보냈지만 스미스는 휴가 중이었다.</p>
+<p>박물관 안에서도 관심은 없었다. 이사장은 바위틈에 사는 흔한 물고기일 뿐인데 왜 소란이냐고 했다. 남반구의 12월은 한여름이다. 시내에서 이만한 물고기를 넣을 냉동 시설은 두 곳뿐이었고 그중 하나는 시신을 두는 안치소였다. 두 곳 모두 거절했다. 그는 박제사를 찾아가 약품(포름알데히드)에 적신 신문지와 침대보로 물고기를 감쌌다. 그래도 몸에서는 기름이 흘러나왔다. 결국 썩기 쉬운 내장은 버리고 가죽을 박제했다.</p>
+<p>스미스는 해가 바뀐 1월 3일에야 편지를 받았다. 그림을 보자마자 실러캔스를 떠올리고 내장을 보관해 달라고 전보를 쳤지만 이미 늦었다. 폭우 따위로 발이 묶인 그는 2월에야 이스트런던에 닿아 물고기를 직접 보았다. 의심할 것이 없었다. 그해 3월 그는 과학 학술지 '네이처'에 발견을 알렸다. 학명은 '라티메리아 칼룸나이(Latimeria chalumnae)'로 지었다. 래티머의 이름과 물고기가 잡힌 칼룸나강 어귀를 함께 새긴 것이다. 소식은 세계 곳곳의 신문에 실렸다. 박물관이 하루 동안 표본을 공개하자 2만 명이 몰렸다고 전한다. 뉴질랜드의 한 신문은 스코틀랜드 호수의 괴물 네시를 뛰어넘는 발견이라고 썼다.</p>
+<figure><img alt="1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다" height="608" loading="lazy" src="/img/08e392d4/02.jpg" width="1200"/><figcaption>이스트런던 박물관 유리 진열장에 놓인 실러캔스 박제. 1938년에 처음 발견된 바로 그 물고기다.<br/><small>사진: Bernard DUPONT · CC BY-SA 2.0(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s3">몰랐던 사실</h2>
+<p>실러캔스는 원래 화석으로만 알려진 물고기였다. 1836년 스위스 출신 학자 루이 아가시가 오래된 꼬리 화석을 보고 이름을 붙였다. 가장 최근의 화석이 6,600만 년 전 것이어서 학자들은 공룡과 함께 사라졌다고 여겼다. 다리를 닮은 지느러미 때문에 물에서 뭍으로 올라간 동물의 조상이라는 말도 나왔다. 그러나 2013년에 유전자를 해독해 보니 뭍의 척추동물과 더 가까운 것은 허파가 있는 물고기인 폐어였다.</p>
+<p>내장이 사라지자 스미스는 몸속을 제대로 연구할 수 없었다. 그는 두 번째 실러캔스를 14년 동안 기다렸다. 1948년에는 100파운드의 현상금을 적은 전단까지 뿌렸다. 1952년 12월 마침내 아프리카 동쪽 섬나라 코모로에서 한 마리가 잡혔다. 마음이 급해진 스미스는 총리에게 전화를 걸었고, 물고기 한 마리를 가지러 군용기가 떴다.</p>
+<p>더 뜻밖인 것은 코모로 사람들에게 실러캔스가 낯선 물고기가 아니었다는 점이다. 그곳에서는 '곰베사'라고 불렀고, 밤낚시에 한 해 두세 마리씩 걸렸다. 서양 과학이 사라졌다고 여긴 동안에도 누군가는 그 물고기를 알고 있었다.</p>
+<h2 id="s4">오늘의 실러캔스</h2>
+<p>첫 번째 실러캔스는 지금도 이스트런던 박물관에 있다고 소개된다. 살아 있는 실러캔스는 보통 바닷속 90~300미터에서 산다. 낮에는 동굴에 숨고 밤에 나와 오징어와 물고기를 잡아먹는다. 알을 몸 안에서 부화시켜 새끼를 낳는다는 것은 1975년에야 밝혀졌다. 부두에는 발견한 날짜와 선장 헨드릭 구센, 래티머의 이름을 새긴 기념판이 서 있다. 1997년에는 인도네시아의 시장에서 또 다른 종의 실러캔스가 발견됐다. 아프리카 쪽 실러캔스는 세계자연보전연맹이 '위급' 단계의 멸종 위기종으로 분류하며, 국제 거래가 금지돼 있다.</p>
+<figure><img alt="1938년 12월 22일, 남아공 어부의 그물에 멸종했다던 물고기 실러캔스가 올라왔다" height="900" loading="lazy" src="/img/08e392d4/03.jpg" width="1200"/><figcaption>이스트런던 부두의 '래티머 선착장' 기념판. 1938년 12월 22일과 선장 구센, 래티머의 이름이 새겨져 있다.<br/><small>사진: Gregorydavid · CC BY-SA 3.0(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s5">참고한 자료</h2><ul class="sources"><li>린다 홀 도서관 '마저리 코트니래티머'</li><li>영국 자연사박물관 실러캔스 해설</li><li>히스토리 투데이 '살아 있는 화석의 발견'</li><li>남아공 크니스나 박물관 '실러캔스'</li></ul>
+<aside class="otd-appendix" style="margin:40px 0 8px;padding:18px 20px 12px;border:1px solid #d9d4c7;border-left:4px solid #8a7f66;background:#f7f5ef;border-radius:6px;font-size:0.93em;line-height:1.65"><p style="margin:0 0 8px;font-weight:700;letter-spacing:0.02em">부록 · 그해, 세계에서는 · 1938년</p><ul style="margin:0 0 10px;padding-left:1.2em"><li>3월 10일 · 한국(서울) · 흥사단을 만든 독립운동가 안창호가 세상을 떠남</li><li>9월 30일 · 독일 뮌헨 · 영국·프랑스가 히틀러의 체코 땅 요구를 받아들인 뮌헨 협정 체결</li><li>12월 · 독일 베를린 · 오토 한과 프리츠 슈트라스만이 원자핵이 쪼개지는 현상을 발견</li></ul><p style="margin:0;color:#6b6b6b;font-size:0.9em">부록 참고 자료: 위키백과(한국어·영어) '안창호'·'뮌헨 협정' / 미국물리학회(APS) '1938년 12월, 핵분열 발견'</p></aside>
+<p class="byline">글 JamesGold</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4&amp;text=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4&amp;title=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4&amp;body=1938%EB%85%84%2012%EC%9B%94%2022%EC%9D%BC%2C%20%EB%82%A8%EC%95%84%EA%B3%B5%20%EC%96%B4%EB%B6%80%EC%9D%98%20%EA%B7%B8%EB%AC%BC%EC%97%90%20%EB%A9%B8%EC%A2%85%ED%96%88%EB%8B%A4%EB%8D%98%20%EB%AC%BC%EA%B3%A0%EA%B8%B0%20%EC%8B%A4%EB%9F%AC%EC%BA%94%EC%8A%A4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EC%99%94%EB%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-08e392d4">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261208-351e0e46"><img src="/img/351e0e46/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">존 레넌, 오후에 사인해 준 팬 총에 그날 밤 숨져 — 1980년 12월 8일<span class="rc">시사와 공부(AI·IT) · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261217-8ad2fdf7"><img src="/img/8ad2fdf7/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1903년 12월 17일, 첫 비행기가 20년 동안 영국에 가 있던 사연 — 라이트 형<span class="rc">시사와 공부(AI·IT) · 2026-12-17</span></span></a></li><li><a href="/posts/2026/20261210-4da922b4"><img src="/img/4da922b4/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1901년 12월 10일 첫 노벨상 시상식, 스톡홀름<span class="rc">시사와 공부(AI·IT) · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261218-e1d0ae5b"><img src="/img/e1d0ae5b/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1958년 12월 18일, 우주에서 처음 들려온 목소리 — 통신위성 스코어<span class="rc">시사와 공부(AI·IT) · 2026-12-18</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부(AI·IT)</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
