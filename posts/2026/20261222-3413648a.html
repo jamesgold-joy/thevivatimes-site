@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261222-3413648a">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261222-3413648a">
+<meta property="og:title" content="손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="손경식 한국경영자총협회(경총) 회장은 2026년 12월 17일 법으로 정년을 높이기에 앞서 임금체계부터 손봐야 한다고 주장했다. 정년만 늘리면 청년 채용이 줄 수 있다는 것이 재계의 논리다. 노동계는 퇴직과 연금 사이의 소득 공백을 들어 65세 법정 정년을 요구한다. ">
+<meta property="og:description" content="손경식 한국경영자총협회(경총) 회장은 2026년 12월 17일 법으로 정년을 높이기에 앞서 임금체계부터 손봐야 한다고 주장했다. 정년만 늘리면 청년 채용이 줄 수 있다는 것이 재계의 논리다. 노동계는 퇴직과 연금 사이의 소득 공백을 들어 65세 법정 정년을 요구한다. ">
+<meta property="og:image" content="https://thevivatimes.com/img/3413648a/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3413648a/photo.jpg">
+<meta name="twitter:title" content="손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장">
+<meta property="article:published_time" content="2026-12-22T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-22T18:20:48+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장", "description": "손경식 한국경영자총협회(경총) 회장은 2026년 12월 17일 법으로 정년을 높이기에 앞서 임금체계부터 손봐야 한다고 주장했다. 정년만 늘리면 청년 채용이 줄 수 있다는 것이 재계의 논리다. 노동계는 퇴직과 연금 사이의 소득 공백을 들어 65세 법정 정년을 요구한다. ", "datePublished": "2026-12-22T09:00:00+09:00", "dateModified": "2026-12-22T18:20:48+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261222-3413648a"}, "url": "https://thevivatimes.com/posts/2026/20261222-3413648a", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3282, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3413648a/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장", "item": "https://thevivatimes.com/posts/2026/20261222-3413648a"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261222-3413648a</p><h1>손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 22일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a&amp;text=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a&amp;title=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5&amp;body=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2022년 10월 서울에서 촬영한 손경식 회장(오른쪽)" height="800" src="/img/3413648a/photo.jpg" width="1200"/><figcaption>2022년 10월 서울에서 촬영한 손경식 회장(오른쪽)<br/>사진: Bundesministerium für europäische und internationale Angelegenheiten · <a href="https://commons.wikimedia.org/wiki/File:MGR3271_(52451484838).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">손경식 한국경영자총협회(경총) 회장은 2026년 12월 17일 법으로 정년을 높이기에 앞서 임금체계부터 손봐야 한다고 주장했다. 정년만 늘리면 청년 채용이 줄 수 있다는 것이 재계의 논리다. 노동계는 퇴직과 연금 사이의 소득 공백을 들어 65세 법정 정년을 요구한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">손경식 회장은 12월 17일 무엇을 말했나</a></li><li><a href="#s2">정년연장은 왜 임금체계와 맞물리나</a></li><li><a href="#s3">은행원에서 경제단체장까지 어떻게 걸어왔나</a></li><li><a href="#s4">노동계는 무엇이라고 반박하나</a></li><li><a href="#s5">한국은행 자료는 어느 쪽에 힘을 싣나</a></li><li><a href="#s6">손 회장은 어떤 원칙으로 일하나</a></li><li><a href="#s7">정년연장 법안은 앞으로 어떻게 되나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>손 회장은 1939년생으로 CJ그룹 회장과 사용자(기업) 단체인 경총의 회장을 함께 맡고 있다.</li><li>그의 대안은 임금체계 개편과 퇴직 후 재고용을 비롯한 다양한 계속고용 방식이다.</li><li>2026년 12월 20일 당정협의 뒤 정년연장 법안의 연내 처리는 불투명해졌다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>경총</b>: 노사관계에서 기업 쪽 의견을 대표하는 경제단체인 한국경영자총협회의 줄임말이다.</li><li><b>연공급</b>: 맡은 일이나 성과보다 근무한 햇수에 따라 임금이 오르는 임금체계를 말한다.</li><li><b>계속고용</b>: 재고용, 정년연장, 정년폐지 같은 방법으로 정년 무렵의 직원을 더 일하게 하는 일이다.</li></ul></div>
+<h2 id="s1">손경식 회장은 12월 17일 무엇을 말했나</h2><p>손 회장은 국회의원회관에서 열린 일자리 심포지엄 축사에서 “법으로 정년 연령을 높이는 논의에 앞서, 임금체계 개편과 다양한 계속고용 방식 등 기업이 고령자와 청년을 함께 고용할 수 있는 여건을 충분히 마련하는 것이 중요하다”고 말했다(경총 보도자료).</p><p>고령자가 더 오래 일할 환경이 필요하다는 데는 공감한다고 했다. 다만 청년 취업자가 수십 개월째 줄고 있다며 한 세대를 위한 해법이 다른 세대의 부담이 돼서는 안 된다고 지적했다.</p>
+<h2 id="s2">정년연장은 왜 임금체계와 맞물리나</h2><p>현행 법정 정년은 60세다. 근속연수에 따라 임금이 오르는 구조에서 정년만 늘리면 기업의 인건비 부담이 커지고, 그만큼 새로 뽑을 여력이 줄 수 있다는 것이 재계의 설명이다.</p><p>경총 등 경제6단체는 12월 14일 공동성명에서 혜택이 대기업·공공기관 정규직에 몰리고, 국민연금을 받기 전 소득 공백은 연금개혁과 함께 풀어야 한다고 주장했다.</p>
+<h2 id="s3">은행원에서 경제단체장까지 어떻게 걸어왔나</h2><p>서울에서 자란 그는 초등학교 때 전쟁이 터져 경남 밀양과 부산으로 피란했고, 천막 임시학교에서 공부를 이어 갔다. 서울대 법대를 나와 1961년 한일은행에 들어갔다(서울신문 인터뷰).</p><p>전환점은 1968년이었다. 미국에서 경영학 석사(MBA)를 마친 그는 이병철 삼성 창업회장의 부름으로 비서실에 합류했다. 이후 삼성화재 부회장을 거쳐 CJ 경영을 맡았고, 2005년부터 2013년까지는 대한상공회의소 회장을 지냈다.</p>
+<h3>손경식 회장 생애 연표</h3><table><tr><th>연도</th><th>일</th></tr><tr><td>1939년</td><td>출생</td></tr><tr><td>1961년</td><td>서울대 법대 졸업, 한일은행 입사</td></tr><tr><td>1968년</td><td>미국 오클라호마주립대 MBA, 삼성 합류</td></tr><tr><td>1991년</td><td>삼성화재 대표이사 부회장</td></tr><tr><td>1995년</td><td>CJ그룹 회장</td></tr><tr><td>2005~2013년</td><td>대한상공회의소 회장</td></tr><tr><td>2013년</td><td>국민훈장 무궁화장</td></tr><tr><td>2018년</td><td>경총 회장 취임</td></tr><tr><td>2026년</td><td>경총 회장 재선임</td></tr></table>
+<h2 id="s4">노동계는 무엇이라고 반박하나</h2><p>한국노총과 민주노총은 11월 25일 국회 앞 기자회견에서 퇴직 후 재고용 대신 65세 법정 정년을 보장하고 청년 일자리 대책을 함께 마련하라고 요구했다(파이낸셜뉴스).</p><p>임금체계를 손보는 방식도 쟁점이다. 여당 특위안은 연장 구간에 한해 근로자 과반 동의 없이 의견을 듣는 것만으로 임금이나 직무를 조정할 수 있게 했다. 노동계는 이 특례가 임금 삭감 수단이 될 수 있다고 반발한다(이투데이).</p>
+<h2 id="s5">한국은행 자료는 어느 쪽에 힘을 싣나</h2><p>2025년 4월 한국은행 BOK 이슈노트는 2016년 임금체계 조정 없이 시행된 정년연장이 고령층 고용을 늘렸지만, 혜택이 노조가 있는 대기업 일자리에 집중되고 청년고용 위축 같은 부작용을 낳았다고 분석했다.</p><p>반면 2026년 12월 한국은행이 국회에 낸 외부 공동연구는 65세 정년이 후생과 재정에 이롭다고 추산했다. 이 연구에는 청년 채용 감소 가능성이 반영되지 않았고, 한국은행은 공식 입장이 아니라고 설명했다(헤럴드경제).</p>
+<h2 id="s6">손 회장은 어떤 원칙으로 일하나</h2><p>그는 2024년 서울신문 인터뷰에서 좌우명이 “모든 일에 최선을 다한다”라고 밝혔다. 존경하는 기업인으로는 가까이에서 일한 이병철 회장을 먼저 꼽았다. 경영과 산업 현장에서 합리성을 넘어서는 가치는 없다는 말도 했다.</p><p>그의 정년 주장을 가늠할 때는 다음을 함께 보면 된다.</p>
+<ul><li>임금체계를 바꾸는 절차에 노동자 동의가 필요한지</li><li>재고용 대상을 누가, 어떤 기준으로 정하는지</li><li>청년 채용과 중소기업 근로자 대책이 담기는지</li></ul>
+<h2 id="s7">정년연장 법안은 앞으로 어떻게 되나</h2><p>민주당 특위안대로라면 정년은 2029년 61세를 시작으로 2년마다 1세씩 올라 2037년 65세에 이를 전망이다. 그러나 12월 20일 고위당정협의 뒤 연내 통과 가능성은 매우 낮다는 평가가 나왔다(파이낸셜뉴스).</p><p>손 회장은 2026년 2월 24일 만장일치로 재선임돼 임기 2년의 경총 회장직을 이어 간다. 그는 17일 “경영계도 열린 자세로 그 논의에 함께 하겠다”고 말했다. 내년 논의에서는 임금 특례의 범위와 재고용 조건이 지켜볼 지점이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>손경식 회장의 학력은 어떻게 되나요?</h3><p>서울대 법과대학을 졸업했고 1968년 미국 오클라호마주립대 대학원에서 경영학 석사를 받았다(서울대 소개 자료).</p><h3>정년을 늘리는 것 자체에 반대하나요?</h3><p>고령자가 더 오래 일해야 한다는 데는 공감한다고 밝혔다. 반대하는 것은 임금체계 개편 같은 준비 없이 법정 정년부터 높이는 방식이다.</p><h3>손 회장은 지금 어떤 직함을 갖고 있나요?</h3><p>CJ그룹 회장이자 한국경영자총협회 회장이다. 경총 회장은 2018년부터 맡고 있다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>정년을 늘릴 때 임금 조정의 부담은 누가 어떻게 나눠야 합니까?</li><li>청년 채용을 지키면서 소득 공백을 메울 방법은 무엇입니까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.kefplaza.com/web/pages/gc79582b.do?bbsId=0001&amp;bbsFlag=View&amp;nttId=19439" rel="nofollow">한국경영자총협회 보도자료, 「손경식 경총 회장, 국회노동포럼 심포지엄 축사」, 2026-12-17</a></li><li><a href="https://www.fnnews.com/news/202612170853161162" rel="nofollow">파이낸셜뉴스, 「손경식 경총 회장, 정년연장 앞서 세대 상생 강조」, 2026-12-17</a></li><li><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=10090795&amp;menuNo=200433&amp;programType=newsData&amp;relate=Y&amp;depth=200433" rel="nofollow">한국은행, 「BOK 이슈노트 제2025-8호 초고령사회와 고령층 계속근로 방안」, 2025-04</a></li><li><a href="https://www.snu.ac.kr/about/winners/contribution/2025/618" rel="nofollow">서울대학교, 「발전공로상 손경식 선생 소개」, 2025-01-01</a></li><li><a href="https://seoul.co.kr/news/plan/monday-interview/2024/08/05/20240805010001" rel="nofollow">서울신문, 「[묻고 답하고 통하다] 재계 큰어른 손경식 경총 회장」, 2024-08-05</a></li><li><a href="https://www.etoday.co.kr/news/view/2660315" rel="nofollow">이투데이, 「경제6단체 65세 정년연장 입법 중단해야」, 2026-12-14</a></li><li><a href="https://www.etoday.co.kr/news/view/2655823" rel="nofollow">이투데이, 「취업규칙 특례 노사 모두 반발」, 2026-12-02</a></li><li><a href="https://www.fnnews.com/news/202611251031476089" rel="nofollow">파이낸셜뉴스, 「양대노총, 정년연장 결단 촉구 기자회견」, 2026-11-25</a></li><li><a href="https://biz.heraldcorp.com/article/10968654" rel="nofollow">헤럴드경제, 「한은 65세 정년 공동연구, 청년 고용 영향 빠져」, 2026-12-14</a></li><li><a href="https://www.fnnews.com/news/202612201814001931" rel="nofollow">파이낸셜뉴스, 「연내 처리 물 건너간 정년연장」, 2026-12-20</a></li><li><a href="https://core.asiae.co.kr/article/2026022409252739837" rel="nofollow">아시아경제, 「손경식 경총 회장 5연임」, 2026-02-24</a></li></ul>
+<p class="src">최종 확인 2026-12-22. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#손경식 #경총 #CJ그룹 #정년연장 #임금체계 #재고용 #청년고용</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a&amp;text=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a&amp;title=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5&amp;body=%EC%86%90%EA%B2%BD%EC%8B%9D%20%EA%B2%BD%EC%B4%9D%20%ED%9A%8C%EC%9E%A5%20%E2%80%94%20%EC%A0%95%EB%85%84%EC%97%B0%EC%9E%A5%20%EC%95%9E%EC%84%9C%20%EC%9E%84%EA%B8%88%EC%B2%B4%EA%B3%84%EB%A5%BC%20%EB%A8%BC%EC%A0%80%20%EB%B0%94%EA%BF%94%EC%95%BC%20%ED%95%9C%EB%8B%A4%EB%8A%94%20%EC%A3%BC%EC%9E%A5%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261222-3413648a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261217-89c5f845"><img style="object-position:50% 0%" src="/img/89c5f845/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">이재현 CJ그룹 회장 — &#x27;하고잡이&#x27; 인재론과 AI·M&amp;A 투자 확대<span class="rc">인물의 스토리 · 2026-12-17</span></span></a></li><li><a href="/posts/2026/20261217-f12f55a8"><img style="object-position:31% 30%" src="/img/f12f55a8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">장인화 포스코그룹 회장, 연임 도전 공식화 — 철강 불황 속 2년 성과와 선임 절차<span class="rc">인물의 스토리 · 2026-12-17</span></span></a></li><li><a href="/posts/2026/20261222-6e430594"><img style="object-position:0% 30%" src="/img/6e430594/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김태호 의원 &quot;장동혁 지도부 총사퇴하면 국회의원직 내려놓겠다&quot;…4선 이력<span class="rc">인물의 스토리 · 2026-12-22</span></span></a></li><li><a href="/posts/2026/20261212-871dc878"><img src="/img/871dc878/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조원태 — 대한항공·아시아나 통합과 한진칼 최대주주 탈환<span class="rc">인물의 스토리 · 2026-12-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
