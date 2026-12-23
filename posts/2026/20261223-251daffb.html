@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261223-251daffb">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261223-251daffb">
+<meta property="og:title" content="⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="족저근막염은 발뒤꿈치에서 발가락으로 이어지는 질긴 띠에 무리가 가해져 아침 첫발이 아픈 병이다. 미국정형외과학회(AAOS)는 환자의 90% 넘게가 단순한 치료를 시작한 지 10개월 안에 좋아진다고 설명한다. 코크란 고찰에서 스테로이드 주사가 통증을 조금 줄일 수 있는 ">
+<meta property="og:description" content="족저근막염은 발뒤꿈치에서 발가락으로 이어지는 질긴 띠에 무리가 가해져 아침 첫발이 아픈 병이다. 미국정형외과학회(AAOS)는 환자의 90% 넘게가 단순한 치료를 시작한 지 10개월 안에 좋아진다고 설명한다. 코크란 고찰에서 스테로이드 주사가 통증을 조금 줄일 수 있는 ">
+<meta property="og:image" content="https://thevivatimes.com/img/251daffb/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/251daffb/01.jpg">
+<meta name="twitter:title" content="⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽">
+<meta property="article:published_time" content="2026-12-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T14:54:20+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽", "description": "족저근막염은 발뒤꿈치에서 발가락으로 이어지는 질긴 띠에 무리가 가해져 아침 첫발이 아픈 병이다. 미국정형외과학회(AAOS)는 환자의 90% 넘게가 단순한 치료를 시작한 지 10개월 안에 좋아진다고 설명한다. 코크란 고찰에서 스테로이드 주사가 통증을 조금 줄일 수 있는 ", "datePublished": "2026-12-23T09:00:00+09:00", "dateModified": "2026-12-23T14:54:20+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261223-251daffb"}, "url": "https://thevivatimes.com/posts/2026/20261223-251daffb", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6801, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/251daffb/01.jpg", "width": 1200, "height": 713}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 5}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽", "item": "https://thevivatimes.com/posts/2026/20261223-251daffb"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261223-251daffb</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 5편 / 전체 40편</p><h1>⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 23일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb&amp;text=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb&amp;title=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD&amp;body=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">족저근막염은 발뒤꿈치에서 발가락으로 이어지는 질긴 띠에 무리가 가해져 아침 첫발이 아픈 병이다. 미국정형외과학회(AAOS)는 환자의 90% 넘게가 단순한 치료를 시작한 지 10개월 안에 좋아진다고 설명한다. 코크란 고찰에서 스테로이드 주사가 통증을 조금 줄일 수 있는 기간은 한 달까지였고, 근거 수준도 낮았다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">아침 첫발이 찌릿하다면, 대부분은 시간이 편이다</a></li><li><a href="#s2">발바닥의 띠에 무슨 일이 생기나</a></li><li><a href="#s3">X선에 '뼈 가시'가 보이면 그게 원인일까</a></li><li><a href="#s4">지난 몇 해의 시험이 바꿔 놓은 것들</a></li><li><a href="#s5">흔한 오해 다섯 가지, 지금 의학의 답</a></li><li><a href="#s6">주사·충격파·수술, 어디까지 확인됐나</a></li><li><a href="#s7">집에서 할 일, 병원에 물을 것, 바로 가야 할 때</a></li><li><a href="#s8">아직 모르는 것, 누가 오래 가는가</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>족저근막염의 대표 증상은 자고 일어나거나 오래 앉았다가 내딛는 첫발의 뒤꿈치 통증이다.</li><li>AAOS는 90% 넘는 환자가 단순한 치료를 시작한 지 10개월 안에 좋아진다고 설명한다.</li><li>영국스포츠의학저널의 권고안은 테이핑·스트레칭·맞춤 교육을 기본 치료로 삼았다.</li><li>스테로이드 주사는 단기 통증을 조금 줄일 수 있지만 근막 파열 위험이 있다.</li><li>발뒤꿈치뼈에 가시처럼 자란 뼈(골극)는 통증의 원인이 아니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>족저근막</b>: 발바닥에서 뒤꿈치뼈와 발가락 쪽을 이어 발의 아치를 받치는 질긴 띠다.</li><li><b>골극</b>: 뼈 가장자리에 가시처럼 덧자란 작은 뼈로, 뒤꿈치에 생긴 것을 흔히 '발뒤꿈치 가시'라 부른다.</li><li><b>체외충격파(ESWT)</b>: 몸 밖에서 높은 에너지의 음파를 아픈 부위에 보내는 치료다.</li><li><b>거짓 치료 대조</b>: 한쪽에는 겉모양만 같은 가짜 치료를 해 진짜 치료의 효과와 기대 효과를 가르는 시험 방법이다.</li></ul></div>
+<figure><img alt="⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽" height="713" loading="lazy" src="/img/251daffb/01.jpg" width="1200"/><figcaption>공원에서 달리는 사람들의 다리와 운동화 (Ed Yourdon 촬영, CC BY-SA 2.0)</figcaption></figure>
+<h2 id="s1">아침 첫발이 찌릿하다면, 대부분은 시간이 편이다</h2><p>아침에 일어나 첫발을 디디는 순간 뒤꿈치가 찌르듯 아프다가 몇 분 걸으면 누그러진다면 족저근막염을 먼저 떠올린다. 영국 국민보건서비스(NHS)는 쉬었다가 걷기 시작할 때 훨씬 아프고, 오래 서 있거나 걷고 달리면 다시 심해지는 것을 특징으로 든다. AAOS는 90% 넘는 환자가 단순한 치료를 시작한 지 10개월 안에 좋아진다고 설명한다. 나머지는 그보다 오래 고생한다.</p><p>「2026 의학 노트」 다섯 번째 회는 족저근막염이다. 근거 수준은 치료마다 갈린다. 스트레칭·교육·테이핑을 기본으로 하는 관리는 '유망', 깔창은 '효과가 작고 기간이 제한적', 충격파는 '엇갈림'이다. 스테로이드 주사는 단기 통증을 조금 줄이는 정도라는 낮은 근거만 있다.</p>
+<figure><img alt="⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽" height="1200" loading="lazy" src="/img/251daffb/02.jpg" width="1200"/><figcaption>발바닥의 족저근막 위치를 보여 주는 그림 (InjuryMap, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s2">발바닥의 띠에 무슨 일이 생기나</h2><p>족저근막은 뒤꿈치뼈에서 발 앞쪽까지 뻗어 발의 아치를 받치는 질긴 띠다. AAOS에 따르면 걷고 달릴 때 큰 힘을 흡수하도록 생겼지만, 지나친 압력이 이어지면 띠가 상하거나 미세하게 찢어지고 염증 반응이 뒤따라 뒤꿈치 통증이 된다. 질병관리청 국가건강정보포털도 반복적인 손상과 과부하를 원인으로 꼽고, 과사용과 평발·요족(발바닥 아치가 지나치게 높은 발), 근력 저하, 전신질환을 배경으로 든다.</p><p>NHS와 AAOS가 드는 위험 요인은 겹친다. 40~60세, 갑자기 늘린 운동량, 딱딱한 바닥에서 오래 서 있거나 뛰는 일, 뻣뻣한 종아리, 쿠션이나 받침이 부족한 신발, 과체중이다. 다만 AAOS는 대부분의 경우 뚜렷한 원인 없이 생긴다고도 설명한다.</p><p>진단은 대개 증상을 듣고 뒤꿈치를 눌러 보는 진찰로 한다. MRI나 초음파는 흔히 쓰지 않는다(AAOS).</p>
+<h2 id="s3">X선에 '뼈 가시'가 보이면 그게 원인일까</h2><p>뒤꿈치 X선에서 가시 모양의 뼈(골극)가 보이면 그것이 살을 찔러 아프다고 여기기 쉽다. AAOS는 뒤꿈치에 골극이 있는 사람 대부분은 통증이 없고, 족저근막염 통증은 골극 때문이 아니므로 뼈를 떼지 않고 치료할 수 있다고 분명히 말한다. 골극은 띠가 붙는 자리에 오래 당기는 힘이 걸려 생긴 흔적일 수 있다.</p><p>확인할 것은 오히려 신경이나 뼈에 다른 문제가 없는지다. NHS는 발이 저리거나 감각이 둔하면, 또 당뇨병이 있으면서 발이 아프면 진료를 받으라고 안내한다.</p>
+<h2 id="s4">지난 몇 해의 시험이 바꿔 놓은 것들</h2><p>무작위 시험들은 깔창과 주사에 거는 기대를 낮췄다. 2006년 의학 학술지 「아카이브스 오브 인터널 메디신」에 실린 135명 시험에서 깔창은 3개월째 기능을 조금 낫게 했지만, 12개월째에는 겉모양만 같은 가짜 깔창과 뚜렷한 차이가 없었다. 맞춤 깔창과 기성품의 효과는 비슷했다.</p><p>2018년 영국스포츠의학저널(BJSM)의 메타분석은 19개 시험 1660명을 모았다. 깔창이 가짜 깔창보다 통증을 덜어 준 근거는 7~12주 구간에서 중간 수준이었고, 그 크기가 생활에서 느낄 만큼인지는 불확실했다. 처음 6주와 13주 이후에는 근거 수준이 매우 낮아 효과를 확인하지 못했다.</p><p>2023년 BJSM에 실린 180명 무작위 시험은 설명과 뒤꿈치 패드만, 여기에 근력 운동 추가, 다시 스테로이드 주사까지 더한 세 무리를 비교했다. 12주째 주사까지 받은 무리가 통계상 약간 나았지만, 연구진이 미리 정한 '의미 있는 차이'에는 어느 시점에서도 못 미쳤다. 2024년 같은 학술지에 실린 시험은 200명 모두에게 설명과 맞춤 깔창을 준 뒤 방사형 충격파, 가짜 충격파, 운동을 각각 더해 비교했는데, 6개월째 통증 감소에 차이가 없었다.</p>
+<h2 id="s5">흔한 오해 다섯 가지, 지금 의학의 답</h2><p>자주 도는 말을 지금의 근거와 나란히 놓았다.</p>
+<ul><li>무조건 쉬기만 하면 낫는다(오해) → 아프게 하는 활동은 줄이되, 종아리·발바닥 스트레칭과 발에 부담이 적은 자전거·수영으로 몸은 움직인다(사실)</li><li>푹신한 신발일수록 좋다(오해) → NHS는 쿠션 있는 뒤꿈치와 아치 받침이 있는 신발을 권하고, 슬리퍼와 맨발 걷기는 피하라고 한다(사실)</li><li>뒤꿈치 뼈 가시가 통증의 원인이다(오해) → 골극이 있어도 아프지 않은 사람이 대부분이며 통증 원인이 아니다(사실)</li><li>주사 한 번이면 끝난다(오해) → 주사의 이득은 짧고 작으며 근막 파열 위험도 따른다(사실)</li><li>비싼 맞춤 깔창이라야 효과가 있다(오해) → 135명 시험과 메타분석에서 맞춤 깔창과 기성품의 차이는 확인되지 않았다(사실)</li></ul>
+<h3>족저근막염 치료법과 지금의 근거 (NHS, AAOS, BJSM 권고안·시험, 코크란 고찰 종합)</h3><table><tr><th>치료</th><th>확인된 것</th><th>한계</th></tr><tr><td>스트레칭·교육·테이핑</td><td>권고안의 기본 치료</td><td>효과의 크기와 지속 기간은 연구마다 다름</td></tr><tr><td>깔창</td><td>7~12주 통증이 가짜 깔창보다 조금 덜함</td><td>1년째 차이는 뚜렷하지 않고 맞춤·기성품 비슷</td></tr><tr><td>스테로이드 주사</td><td>한 달까지 통증이 조금 줄 수 있음(낮은 근거)</td><td>이후 차이 없음, 근막 파열 위험</td></tr><tr><td>체외충격파</td><td>권고안은 다음 단계로 제시</td><td>시험 결과 엇갈림, AAOS는 불분명하다고 평가</td></tr><tr><td>수술</td><td>오래 낫지 않는 일부가 대상</td><td>만성 통증이 남을 수 있음</td></tr></table>
+<h2 id="s6">주사·충격파·수술, 어디까지 확인됐나</h2><p>코크란 연합이 2017년 낸 고찰은 39개 연구 2,492명을 살폈다. 가짜 약이나 무치료와 비교한 8개 시험(724명)에서 스테로이드 주사는 한 달까지 통증을 조금 줄일 수 있었지만 근거 수준이 낮았고, 1~6개월에는 차이가 없었다. 주사를 맞은 699명 가운데 근막 파열은 2건 보고됐다. 부작용 보고가 빠졌을 수 있어 위험이 더 높을 가능성도 배제하지 못했다. AAOS도 주사가 근막을 약하게 해 파열을 부를 수 있어 횟수를 제한하거나 피할 수 있다고 설명한다.</p><p>2021년 BJSM의 권고안은 51개 시험 4,351명의 자료에 국제 전문가 인터뷰와 환자 설문을 더했다. 테이핑, 발바닥 근막 스트레칭, 맞춤 교육과 신발 조언을 기본으로 삼고, 좋아지지 않으면 충격파, 그다음 맞춤 깔창을 단계적으로 더하라는 내용이다. 그러나 AAOS는 충격파의 결과가 엇갈려 도움이 되는지 분명하지 않다고 본다. 위 200명 시험처럼 가짜 치료와 비교해 차이가 없던 결과도 있다.</p><p>수술은 드물게 쓴다. AAOS는 12개월 동안 적극적인 비수술 치료를 했는데도 낫지 않을 때를 주된 대상으로 설명한다. 치료를 언제 더할지는 의사와 상의해 정해야 한다.</p>
+<h2 id="s7">집에서 할 일, 병원에 물을 것, 바로 가야 할 때</h2><p>AAOS가 안내하는 두 가지 스트레칭은 이렇다. 종아리 스트레칭은 벽을 짚고 아픈 다리의 무릎을 편 채 뒤꿈치를 바닥에 붙이고 골반을 앞으로 밀어 10초 버티기를 20번 되풀이한다. 발바닥 스트레칭은 앉아서 아픈 발을 반대쪽 무릎에 올리고 발가락을 몸 쪽으로 천천히 당겨 10초씩 20번 한다. 아침에 일어서기 전에 하는 것이 좋다고 한다. 아프면 멈춘다.</p><p>근력 운동도 선택지다. 48명을 무작위로 나눈 시험에서, 발가락 밑에 수건을 말아 받치고 한 발로 뒤꿈치를 천천히 들어 올리는 운동을 이틀에 한 번 한 무리가 3개월째 스트레칭 무리보다 증상 점수가 더 좋았다. 다만 1·6·12개월째에는 차이가 없었고 규모가 작았다.</p><p>생활에서는 과체중이면 체중을 줄이고, 오래 서 있거나 걷는 일을 나눠 쉬며, 낡은 운동화는 바꾼다. NHS는 아픈 부위에 수건으로 싼 얼음을 한 번에 20분까지 대 보라고 안내한다. 진통제를 쓸 때는 약사·의사에게 묻는다. AAOS는 먹는 소염진통제를 한 달 넘게 쓰기 전에 의사와 상의하라고 한다.</p><p>병원에서는 ① 족저근막염이 맞는지, 신경 눌림·피로골절은 아닌지 ② 스트레칭과 근력 운동을 어떻게 할지 ③ 깔창이 필요하면 기성품으로 충분한지 ④ 주사를 고려한다면 이득과 파열 위험이 얼마인지를 묻는다. NHS는 통증이 심해 일상이 어렵거나, 점점 나빠지거나 자주 되풀이되거나, 스스로 관리한 지 2주가 지나도 낫지 않으면 진료를 받으라고 권한다. NHS 뒤꿈치 통증 안내는 다칠 때 '뚝' 또는 '툭' 하는 소리가 나며 갑자기 심하게 아프고 붓고 걷기 어려우면 뒤꿈치뼈 골절이나 아킬레스건 파열일 수 있다고 본다. 골절이 의심되면 스스로 다루지 말고 곧바로 의료기관에 연락해야 한다.</p>
+<h2 id="s8">아직 모르는 것, 누가 오래 가는가</h2><p>왜 누구는 몇 달 만에 낫고 누구는 해를 넘기는지는 아직 잘 모른다. 이 충격파 시험의 참가자 200명을 1년 따라간 분석에서는 양쪽 발이 모두 아픈 사람이 회복이 더디고 6~12개월 사이에 좋아지지 않는 경향이 있었다. 충격파처럼 결과가 엇갈리는 치료는 더 큰 시험이 필요하다. 이 연재는 개인 진단·처방을 대신하지 않는다. 다음 회는 전립선 비대증이다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>족저근막염은 그냥 두면 낫나요?</h3><p>많은 사람이 시간이 지나며 좋아지지만 몇 달이 걸린다. 학회 설명의 90%라는 수치는 방치가 아니라 단순한 치료를 시작한 경우다.</p><h3>주사를 맞아도 되나요?</h3><p>단기 통증을 조금 줄일 수 있지만 효과가 오래가지 않고 근막 파열 위험이 있다. 이득과 위험을 의사와 따져 정하는 것이 좋다.</p><h3>맞춤 깔창을 꼭 해야 하나요?</h3><p>시험에서는 맞춤 깔창과 기성품의 차이가 확인되지 않았다. 필요 여부는 발 모양과 증상을 보고 상의해 정한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 통증은 아침 첫발과 오래 앉은 뒤에 가장 심한가</li><li>최근 운동량·서 있는 시간·신발이 달라진 적이 있는가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://orthoinfo.aaos.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/" rel="nofollow">미국정형외과학회(AAOS) OrthoInfo, 「Plantar Fasciitis and Bone Spurs」, 2025-01-01</a></li><li><a href="https://www.nhs.uk/conditions/plantar-fasciitis/" rel="nofollow">영국 국민보건서비스(NHS), 「Plantar fasciitis」, 2025-02-14</a></li><li><a href="https://www.nhs.uk/symptoms/foot-pain/heel-pain/" rel="nofollow">영국 국민보건서비스(NHS), 「Heel pain」, 2025-04-01</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5975" rel="nofollow">질병관리청 국가건강정보포털, 「족저근막염」, 2026-12-23</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33785535+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">British Journal of Sports Medicine(Europe PMC 초록), 「Management of plantar heel pain: a best practice guide informed by a systematic review, expert clinical reasoning and patient values」, 2021-10-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28602048+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">코크란 체계적 고찰(Europe PMC 초록), 「Injected corticosteroids for treating plantar heel pain in adults」, 2017-06-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28935689+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">British Journal of Sports Medicine(Europe PMC 초록), 「Foot orthoses for plantar heel pain: a systematic review and meta-analysis」, 2018-03-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A16801514+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Archives of Internal Medicine(Europe PMC 초록), 「Effectiveness of foot orthoses to treat plantar fasciitis: a randomized trial」, 2006-06-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37414460+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">British Journal of Sports Medicine(Europe PMC 초록), 「Does a corticosteroid injection plus exercise or exercise alone add to the effect of patient advice and a heel cup for patients with plantar fasciopathy?」, 2023-09-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38904119+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">British Journal of Sports Medicine(Europe PMC 초록), 「Radial ESWT, sham-rESWT or exercise with advice plus customised foot orthoses for plantar fasciopathy: a sham-controlled trial」, 2024-08-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25145882+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Scandinavian Journal of Medicine &amp; Science in Sports(Europe PMC 초록), 「High-load strength training improves outcome in patients with plantar fasciitis」, 2015-06-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40671207+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Foot and Ankle Research(Europe PMC 초록), 「One-Year Trajectory of Pain, Function, and Health-Related Quality of Life in Patients With Plantar Fasciopathy」, 2025-07-01</a></li></ul>
+<p class="src">최종 확인 2026-12-23. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#족저근막염 #발뒤꿈치통증 #아침첫발통증 #스트레칭 #깔창 #체외충격파 #스테로이드주사 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb&amp;text=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb&amp;title=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD&amp;body=%E2%91%A4%20%EC%A1%B1%EC%A0%80%EA%B7%BC%EB%A7%89%EC%97%BC%2090%25%20%EB%84%98%EA%B2%8C%20%EC%88%98%EC%88%A0%20%EC%97%86%EC%9D%B4%20%ED%98%B8%EC%A0%84%E2%80%A6%EC%8A%A4%ED%85%8C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%82%AC%20%EC%9D%B4%EB%93%9D%EC%9D%80%20%ED%95%9C%20%EB%8B%AC%20%EC%95%88%EC%AA%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-251daffb">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261221-b721791d" rel="prev">← ④ 오십견 &#x27;저절로 완치&#x27; 근거 약해…수술도 물리치료보다 뚜렷</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 5편<ol class="eps" start="3"><li><a href="/posts/2026/20261221-4e05522f">3편 · ③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사</a></li><li><a href="/posts/2026/20261221-b721791d">4편 · ④ 오십견 &#x27;저절로 완치&#x27; 근거 약해…수술도 물리치료보다 뚜렷이 낫지 않</a></li><li><strong><a href="/posts/2026/20261223-251daffb">5편 · ⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261221-4e05522f"><img src="/img/4e05522f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% <span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261218-3d327af2"><img src="/img/3d327af2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 당화혈색소 5.7%부터 당뇨 전단계…단 음식보다 체중·운동이 발생 58% 줄여<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20261221-1e3705cd"><img src="/img/1e3705cd/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해<span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261002-64532682"><img src="/img/64532682/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">다리에 쥐가 날 때, 원인과 대처법 그리고 병원에 가야 할 신호<span class="rc">건강과 의학 · 2026-10-02</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
