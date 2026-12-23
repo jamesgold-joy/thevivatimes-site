@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261223-bd9cee56">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261223-bd9cee56">
+<meta property="og:title" content="FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 식품의약국(FDA)은 2026년 12월 15일 피를 한 번 뽑아 여러 암의 신호를 찾는 검사 ‘갤러리(Galleri)’를 승인했다. 그러나 임상시험에서 이 검사가 12개월 안에 진단된 암을 찾아낸 비율은 31.6~35.0%였다. 음성이 나와도 암이 없다는 뜻이 아">
+<meta property="og:description" content="미국 식품의약국(FDA)은 2026년 12월 15일 피를 한 번 뽑아 여러 암의 신호를 찾는 검사 ‘갤러리(Galleri)’를 승인했다. 그러나 임상시험에서 이 검사가 12개월 안에 진단된 암을 찾아낸 비율은 31.6~35.0%였다. 음성이 나와도 암이 없다는 뜻이 아">
+<meta property="og:image" content="https://thevivatimes.com/img/bd9cee56/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/bd9cee56/photo.jpg">
+<meta name="twitter:title" content="FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아">
+<meta property="article:published_time" content="2026-12-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T15:12:10+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아", "description": "미국 식품의약국(FDA)은 2026년 12월 15일 피를 한 번 뽑아 여러 암의 신호를 찾는 검사 ‘갤러리(Galleri)’를 승인했다. 그러나 임상시험에서 이 검사가 12개월 안에 진단된 암을 찾아낸 비율은 31.6~35.0%였다. 음성이 나와도 암이 없다는 뜻이 아", "datePublished": "2026-12-23T09:00:00+09:00", "dateModified": "2026-12-23T15:12:10+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261223-bd9cee56"}, "url": "https://thevivatimes.com/posts/2026/20261223-bd9cee56", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 3662, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/bd9cee56/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아", "item": "https://thevivatimes.com/posts/2026/20261223-bd9cee56"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261223-bd9cee56</p><h1>FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 23일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56&amp;text=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56&amp;title=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84&amp;body=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="팔 정맥에서 검사용 혈액을 뽑는 모습" height="900" src="/img/bd9cee56/photo.jpg" width="1200"/><figcaption>팔 정맥에서 검사용 혈액을 뽑는 모습<br/>사진: Bobjgalindo · <a href="https://commons.wikimedia.org/wiki/File:Venipuncture.JPG" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">미국 식품의약국(FDA)은 2026년 12월 15일 피를 한 번 뽑아 여러 암의 신호를 찾는 검사 ‘갤러리(Galleri)’를 승인했다. 그러나 임상시험에서 이 검사가 12개월 안에 진단된 암을 찾아낸 비율은 31.6~35.0%였다. 음성이 나와도 암이 없다는 뜻이 아니어서 기존 암검진은 그대로 받아야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">FDA가 승인한 혈액검사는 무엇을 하나</a></li><li><a href="#s2">피 한 번으로 어떻게 암의 흔적을 찾나</a></li><li><a href="#s3">암검진은 어떻게 여기까지 왔나</a></li><li><a href="#s4">임상시험은 어디까지 확인했나</a></li><li><a href="#s5">검사 결과와 광고는 어떻게 읽어야 하나</a></li><li><a href="#s6">남은 질문과 다음 일정은 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>승인 대상은 암 의심으로 진단 검사를 받고 있지 않은 50세 이상 성인이며, 의사 처방이 필요하다.</li><li>임상시험 두 건에서 암 3건 중 약 2건은 신호가 잡히지 않았다.</li><li>영국 무작위 시험은 3·4기 암 진단을 합쳐 줄인다는 1차 목표를 이루지 못했다.</li><li>한국의 국가암검진 6대 암 항목에는 이런 혈액검사가 없다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>민감도</b>: 실제로 암이 있는 사람 가운데 검사가 양성으로 찾아내는 사람의 비율이다.</li><li><b>특이도</b>: 암이 없는 사람 가운데 검사 결과가 음성으로 바르게 나오는 사람의 비율이다.</li><li><b>메틸화</b>: DNA에 작은 화학 표지가 붙는 현상으로, 암세포는 정상 세포와 그 무늬가 다르다.</li></ul></div>
+<h2 id="s1">FDA가 승인한 혈액검사는 무엇을 하나</h2><p>여러 암을 한꺼번에 살피는 혈액검사는 2018년 8월 FDA의 ‘혁신 의료기기’ 지정을 받았고, 8년여 만인 2026년 12월 15일 승인에 이르렀다. 개발사는 미국 기업 그레일(GRAIL)이다.</p><p>FDA 승인 요약서에 따르면 검사 결과는 ‘암 신호 검출’ 또는 ‘암 신호 미검출’ 두 가지다. 신호가 잡히면 암이 어느 장기에서 시작됐을지도 예측해 알려 준다. 진단을 내리는 검사는 아니어서, 양성이면 영상 촬영이나 내시경 같은 확인 검사를 거쳐야 한다.</p>
+<h2 id="s2">피 한 번으로 어떻게 암의 흔적을 찾나</h2><p>혈액에는 세포에서 떨어져 나온 작은 DNA 조각이 떠다닌다. 이 검사는 그 조각의 메틸화 무늬를 유전자 분석 장비로 읽어 암에서 나타나는 특징이 있는지 가린다.</p><p>한계도 이 원리에서 나온다. 검출률은 병기가 높을수록 올라가고, 이른 단계의 암은 놓치기 쉽다. FDA 요약서의 1기 암 민감도는 미국·캐나다 시험 ‘패스파인더2’에서 21.4%, 영국 NHS(국민보건서비스) 시험에서 13.6%였다. 갑상선암, 뇌·척수암, 피부암 등은 잡아내는 능력이 제한적이라고 적혔다.</p>
+<h2 id="s3">암검진은 어떻게 여기까지 왔나</h2><p>한국의 국가 지원 암검진은 1999년 40세 이상 의료보호대상자의 위암·자궁경부암·유방암 검진으로 출발했다. 2017년에는 폐암 검진 시범사업이 시작됐고, 지금은 간암·대장암을 포함해 6대 암을 검진한다. 모두 암 종류마다 대상과 검사법을 따로 정한 방식이다.</p><p>한 번에 여러 암을 살피려는 새 방식은 2018년 FDA 지정, 2026년 5월 영국 시험 첫 전체 결과 공개, 9월 FDA 자문위원회, 12월 승인으로 이어졌다. 자문위원회는 이익이 위험보다 크다는 데 찬성 7명, 반대 2명, 기권 1명으로 의견이 갈렸다.</p>
+<h2 id="s4">임상시험은 어디까지 확인했나</h2><p>패스파인더2에서 민감도는 35.0%, 특이도는 99.85%였고, 양성 판정자의 77.0%가 암으로 확인됐다. NHS 시험에서는 각각 31.6%, 99.74%, 66.2%였다. 암이 없는 사람을 잘못 양성으로 판정하는 일은 드물지만, 암이 있는 사람을 놓치는 일은 흔하다는 뜻이다.</p><p>142,250명을 모은 NHS 시험에는 더 중요한 결과가 있다. 검사를 기존 검진에 더해도 3·4기를 합친 암 진단은 줄지 않아 1차 목표에 미치지 못했다. 4기 암만 따로 보면 검사를 받은 쪽이 적었지만, 이는 2차 지표의 결과다. 연구진은 추적 관찰을 이어 갈 계획이다.</p>
+<h3>세 나라의 다중암 혈액검사 지위(2026년 12월 기준, 공식 자료로 확인한 범위)</h3><table><tr><th>나라</th><th>현재 지위</th><th>기존 검진과의 관계</th></tr><tr><td>미국</td><td>12월 15일 FDA 승인, 검진 권고 지침은 없음</td><td>권고 암검진에 더해 쓰는 검사</td></tr><tr><td>영국</td><td>국가검진 도입은 검토와 근거 확인이 전제</td><td>NHS 검진에 더한 무작위 시험 뒤 추적 관찰</td></tr><tr><td>한국</td><td>국가암검진 항목에 없음</td><td>위·간·폐·대장·유방·자궁경부암을 따로 검진</td></tr></table>
+<h2 id="s5">검사 결과와 광고는 어떻게 읽어야 하나</h2><p>FDA는 음성 결과가 나와도 암이 없다고 볼 수 없다는 경고를 광고에도 눈에 띄게 표시하도록 승인 조건을 달았다. 권고 검진이 있는 암에서 그 검진 대상자를 보면 이 검사의 민감도는 17.7~28.8%에 그쳤다. 유방촬영이나 대변 검사, 저선량 CT를 대신할 수 없는 까닭이다. 새 검사 소식을 볼 때 확인할 순서는 다음과 같다.</p>
+<ul><li>민감도: 암 가운데 몇 건을 찾고 몇 건을 놓치는지</li><li>병기: 1·2기처럼 이른 암의 검출률</li><li>사망률: 병을 일찍 찾는 것을 넘어 사망을 줄였는지</li><li>지위: 규제기관 승인과 검진 지침 권고를 구분</li><li>기존 검진: 나이와 위험에 맞는 국가암검진 일정 유지</li></ul>
+<h2 id="s6">남은 질문과 다음 일정은 무엇인가</h2><p>승인으로 검증이 끝난 것은 아니다. 그레일은 60일 안에 시판 후 연구 계획서를 내야 하고, 3만 5,000명 규모의 연구에서 장기 성능과 검사 뒤 기존 검진을 계속 받는지를 추적한다. 반복 검사의 이익과 위험은 아직 확립되지 않았다.</p><p>영국 정부는 2026년 2월 국가 암 계획에서 국가검진위원회 검토와 효과·안전·가치의 근거를 전제로 이런 검사의 검진 도입을 목표로 제시했다. 미국암학회는 12월 16일 현재 미국에 이 검사를 권하는 진료지침이 없으며, 대부분 수백 달러 이상을 직접 낸다고 안내했다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>이 검사에서 음성이 나오면 암이 없다고 봐도 되나?</h3><p>아니다. 임상시험에서 12개월 안에 진단된 암의 약 3분의 2는 신호가 잡히지 않았다. FDA는 음성이어도 권고 암검진을 계속 받도록 명시했다.</p><h3>양성이 나오면 암으로 확정되나?</h3><p>아니다. 시험에서 양성 판정자가 실제 암으로 확인된 비율은 66.2~77.0%였다. 별도의 진단 검사를 받아야 암인지 알 수 있다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>암을 일찍 찾는 것과 암 사망을 줄이는 것은 어떻게 다른가?</li><li>음성 결과가 주는 안심이 검진을 미루게 만들지는 않을까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005B.pdf" rel="nofollow">미국 식품의약국(FDA), 「Summary of Safety and Effectiveness Data: Galleri (P260005)」, 2026-12-15</a></li><li><a href="https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005A.pdf" rel="nofollow">미국 식품의약국(FDA), 「PMA P260005 Approval Letter」, 2026-12-15</a></li><li><a href="https://www.nature.com/articles/s41591-026-04652-8" rel="nofollow">Nature Medicine, 「Performance of a multi-cancer early detection test in the randomized controlled NHS-Galleri trial」, 2026-09-23</a></li><li><a href="https://www.qmul.ac.uk/news/latest-news/2026/medicine-and-dentistry/fmd/major-nhs-trial-provides-new-evidence-on-multi-cancer-blood-test.html" rel="nofollow">퀸메리런던대학교(Queen Mary University of London), 「Major NHS trial provides new evidence on multi-cancer blood test」, 2026-09-23</a></li><li><a href="https://www.gov.uk/government/publications/national-cancer-plan-for-england/the-national-cancer-plan-for-england-delivering-world-class-cancer-care-accessible-version" rel="nofollow">영국 정부(GOV.UK), 「The National Cancer Plan for England: delivering world class cancer care」, 2026-02-04</a></li><li><a href="https://www.cancer.go.kr/lay1/S1T261C262/contents.do" rel="nofollow">국가암정보센터, 「국가암검진 사업: 암종별 대상자 연령기준 및 검진주기」, 2026-08-03</a></li><li><a href="https://mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=18319&amp;mid=a10503010100&amp;nPage=1436&amp;tag=" rel="nofollow">보건복지부, 「99년도 국가암관리사업 추진계획」, 1999-01-19</a></li><li><a href="https://cancer.go.kr/download.do?uuid=93d69501-8146-4193-8351-394f094d5e0d.pdf" rel="nofollow">보건복지부(국가암정보센터 게시), 「2015년 암발생률 보도자료」, 2017-12-20</a></li><li><a href="https://www.cancer.org/cancer/screening/multi-cancer-early-detection-tests.html" rel="nofollow">미국암학회(American Cancer Society), 「Multi-cancer Detection (MCD) Tests」, 2026-12-16</a></li></ul>
+<p class="src">최종 확인 2026-12-23. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#갤러리검사 #다중암검사 #혈액검사 #암검진 #FDA승인 #국가암검진</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56&amp;text=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56&amp;title=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84&amp;body=FDA%2C%20%ED%94%BC%20%ED%95%9C%20%EB%B2%88%EC%9C%BC%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%95%94%20%EC%B0%BE%EB%8A%94%20%EA%B2%80%EC%82%AC%20%EC%B2%AB%20%EC%8A%B9%EC%9D%B8%E2%80%A6%20%EB%86%93%EC%B9%98%EB%8A%94%20%EC%95%94%EB%8F%84%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-bd9cee56">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261210-c29d481f"><img src="/img/c29d481f/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">코로나·독감 동시접종, 근거와 나라별 권고 차이<span class="rc">건강과 의학 · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261223-bddf2d18"><img src="/img/bddf2d18/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">비만 주사 &#x27;세마글루타이드+카그릴린타이드&#x27; 첫 FDA 승인, 기존 약과 다른 점<span class="rc">건강과 의학 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20260722-9a3c59f7"><img src="/img/9a3c59f7/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">50·60대 근력 운동, 튼튼한 의자 하나로 근감소증 예방 시작<span class="rc">건강과 의학 · 2026-07-22</span></span></a></li><li><a href="/posts/2026/20260209-a3733817"><img src="/img/a3733817/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">디카페인 커피, 대장암 환자 사망 위험 0.71이지만 관찰 연구라 인과 단정 못 해<span class="rc">건강과 의학 · 2026-02-09</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

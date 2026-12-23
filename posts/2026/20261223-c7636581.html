@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261223-c7636581">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261223-c7636581">
+<meta property="og:title" content="AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2027년 3월 9일부터 개인정보보호위원회(개인정보위)의 심의·의결을 받은 기업·기관은 적법하게 모은 개인정보를 가명 처리하지 않은 원본으로도 AI 개발에 쓸 수 있다. 다만 세 요건을 모두 채워야 한다. 이 글의 핵심 AI 특례를 담은 개정 개인정보 보호법은 2026">
+<meta property="og:description" content="2027년 3월 9일부터 개인정보보호위원회(개인정보위)의 심의·의결을 받은 기업·기관은 적법하게 모은 개인정보를 가명 처리하지 않은 원본으로도 AI 개발에 쓸 수 있다. 다만 세 요건을 모두 채워야 한다. 이 글의 핵심 AI 특례를 담은 개정 개인정보 보호법은 2026">
+<meta property="og:image" content="https://thevivatimes.com/img/c7636581/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/c7636581/photo.jpg">
+<meta name="twitter:title" content="AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기">
+<meta property="article:published_time" content="2026-12-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T15:10:54+09:00">
+<meta property="article:section" content="시사와 공부">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부 RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기", "description": "2027년 3월 9일부터 개인정보보호위원회(개인정보위)의 심의·의결을 받은 기업·기관은 적법하게 모은 개인정보를 가명 처리하지 않은 원본으로도 AI 개발에 쓸 수 있다. 다만 세 요건을 모두 채워야 한다. 이 글의 핵심 AI 특례를 담은 개정 개인정보 보호법은 2026", "datePublished": "2026-12-23T09:00:00+09:00", "dateModified": "2026-12-23T15:10:54+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261223-c7636581"}, "url": "https://thevivatimes.com/posts/2026/20261223-c7636581", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부", "wordCount": 3820, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/c7636581/photo.jpg", "width": 1200, "height": 700}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기", "item": "https://thevivatimes.com/posts/2026/20261223-c7636581"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부</a> › AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261223-c7636581</p><h1>AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기</h1><p class="meta"><a href="/news/">시사와 공부</a> · 2026년 12월 23일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581&amp;text=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581&amp;title=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0&amp;body=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="자료를 저장·처리하는 영국 국립기록원 서버실" height="700" src="/img/c7636581/photo.jpg" width="1200"/><figcaption>자료를 저장·처리하는 영국 국립기록원 서버실<br/>사진: The National Archives (UK) · <a href="https://commons.wikimedia.org/wiki/File:A_view_of_the_server_room_at_The_National_Archives.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="nofollow noopener" target="_blank">CC BY 3.0</a></figcaption></figure>
+<p class="lead">2027년 3월 9일부터 개인정보보호위원회(개인정보위)의 심의·의결을 받은 기업·기관은 적법하게 모은 개인정보를 가명 처리하지 않은 원본으로도 AI 개발에 쓸 수 있다. 다만 세 요건을 모두 채워야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">AI 특례로 무엇이 달라지나</a></li><li><a href="#s2">원본 개인정보는 어떤 조건에서 쓸 수 있나</a></li><li><a href="#s3">가명정보에서 원본 특례까지 어떻게 왔나</a></li><li><a href="#s4">EU와 일본은 같은 문제를 어떻게 푸나</a></li><li><a href="#s5">내 정보를 지키려면 무엇을 확인해야 하나</a></li><li><a href="#s6">시행 전까지 남은 일정과 쟁점은</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>AI 특례를 담은 개정 개인정보 보호법은 2026년 9월 8일 공포됐고 2027년 3월 9일 시행된다.</li><li>대상은 적법하게 수집한 개인정보이며, 수집 목적 밖인 AI 개발과 성능 개선에 쓸 수 있다.</li><li>세부 기준을 담은 시행령 개정안은 아직 입법예고 중이다.</li><li>개인정보위는 의결한 신청자와 주요 내용, 위험요인평가 요약을 공개해야 한다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>가명정보</b>: 추가 정보를 쓰거나 결합하지 않으면 특정 개인을 알아볼 수 없게 처리한 개인정보를 말한다.</li><li><b>민감정보·고유식별정보</b>: 건강·사상처럼 차별을 낳을 수 있는 정보와 주민등록번호처럼 개인을 구별하는 번호를 말한다.</li><li><b>심의·의결</b>: 개인정보위가 요건을 갖췄는지 따져 보고 회의에서 결정하는 절차를 말한다.</li></ul></div>
+<h2 id="s1">AI 특례로 무엇이 달라지나</h2><p>송경희 개인정보위 위원장은 2026년 12월 21일 보도된 세계일보 인터뷰에서 개인정보 원본을 AI 기술 개발에 쓸 수 있게 하는 'AI 특례'가 내년 3월 시행된다고 설명했다. 지금까지는 별도 동의나 법률 근거가 없으면 가명·익명 형태로 바꿔야 했다. 일부 서비스만 기간이 정해진 규제 유예 제도(규제샌드박스)로 영상·음성 원본을 썼다.</p>
+<h2 id="s2">원본 개인정보는 어떤 조건에서 쓸 수 있나</h2><p>새 제28조의12는 세 요건을 모두 요구한다. 첫째, 정보의 특성과 개발 관련성을 볼 때 익명이나 가명으로 처리해서는 AI 개발이 어려워야 한다. 둘째, 대통령령 기준에 맞는 안전장치를 갖춰야 한다. 셋째, 개발 목적이 공공의 이익 증진, 또는 정보주체(정보의 주인)·제3자의 이익 보호나 사회적 이익 증진을 포함하면서 정보주체나 제3자의 이익을 부당하게 해칠 우려가 현저히 낮아야 한다.</p><p>요건을 갖춰도 개인정보위의 심의·의결을 받아야 하고, 개인정보위는 조건을 붙일 수 있다. 의결이 있으면 그 범위에서 목적 외 이용 제한, 민감정보·고유식별정보 규정 등을 적용하지 않을 수 있다.</p>
+<h2 id="s3">가명정보에서 원본 특례까지 어떻게 왔나</h2><p>출발점은 2020년 8월 5일 시행된 개정법이다. 이때 통계작성·과학적 연구·공익적 기록보존에는 동의 없이 가명정보를 처리할 수 있게 됐고, 기술의 개발과 실증도 과학적 연구에 포함됐다. 2021년 4월 28일에는 개인정보위가 챗봇 '이루다'를 만든 스캐터랩에 과징금·과태료 1억 330만 원을 부과했다. 약 60만 명의 카카오톡 대화문장 94억여 건을 이름 등을 지우지 않고 학습에 쓴 점 등이 문제였다.</p><p>이후 가명·익명 정보의 한계가 지적됐고, 2026년 8월 20일 특례 법안이 국회 본회의를 통과했다. 9월 8일 공포된 법은 6개월 뒤인 2027년 3월 9일 시행된다.</p>
+<h2 id="s4">EU와 일본은 같은 문제를 어떻게 푸나</h2><p>유럽연합(EU) 개인정보 감독기구들의 협의체인 유럽데이터보호이사회(EDPB)는 2024년 12월 18일 의견서에서 AI 개발·배치에 '정당한 이익'을 근거로 쓸 수 있는지 3단계로 따지도록 했다. 처리의 필요성과 권리 균형이 핵심이다.</p><p>EU 집행위원회는 2025년 11월 AI 학습에 이 근거를 조건부로 쓸 수 있게 하는 개정안(디지털 옴니버스)을 냈다. EU 이사회는 2026년 10월 21일 AI의 민감정보 처리에 안전장치를 더하는 등의 협상 입장을 정했고, 법은 아직 확정 전이다.</p><p>일본은 2026년 7월 10일 개정법을 성립시켰다. AI 개발 등 통계 정보 작성에만 쓰는 경우, 공표 등 조건 아래 동의 없이 개인 데이터를 제3자에게 주거나 공개된 민감정보를 수집할 수 있게 했다. 시행은 공포 뒤 2년 안으로 정했다.</p>
+<h3>AI 학습과 개인정보 규칙 비교(2026년 12월 23일 기준, 각국 최근 법·법안)</h3><table><tr><th>구분</th><th>한국</th><th>EU</th><th>일본</th></tr><tr><td>동의 없는 길</td><td>심의·의결 받은 AI 특례</td><td>정당한 이익(개별 심사)</td><td>통계 작성용 AI 개발 등</td></tr><tr><td>주요 조건</td><td>가명·익명으로 곤란, 안전장치, 공익 등</td><td>필요성·권리 균형</td><td>용도 한정, 공표·서면 합의 등</td></tr><tr><td>진행 상태</td><td>2027년 3월 9일 시행</td><td>개정안 협상 중</td><td>2026년 7월 성립, 시행 전</td></tr></table>
+<h2 id="s5">내 정보를 지키려면 무엇을 확인해야 하나</h2><p>한국은 사전 심의, 일본은 용도 한정, EU는 균형 심사가 축이다. 그래서 '동의 없이 쓴다'는 말을 들으면 누가 심사하는지, 어떤 용도로 묶이는지, 반대할 길이 있는지를 차례로 보면 된다.</p><p>한국에서는 특례를 쓰는 기업·기관이 이용 목적과 유형을 개인정보 처리방침에 적어야 하고, 개인정보위는 의결 내용을 홈페이지 등에 공개해야 한다. 특례로 빠질 수 있는 조항 목록에는 열람(제35조), 정정·삭제(제36조), 처리정지(제37조) 요구권이 들어 있지 않다. 2020년 개정 때 가명정보에는 이 조항들을 적용하지 않기로 한 것과 다르다.</p>
+<ul><li>이용하는 서비스의 개인정보 처리방침에 AI 개발 이용 목적·유형 기재 여부 확인</li><li>개인정보위 공개 자료에서 신청 기업과 주요 내용, 위험요인평가 요약 확인</li><li>건강·얼굴·주민등록번호처럼 민감한 정보가 포함되는지 확인</li><li>열람·정정·삭제·처리정지를 서면 등 정해진 방법으로 요구</li></ul>
+<h2 id="s6">시행 전까지 남은 일정과 쟁점은</h2><p>개인정보위는 2026년 11월 23일 시행령 개정안을 입법예고했고 의견은 2027년 1월 4일까지 받는다. 안에는 책임자 지정, 접근권한 통제, 필요가 없어지면 파기 같은 안전조치가 담겼다. 민감정보를 쓰거나 아동 정보의 특성을 반영하는 경우, 사람을 계속 추적하거나 평가·예측하는 기술 등은 위험요인평가 대상이다.</p><p>시행 뒤에는 개인정보위가 이행 여부를 주기적으로 감독한다. 거짓으로 의결을 받았거나 요건·조건을 못 지키거나 6개월 안에 특별한 사유 없이 처리를 시작하지 않으면 처리를 전부 제한해야 한다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>내가 동의하지 않아도 내 정보가 AI 학습에 쓰일 수 있나?</h3><p>2027년 3월 9일부터는 개인정보위의 심의·의결을 받은 경우 적법하게 수집한 정보를 당초 목적 밖의 AI 개발에 쓸 수 있다.</p><h3>특례가 나오면 기업이 마음대로 학습에 쓸 수 있나?</h3><p>아니다. 세 요건을 모두 갖추고 심의·의결을 받아야 하며, 감독도 받아야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>AI 개발에 쓰인 내 정보를 확인하려면 어느 서비스의 처리방침부터 보겠는가?</li><li>사전 심사와 사후 반대권 가운데 어느 장치가 더 중요하다고 보는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://segye.com/newsView/20261221513234" rel="nofollow">세계일보, 「[세계초대석] 송경희 개인정보보호위원장 인터뷰」, 2026-12-21</a></li><li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=289415" rel="nofollow">국가법령정보센터(개인정보 보호법, 법률 제21910호), 「개인정보 보호법 일부개정법률 제정·개정문」, 2026-09-08</a></li><li><a href="https://www.korea.kr/common/download.do?fileId=198527749&amp;tblKey=GMN" rel="nofollow">개인정보보호위원회 보도자료, 「안전한 인공지능 개발을 위한 개인정보 활용 특례 신설」, 2026-08-20</a></li><li><a href="https://www.pipc.go.kr/np/cmm/fms/FileDown.do?atchFileId=FILE_000000000561759&amp;fileSn=0" rel="nofollow">개인정보보호위원회 보도자료, 「개인정보 보호법 인공지능 특례 세부 기준 마련, 시행령 개정안 입법예고」, 2026-11-23</a></li><li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=213857" rel="nofollow">국가법령정보센터(개인정보 보호법, 법률 제16930호), 「개인정보 보호법 일부개정법률 제정·개정문(가명정보 도입)」, 2020-02-04</a></li><li><a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?lsJoLnkSeq=900081173&amp;chrClsCd=010202" rel="nofollow">국가법령정보센터(개인정보 보호법 제38조), 「권리행사의 방법 및 절차」, 2026-12-23</a></li><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156449232" rel="nofollow">개인정보보호위원회 브리핑(정책브리핑), 「AI 챗봇 '이루다' 관련 조사 결과 발표」, 2021-04-28</a></li><li><a href="https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en" rel="nofollow">유럽데이터보호이사회(EDPB), 「EDPB opinion on AI models: GDPR principles support responsible AI」, 2024-12-18</a></li><li><a href="https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-digital-package" rel="nofollow">유럽의회 입법 추적(Legislative Train), 「The Digital Omnibus Regulation Proposal」, 2026-12-13</a></li><li><a href="https://www.ppc.go.jp/files/pdf/260717_kaiseihounitsuite.pdf" rel="nofollow">일본 개인정보보호위원회, 「個人情報保護法等の一部を改正する法律について」, 2026-07-01</a></li></ul>
+<p class="src">최종 확인 2026-12-23. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#개인정보보호법 #AI학습 #AI특례 #개인정보위 #가명정보 #GDPR #일본개인정보보호법</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581&amp;text=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581&amp;title=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0&amp;body=AI%20%ED%95%99%EC%8A%B5%EC%97%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9B%90%EB%B3%B8%20%EC%93%B0%EB%8A%94%20%ED%8A%B9%EB%A1%80%2C%20%EB%82%B4%EB%85%84%203%EC%9B%94%20%EC%8B%9C%ED%96%89%E2%80%A6%20EU%C2%B7%EC%9D%BC%EB%B3%B8%EA%B3%BC%20%EA%B2%AC%EC%A3%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-c7636581">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261219-96ee93e9"><img src="/img/96ee93e9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI규제 시한, EU는 고위험 2027년 12월로 연기·한국은 유예 연장 내년 초 결정<span class="rc">시사와 공부 · 2026-12-19</span></span></a></li><li><a href="/posts/2026/20261219-a13df81a"><img src="/img/a13df81a/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">EU 비동의 성적 이미지 생성 AI 12월 2일부터 금지, 한국은 소지·시청까지 처벌<span class="rc">시사와 공부 · 2026-12-19</span></span></a></li><li><a href="/posts/2026/20261209-f11b4b03"><img src="/img/f11b4b03/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">호주 SNS 금지 1년, 부모가 본 괴롭힘 줄고 10대 접속은 여전<span class="rc">시사와 공부 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261130-0b07fe6c"><img src="/img/0b07fe6c/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">시총 미달해도 이익 코스피 30억·코스닥 10억 이상이면 관리종목 면제<span class="rc">시사와 공부 · 2026-11-30</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
