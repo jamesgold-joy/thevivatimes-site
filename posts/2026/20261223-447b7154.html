@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261223-447b7154">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261223-447b7154">
+<meta property="og:title" content="⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="후성유전 시계는 혈액 같은 시료의 DNA에 붙은 화학 표시를 읽어 몸의 나이나 늙는 속도를 추정하는 계산식이다. 최근 시계는 사람 집단에서 사망과 질병 위험이 높은 쪽을 가려낸다. 그러나 대규모 비교에서 기존 위험 요인에 더해 준 예측력은 크지 않았고, 시계 수치를 낮">
+<meta property="og:description" content="후성유전 시계는 혈액 같은 시료의 DNA에 붙은 화학 표시를 읽어 몸의 나이나 늙는 속도를 추정하는 계산식이다. 최근 시계는 사람 집단에서 사망과 질병 위험이 높은 쪽을 가려낸다. 그러나 대규모 비교에서 기존 위험 요인에 더해 준 예측력은 크지 않았고, 시계 수치를 낮">
+<meta property="og:image" content="https://thevivatimes.com/img/447b7154/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/447b7154/01.jpg">
+<meta name="twitter:title" content="⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러">
+<meta property="article:published_time" content="2026-12-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T15:23:46+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러", "description": "후성유전 시계는 혈액 같은 시료의 DNA에 붙은 화학 표시를 읽어 몸의 나이나 늙는 속도를 추정하는 계산식이다. 최근 시계는 사람 집단에서 사망과 질병 위험이 높은 쪽을 가려낸다. 그러나 대규모 비교에서 기존 위험 요인에 더해 준 예측력은 크지 않았고, 시계 수치를 낮", "datePublished": "2026-12-23T09:00:00+09:00", "dateModified": "2026-12-23T15:23:46+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261223-447b7154"}, "url": "https://thevivatimes.com/posts/2026/20261223-447b7154", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6851, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/447b7154/01.jpg", "width": 1200, "height": 782}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 5}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러", "item": "https://thevivatimes.com/posts/2026/20261223-447b7154"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261223-447b7154</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 5편 / 전체 20편</p><h1>⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 23일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154&amp;text=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154&amp;title=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC&amp;body=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">후성유전 시계는 혈액 같은 시료의 DNA에 붙은 화학 표시를 읽어 몸의 나이나 늙는 속도를 추정하는 계산식이다. 최근 시계는 사람 집단에서 사망과 질병 위험이 높은 쪽을 가려낸다. 그러나 대규모 비교에서 기존 위험 요인에 더해 준 예측력은 크지 않았고, 시계 수치를 낮추면 더 오래 산다는 것은 아직 입증되지 않았다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">피 검사로 나온 '몸 나이', 얼마나 믿을 수 있나</a></li><li><a href="#s2">후성유전 시계는 무엇을 읽어 나이를 계산하나</a></li><li><a href="#s3">나이 맞히기에서 늙는 속도 재기까지, 시계의 10년</a></li><li><a href="#s4">대규모 검증에서 어느 시계가 병과 죽음을 잘 가려냈나</a></li><li><a href="#s5">내 검사 결과가 '5살 젊다'면 믿어도 되나</a></li><li><a href="#s6">시계를 늦추면 오래 살까, 남은 질문</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2013년 스티브 호바스가 발표한 시계는 DNA 353곳의 표시로 나이를 추정하며, 검증 자료에서 오차 중앙값이 3.6년이었다.</li><li>사망 위험을 겨냥한 GrimAge와 늙는 속도를 재는 DunedinPACE 같은 후속 시계가 첫 세대보다 질병·사망과 더 강하게 연관됐다.</li><li>18,859명 분석에서 GrimAge v2를 더하면 10년 사망 예측 성적(AUC)은 0.851에서 0.865로 올랐다.</li><li>2022년 연구는 같은 시료를 반복 측정해도 주요 시계 6개에서 최대 9년까지 차이가 날 수 있다고 밝혔다.</li><li>무작위 시험에서 시계 수치가 조금 움직인 사례는 있지만 그것이 수명 연장으로 이어지는지는 확인되지 않았다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>DNA 메틸화</b>: DNA의 특정 자리에 메틸기라는 작은 화학 표시가 붙는 현상으로, 유전자가 켜지고 꺼지는 데 관여한다.</li><li><b>후성유전 시계</b>: 여러 자리의 DNA 메틸화 정도를 계산식에 넣어 나이나 노화 속도를 추정하는 도구다.</li><li><b>나이 가속</b>: 시계가 추정한 나이가 주민등록상 나이에서 예상되는 값보다 앞서 가는 정도다.</li><li><b>AUC</b>: 예측 도구가 사건을 겪은 사람과 겪지 않은 사람을 얼마나 잘 가르는지를 0.5에서 1 사이로 나타낸 값이다.</li><li><b>코호트 연구</b>: 한 무리의 사람을 오랜 기간 따라가며 무슨 일이 생기는지 관찰하는 연구 방식이다.</li></ul></div>
+<figure><img alt="⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러" height="782" loading="lazy" src="/img/447b7154/01.jpg" width="1200"/><figcaption>시험관의 DNA 시료를 옮기는 연구원의 손 (Maggie Bartlett 촬영, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s1">피 검사로 나온 '몸 나이', 얼마나 믿을 수 있나</h2><p>이 회차 내용의 근거 등급은 '유망' 단계다. 후성유전 시계가 사망·질병 위험과 연관된다는 결과는 대규모 추적 연구에서 거듭 나왔지만 대부분 관찰 연구다. 개인의 건강을 판정하거나 치료 효과를 재는 도구로 확립된 것은 아니다.</p><p>2026년 3월 세계적 학술지 「네이처 에이징(Nature Aging)」에 새 결과가 실렸다. 미국 국립노화연구소(NIA) 연구진 등이 이탈리아 피렌체 인근 두 마을 주민을 추적한 인키안티(InCHIANTI) 연구 참가자 699명을 분석한 것이다. 최장 24년을 따라가며 여러 번 채혈해 처음 잰 값과 함께 따져 봤더니, 여러 시계에서 수치가 빠르게 앞서 간 사람일수록 사망 위험이 높게 나타났다. 시계를 한 번 잰 값뿐 아니라 시간에 따라 변하는 속도에도 정보가 담겨 있다는 뜻이다.</p>
+<figure><img alt="⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판정은 일러" height="900" loading="lazy" src="/img/447b7154/02.jpg" width="1200"/><figcaption>메틸기 두 개가 붙은 DNA 분자 모형 (Christoph Bock 제작, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s2">후성유전 시계는 무엇을 읽어 나이를 계산하나</h2><p>DNA 염기서열은 평생 거의 그대로지만 그 위에 붙는 표시는 달라진다. 대표적인 표시가 DNA 메틸화로, 메틸기라는 화학 꼬리표를 붙여 유전자를 켜고 끄는 데 관여한다. 어떤 자리는 나이가 들수록 표시가 늘고 어떤 자리는 줄어든다. 연구진은 수많은 사람의 시료에서 이런 자리를 골라 가중치를 매기고, 값을 모두 더해 나이를 추정하는 식을 만든다.</p><p>중요한 것은 시계마다 '무엇을 맞히도록' 훈련했느냐가 다르다는 점이다. 첫 세대는 주민등록상 나이를 맞히는 것이 목표였다. 나이를 정확히 맞힐수록 좋은 시계였다. 이후 세대는 누가 먼저 병들고 숨지는지, 또는 몸의 여러 기능이 얼마나 빨리 나빠지는지를 맞히도록 다시 만들었다. 같은 '몸 나이'라는 이름을 써도 서로 다른 것을 재는 셈이다.</p>
+<h2 id="s3">나이 맞히기에서 늙는 속도 재기까지, 시계의 10년</h2><p>2013년 캘리포니아대 로스앤젤레스(UCLA)의 스티브 호바스(Steve Horvath)는 82개 공개 자료에서 모은 시료 8,000개로 건강한 조직·세포 51종에 두루 쓰는 시계를 만들어 「게놈 바이올로지(Genome Biology)」에 발표했다. DNA 353곳의 표시를 쓰는 이 시계는 검증 자료에서 실제 나이와의 상관계수가 0.96, 오차의 중앙값이 3.6년이었다. 절반은 오차가 이보다 작았다. 같은 해 그레고리 해넘(Gregory Hannum) 연구진도 19~101세 656명의 혈액으로 만든 시계를 「몰레큘러 셀(Molecular Cell)」에 냈다.</p><p>2019년에는 GrimAge(그림에이지)가 나왔다. 혈액 속 단백질 7가지의 양과 평생 흡연량을 DNA 표시로 대신 추정한 뒤 이를 합쳐 '사망까지 남은 시간'을 겨냥했다. 2022년에 발표된 DunedinPACE(더니딘페이스)는 접근이 다르다. 뉴질랜드 더니딘에서 1972~1973년에 태어난 사람들의 장기 기능 지표 19가지가 20년 동안 얼마나 나빠졌는지를 따라간 뒤, 그 '속도'를 피 한 번으로 추정하도록 만들었다. 결과는 나이가 아니라 1년에 몇 년어치씩 늙는가로 읽는다.</p>
+<h2 id="s4">대규모 검증에서 어느 시계가 병과 죽음을 잘 가려냈나</h2><p>2016년 호바스와 여러 나라 연구진은 13개 코호트 13,089명의 자료를 모은 메타분석(여러 연구를 합쳐 다시 계산한 분석)을 냈다. 혈액으로 잰 후성유전 나이가 앞서 간 사람은 실제 나이와 기존 위험 요인을 고려한 뒤에도 사망 위험이 높았다.</p><p>어느 시계가 나은지는 영국 에든버러대 연구진 등이 2025년 「네이처 커뮤니케이션스」에 낸 비교 연구가 가늠하게 해 준다. 스코틀랜드 18,859명을 10년 동안 따라가며 시계 14개를 질병 174가지와 견줬더니, 2·3세대 시계가 1세대를 크게 앞섰다. 사망과 가장 강하게 이어진 것은 GrimAge v2로, 나이 가속이 표준편차(사람들 사이 흩어진 폭) 한 단위 큰 사람은 사망 위험이 1.54배였다.</p><p>그러나 '연관이 강하다'와 '예측이 크게 좋아진다'는 다르다. 같은 에든버러 비교에서 나이, 흡연, 체질량지수 같은 정보만 쓴 모형의 10년 사망 예측 성적(AUC)은 0.851이었고 GrimAge v2를 더하면 0.865였다. 늘어난 폭은 0.014다. 이 연구의 저자 가운데에는 업체에 사용권이 넘어간 DunedinPACE의 발명자와 관련 재단·회사에 관여하는 사람이 있고, 논문은 이를 밝혔다.</p>
+<ul><li>1세대(호바스·해넘): 실제 나이를 맞히도록 설계, 질병 예측력은 약함</li><li>2세대(GrimAge 등): 사망·질병 위험을 겨냥</li><li>3세대(DunedinPACE 등): 늙는 속도를 추정</li></ul>
+<h3>대표 후성유전 시계 네 가지 비교 (각 원 논문 기준)</h3><table><tr><th>시계</th><th>논문 발표</th><th>맞히려는 것</th><th>만든 재료</th></tr><tr><td>호바스</td><td>2013년</td><td>실제 나이</td><td>조직·세포 51종, DNA 353곳</td></tr><tr><td>해넘</td><td>2013년</td><td>실제 나이</td><td>19~101세 656명의 혈액</td></tr><tr><td>GrimAge</td><td>2019년</td><td>사망까지 남은 시간</td><td>혈액 단백질 7가지·흡연량 추정치</td></tr><tr><td>DunedinPACE</td><td>2022년</td><td>늙는 속도</td><td>1972~1973년생의 장기 기능 지표 19가지</td></tr></table>
+<h2 id="s5">내 검사 결과가 '5살 젊다'면 믿어도 되나</h2><p>개인이 받은 숫자 하나는 조심해서 읽어야 한다. 가장 큰 문제는 측정 잡음이다. 2022년 「네이처 에이징」 논문은 주요 시계 6개에서 같은 사람의 시료를 반복해 재도 기술적 잡음 때문에 최대 9년까지 값이 벌어졌다고 보고했다. 연구진은 계산 방식을 바꾼 개선판에서는 대부분의 반복 측정이 1.5년 안에서 일치했다고 밝혔다. DunedinPACE는 개발 때부터 반복 측정이 흔들리는 자리를 빼 재현성을 높였다고 한다.</p><p>2019년 호바스를 포함한 연구자 21명은 「게놈 바이올로지」에서 이 시계들이 나이를 아주 잘 맞히는 분자 지표라고 인정하면서도, 무엇이 시계를 움직이는지 더 밝혀야 하고 개인의 노화 경로를 예측하는 일에는 윤리 문제가 따른다고 짚었다. 검사 결과를 받으면 아래를 확인한다. 결과만 보고 약이나 영양제를 시작하거나 끊어서는 안 되며, 건강 판단은 의사와 상의해야 한다.</p>
+<ul><li>어느 시계를 썼는지(이름과 버전) 확인</li><li>나이를 맞히는 시계인지, 위험이나 속도를 재는 시계인지 확인</li><li>같은 시료를 다시 쟀을 때의 오차를 밝히는지 확인</li><li>그 결과로 영양제·프로그램을 파는 곳인지 확인</li><li>혈압·혈당·흡연 여부처럼 이미 검증된 지표를 먼저 확인</li></ul>
+<h2 id="s6">시계를 늦추면 오래 살까, 남은 질문</h2><p>시계가 치료 효과를 재는 자가 될 수 있는지는 시험 중이다. 2023년 「네이처 에이징」에 실린 CALERIE 시험 분석은 비만이 아닌 성인 220명을 2년 동안 열량을 25% 줄이는 쪽과 평소대로 먹는 쪽에 무작위로 나눴다. 열량 제한 쪽은 DunedinPACE가 2~3% 느려졌지만 GrimAge 등 다른 시계에는 뚜렷한 변화가 없었다. 실제로 줄인 열량은 목표에 못 미쳤고, 이 분석은 처음 시험 설계에 없던 사후 분석이다. 분석을 이끈 연구자 가운데에는 DunedinPACE를 만든 사람이 있다.</p><p>2026년 「네이처 메디신」에 실린 COSMOS 시험 분석에서는 노년층 958명 가운데 종합비타민을 먹은 쪽의 시계 두 가지가 위약 쪽보다 아주 조금 느리게 올랐고, 다른 지표에서는 그만한 차이가 확인되지 않았다. 코코아 추출물은 효과가 없었다. 저자들은 효과가 작으며 임상에서 어떤 의미가 있는지는 추가 연구가 필요하다고 썼다. 이 연재는 이 결과를 근거로 영양제를 권하지 않는다.</p><p>남은 고리는 분명하다. 시계 수치를 낮춘 사람이 실제로 덜 아프고 더 오래 사는지를 장기간 확인한 시험이 필요하다. CALERIE 연구진도 결정적 검증에는 만성질환 발생과 사망을 직접 보는 장기 추적이 있어야 한다고 적었다. 인키안티 연구 역시 참가자가 모두 유럽계여서 한국인에게 같은 정도로 맞는지는 따로 확인해야 한다. 이 연구 저자들 가운데에도 시계 특허의 발명자와 관련 업체에 관여하는 사람이 있다.</p><p>1부는 여기까지다. 다음 회부터는 근거가 가장 단단한 영역으로 들어간다. 첫 주제는 담배로, 끊은 나이에 따라 되찾는 수명이 얼마나 다른지를 본다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>GrimAge v2를 더했을 때 늘어난 10년 사망 예측 성적(AUC): 0.865 − 0.851 = 0.014 (AUC는 0.5~1 사이 값)</li></ul></div>
+<h2 id="s7">자주 묻는 질문</h2><h3>몸 나이가 실제 나이보다 많게 나오면 곧 아프다는 뜻인가요?</h3><p>그렇게 판정할 수는 없다. 시계와 위험의 연관은 많은 사람을 묶어 본 평균 결과이고, 한 번 잰 개인의 값에는 측정 오차가 섞일 수 있다.</p><h3>시계마다 결과가 다른 이유는 무엇인가요?</h3><p>훈련 목표가 다르기 때문이다. 어떤 시계는 실제 나이를, 어떤 시계는 사망 위험을, 어떤 시계는 몸 기능이 나빠지는 속도를 맞히도록 만들어졌다.</p><h3>생활 습관을 바꾸면 시계가 거꾸로 가나요?</h3><p>거꾸로 간다고 확인된 것은 아니다. 일부 무작위 시험에서 시계가 조금 느려진 사례는 있지만 그 변화가 질병이나 수명에 실제 차이를 만드는지는 아직 확인되지 않았다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 몸 나이를 숫자로 알게 된다면 생활에서 무엇을 다르게 할 것인가</li><li>아직 검증 중인 검사를 상품으로 파는 일에는 어떤 설명 의무가 있어야 할까</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.genome.gov/about-genomics/fact-sheets/Epigenomics-Fact-Sheet" rel="nofollow">미국 국립인간게놈연구소(NHGRI), 「Epigenomics Fact Sheet」, 2020-08-16</a></li><li><a href="https://www.nature.com/articles/s43587-026-01066-6" rel="nofollow">Nature Aging, 「Longitudinal changes in epigenetic clocks predict survival in the InCHIANTI cohort (Kuo 등)」, 2026-03-13</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4015143/fullTextXML" rel="nofollow">Genome Biology(Europe PMC 본문), 「DNA methylation age of human tissues and cell types (Horvath)」, 2013-10-21</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23177740+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Molecular Cell(Europe PMC 초록), 「Genome-wide methylation profiles reveal quantitative views of human aging rates (Hannum 등)」, 2013-01-24</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30669119+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Aging(Europe PMC 초록), 「DNA methylation GrimAge strongly predicts lifespan and healthspan (Lu 등)」, 2019-01-21</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35029144+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">eLife(Europe PMC 초록), 「DunedinPACE, a DNA methylation biomarker of the pace of aging (Belsky 등)」, 2022-01-14</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27690265+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Aging(Europe PMC 초록), 「DNA methylation-based measures of biological age: meta-analysis predicting time to death (Chen 등)」, 2016-09-28</a></li><li><a href="https://www.nature.com/articles/s41467-025-66106-y" rel="nofollow">Nature Communications, 「An unbiased comparison of 14 epigenetic clocks in relation to 174 incident disease outcomes (Mavrommatis 등)」, 2025-12-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36277076+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Aging(Europe PMC 초록), 「A computational solution for bolstering reliability of epigenetic clocks (Higgins-Chen 등)」, 2022-07-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31767039+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Genome Biology(Europe PMC 초록), 「DNA methylation aging clocks: challenges and recommendations (Bell 등)」, 2019-11-25</a></li><li><a href="https://www.nature.com/articles/s43587-022-00357-y" rel="nofollow">Nature Aging, 「Effect of long-term caloric restriction on DNA methylation measures of biological aging (CALERIE, Waziry 등)」, 2023-02-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41803341+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Medicine(Europe PMC 초록), 「Effects of daily multivitamin-multimineral and cocoa extract supplementation on epigenetic aging clocks in COSMOS (Li 등)」, 2026-03-01</a></li></ul>
+<p class="src">최종 확인 2026-12-23. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#후성유전시계 #DNA메틸화 #생체나이 #GrimAge #DunedinPACE #노화속도 #장수 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154&amp;text=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154&amp;title=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC&amp;body=%E2%91%A4%20%ED%98%88%EC%95%A1%EC%9C%BC%EB%A1%9C%20%EC%9E%AC%EB%8A%94%20%EB%AA%B8%20%EB%82%98%EC%9D%B4%20%E2%80%98%ED%9B%84%EC%84%B1%EC%9C%A0%EC%A0%84%20%EC%8B%9C%EA%B3%84%E2%80%99%E2%80%A6%20%EC%A7%91%EB%8B%A8%20%EC%9C%84%ED%97%98%20%EA%B0%80%EB%A0%A4%EB%8F%84%20%EA%B0%9C%EC%9D%B8%20%ED%8C%90%EC%A0%95%EC%9D%80%20%EC%9D%BC%EB%9F%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-447b7154">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261222-952206f7" rel="prev">← ④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… </a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 20편 중 5편<ol class="eps" start="3"><li><a href="/posts/2026/20261221-1e3705cd">3편 · ③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못</a></li><li><a href="/posts/2026/20261222-952206f7">4편 · ④ 노화의 특징 12가지, 10년 만에 9개에서 3개 늘어… 근거는 동물</a></li><li><strong><a href="/posts/2026/20261223-447b7154">5편 · ⑤ 혈액으로 재는 몸 나이 ‘후성유전 시계’… 집단 위험 가려도 개인 판</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261221-1e3705cd"><img src="/img/1e3705cd/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 장수 유전자 APOE·FOXO3 찾았지만… 개인 수명 예측은 아직 못 해<span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261221-b687b72d"><img src="/img/b687b72d/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 수명 유전율 6%에서 50%까지… 쌍둥이·가계도 연구 엇갈려<span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261218-675382ac"><img src="/img/675382ac/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 콜레스테롤, 달걀보다 LDL 숫자…낮출수록 좋다는 증거와 2026년 새 지침<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20260209-a3733817"><img src="/img/a3733817/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">디카페인 커피, 대장암 환자 사망 위험 0.71이지만 관찰 연구라 인과 단정 못 해<span class="rc">건강과 의학 · 2026-02-09</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
