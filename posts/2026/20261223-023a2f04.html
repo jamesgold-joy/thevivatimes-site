@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>이형일 부총리, 2027 경제정책방향의 &#x27;격차&#x27; 과제와 걸어온 길 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261223-023a2f04">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261223-023a2f04">
+<meta property="og:title" content="이형일 부총리, 2027 경제정책방향의 &#x27;격차&#x27; 과제와 걸어온 길">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="이형일 부총리 겸 재정경제부 장관은 2026년 12월 22일 「2027년 경제정책방향」을 발표하며 정책의 중심을 민생과 양극화 완화로 옮겼다. 통계청장과 차관을 거친 거시정책 관료인 그는 재정·금융·세제를 함께 써서 격차를 좁히겠다는 과제를 맡았다. 이 글의 핵심 정부">
+<meta property="og:description" content="이형일 부총리 겸 재정경제부 장관은 2026년 12월 22일 「2027년 경제정책방향」을 발표하며 정책의 중심을 민생과 양극화 완화로 옮겼다. 통계청장과 차관을 거친 거시정책 관료인 그는 재정·금융·세제를 함께 써서 격차를 좁히겠다는 과제를 맡았다. 이 글의 핵심 정부">
+<meta property="og:image" content="https://thevivatimes.com/img/023a2f04/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/023a2f04/photo.jpg">
+<meta name="twitter:title" content="이형일 부총리, 2027 경제정책방향의 &#x27;격차&#x27; 과제와 걸어온 길">
+<meta property="article:published_time" content="2026-12-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T18:21:08+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "이형일 부총리, 2027 경제정책방향의 '격차' 과제와 걸어온 길", "description": "이형일 부총리 겸 재정경제부 장관은 2026년 12월 22일 「2027년 경제정책방향」을 발표하며 정책의 중심을 민생과 양극화 완화로 옮겼다. 통계청장과 차관을 거친 거시정책 관료인 그는 재정·금융·세제를 함께 써서 격차를 좁히겠다는 과제를 맡았다. 이 글의 핵심 정부", "datePublished": "2026-12-23T09:00:00+09:00", "dateModified": "2026-12-23T18:21:08+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261223-023a2f04"}, "url": "https://thevivatimes.com/posts/2026/20261223-023a2f04", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3685, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/023a2f04/photo.jpg", "width": 882, "height": 574}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "이형일 부총리, 2027 경제정책방향의 '격차' 과제와 걸어온 길", "item": "https://thevivatimes.com/posts/2026/20261223-023a2f04"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 이형일 부총리, 2027 경제정책방향의 &#x27;격차&#x27; 과제와 걸어온 길</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261223-023a2f04</p><h1>이형일 부총리, 2027 경제정책방향의 &#x27;격차&#x27; 과제와 걸어온 길</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 23일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04&amp;text=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04&amp;title=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8&amp;body=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="12월 22일 합동브리핑에서 말하는 이형일 부총리(가운데)" height="574" src="/img/023a2f04/photo.jpg" width="882"/><figcaption>12월 22일 합동브리핑에서 말하는 이형일 부총리(가운데)<br/>사진: 재정경제부 제공 · <a href="https://mofe.go.kr/nw/mosfnw/photoDetail.do?searchNttId1=MOSF_000000000080337&amp;menuNo=4010400" rel="nofollow noopener" target="_blank">출처</a></figcaption></figure>
+<p class="lead">이형일 부총리 겸 재정경제부 장관은 2026년 12월 22일 「2027년 경제정책방향」을 발표하며 정책의 중심을 민생과 양극화 완화로 옮겼다. 통계청장과 차관을 거친 거시정책 관료인 그는 재정·금융·세제를 함께 써서 격차를 좁히겠다는 과제를 맡았다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">12월 22일 이 부총리는 무엇을 발표했나</a></li><li><a href="#s2">재정·금융·세제는 격차를 어떻게 다루나</a></li><li><a href="#s3">거시정책 관료는 어떻게 부총리가 됐나</a></li><li><a href="#s4">계획에 담긴 돈과 대상은 얼마나 되나</a></li><li><a href="#s5">이 부총리의 일하는 방식은 어떤가</a></li><li><a href="#s6">평가와 숙제는 무엇인가</a></li><li><a href="#s7">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>정부는 12월 22일 일자리·금융·주거를 묶은 '3대 민생 프로젝트'를 내놨다.</li><li>이 부총리는 1차관에서 2026년 9월 22일 부총리 겸 재정경제부 장관에 올랐다.</li><li>효과와 지속 가능성, 비거주 1주택 논란 뒤의 신뢰 회복은 남은 숙제다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>경제정책방향</b>: 정부가 다음 해 경제를 어떻게 전망하고 어떤 정책을 펼지 정리해 발표하는 계획이다.</li><li><b>정책금융</b>: 산업은행·신용보증기금 같은 공공 금융기관이 정책 목적에 따라 공급하는 대출과 보증이다.</li></ul></div>
+<h2 id="s1">12월 22일 이 부총리는 무엇을 발표했나</h2><p>이형일 부총리는 12월 22일 정부서울청사 브리핑에서 "산업과 기업, 노동, 지역, 세대 간 격차를 좁히지 않고서는 민생 회복도, 지속적인 성장도 기대하기 어렵습니다"라고 말했다. 정부는 2027년 성장률을 3.9%로 전망하면서도 반도체 성과의 온기가 가계와 취약부문에 충분히 닿지 않았다고 봤다(관계부처 합동브리핑).</p><p>그는 과거에는 성장을 첫 과제로 앞세웠지만 "이번에 보시면 순서가 바뀌어 있습니다"라며 민생 안정을 맨 앞에 둔 점을 강조했다. 일자리와 대출 문턱, 집값과 월세가 걸린 결정이어서 그의 판단은 가계에 곧바로 닿는다.</p>
+<h2 id="s2">재정·금융·세제는 격차를 어떻게 다루나</h2><p>부총리 겸 재정경제부 장관은 경제 부처의 정책을 조율하는 자리다. 2026년 1월 기획재정부가 재정경제부와 기획예산처로 나뉘면서 예산 기능은 기획예산처로 갔고, 재정경제부는 경제정책 조정과 세제·국고·외환·국제금융을 맡는다. 이 부총리가 발표한 계획은 세 가지 수단을 함께 쓴다. 재정은 일자리와 주거에 돈을 직접 넣고, 금융은 낮은 금리와 보증으로 대출 문턱을 낮추며, 세제는 세금을 덜어 실제 부담을 줄인다.</p><p>정부가 격차를 성장 문제로 보는 근거도 있다. 계획에 담긴 한국은행 분석은 자산 상위 10%의 순자산 점유율이 1%포인트 오르면 2년 뒤 총요소생산성이 0.16%포인트 낮아진다고 본다. 생산성이 낮아지면 함께 나눌 몫도 줄어든다는 뜻이다.</p>
+<h2 id="s3">거시정책 관료는 어떻게 부총리가 됐나</h2><p>이 부총리는 1971년 대구에서 태어났다. 1992년 행정고시에 합격해 이듬해 재무부에서 공직을 시작했고, 국제통화기금(IMF) 외환위기 직후에는 금융정책국과 공적자금관리위원회에서 금융 구조조정을 겪었다(SBS Biz). 첫 장면이 위기 수습이라면 둘째 장면은 거시경제의 중심이다. 경제분석과장·종합정책과장·경제정책국장·차관보를 거치고 국제부흥개발은행(IBRD)에서도 일했다.</p><p>셋째 장면은 통계청장과 차관이다. 2023년 통계청장이 된 그는 소득계층 이동을 보여 주는 '소득이동통계' 개발을 추진했고, 2025년 6월 기획재정부 1차관, 2026년 1월 재정경제부 1차관을 거쳐 9월 22일 부총리에 올랐다. 서울경제는 현직 차관이 경제부총리로 바로 오른 첫 사례라고 전했다.</p>
+<h3>이형일 부총리 생애 연표</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1971년</td><td>대구 출생</td></tr><tr><td>1992년</td><td>행정고시 합격</td></tr><tr><td>2014년 8월</td><td>기획재정부 종합정책과장</td></tr><tr><td>2015년 11월</td><td>IBRD 선임이코노미스트</td></tr><tr><td>2020년 5월</td><td>기획재정부 경제정책국장</td></tr><tr><td>2023년 7월</td><td>통계청장</td></tr><tr><td>2025년 6월</td><td>기획재정부 1차관</td></tr><tr><td>2026년 9월 22일</td><td>부총리 겸 재정경제부 장관</td></tr><tr><td>2026년 12월 22일</td><td>2027년 경제정책방향 발표</td></tr></table>
+<h2 id="s4">계획에 담긴 돈과 대상은 얼마나 되나</h2><p>경향신문에 따르면 정부는 내년 주거·일자리·금융 분야에 50조 원을 투입한다. 브리핑에서 이 부총리는 일자리·훈련 239만 명 이상, 서민금융 207만 명 이상, 주거 251만 가구 이상 지원을 제시했다. 계획서에는 정책금융 공급을 633.7조 원에서 678.3조 원으로 늘리고, 월세 세액공제 한도를 연 1,000만 원에서 1,400만 원으로 올리는 내용도 있다.</p>
+<h2 id="s5">이 부총리의 일하는 방식은 어떤가</h2><p>9월 22일 취임식 없이 내부 방송 취임사로 업무를 시작한 그는 "차관실에서 부총리실로 문턱 하나 넘었을 뿐"이라며 정책의 연속성을 말했다. 또 "경제 성장은 숫자만으로 체감되지 않는다"고 했다(연합뉴스 기사를 실은 세계일보). 직원이 뽑는 '닮고 싶은 상사'에 세 차례 선정됐다(SBS Biz).</p>
+<ul><li>숫자 성장과 생활 체감을 나눠 본다</li><li>해 온 정책을 이어 가는 것을 중시한다</li><li>직원의 부담을 함께 지겠다고 약속했다</li></ul>
+<h2 id="s6">평가와 숙제는 무엇인가</h2><p>강점은 거시·세제·통계를 두루 아는 정책 조정 경험이다. 숙제도 있다. 9월 인사청문회에서는 경기 과천 아파트를 보유하고도 거의 살지 않은 '비거주 1주택'이 쟁점이 됐다. 국민의힘 의원들은 투기로 볼 수 있다고 지적했고, 그는 대출 없이 산 집이라고 답했다. 국회는 의혹이 다 풀리지 않았다는 평가 속에서도 여야 합의로 경과보고서를 채택했다(SBS Biz, 머니투데이방송).</p><p>정책에도 물음이 있다. 김현동 배재대 교수는 양극화 해소로 기조를 바꾼 것은 바람직하지만 공공일자리의 지속 가능성과 실효성이 의문이라고 평가했다(경향신문).</p>
+<h2 id="s7">앞으로 무엇을 지켜봐야 하나</h2><p>첫째는 2027년 1월 설 민생안정대책과 재정집행관리계획이다. 둘째는 2월에 나올 가계부채 관리방안이다. 셋째는 6월까지 마련하겠다는 삶의 질 대리지표의 정책 연계 방안이다. 성장률 전망은 정부 3.9%, 한국개발연구원(KDI) 3.9%, 한국은행 4.1%, IMF 3.3%, 경제협력개발기구(OECD) 3.1%로 갈린다. 성장 숫자만 보지 말고 일자리·소득·주거 지표가 함께 나아지는지를 확인하는 것이 판단 틀이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>이형일 부총리의 학력은?</h3><p>대구 경상고와 서울대 경제학과를 졸업하고 미국 텍사스A&amp;M대에서 경제학 박사 학위를 받았다(재정경제부 약력).</p><h3>전임 부총리는 누구인가?</h3><p>전임은 구윤철 부총리다. 이재명 대통령은 2026년 8월 30일 이형일 당시 1차관을 후임으로 지명했다.</p><h3>예산 편성도 재정경제부가 맡나?</h3><p>아니다. 2026년 1월 조직 개편 뒤 예산 기능은 기획예산처가 맡고 재정경제부는 경제정책 조정과 세제·국고 등을 담당한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>현금을 직접 주는 지원과 일자리 지원은 격차에 어떻게 다르게 작용할까?</li><li>양극화가 나아졌는지 판단하려면 어떤 지표를 먼저 보겠는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794975" rel="nofollow">대한민국 정책브리핑(2027년 경제정책방향 관계부처 합동브리핑), 「2027년 경제정책방향 관계부처 합동브리핑」, 2026-12-22</a></li><li><a href="https://mofe.go.kr/com/cmm/fms/FileDown.do?atchFileId=ATCH_000000000033447&amp;fileSn=3" rel="nofollow">재정경제부, 「2027년 경제정책방향(관계부처 합동)」, 2026-12-22</a></li><li><a href="https://mofe.go.kr/mi/mh/mhhis.do?menuNo=9020100" rel="nofollow">재정경제부, 「부총리 주요약력」, 2026-12-23</a></li><li><a href="https://www.khan.co.kr/article/202612222102015" rel="nofollow">경향신문, 「정부, 2027년 경제정책방향 발표」, 2026-12-22</a></li><li><a href="https://biz.sbs.co.kr/amp/article/20000331561" rel="nofollow">SBS Biz, 「경제부총리 후보 이형일 누구?…'닮고 싶은 상사' 3번 뽑힌 거시정책통」, 2026-08-30</a></li><li><a href="https://biz.sbs.co.kr/amp/article/20000334836" rel="nofollow">SBS Biz, 「이형일 '비거주 1주택'에 野 '투기' 공세…與도 "부동산 소통 부족"」, 2026-09-15</a></li><li><a href="https://news.mtn.co.kr/news-detail/2026091715142059738" rel="nofollow">머니투데이방송, 「국회 재경위, 이형일 후보자 청문보고서 여야 합의 채택」, 2026-09-17</a></li><li><a href="https://www.segye.com/newsView/20260922506580" rel="nofollow">세계일보(연합뉴스 기사), 「"차관실서 부총리실로 문턱 하나 넘었을 뿐…무거운 짐 앞장서 조율·판단"」, 2026-09-22</a></li><li><a href="https://m.sedaily.com/article/20094766" rel="nofollow">서울경제, 「500자 취임사에 담긴 이형일의 '조용한 리더십'」, 2026-09-25</a></li><li><a href="https://www.mt.co.kr/economy/2026/01/02/2026010211153777557" rel="nofollow">머니투데이, 「역사 속으로 사라진 기재부…같은 듯 달랐던 재경부·기획처 출범」, 2026-01-02</a></li></ul>
+<p class="src">최종 확인 2026-12-23. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#이형일 #경제부총리 #재정경제부 #경제정책방향 #양극화 #민생 #인물</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04&amp;text=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04&amp;title=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8&amp;body=%EC%9D%B4%ED%98%95%EC%9D%BC%20%EB%B6%80%EC%B4%9D%EB%A6%AC%2C%202027%20%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EB%B0%A9%ED%96%A5%EC%9D%98%20%27%EA%B2%A9%EC%B0%A8%27%20%EA%B3%BC%EC%A0%9C%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-023a2f04">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261216-c2b5baf0"><img src="/img/c2b5baf0/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">추경호 — 경제부총리에서 대구시장으로, 대법원장 탄핵 중단 공동성명<span class="rc">인물의 스토리 · 2026-12-16</span></span></a></li><li><a href="/posts/2026/20261221-29a02756"><img src="/img/29a02756/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">박홍근 기획예산처 장관, 2045 국가발전전략을 예산으로 옮기는 사람<span class="rc">인물의 스토리 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261218-a64c43c7"><img src="/img/a64c43c7/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">임웅순 — 북미 라인 외교관에서 외교부 장관으로, 취임식 없이 한미 정상회담 수행<span class="rc">인물의 스토리 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20261217-3f56149d"><img src="/img/3f56149d/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김정관 산업통상부 장관 — 러트닉 미국 상무장관과 관세합의 존중 협의<span class="rc">인물의 스토리 · 2026-12-17</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
