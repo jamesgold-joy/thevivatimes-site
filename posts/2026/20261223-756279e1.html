@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261223-756279e1">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261223-756279e1">
+<meta property="og:title" content="① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="태국에서 처음 한 달을 지낼 곳은 풍경보다 세 가지로 고르는 편이 낫다. 큰 병원까지 걸리는 시간, 그 달의 날씨, 그 철의 공기다. 이 셋이 맞지 않으면 바다가 아무리 고와도 한 달이 길어진다. 이 글은 방콕(Bangkok), 치앙마이(Chiang Mai), 콘캔(K">
+<meta property="og:description" content="태국에서 처음 한 달을 지낼 곳은 풍경보다 세 가지로 고르는 편이 낫다. 큰 병원까지 걸리는 시간, 그 달의 날씨, 그 철의 공기다. 이 셋이 맞지 않으면 바다가 아무리 고와도 한 달이 길어진다. 이 글은 방콕(Bangkok), 치앙마이(Chiang Mai), 콘캔(K">
+<meta property="og:image" content="https://thevivatimes.com/img/756279e1/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/756279e1/01.jpg">
+<meta name="twitter:title" content="① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳">
+<meta property="article:published_time" content="2026-12-23T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T18:49:54+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳", "description": "태국에서 처음 한 달을 지낼 곳은 풍경보다 세 가지로 고르는 편이 낫다. 큰 병원까지 걸리는 시간, 그 달의 날씨, 그 철의 공기다. 이 셋이 맞지 않으면 바다가 아무리 고와도 한 달이 길어진다. 이 글은 방콕(Bangkok), 치앙마이(Chiang Mai), 콘캔(K", "datePublished": "2026-12-23T09:00:00+09:00", "dateModified": "2026-12-23T18:49:54+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261223-756279e1"}, "url": "https://thevivatimes.com/posts/2026/20261223-756279e1", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3065, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/756279e1/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "태국 한달살기", "url": "https://thevivatimes.com/series/태국-한달살기/"}, "position": 1}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "태국 한달살기", "item": "https://thevivatimes.com/series/태국-한달살기/"}, {"@type": "ListItem", "position": 4, "name": "① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳", "item": "https://thevivatimes.com/posts/2026/20261223-756279e1"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › <a href="/series/태국-한달살기/">태국 한달살기</a> › ① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261223-756279e1</p><p class="series"><a href="/series/태국-한달살기/">태국 한달살기</a> · 1편 / 전체 20편</p><h1>① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 23일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1&amp;text=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1&amp;title=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3&amp;body=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">태국에서 처음 한 달을 지낼 곳은 풍경보다 세 가지로 고르는 편이 낫다. 큰 병원까지 걸리는 시간, 그 달의 날씨, 그 철의 공기다. 이 셋이 맞지 않으면 바다가 아무리 고와도 한 달이 길어진다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">같은 12월도 도시마다 다르다</a></li><li><a href="#s2">방콕, 아플 때 움직일 거리가 가장 짧은 곳</a></li><li><a href="#s3">치앙마이와 콘캔, 겨울 아침이 선선한 두 도시</a></li><li><a href="#s4">후아힌과 푸껫, 바다가 있는 두 곳</a></li><li><a href="#s5">이름난 도시 대신 작은 마을을 고른다면</a></li><li><a href="#s6">나에게 맞는 곳 찾기</a></li><li><a href="#s7">한 달을 한 번에 걸지 않는 법</a></li><li><a href="#s8">확인한 정보</a></li></ol></nav>
+<p>이 글은 방콕(Bangkok), 치앙마이(Chiang Mai), 콘캔(Khon Kaen), 후아힌(Hua Hin), 푸껫(Phuket)을 나란히 놓고 본다. 순위를 매기려는 것이 아니다. 누구에게 어디가 맞는지를 가리려는 것이다.</p>
+<figure><img alt="① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳" height="900" loading="lazy" src="/img/756279e1/01.jpg" width="1200"/><figcaption>치앙마이 옛 시가지를 둘러싼 해자 옆 산책길 (Douglas Perkins 촬영, CC BY 4.0)</figcaption></figure>
+<h2 id="s1">같은 12월도 도시마다 다르다</h2>
+<p>한국 사람이 추위를 피해 떠나는 때는 주로 12월부터 2월까지다. 태국 기상청이 1991년부터 2020년까지 30년 동안 잰 평균을 보면 다섯 곳의 겨울은 이렇게 다르다.</p>
+<table><tr><th>도시</th><th>12월 평균 최저/최고기온</th><th>12월 비</th><th>4월 평균 최고기온</th><th>1~3월 연무 낀 날</th></tr><tr><td>방콕</td><td>23.2 / 32.3도</td><td>11.6mm</td><td>35.7도</td><td>52.0일</td></tr><tr><td>치앙마이</td><td>16.9 / 29.2도</td><td>14.1mm</td><td>36.7도</td><td>67.6일</td></tr><tr><td>콘캔</td><td>18.2 / 30.3도</td><td>5.1mm</td><td>36.2도</td><td>66.5일</td></tr><tr><td>후아힌</td><td>23.3 / 29.8도</td><td>11.9mm</td><td>33.4도</td><td>43.3일</td></tr><tr><td>푸껫</td><td>25.0 / 32.1도</td><td>82.0mm</td><td>34.2도</td><td>16.6일</td></tr></table>
+<p>연무는 먼지나 연기로 하늘이 뿌옇게 흐려지는 현상이다. 표의 숫자는 미세먼지 농도가 아니라 연무가 관측된 날을 센 것이다. 도시끼리 견주는 참고 자료로만 써야 한다.</p>
+<h2 id="s2">방콕, 아플 때 움직일 거리가 가장 짧은 곳</h2>
+<p>수도 방콕에는 큰 병원과 대사관, 한국으로 오는 비행기가 모여 있다. 여권을 잃거나 갑자기 아플 때 멀리 갈 일이 적다. 태국이 처음이고 말이 걱정인 사람에게는 가장 무난한 출발점이다.</p>
+<p>대신 덥고 복잡하다. 다섯 곳 가운데 12월 한낮 기온이 가장 높다. 조용한 생활을 바란다면 한 달 내내 머물기보다 며칠 적응하는 곳으로 쓰는 편이 맞는다.</p>
+<h2 id="s3">치앙마이와 콘캔, 겨울 아침이 선선한 두 도시</h2>
+<p>북부의 치앙마이와 동북부의 콘캔은 겨울 아침이 선선하다. 12월 평균 최저기온이 17~18도쯤이다. 비도 거의 오지 않는다. 치앙마이는 외국인이 많이 찾는 도시다. 콘캔은 대학과 큰 병원이 있는 지방 중심 도시로, 관광지 느낌이 덜하다.</p>
+<p>두 곳 모두 약점은 공기다. 산과 논밭을 태우는 연기가 겹쳐 1월부터 하늘이 뿌연 날이 늘어난다. 2026년 4월 4일 아침, 치앙마이의 나콘핑병원(Nakornping Hospital)에서는 초미세먼지가 1세제곱미터에 409마이크로그램까지 올라갔다. 같은 날 태국 내무부는 치앙마이의 7개 군이 산불 피해로 긴급 재난 지원 구역이 됐다고 밝혔다. 천식이나 심장병이 있는 사람은 2월 중순부터 4월까지 이 두 곳을 피하는 것이 안전하다.</p>
+<h2 id="s4">후아힌과 푸껫, 바다가 있는 두 곳</h2>
+<p>후아힌은 방콕 남서쪽의 바닷가 도시다. 12월 비가 12밀리미터쯤으로 적고, 한낮 기온도 30도를 넘지 않는다. 바다를 보면서 겨울을 나려는 사람이 먼저 살펴볼 만하다. 비는 10월에 가장 많다.</p>
+<p>푸껫은 남부 서쪽의 큰 섬이다. 다섯 곳 가운데 연무가 가장 적다. 하지만 이름난 휴양지라 집세와 물건값이 비싼 편이다. 비가 많은 5월부터 10월까지는 파도가 거친 날도 잦다.</p>
+<figure><img alt="① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳" height="904" loading="lazy" src="/img/756279e1/02.jpg" width="1200"/><figcaption>고깃배가 올라와 있는 후아힌 바닷가, 2024년 11월 (Elmschrat 촬영, CC0)</figcaption></figure>
+<p>같은 남부라도 동쪽 바닷가는 다르다. 사무이섬(Ko Samui)에는 11월에 444.6밀리미터, 12월에 263.1밀리미터의 비가 온다. 겨울이면 태국 어디나 맑다고 생각하고 비행기표를 사면 안 된다.</p>
+<h2 id="s5">이름난 도시 대신 작은 마을을 고른다면</h2>
+<p>사람이 적은 바닷가 마을이나 시골도 한 달을 지내기에 좋을 수 있다. 조용하고 집세가 덜 드는 곳이 많다. 하지만 처음 가는 사람은 세 가지를 먼저 따져야 한다.</p>
+<p>첫째는 병원이다. 작은 마을의 병원은 할 수 있는 검사와 수술이 적을 수 있다. 심장병이나 뇌졸중을 앓은 적이 있다면 큰 병원까지 한 시간이 넘는 곳은 피하는 편이 낫다. 둘째는 탈것이다. 버스가 드문 곳에서는 장을 보거나 약을 사는 일도 남의 차에 기대야 한다. 셋째는 말이다. 관광객이 적은 곳일수록 영어가 통하지 않을 때가 많다.</p>
+<p>작은 마을이 마음에 든다면 첫해에는 큰 도시를 중심으로 지내면서 사나흘 다녀오는 방법이 있다. 다음 해에 그곳에서 한 달을 지낼지는 그 뒤에 정해도 늦지 않다.</p>
+<h2 id="s6">나에게 맞는 곳 찾기</h2>
+<table><tr><th>이런 사람이라면</th><th>먼저 볼 곳</th><th>조심할 것</th></tr><tr><td>큰 병원에 정기적으로 다닌다</td><td>방콕, 콘캔</td><td>떠나기 전에 다니던 병원의 영문 소견서 준비</td></tr><tr><td>12월과 1월에 맑고 선선한 날씨를 원한다</td><td>치앙마이, 콘캔</td><td>2월 중순이 지나기 전에 마치기</td></tr><tr><td>바다를 보며 걷고 싶다</td><td>후아힌</td><td>바닷가에서 병원까지 거리 확인</td></tr><tr><td>호흡기가 약하다</td><td>푸껫, 후아힌</td><td>우기의 달과 집세 확인</td></tr><tr><td>태국이 처음이다</td><td>방콕에서 사나흘</td><td>그 뒤에 다음 도시 정하기</td></tr></table>
+<h2 id="s7">한 달을 한 번에 걸지 않는 법</h2>
+<p>사진으로 고른 집이 실제로는 시끄럽거나 언덕 위일 수 있다. 처음 사나흘은 취소할 수 있는 숙소에 묵는 것이 좋다. 그동안 아침 시장과 밤길, 병원 가는 길을 직접 걸어 본다. 마음에 들면 그때 남은 기간의 집을 정한다. 도시를 두 곳으로 나누려면 옮기는 날은 한 번으로 줄인다. 짐을 풀고 싸는 일은 생각보다 고되다.</p>
+<p>정하기 전에 다음을 스스로 확인한다.</p>
+<ul><li>숙소에서 큰 병원까지 차로 몇 분인지 확인</li><li>머물 달의 비와 기온을 도시별로 확인</li><li>1~4월에 북부와 동북부로 간다면 실시간 공기 상태 확인</li><li>걸어서 갈 수 있는 시장이나 가게가 있는지 확인</li><li>엘리베이터와 계단 수 확인</li><li>밤에 도움을 청할 사람이 있는지 확인</li></ul>
+<h2 id="s8">확인한 정보</h2><ul><li>도시별 기온, 비, 연무 일수는 1991~2020년 평균이다. <a href="https://ubonmet.tmd.go.th/files/MetInfo/climate_normal.pdf" rel="nofollow">태국 기상청 30년 기후 자료</a></li><li>2026년 4월 4일 치앙마이 나콘핑병원의 초미세먼지 농도 <a href="https://www.nationthailand.com/health-wellness/40064671" rel="nofollow">더네이션(태국 언론)</a></li><li>치앙마이 7개 군의 긴급 재난 지원 구역 지정, 태국 내무부 발표 <a href="https://www.nationthailand.com/news/general/40064673" rel="nofollow">더네이션(태국 언론)</a></li><li>방콕과 치앙마이의 대기오염이 호흡기와 심장 질환을 나쁘게 할 수 있다는 안내 <a href="https://www.gov.uk/foreign-travel-advice/thailand/health" rel="nofollow">영국 정부 여행 안내</a></li><li>푸껫의 생활비가 방콕보다 높다는 설명 <a href="https://www.expatden.com/thailand/cost-of-living-in-thailand/" rel="nofollow">엑스팻덴(민간 매체)</a></li></ul>
+<p class="src">자료 확인 2026년 12월 23일. 제도와 요금은 바뀔 수 있으니 떠나기 전에 다시 확인해야 한다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않는다.</p><p class="byline">글 JamesGold</p><p class="tags">#태국한달살기 #태국여행 #장년여행 #해외한달살기</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1&amp;text=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1&amp;title=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3&amp;body=%E2%91%A0%20%ED%83%9C%EA%B5%AD%20%ED%95%9C%20%EB%8B%AC%2C%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%A7%80%EB%82%BC%EA%B9%8C%3A%20%EB%B3%91%EC%9B%90%C2%B7%EB%82%A0%EC%94%A8%C2%B7%EA%B3%B5%EA%B8%B0%EB%A1%9C%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261223-756279e1">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><span></span><span></span></div><aside class="series-box"><strong><a href="/series/태국-한달살기/">태국 한달살기</a></strong> 전체 20편 중 1편<ol class="eps" start="1"><li><strong><a href="/posts/2026/20261223-756279e1">1편 · ① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/태국-한달살기/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250816-1fd0ba83"><img src="/img/1fd0ba83/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">태국 콘캔 한 달 살기, 한국인 90일 무비자… 11월~2월이 적기<span class="rc">여행과 미식 · 2025-08-16</span></span></a></li><li><a href="/posts/2026/20261223-cc619a4e"><img src="/img/cc619a4e/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 타국살이가 외롭지 않으냐고 묻는다면, 태국 카놈에서 찾은 하루의 리듬<span class="rc">여행과 미식 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261208-2aa0a0cc"><img src="/img/2aa0a0cc/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝<span class="rc">여행과 미식 · 2026-12-08</span></span></a></li><li><a href="/posts/2025/20250825-f8084dfc"><img src="/img/f8084dfc/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">호주 킹스캐년 림 워크, 예보 36도 이상이면 오전 9시 전 출발해야<span class="rc">여행과 미식 · 2025-08-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
