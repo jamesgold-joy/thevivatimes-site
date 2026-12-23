@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10% | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261224-af3104b3">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261224-af3104b3">
+<meta property="og:title" content="⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="지방간은 술을 거의 마시지 않아도 생기며, 지금은 비만·당뇨·고혈압 같은 대사 위험과 묶어 &#x27;대사이상지방간질환&#x27;이라 부른다. 대부분은 첫 단계에 머물지만 일부는 염증과 흉터(섬유화)를 거쳐 간경변·간암으로 나아간다. 가장 근거가 확실한 치료는 약보다 체중 감량과 식사·">
+<meta property="og:description" content="지방간은 술을 거의 마시지 않아도 생기며, 지금은 비만·당뇨·고혈압 같은 대사 위험과 묶어 &#x27;대사이상지방간질환&#x27;이라 부른다. 대부분은 첫 단계에 머물지만 일부는 염증과 흉터(섬유화)를 거쳐 간경변·간암으로 나아간다. 가장 근거가 확실한 치료는 약보다 체중 감량과 식사·">
+<meta property="og:image" content="https://thevivatimes.com/img/af3104b3/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/af3104b3/01.jpg">
+<meta name="twitter:title" content="⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%">
+<meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-24T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%", "description": "지방간은 술을 거의 마시지 않아도 생기며, 지금은 비만·당뇨·고혈압 같은 대사 위험과 묶어 '대사이상지방간질환'이라 부른다. 대부분은 첫 단계에 머물지만 일부는 염증과 흉터(섬유화)를 거쳐 간경변·간암으로 나아간다. 가장 근거가 확실한 치료는 약보다 체중 감량과 식사·", "datePublished": "2026-12-24T09:00:00+09:00", "dateModified": "2026-12-24T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261224-af3104b3"}, "url": "https://thevivatimes.com/posts/2026/20261224-af3104b3", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6799, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/af3104b3/01.jpg", "width": 1200, "height": 803}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 7}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%", "item": "https://thevivatimes.com/posts/2026/20261224-af3104b3"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261224-af3104b3</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 7편 / 전체 40편</p><h1>⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 24일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3&amp;text=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3&amp;title=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25&amp;body=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">지방간은 술을 거의 마시지 않아도 생기며, 지금은 비만·당뇨·고혈압 같은 대사 위험과 묶어 '대사이상지방간질환'이라 부른다. 대부분은 첫 단계에 머물지만 일부는 염증과 흉터(섬유화)를 거쳐 간경변·간암으로 나아간다. 가장 근거가 확실한 치료는 약보다 체중 감량과 식사·운동이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">술을 안 마시는데 왜 지방간이라고 할까</a></li><li><a href="#s2">간에 지방이 쌓이면 무슨 일이 생기나</a></li><li><a href="#s3">검진표에서 무엇을 봐야 하나</a></li><li><a href="#s4">흔한 오해 다섯 가지, 지금 의학의 답</a></li><li><a href="#s5">몇 kg을, 어떤 방법으로 빼야 하나</a></li><li><a href="#s6">무엇을 먹고 마실까</a></li><li><a href="#s7">약이 생겼다지만 누구에게나 쓰는 것은 아니다</a></li><li><a href="#s8">오늘 할 일, 병원에 물을 것, 바로 가야 할 때</a></li><li><a href="#s9">아직 모르는 것, 그리고 다음 회</a></li><li><a href="#s10">자주 묻는 질문</a></li><li><a href="#s11">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2023년 국제 간학회들이 '비알코올 지방간'을 대사이상지방간질환(MASLD)으로 바꿔 불렀다.</li><li>유럽 지침은 지방을 줄이려면 체중 5% 이상, 염증에는 7~10%, 섬유화에는 10% 이상 감량을 목표로 권한다.</li><li>간수치가 정상이어도 안심할 수 없으며, 위험이 있으면 FIB-4 점수와 간 탄력도 검사로 섬유화를 본다.</li><li>운동은 체중이 줄지 않아도 간의 지방을 줄이는 효과가 확인됐다.</li><li>건강기능식품은 효과와 안전성 근거가 모자라 유럽 지침이 권하지 않는다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>대사이상지방간질환(MASLD)</b>: 비만·당뇨·고혈압 같은 위험이 하나 이상 있고 해로운 음주가 없는데 간에 지방이 쌓인 상태다.</li><li><b>지방간염(MASH)</b>: 지방이 쌓인 간에 염증과 세포 손상까지 생긴 단계다.</li><li><b>섬유화</b>: 손상된 자리에 흉터 조직이 쌓여 간이 점점 굳어 가는 변화다.</li><li><b>간 탄력도 검사</b>: 초음파 진동 등으로 간이 얼마나 딱딱한지 재어 섬유화를 가늠하는 검사다.</li></ul></div>
+<figure><img alt="⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%" height="803" loading="lazy" src="/img/af3104b3/01.jpg" width="1200"/><figcaption>생선구이와 채소를 담은 지중해풍 한 접시 (Wilfredo Rodríguez 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">술을 안 마시는데 왜 지방간이라고 할까</h2><p>검진 초음파에서 '지방간'이라는 말을 듣고 '술을 안 마시는데'라고 되묻는 사람이 있다. 2024년 유럽 3개 학회와 2025년 대한간학회가 진료지침을 새로 냈고, 2025년 8월에는 새 치료약 하나가 미국에서 승인됐다. 국내 연구 61편, 83만7897명을 모은 분석에서 비알코올 지방간의 비율은 30.3%였고, 남성 41.1%, 여성 20.3%였다(대한간학회 2025년 진료 가이드라인 인용).</p><p>2023년 6월 미국·유럽 등의 간학회들은 56개국 전문가 236명이 참여한 합의로 이름을 바꿨다. '비알코올'이라는 말 대신 '대사이상지방간질환'이라 하고, 대사 위험이 하나 이상 있어야 진단한다. 술을 '중간 이상'으로 마시면서 대사 위험도 있으면 따로 분류한다(여성 주 140~350g, 남성 주 210~420g). 이번 글을 한 줄로 줄이면 지방간은 가볍게 넘길 상태가 아니며, 체중·식사·운동으로 상당 부분 되돌릴 수 있다는 것이다.</p><p>「2026 의학 노트」 일곱 번째 회다. 체중 감량과 운동의 효과는 '확립', 새 치료제는 조직 검사 결과가 좋아진 단계라 '유망', 건강기능식품은 '미확인'이다.</p>
+<h2 id="s2">간에 지방이 쌓이면 무슨 일이 생기나</h2><p>간은 먹고 남은 에너지를 지방으로 바꿔 다룬다. 인슐린이 잘 듣지 않는 상태(인슐린 저항성)에서는 지방이 간에 더 쌓이기 쉽다. 그래서 뱃살, 2형 당뇨병, 고혈압, 높은 중성지방, 낮은 HDL 콜레스테롤이 있으면 위험이 커진다.</p><p>단계는 넷으로 나눈다. 지방만 쌓인 단계, 염증이 생긴 지방간염, 흉터가 생기는 섬유화, 간 전체가 굳은 간경변이다. 영국 국민보건서비스(NHS)는 대부분이 첫 단계에 머물며, 일부만 뒤 단계로 나아간다고 설명한다. 증상은 대개 없다.</p>
+<h2 id="s3">검진표에서 무엇을 봐야 하나</h2><p>간수치(ALT·AST)가 정상이어도 섬유화가 있을 수 있어, 유럽 지침은 간수치만으로 판단하지 말라고 한다. 대신 나이, AST, ALT, 혈소판 수로 계산하는 FIB-4 점수를 먼저 쓰고, 필요하면 간 탄력도 검사를 더한다.</p><p>FIB-4가 1.3 미만이면 진행된 섬유화 위험이 낮아 1~3년마다 다시 본다. 1.3~2.67이면 중간이라 추가 검사를 하고, 2.67을 넘으면 높은 쪽이다. 65세가 넘으면 낮은 쪽 기준을 2.0으로 올려 잡는다. 점수는 확진이 아니라 누구를 더 검사할지 가르는 도구다.</p>
+<h2 id="s4">흔한 오해 다섯 가지, 지금 의학의 답</h2><p>자주 듣는 말을 진료지침과 견줬다.</p>
+<ul><li>술을 안 마시면 지방간이 아니다(오해) → 비만·당뇨 같은 대사 위험만으로도 생긴다(사실)</li><li>마른 사람은 안 생긴다(오해) → 마른 사람도 생긴다. 유럽 지침이 소개한 1년 생활 개입 시험에서는 비만이 아닌 사람의 절반이 체중 3~5% 감량으로 지방간이 사라졌다(사실)</li><li>간수치가 정상이면 괜찮다(오해) → 정상 수치로도 섬유화를 놓칠 수 있다(사실)</li><li>간에 좋은 영양제를 먹으면 된다(오해) → 근거가 모자라 지침이 권하지 않으며, 일부 생약은 오히려 간을 해칠 수 있다(사실)</li><li>지방간이 있으면 콜레스테롤약(스타틴)을 못 먹는다(오해) → 대한간학회는 심혈관 질환 예방을 위해 쓰도록 권한다. 다만 간 기능이 크게 무너진 간경변에서는 피한다(사실)</li></ul>
+<h3>지방간 관리 선택지와 지금의 근거 (EASL-EASD-EASO 2024, 대한간학회 2025, NEJM 시험 종합)</h3><table><tr><th>선택</th><th>기대할 수 있는 것</th><th>따져 볼 점</th></tr><tr><td>체중 감량</td><td>5% 이상 지방, 7~10% 염증, 10% 이상 섬유화 개선</td><td>급격한 감량은 피함, 유지가 관건</td></tr><tr><td>운동(주 150분 이상)</td><td>체중과 별개로 간 지방 감소</td><td>조직 개선 근거는 상대적으로 적음</td></tr><tr><td>지중해식·설탕 음료 끊기</td><td>간 지방과 심혈관 건강</td><td>임상 결과를 바꾸는 근거는 적음</td></tr><tr><td>레스메티롬·세마글루타이드</td><td>섬유화 있는 지방간염의 조직 개선</td><td>간경변 제외, 장기 결과 확인 중</td></tr><tr><td>영양제·생약</td><td>권고하지 않음</td><td>일부는 간 손상 가능</td></tr></table>
+<figure><img alt="⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%" height="904" loading="lazy" src="/img/af3104b3/02.jpg" width="1200"/><figcaption>핀란드 헬싱키 산책로의 노르딕 워킹 (Anneli Salo 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s5">몇 kg을, 어떤 방법으로 빼야 하나</h2><p>2015년 소화기 분야 학술지 「가스트로엔테롤로지」에 실린 쿠바의 1년 추적 연구가 있다. 조직 검사로 지방간염이 확인된 293명에게 생활을 바꾸게 했더니, 체중을 10% 이상 줄인 사람은 90%에서 지방간염이 해소됐고 45%는 섬유화도 나아졌다. 대조군이 없는 연구이고, 5% 이상 줄인 사람은 30%에 그쳤다. 감량은 그만큼 어렵다.</p><p>이 흐름을 받아 유럽 간·당뇨·비만 3개 학회의 2024년 지침은 과체중이면 지속적인 감량을 목표로 하라고 강하게 권고한다. 지방 줄이기는 5% 이상, 염증은 7~10%, 섬유화는 10% 이상이다. 미국 국립보건원 산하 연구소(NIDDK)는 3~5%만 빼도 간의 지방이 줄 수 있고, 급격한 감량은 간질환을 악화시킬 수 있다고 안내한다.</p><p>운동은 따로 효과가 있다. 무작위 시험 14개, 551명을 모은 2023년 분석에서 운동한 쪽은 자기공명영상(MRI)으로 잰 간 지방이 30% 이상 줄어들 가능성이 대조군보다 컸고(교차비 3.51), 효과는 체중 감량과 별개였다. 주 150분 빠르게 걷기 정도가 기준선이었다. 유럽 지침은 중간 강도 주 150분 이상(또는 격한 운동 75분)을 권한다.</p>
+<h2 id="s6">무엇을 먹고 마실까</h2><p>유럽 지침의 식사 권고는 채소·통곡물·생선·올리브유 중심의 지중해식에 가깝게 먹고, 설탕과 포화지방이 많은 초가공식품을 줄이고, 설탕 든 음료를 피하라는 것이다. 저탄수화물 식단과 저지방 식단은 간 지방 감소 효과가 비슷해 보이며, 케톤 식단은 아직 근거가 모자란다.</p><p>술은 줄이는 것이 원칙이다. 유럽 지침은 지방간이 있는 사람, 특히 음주량이 중간 이상인 사람에게 술을 마시지 않도록 권한다. 대한간학회 가이드라인이 소개한 32개 연구 분석에서는 중간 수준 음주도 진행성 섬유화 위험을 1.39배로 높였다(단면 연구에서는 뚜렷하지 않았다).</p><p>커피는 어떨까. 관찰 연구에서는 커피를 마시는 지방간 환자에게 섬유화가 적은 연관이 있었다. 2021년 분석은 섬유화 가능성이 낮았다고(교차비 0.67) 했지만, 일반인의 지방간 발생을 줄이는지는 뚜렷하지 않았다. 유럽 지침도 관찰 연구의 연관으로만 소개한다. 커피를 새로 마시기 시작하라는 뜻은 아니다.</p>
+<figure><img alt="⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%" height="800" loading="lazy" src="/img/af3104b3/03.jpg" width="1200"/><figcaption>베트남 하노이의 커피 한 잔 (Vyacheslav Argenberg 촬영, CC BY 4.0)</figcaption></figure>
+<h2 id="s7">약이 생겼다지만 누구에게나 쓰는 것은 아니다</h2><p>2024년 3월 미국 식품의약국(FDA)은 레스메티롬을 지방간염 치료제로 처음 승인했다. 「뉴잉글랜드 의학저널(NEJM)」의 3상 시험(966명, 52주)에서 섬유화 악화 없이 지방간염이 해소된 비율은 25.9~29.9%, 가짜 약 9.7%였다. 섬유화가 한 단계 이상 나아진 비율은 24.2~25.9% 대 14.2%였다. 설사와 메스꺼움이 더 잦았다.</p><p>비만·당뇨약 성분인 세마글루타이드도 2025년 8월 FDA의 가속 승인(나중에 임상 이득을 확인하는 조건)을 받았다. 800명의 72주 중간 분석에서 지방간염 해소는 62.9%(가짜 약 34.3%), 섬유화 개선은 36.8%(22.4%)였고 소화기 부작용이 늘었다. 두 약 모두 섬유화가 중간 이상인 성인용이며 간경변은 대상이 아니다. 간암·사망이 줄어드는지는 아직 확인 중이다. 국내 허가와 보험 적용은 의사에게 확인해야 한다.</p><p>비타민 E와 당뇨약 피오글리타존은 NHS가 전문의 치료로 언급하지만, 유럽 지침은 비타민 E를 지방간염 치료제로 권하지 않는다. 대한간학회는 비타민 E를 오래 먹으면 전립선암과 출혈성 뇌졸중이 늘 수 있다고 주의를 준다.</p>
+<h2 id="s8">오늘 할 일, 병원에 물을 것, 바로 가야 할 때</h2><p>체중이 많이 나가면 천천히 줄이고, 일주일에 150분 이상 숨이 차게 걷고, 설탕 음료와 초가공식품을 줄이고, 술을 줄인다. 당뇨·혈압·콜레스테롤을 함께 관리한다. 근거가 약한 것은 '간 해독' 제품과 영양제다.</p><p>병원에서는 ① FIB-4 점수와 간 탄력도 검사가 필요한지 ② 내 단계가 지방만인지 섬유화가 있는지 ③ 목표 체중과 운동량 ④ 다른 병(당뇨·신장·수면무호흡)과 심혈관 위험 ⑤ 다음 검사 시점을 묻는다. 치료 방법은 의사와 상의해 정해야 한다. NHS는 적어도 1년에 한 번 진료하고 2~3년마다 검사하라고 안내한다.</p><p>바로 병원에 가야 할 때는 눈 흰자나 피부가 노랗게 변할 때, 배가 갑자기 불러오거나 다리가 붓는 때, 검은 변이나 피를 토할 때, 평소와 달리 정신이 흐릿할 때다. 간이 크게 나빠진 신호일 수 있다.</p>
+<h2 id="s9">아직 모르는 것, 그리고 다음 회</h2><p>누가 섬유화로 빨리 나아가는지, 약을 끊어도 효과가 유지되는지는 연구가 더 필요하다. 이 연재는 개인의 진단과 처방을 대신하지 않는다. 다음 회는 무릎 관절염이다.</p>
+<h2 id="s10">자주 묻는 질문</h2><h3>초음파에서 지방간이라는데 당장 약을 먹어야 하나요?</h3><p>대부분은 약보다 체중·식사·운동 관리가 먼저다. 섬유화 정도를 확인해 중간 이상이면 전문의와 치료를 상의한다.</p><h3>체중이 정상인데 지방간이면 어떻게 하나요?</h3><p>마른 편이어도 3~5% 감량과 식사 질 개선, 운동이 도움이 될 수 있다. 다른 원인이 없는지 검사가 필요하다.</p><h3>한번 굳은 간은 되돌릴 수 없나요?</h3><p>감량 연구에서는 섬유화가 나아진 사람도 있었다. 다만 간경변까지 진행하면 되돌리기 어려워 일찍 확인하는 것이 중요하다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 생활에서 설탕 음료와 앉아 있는 시간 중 무엇을 먼저 줄일 수 있을까</li><li>지난 검진의 간수치 말고 FIB-4 점수를 확인한 적이 있는가</li></ol></div>
+<h2 id="s11">참고한 자료</h2><ul><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11299976/fullTextXML" rel="nofollow">유럽 간·당뇨·비만학회(EASL·EASD·EASO) 진료지침(Obesity Facts, Europe PMC 전문), 「EASL-EASD-EASO Clinical Practice Guidelines on the management of MASLD」, 2024-06-07</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11925433/fullTextXML" rel="nofollow">대한간학회 진료 가이드라인(Clinical and Molecular Hepatology, Europe PMC 전문), 「KASL clinical practice guidelines for the management of MASLD 2025」, 2025-02-19</a></li><li><a href="https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/" rel="nofollow">영국 국민보건서비스(NHS), 「Non-alcoholic fatty liver disease (NAFLD)」, 2025-07-31</a></li><li><a href="https://www.nhs.uk/conditions/cirrhosis/" rel="nofollow">영국 국민보건서비스(NHS), 「Cirrhosis」, 2026-12-24</a></li><li><a href="https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/treatment" rel="nofollow">미국 국립당뇨병·소화기·신장질환연구소(NIDDK), 「Treatment for NAFLD &amp; NASH」, 2021-04-01</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6673" rel="nofollow">질병관리청 국가건강정보포털, 「대사이상지방간질환」, 2026-12-24</a></li><li><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215256Orig1s024ltr.pdf" rel="nofollow">미국 식품의약국(FDA) 승인 서한, 「Wegovy(semaglutide) NDA 215256/S-024 Accelerated Approval」, 2025-08-15</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37364790+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Hepatology(Europe PMC 초록), 「A multisociety Delphi consensus statement on new fatty liver disease nomenclature」, 2023-06-24</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25865049+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Gastroenterology(Europe PMC 초록), 「Weight Loss Through Lifestyle Modification Significantly Reduces Features of Nonalcoholic Steatohepatitis」, 2015-04-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36705333+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">American Journal of Gastroenterology(Europe PMC 초록), 「Exercise training and MRI-measured liver fat in NAFLD: systematic review and meta-analysis」, 2022-12-23</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34966282+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Frontiers in Pharmacology(Europe PMC 초록), 「Coffee Consumption and Non-alcoholic Fatty Liver Disease: umbrella review and meta-analysis」, 2021-12-13</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38324483+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「A Phase 3, Randomized, Controlled Trial of Resmetirom in NASH with Liver Fibrosis」, 2024-02-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40305708+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「Phase 3 Trial of Semaglutide in Metabolic Dysfunction-Associated Steatohepatitis」, 2025-04-30</a></li></ul>
+<p class="src">최종 확인 2026-12-24. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#지방간 #대사이상지방간질환 #간섬유화 #FIB4 #체중감량 #지중해식단 #간건강 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3&amp;text=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3&amp;title=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25&amp;body=%E2%91%A6%20%EC%A7%80%EB%B0%A9%EA%B0%84%2C%20%EC%88%A0%20%EC%95%88%20%EB%A7%88%EC%85%94%EB%8F%84%20%EC%83%9D%EA%B2%A8%E2%80%A6%EA%B0%84%20%EC%97%BC%EC%A6%9D%20%EC%9E%A1%EB%8A%94%20%EA%B0%90%EB%9F%89%20%EB%AA%A9%ED%91%9C%207~10%25%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-af3104b3">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261224-904f273c" rel="prev">← ⑥ 전립선 비대증, 암으로 안 변해…가벼우면 지켜보기도 정식 </a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 7편<ol class="eps" start="5"><li><a href="/posts/2026/20261223-251daffb">5편 · ⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달</a></li><li><a href="/posts/2026/20261224-904f273c">6편 · ⑥ 전립선 비대증, 암으로 안 변해…가벼우면 지켜보기도 정식 선택지</a></li><li><strong><a href="/posts/2026/20261224-af3104b3">7편 · ⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261221-4e05522f"><img src="/img/4e05522f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% <span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261218-3d327af2"><img src="/img/3d327af2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 당화혈색소 5.7%부터 당뇨 전단계…단 음식보다 체중·운동이 발생 58% 줄여<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20260705-53070029"><img src="/img/53070029/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">혈당 스파이크는 진단명 아냐… 탄수화물 나중 먹기·식후 걷기는 뒷받침돼<span class="rc">건강과 의학 · 2026-07-05</span></span></a></li><li><a href="/posts/2024/20241112-b093bc8b"><img src="/img/b093bc8b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한국 비만 기준 BMI 25 대 27, 어느 쪽이든 BMI 하나로 건강 판단 못 해<span class="rc">건강과 의학 · 2024-11-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
