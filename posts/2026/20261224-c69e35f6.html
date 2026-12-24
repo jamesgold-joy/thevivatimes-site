@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261224-c69e35f6">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261224-c69e35f6">
+<meta property="og:title" content="술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="연구들이 가리키는 금주의 길은 ‘왜 끊는가’와 ‘그 순간 무엇을 하는가’를 함께 정하는 것이다. 술을 독으로 보는 생각은 마음을 먹게 하고, 다른 음료로 바꾸는 습관은 그 마음을 행동으로 옮긴다. 다만 손 떨림이나 식은땀 같은 금단 증상이 있던 사람은 혼자 갑자기 끊지">
+<meta property="og:description" content="연구들이 가리키는 금주의 길은 ‘왜 끊는가’와 ‘그 순간 무엇을 하는가’를 함께 정하는 것이다. 술을 독으로 보는 생각은 마음을 먹게 하고, 다른 음료로 바꾸는 습관은 그 마음을 행동으로 옮긴다. 다만 손 떨림이나 식은땀 같은 금단 증상이 있던 사람은 혼자 갑자기 끊지">
+<meta property="og:image" content="https://thevivatimes.com/img/c69e35f6/01-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/c69e35f6/01-frame.jpg">
+<meta name="twitter:title" content="술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서">
+<meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-24T12:16:46+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서", "description": "연구들이 가리키는 금주의 길은 ‘왜 끊는가’와 ‘그 순간 무엇을 하는가’를 함께 정하는 것이다. 술을 독으로 보는 생각은 마음을 먹게 하고, 다른 음료로 바꾸는 습관은 그 마음을 행동으로 옮긴다. 다만 손 떨림이나 식은땀 같은 금단 증상이 있던 사람은 혼자 갑자기 끊지", "datePublished": "2026-12-24T09:00:00+09:00", "dateModified": "2026-12-24T12:16:46+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261224-c69e35f6"}, "url": "https://thevivatimes.com/posts/2026/20261224-c69e35f6", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 8141, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/c69e35f6/01.jpg", "width": 1005, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서", "item": "https://thevivatimes.com/posts/2026/20261224-c69e35f6"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261224-c69e35f6</p><h1>술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 24일 · 약 16분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6&amp;text=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6&amp;title=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C&amp;body=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">연구들이 가리키는 금주의 길은 ‘왜 끊는가’와 ‘그 순간 무엇을 하는가’를 함께 정하는 것이다. 술을 독으로 보는 생각은 마음을 먹게 하고, 다른 음료로 바꾸는 습관은 그 마음을 행동으로 옮긴다. 다만 손 떨림이나 식은땀 같은 금단 증상이 있던 사람은 혼자 갑자기 끊지 말고 의료진과 먼저 상의해야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">혼자 끊어도 되는 사람과 병원부터 가야 하는 사람</a></li><li><a href="#s2">의지가 강한 사람이 끊는 것일까</a></li><li><a href="#s3">독이라고 생각하기와 비슷한 음료로 바꾸기, 무엇이 나을까</a></li><li><a href="#s4">모임의 힘은 언제 증명됐나</a></li><li><a href="#s5">의지력을 덜 쓰는 넛지는 무엇인가</a></li><li><a href="#s6">그대로 따라 하는 30일</a></li><li><a href="#s7">한 번 마셨다면 다시 처음부터인가</a></li><li><a href="#s8">혼자 안 되면 어디에 무엇을 물어볼까</a></li><li><a href="#s9">끊으면 몸은 언제 달라지나</a></li><li><a href="#s10">자주 묻는 질문</a></li><li><a href="#s11">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>술을 줄여야 하는 이유만 본 집단은 결심이 늘었고, 잔 수까지 센 집단만 실제로 덜 마셨다.</li><li>무알코올 음료는 의존이 없는 과음자에게 도움이 됐지만, 의존이 심하면 갈망을 키울 수 있다.</li><li>집에 술을 두지 않고 다른 음료를 앞에 두는 환경 바꾸기가 의지력보다 먼저다.</li><li>‘이럴 때는 이렇게 한다’는 계획을 종이에 적고 날마다 기록한다.</li><li>혼자 되지 않으면 상담, 모임, 약이 있고 효과가 확인됐다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>금단 증상</b>: 술에 익숙해진 몸이 술이 끊겼을 때 떨림, 식은땀, 불안, 불면 등을 겪는 것이다.</li><li><b>알코올 사용장애</b>: 건강과 생활에 문제가 생기는데도 음주를 멈추거나 조절하기 어려운 병이다.</li><li><b>넛지</b>: 금지하거나 강요하지 않고, 둘레 환경을 바꿔 나은 선택이 쉬워지게 하는 방법이다.</li><li><b>갈망</b>: 술을 마시고 싶은 마음이 강하게 치미는 상태다.</li></ul></div>
+<figure><img alt="술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서" height="1200" loading="lazy" src="/img/c69e35f6/01.jpg" width="1005"/><figcaption>얼음과 라임을 넣은 물 한 잔 (사진 Tomwsulcer, CC0)</figcaption></figure>
+<h2 id="s1">혼자 끊어도 되는 사람과 병원부터 가야 하는 사람</h2><p>질병관리청의 2024년 조사에서 성인 13.6%가 고위험음주에 해당했다. 한 번에 남자 7잔, 여자 5잔 이상을 일주일에 두 번 이상 마시는 경우다. 끊기 전에 할 일은 안전 확인이다.</p><p>영국 국민보건서비스(NHS)는 의존이 생긴 사람이 갑자기 술을 끊으면 매우 위험할 수 있다고 경고한다. 금단 증상은 마지막 잔 뒤 6~12시간 안에 시작해 보통 3~7일 간다. 며칠 안 마셨을 때 손이 떨리거나 땀이 나고 심장이 빨리 뛰었다면, 또는 아침에 술이 필요했다면 끊는 날짜를 의료진과 함께 정한다. 헛것이 보이거나 정신이 흐려지거나 경련이 오면 바로 119를 부른다.</p>
+<h2 id="s2">의지가 강한 사람이 끊는 것일까</h2><p>의지보다 구조가 중요하다. 술 생각은 흔히 퇴근길, 기름진 안주, 속상한 저녁 같은 신호를 따라온다. 신호를 치우고, 신호가 왔을 때 할 다른 행동을 미리 정해 두면 매번 참아야 하는 횟수가 줄어든다.</p><p>의학 연구를 엄격하게 모아 평가하는 코크란이 1만 9,241명의 자료를 합치니, 앱과 인터넷 프로그램을 쓴 사람은 그렇지 않은 사람보다 일주일에 순수 알코올을 약 23g 덜 마셨다. 프로그램에 담긴 기법을 견주니 ‘다른 행동으로 바꾸기’와 ‘걸림돌을 미리 풀기’가 들어 있을 때 감소 폭이 컸다.</p>
+<h2 id="s3">독이라고 생각하기와 비슷한 음료로 바꾸기, 무엇이 나을까</h2><p>술을 독으로 보는 생각은 틀리지 않다. 세계보건기구는 알코올을 독성이 있고 의존을 일으키는 물질로 설명하며, 석면과 담배가 들어 있는 1군 발암물질이라고 밝혔다. 두려움을 주는 메시지의 효과를 모은 논문 127편의 메타분석에서도 태도와 행동이 나아졌고 역효과는 찾지 못했다. 다만 ‘이렇게 하면 된다’는 방법을 함께 줄 때 효과가 더 컸고, 되풀이해야 하는 행동보다 한 번이면 되는 행동에서 더 잘 들었다.</p><p>호주 성인 음주자 7,995명으로 시작한 무작위 시험이 이 차이를 보여 준다. 술의 해로움을 알리는 광고만 본 사람은 줄이려는 시도가 늘었다. 그러나 마신 양까지 뚜렷하게 준 것은 그 광고와 함께 ‘마신 잔 수를 세라’는 방법을 받은 집단뿐이었다. 일주일에 0.87잔이 줄었다.</p><p>비슷한 맛으로 바꾸는 방식에도 시험 결과가 있다. 일본에서 의존 진단을 받지 않은 과음자 123명을 나눠 한쪽에만 12주 동안 무알코올 음료를 줬다. 4주 동안 마신 순수 알코올이 받은 쪽은 320.8g, 받지 않은 쪽은 76.9g 줄었고, 음료 제공이 끝난 뒤에도 8주 동안 효과가 이어졌다. 그러나 음주 문제가 심할수록 효과는 작았다. 연구 10편을 모은 다른 검토에서는 알코올 사용장애 환자가 이런 음료를 마신 뒤 갈망이 커졌고, 의존이 심할수록 더했다.</p><p>두 방식을 정면으로 겨룬 시험은 찾지 못했다. 근거를 합치면 둘 다 쓰되 역할을 나누는 것이 답이다. ‘독’이라는 생각은 끊을 이유로 한 번 분명히 정해 두고, 날마다의 실천은 ‘바꾸기’에 맡긴다. 의존이 의심되거나 무알코올 음료가 술을 더 당기게 하면 탄산수나 차처럼 술을 떠올리지 않는 것을 고른다.</p>
+<h3>나에게 맞는 방식 고르기</h3><table><tr><th>나의 상태</th><th>생각 방식</th><th>마실 것</th></tr><tr><td>습관처럼 마시지만 금단은 없음</td><td>끊을 이유 한 문장</td><td>무알코올 맥주, 탄산수, 차</td></tr><tr><td>금단이나 의존이 의심됨</td><td>탓하지 않고 병으로 보기</td><td>술맛 음료 피하고 진료 먼저</td></tr></table>
+<h3>방법별 근거와 한계</h3><table><tr><th>방법</th><th>확인된 결과</th><th>한계</th></tr><tr><td>이유와 잔 수 세기를 함께</td><td>일주일 0.87잔 감소</td><td>6주 온라인 시험, 중도 이탈 많음</td></tr><tr><td>무알코올 음료로 바꾸기</td><td>4주에 320.8g 감소, 비교 집단은 76.9g</td><td>의존이 심하면 갈망 위험</td></tr><tr><td>자조 모임 연결 치료</td><td>지속 금주 1.21배</td><td>알코올 사용장애 환자 대상</td></tr></table>
+<h2 id="s4">모임의 힘은 언제 증명됐나</h2><p>‘익명의 알코올중독자들’(AA)은 80년 넘게 이어진 자조 모임이다. 그 효과가 2020년 코크란 분석에서 확인됐다. 연구 27편, 1만 565명을 모았더니 이 모임에 참여하도록 체계 있게 돕는 치료가 인지행동치료 같은 다른 치료보다 1년 뒤 계속 금주한 비율이 1.21배 높았다.</p><p>모임이 맞지 않으면 한 사람에게라도 알린다. 목표 점검을 다룬 연구 138편의 메타분석에서 진행 상황을 남에게 알리고 적어 둘 때 목표를 더 잘 이뤘다.</p>
+<figure><img alt="술 끊기, ‘독’이란 생각만으론 부족… 이유 정하고 마실 것 바꾸는 30일 순서" height="1200" loading="lazy" src="/img/c69e35f6/02.jpg" width="904"/><figcaption>영국 슈퍼마켓의 무알코올과 저알코올 음료 진열대 (사진 Andy Li, CC0)</figcaption></figure>
+<h2 id="s5">의지력을 덜 쓰는 넛지는 무엇인가</h2><p>영국 온라인 장보기 시험에서 무알코올 음료의 비율을 4분의 1에서 4분의 3으로 늘리자, 술을 하나도 고르지 않은 사람이 100명 중 약 3명에서 13명으로 늘었다. 술집과 식당 21곳에서 가장 큰 잔을 메뉴에서 빼자 포도주가 덜 팔렸고, 집에서 작은 병으로 마신 가정도 덜 마셨다.</p><p>작은 잔과 작은 병은 줄이려는 사람의 방법이다. 끊으려는 사람에게 맞는 넛지는 ‘0병’이다. 통하지 않은 넛지도 있다. 포도주 잔의 크기만 바꾼 연구에서는 술집에서 뚜렷한 차이가 없었고, 실험용 매장에서 술병에 건강 경고를 붙인 시험도 선택을 바꾸지 못했다.</p>
+<ul><li>집, 차, 사무실의 술과 술잔을 모두 치운다</li><li>냉장고 문을 열면 바로 보이는 칸에 차가운 탄산수나 차를 둔다</li><li>배달 앱과 장보기 목록에서 술을 지운다</li><li>술 약속은 점심이나 카페, 운동으로 바꿔 먼저 제안한다</li><li>모임에서는 앉자마자 술이 아닌 음료를 주문해 손에 든다</li></ul>
+<h2 id="s6">그대로 따라 하는 30일</h2><p>아래는 연구에서 효과가 확인된 요소를 묶어 편집부가 짠 순서다. 묶음 전체를 시험한 연구는 아니며, 금단 증상이 없는 사람이 기준이다.</p><p>핵심은 두 번째 단계의 종이 계획이다. ‘이럴 때는 이렇게 한다’는 계획을 다룬 연구 16편의 메타분석에서 주간 음주량이 조금 줄었고, 화면보다 종이에 적었을 때 효과가 컸다. 다만 한자리에서 몰아 마시는 폭음은 줄이지 못했다. 폭음이 문제라면 첫 달에는 술자리를 피한다.</p>
+<h3>금주 30일 순서표</h3><table><tr><th>때</th><th>할 일</th><th>적을 문장의 예</th></tr><tr><td>시작 전날</td><td>이유 한 문장 쓰기, 집 안의 술 치우기, 한 사람에게 알리기</td><td>나는 혈압 때문에 오늘부터 술을 마시지 않는다</td></tr><tr><td>1~3일</td><td>위험한 때 세 가지와 대신할 행동을 종이에 적기</td><td>퇴근하면 냉장고의 탄산수부터 마신다</td></tr><tr><td>4~7일</td><td>저녁 식사를 일찍 하고 산책하기, 잠든 시각과 기분 적기</td><td>술 생각이 나면 10분 걷고 다시 정한다</td></tr><tr><td>2주째</td><td>거절하는 말 연습하기, 술 없는 약속 잡기</td><td>나는 술을 끊었다, 물이면 된다</td></tr><tr><td>3주째</td><td>가장 힘들었던 때를 찾아 계획 하나 고치기</td><td>금요일 저녁에는 운동 약속을 잡는다</td></tr><tr><td>4주째</td><td>아낀 돈과 달라진 몸 확인하기, 다음 30일 정하기</td><td>아낀 술값으로 가족과 밥을 먹는다</td></tr></table>
+<h2 id="s7">한 번 마셨다면 다시 처음부터인가</h2><p>아니다. 영국에서 한 달 금주에 도전한 857명을 따라간 연구에서, 성공한 사람뿐 아니라 실패한 사람도 6개월 뒤 음주가 줄고 거절할 자신감이 커진 경향을 보였다. 스스로 참여한 사람들이라 금주만의 효과로 단정할 수는 없다.</p><p>마셨다면 자책 대신 세 가지만 적는다. 언제였나, 바로 앞에 무슨 일이 있었나, 다음에는 무엇을 바꿀까. 그리고 다음 날이 아니라 다음 잔부터 멈춘다. 갈망을 억누르지 않고 지켜보는 연습도 도움이 된다. 중독 치료를 마친 286명의 무작위 시험에서 이런 마음챙김 훈련을 받은 집단은 1년 뒤 과음한 날이 다른 두 집단보다 적었다.</p>
+<h2 id="s8">혼자 안 되면 어디에 무엇을 물어볼까</h2><p>한 달 동안 두세 번 넘게 계획이 무너지거나, 마시기 시작하면 멈추지 못한다면 도움을 받을 때다. 의사와의 짧은 상담만으로도 1년 뒤 일주일에 알코올 20g을 덜 마셨다는 코크란 분석이 있다. 34편, 1만 5,197명을 합친 결과다.</p><p>미국의사협회지에 실린 메타분석은 임상시험 118편을 모아 날트렉손과 아캄프로세이트를 심리 상담과 함께 쓰는 1차 약으로 뒷받침했다. 아캄프로세이트는 11명, 먹는 날트렉손은 18명이 치료받을 때 한 명이 다시 술을 입에 대는 일을 막았다. 메스꺼움과 설사 같은 부작용이 있다. 국내에서 날트렉손은 알코올 의존 치료제로 허가돼 있다. 아캄프로세이트의 국내 처방 조건은 이번에 확인하지 못했으므로 진료 때 묻는다.</p><p>가까운 중독관리통합지원센터에서는 본인과 가족이 전화나 방문으로 상담받을 수 있다. 위치는 보건복지상담센터 129에 묻거나 보건복지부 누리집에서 찾는다.</p>
+<ul><li>갑자기 끊어도 안전한 상태인가</li><li>간 수치와 지금 먹는 약을 볼 때 쓸 수 있는 치료제가 있는가</li></ul>
+<h2 id="s9">끊으면 몸은 언제 달라지나</h2><p>한 달이면 숫자로 보이기 시작한다. 적당히 마시거나 많이 마시던 건강한 성인 94명이 한 달 끊은 영국 연구에서 인슐린 저항성과 체중, 혈압이 나아졌다. 의존이 있는 사람은 빠졌고, 제비뽑기로 나눈 시험은 아니다.</p><p>한계도 있다. 여기 소개한 시험은 대부분 ‘덜 마시기’를 쟀고, 완전한 금주를 잰 것은 자조 모임과 약 연구다. 그래서 끊으려는 사람일수록 사람과 의료의 도움을 함께 쓰는 편이 근거에 가깝다.</p>
+<h2 id="s10">자주 묻는 질문</h2><h3>무알코올 맥주에는 알코올이 전혀 없나요?</h3><p>표시를 봐야 한다. 식품의약품안전처 구분으로 ‘무알코올’은 알코올이 없는 제품이고, ‘비알코올’은 1% 미만이 들어 있을 수 있다. 임신부와 의존 치료를 받는 사람은 이 차이가 중요하다.</p><h3>술이 없으면 잠이 안 오는데 어떻게 하나요?</h3><p>술은 빨리 잠들게 할 수는 있어도 깊은 잠을 방해한다고 영국 국민보건서비스는 설명한다. 떨림이나 식은땀이 함께 오면 금단 증상일 수 있으니 진료를 받는다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 술을 찾는 때는 하루 중 언제이고, 그 바로 앞에는 무슨 일이 있나?</li><li>지금 냉장고를 열면 가장 먼저 보이는 마실 것은 무엇인가?</li></ol></div>
+<h2 id="s11">참고한 자료</h2><ul><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:34102583" rel="nofollow">Addictive Behaviors(Europe PMC), 「A randomized controlled trial of the effectiveness of combinations of 'why to reduce' and 'how to reduce' alcohol harm-reduction communications」, 2021-06-03</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:37784187" rel="nofollow">BMC Medicine(Europe PMC), 「Effect of provision of non-alcoholic beverages on alcohol consumption: a randomized controlled study」, 2023-10-02</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:39343906" rel="nofollow">BMC Medicine(Europe PMC), 「The effectiveness of reduction in alcohol consumption achieved by the provision of non-alcoholic beverages associates with AUDIT scores」, 2024-09-30</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:36235578" rel="nofollow">Nutrients(Europe PMC), 「Doctor, Can I Drink an Alcohol-Free Beer? Systematic Review of the Literature」, 2022-09-22</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:26501228" rel="nofollow">Psychological Bulletin(Europe PMC), 「Appealing to fear: A meta-analysis of fear appeal effectiveness and theories」, 2015-11-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:28944453" rel="nofollow">코크란 리뷰(Europe PMC), 「Personalised digital interventions for reducing hazardous and harmful alcohol consumption」, 2017-09-25</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:29476653" rel="nofollow">코크란 리뷰(Europe PMC), 「Effectiveness of brief alcohol interventions in primary care populations」, 2018-02-24</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:32159228" rel="nofollow">코크란 리뷰(Europe PMC), 「Alcoholics Anonymous and other 12-step programs for alcohol use disorder」, 2020-03-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:37934220" rel="nofollow">미국의사협회지 JAMA(Europe PMC), 「Pharmacotherapy for Alcohol Use Disorder: A Systematic Review and Meta-Analysis」, 2023-11-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:36173203" rel="nofollow">Drug and Alcohol Review(Europe PMC), 「The effect of forming implementation intentions on alcohol consumption: A systematic review and meta-analysis」, 2022-09-29</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:26479070" rel="nofollow">Psychological Bulletin(Europe PMC), 「Does monitoring goal progress promote goal attainment? A meta-analysis」, 2015-10-19</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:36996190" rel="nofollow">PLoS Medicine(Europe PMC), 「Impact on alcohol selection and online purchasing of changing the proportion of available non-alcoholic versus alcoholic drinks」, 2023-03-30</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:38236840" rel="nofollow">PLoS Medicine(Europe PMC), 「Impact on wine sales of removing the largest serving size by the glass」, 2024-01-18</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:32270544" rel="nofollow">Addiction(Europe PMC), 「Impact of bottle size on in-home consumption of wine」, 2020-04-08</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:32003493" rel="nofollow">Addiction(Europe PMC), 「The effect of wine glass size on volume of wine sold: a mega-analysis」, 2020-02-27</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:33861881" rel="nofollow">Addiction(Europe PMC), 「Health warning labels and alcohol selection: a randomised controlled experiment」, 2021-05-25</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:26690637" rel="nofollow">Health Psychology(Europe PMC), 「Voluntary temporary abstinence from alcohol during Dry January and subsequent alcohol use」, 2015-12-21</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:24647726" rel="nofollow">JAMA Psychiatry(Europe PMC), 「Relative efficacy of mindfulness-based relapse prevention: a randomized clinical trial」, 2014-05-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=EXT_ID:29730627" rel="nofollow">BMJ Open(Europe PMC), 「Short-term abstinence from alcohol and changes in cardiovascular risk factors」, 2018-05-05</a></li><li><a href="https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health" rel="nofollow">세계보건기구(WHO) 유럽, 「No level of alcohol consumption is safe for our health」, 2023-01-04</a></li><li><a href="https://www.nhs.uk/conditions/alcohol-misuse/treatment/" rel="nofollow">영국 국민보건서비스(NHS), 「Alcohol-use disorder」, 2026-12-24</a></li><li><a href="https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/" rel="nofollow">영국 국민보건서비스(NHS), 「Tips on cutting down on alcohol」, 2026-04-09</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/215421/artclView.do" rel="nofollow">질병관리청, 「「2024년 국민건강영양조사」 결과 발표」, 2025-09-30</a></li><li><a href="https://mohw.go.kr/menu.es?mid=a10706040400" rel="nofollow">보건복지부, 「중독관리통합지원센터 운영 및 현황」, 2026-12-24</a></li><li><a href="https://m.korea.kr/news/policyNewsView.do?newsId=148904404" rel="nofollow">식품의약품안전처(정책브리핑), 「비알코올 vs 무알코올, 무슨 차이일까?」, 2022-08-05</a></li><li><a href="https://health.kr/drug/2012060100008" rel="nofollow">약학정보원(식품의약품안전처 허가정보), 「환인날트렉손정50mg」, 2026-12-24</a></li></ul>
+<p class="src">최종 확인 2026-12-24. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#금주 #술끊는방법 #절주 #무알코올 #넛지 #알코올의존 #금단증상 #습관바꾸기</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6&amp;text=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6&amp;title=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C&amp;body=%EC%88%A0%20%EB%81%8A%EA%B8%B0%2C%20%E2%80%98%EB%8F%85%E2%80%99%EC%9D%B4%EB%9E%80%20%EC%83%9D%EA%B0%81%EB%A7%8C%EC%9C%BC%EB%A1%A0%20%EB%B6%80%EC%A1%B1%E2%80%A6%20%EC%9D%B4%EC%9C%A0%20%EC%A0%95%ED%95%98%EA%B3%A0%20%EB%A7%88%EC%8B%A4%20%EA%B2%83%20%EB%B0%94%EA%BE%B8%EB%8A%94%2030%EC%9D%BC%20%EC%88%9C%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-c69e35f6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261223-251daffb"><img src="/img/251daffb/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑤ 족저근막염 90% 넘게 수술 없이 호전…스테로이드 주사 이득은 한 달 안쪽<span class="rc">건강과 의학 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20260903-62c88056"><img src="/img/62c88056/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">운동 뒤 의욕과 자신감이 생기는 이유, 뇌에서는 무슨 일이<span class="rc">건강과 의학 · 2026-09-03</span></span></a></li><li><a href="/posts/2026/20260211-0436b7a8"><img src="/img/0436b7a8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">누워서 하는 바디스캔 명상, 수면 개선 효과 작지만 의미 있어<span class="rc">건강과 의학 · 2026-02-11</span></span></a></li><li><a href="/posts/2025/20251230-fcf6bf4c"><img src="/img/fcf6bf4c/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">독일 내각, 14세 부모 동반 음주 예외 없애는 법안 승인<span class="rc">건강과 의학 · 2025-12-30</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
