@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>배우 장나라, 200억 원 기부하고 집 대출은 23년 만에 갚은 이야기 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261224-db0233cf">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261224-db0233cf">
+<meta property="og:title" content="배우 장나라, 200억 원 기부하고 집 대출은 23년 만에 갚은 이야기">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="가수 겸 배우 장나라는 데뷔 뒤 200억 원 이상을 기부한 공로로 2025년 대통령 표창을 받았다. 최근에는 2002년 집을 살 때 빌린 3억 8000여만 원을 23년 만에 갚았다는 보도로 다시 화제가 됐다. 이 글의 핵심 3억 8000여만 원은 집값이 아니라 대출금이">
+<meta property="og:description" content="가수 겸 배우 장나라는 데뷔 뒤 200억 원 이상을 기부한 공로로 2025년 대통령 표창을 받았다. 최근에는 2002년 집을 살 때 빌린 3억 8000여만 원을 23년 만에 갚았다는 보도로 다시 화제가 됐다. 이 글의 핵심 3억 8000여만 원은 집값이 아니라 대출금이">
+<meta property="og:image" content="https://thevivatimes.com/img/db0233cf/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/db0233cf/photo-frame.jpg">
+<meta name="twitter:title" content="배우 장나라, 200억 원 기부하고 집 대출은 23년 만에 갚은 이야기">
+<meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-24T21:36:24+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "배우 장나라, 200억 원 기부하고 집 대출은 23년 만에 갚은 이야기", "description": "가수 겸 배우 장나라는 데뷔 뒤 200억 원 이상을 기부한 공로로 2025년 대통령 표창을 받았다. 최근에는 2002년 집을 살 때 빌린 3억 8000여만 원을 23년 만에 갚았다는 보도로 다시 화제가 됐다. 이 글의 핵심 3억 8000여만 원은 집값이 아니라 대출금이", "datePublished": "2026-12-24T09:00:00+09:00", "dateModified": "2026-12-24T21:36:24+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261224-db0233cf"}, "url": "https://thevivatimes.com/posts/2026/20261224-db0233cf", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3668, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/db0233cf/photo.jpg", "width": 858, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "배우 장나라, 200억 원 기부하고 집 대출은 23년 만에 갚은 이야기", "item": "https://thevivatimes.com/posts/2026/20261224-db0233cf"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 배우 장나라, 200억 원 기부하고 집 대출은 23년 만에 갚은 이야기</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261224-db0233cf</p><h1>배우 장나라, 200억 원 기부하고 집 대출은 23년 만에 갚은 이야기</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 24일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf&amp;text=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf&amp;title=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0&amp;body=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2024년 7월 드라마 '굿파트너' 제작발표회의 배우 장나라" height="1200" src="/img/db0233cf/photo.jpg" width="858"/><figcaption>2024년 7월 드라마 '굿파트너' 제작발표회의 배우 장나라<br/>사진: K-POPIT 케이팝잇 · <a href="https://commons.wikimedia.org/wiki/File:Jang_Na-ra_in_July_2024.png" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="nofollow noopener" target="_blank">CC BY 3.0</a></figcaption></figure>
+<p class="lead">가수 겸 배우 장나라는 데뷔 뒤 200억 원 이상을 기부한 공로로 2025년 대통령 표창을 받았다. 최근에는 2002년 집을 살 때 빌린 3억 8000여만 원을 23년 만에 갚았다는 보도로 다시 화제가 됐다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">왜 지금 다시 화제가 됐나</a></li><li><a href="#s2">200억 원은 어떤 돈인가</a></li><li><a href="#s3">장나라는 어떤 길을 걸어왔나</a></li><li><a href="#s4">기부는 어떻게 시작했고 어떤 방식이었나</a></li><li><a href="#s5">왜 알리지 않았고 왜 드러났나</a></li><li><a href="#s6">평가와 함께 살펴볼 점은</a></li><li><a href="#s7">앞으로 무엇을 보면 되나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>3억 8000여만 원은 집값이 아니라 대출금이며, 25년째 사는 일산 아파트의 시세는 10억 원 안팎이다.</li><li>2009년 공개한 기부 총액 130억 원에는 중국 의류회사가 낸 물품 80억 원어치가 들어 있다.</li><li>출발은 2002년 드라마 출연료 4000만 원이었고, 광고료는 분유와 생리대로 받아 북한에 보냈다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>현물 기부</b>: 돈 대신 옷·분유 같은 물건을 내는 기부다.</li><li><b>교차상영</b>: 한 상영관에서 여러 영화를 시간대별로 번갈아 트는 방식이다.</li></ul></div>
+<h2 id="s1">왜 지금 다시 화제가 됐나</h2><p>시작은 집 이야기였다. 뉴시스는 12월 20일 장나라가 2002년 옮겨 온 일산 아파트에 25년째 살고 있다고 보도했다. 집을 살 때 빌린 돈은 2025년에야 다 갚았고, 2022년 결혼한 뒤에도 그 집에 신혼살림을 차렸다.</p><p>이틀 뒤 장나라는 SBS 예능에서 2000년대 초의 인기를 "내게 잠깐 찾아온 엄청난 행운이었다"고 돌아봤다(세계일보). 드라마 '굿파트너2'의 방영도 관심을 키웠다.</p>
+<h2 id="s2">200억 원은 어떤 돈인가</h2><p>200억 원은 정부 포상에서 나온 숫자다. 금융위원회는 2025년 10월 금융의 날에 장나라를 표창하며 '데뷔 이후 200억원 이상의 기부 실천'과 소외 아동 지원을 공적으로 적었다.</p><p>전부가 본인의 현금은 아니다. 아버지인 배우 주호성은 2009년 딸 이름의 기부가 130억 원을 넘었다고 밝혔다. 장나라가 단체를 거쳐 전달한 돈이 50억 원 이상, 중국 점퍼 회사 보스통이 낸 물품이 80억 원어치였다(경향신문). 200억 원의 항목별 내역은 공개된 자료에서 찾지 못했다.</p>
+<h2 id="s3">장나라는 어떤 길을 걸어왔나</h2><p>첫 장면은 뒤늦은 성공이다. 2001년 가수로 데뷔했지만 반응이 없어 활동을 접을 뻔했다. 시트콤 '뉴 논스톱'에 출연하고 극에 노래가 깔리면서 이름을 알렸다(엑스포츠뉴스). 이듬해 드라마 '명랑소녀 성공기'가 크게 흥행했고 KBS·MBC 가요대상을 모두 받았다.</p><p>다음은 시련이다. 중국에서 인기를 얻던 2009년, 아버지가 제작한 주연 영화 '하늘과 바다'가 교차상영 끝에 개봉 12일 만에 극장에서 철수했다(세계일보). 노래도 어려워졌다. 장나라는 무대에서 손이 떨리고 숨이 막혔다고 방송에서 털어놨다.</p><p>그 뒤 연기에 집중해 '고백부부'와 '굿파트너'로 다시 섰다. 2024년 SBS 연기대상 대상을 받아 가요대상과 연기대상을 모두 받은 첫 사례가 됐다(한국일보).</p>
+<h3>장나라의 활동과 기부 연표</h3><table><tr><th>연도</th><th>일</th></tr><tr><td>1981</td><td>출생</td></tr><tr><td>2001</td><td>가수 데뷔</td></tr><tr><td>2002</td><td>'명랑소녀 성공기', 첫 기부, 일산 아파트 매입</td></tr><tr><td>2008</td><td>중국 쓰촨성 지진 피해 지원</td></tr><tr><td>2009</td><td>기부 130억 원 공개, '하늘과 바다' 철수</td></tr><tr><td>2015</td><td>보건복지부 행복나눔인</td></tr><tr><td>2022</td><td>결혼</td></tr><tr><td>2024</td><td>SBS 연기대상 대상</td></tr><tr><td>2025</td><td>대출 상환, 대통령 표창</td></tr></table>
+<h2 id="s4">기부는 어떻게 시작했고 어떤 방식이었나</h2><p>뿌리는 집안이다. 장나라는 어머니가 어려운 사람을 집에 데려와 밥을 대접하는 모습을 보며 자랐다고 했다(톱스타뉴스). 2021년 방송에서는 "그냥 집안 분위기가 그렇다"며 "장미를 사람들에게 나눠주면 손에 장미향이 남는다더라"고 말했다(머니투데이).</p><p>스타가 된 2002년 기아대책 홍보대사를 맡아 출연료 4000만 원을 북한 어린이에게 보냈다(이투데이). 이어 우유 광고료 2억 원은 분유로, 여성용품 광고료 3억 원은 생리대로 받아 북한에 맡겼다. 생리대가 없어 낡은 천을 쓴다는 말을 들은 뒤였다(아시아경제). 광고료를 물건으로 받아 바로 넘기는 이 방식은 2008년 중국 쓰촨성 지진 때도 이어졌다(정책브리핑).</p>
+<h2 id="s5">왜 알리지 않았고 왜 드러났나</h2><p>처음부터 숨긴 것은 아니다. 2009년 총액을 공개한 주호성은 더 많은 사람의 동참을 끌어내고 싶다고 했다(이데일리). 다만 장나라 본인은 말을 아꼈다. 그 까닭을 직접 설명한 원문은 찾지 못했다. 단서는 태도다. 자신을 "대중이 준 돈을 전달하는 심부름꾼"이라 불렀고(뉴시스), 2015년 행복나눔인상을 받으면서는 자격이 없는 것 같다고 했다(엑스포츠뉴스).</p><p>최근 소식은 주로 받은 쪽에서 나왔다. 유기동물 보호소 '천사들의 보금자리'가 2024년, 2025년, 2026년에 2000만 원씩 받은 일을 누리소통망에 알렸고, 정부 포상으로 총액이 드러났다.</p>
+<h2 id="s6">평가와 함께 살펴볼 점은</h2><p>24년 동안 이어졌고 팬과 기업까지 끌어들였다는 점이 돋보인다. 반면 현금과 물품, 본인의 돈과 기업 후원이 한 합계에 섞여 있어 숫자는 나눠 읽어야 한다. 영화 때는 함께 출연한 유아인이 주호성의 월권을 주장했고, 주호성은 부인했다(SBS).</p>
+<h2 id="s7">앞으로 무엇을 보면 되나</h2><p>나눔은 진행 중이다. 장나라는 12월 23일에도 신한은행 본점 카페에서 커피를 팔아 유기동물 돕기에 보탰다(파이낸셜뉴스). 따라 할 만한 것은 금액이 아니라 순서다. 남으면 내는 것이 아니라, 들어오기 전에 보낼 곳을 정해 두는 것이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>장나라는 3억 원짜리 아파트에 사나요?</h3><p>아니다. 3억 8000여만 원은 집을 살 때 빌린 돈이고, 시세는 10억 원 안팎으로 보도됐다.</p><h3>200억 원을 모두 현금으로 냈나요?</h3><p>그렇지 않다. 2009년에 공개한 130억 원에도 기업이 낸 물품 80억 원어치가 들어 있었다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>기부는 조용히 하는 것이 좋을까, 알려서 동참을 늘리는 것이 좋을까?</li><li>들어오기 전에 보낼 곳을 정한다면 얼마가 알맞을까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://fsc.go.kr/no010101/85485" rel="nofollow">금융위원회, 「제10회 금융의 날 기념식 보도자료」, 2025-10-28</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148670262" rel="nofollow">대한민국 정책브리핑, 「대한민국 기부천사들 다 모였다(위클리공감)」, 2009-05-18</a></li><li><a href="https://www.newsis.com/view/NISX20261219_0003916009" rel="nofollow">뉴시스, 「장나라, 일산 아파트에 25년째 거주」, 2026-12-20</a></li><li><a href="https://www.segye.com/newsView/20261223512541" rel="nofollow">세계일보, 「장나라, 과거 신드롬급 인기부터 200억 기부까지」, 2026-12-23</a></li><li><a href="https://www.khan.co.kr/article/200902161838535" rel="nofollow">경향신문, 「장나라 기부 총액 130억원 넘겨」, 2009-02-16</a></li><li><a href="https://news.mt.co.kr/mtview.php?no=2021041411178284755" rel="nofollow">머니투데이, 「장나라 장미 나눠주면 손에 장미향 남아」, 2021-04-14</a></li><li><a href="https://view.asiae.co.kr/visual-news/article/2026122410412949939" rel="nofollow">아시아경제, 「2026 훈훈 차트 장나라 편」, 2026-12-24</a></li><li><a href="https://www.etoday.co.kr/news/view/1240606" rel="nofollow">이투데이, 「복지부, 배우 장나라 등 40명 행복나눔인 선정」, 2015-11-24</a></li><li><a href="https://www.xportsnews.com/article/662816" rel="nofollow">엑스포츠뉴스, 「장나라, 2015 행복나눔인 보건복지부 장관상 수상」, 2015-11-26</a></li><li><a href="https://www.hankookilbo.com/News/Read/A2024122201240002294" rel="nofollow">한국일보, 「굿파트너 장나라, SBS 연기대상 수상」, 2024-12-22</a></li><li><a href="https://m.edaily.co.kr/news/read?newsId=01285766589591176&amp;mediaCodeNo=258" rel="nofollow">이데일리, 「기부 천사 장나라, 총액 130억원 훌쩍 넘겨」, 2009-02-16</a></li><li><a href="https://www.xportsnews.com/article/1412729" rel="nofollow">엑스포츠뉴스, 「장나라, 뉴 논스톱 캐스팅과 무대 공포증 사연 고백」, 2021-04-14</a></li><li><a href="https://www.xportsnews.com/article/509470" rel="nofollow">엑스포츠뉴스, 「장나라 불안증 고백, 무대 위에서 손이 떨리고 숨이 막혔다」, 2014-10-14</a></li><li><a href="https://www.khan.co.kr/article/202408151815021" rel="nofollow">경향신문, 「국민 여동생에서 믿고 보는 배우로, 드라마계 굿파트너가 된 장나라」, 2024-08-15</a></li><li><a href="https://www.segye.com/newsView/20091110000036" rel="nofollow">세계일보, 「장나라 주연 영화 하늘과 바다 12일 만에 철수」, 2009-11-10</a></li><li><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1004536745" rel="nofollow">SBS, 「장나라 부친 주호성, 월권 논란 재조명」, 2017-12-19</a></li><li><a href="https://www.news1.kr/society/general-society/5561176" rel="nofollow">뉴스1, 「장나라, 보호동물 위해 2000만원 기부 선행」, 2024-10-08</a></li><li><a href="https://sports.khan.co.kr/article/202511071626003" rel="nofollow">스포츠경향, 「장나라, 따뜻한 선행 뒤늦게 알려졌다」, 2025-11-07</a></li><li><a href="https://www.segye.com/newsView/20260608517312" rel="nofollow">세계일보, 「장나라 내 돈 아니다, 24년 진심」, 2026-06-08</a></li><li><a href="https://www.fnnews.com/news/202612240941475833" rel="nofollow">파이낸셜뉴스, 「장나라, 신한은행서 일일 바리스타 변신」, 2026-12-24</a></li></ul>
+<p class="src">최종 확인 2026-12-24. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#장나라 #기부 #굿파트너2 #주호성 #명랑소녀성공기 #금융의날 #기아대책 #대통령표창 #인물</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf&amp;text=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf&amp;title=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0&amp;body=%EB%B0%B0%EC%9A%B0%20%EC%9E%A5%EB%82%98%EB%9D%BC%2C%20200%EC%96%B5%20%EC%9B%90%20%EA%B8%B0%EB%B6%80%ED%95%98%EA%B3%A0%20%EC%A7%91%20%EB%8C%80%EC%B6%9C%EC%9D%80%2023%EB%85%84%20%EB%A7%8C%EC%97%90%20%EA%B0%9A%EC%9D%80%20%EC%9D%B4%EC%95%BC%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-db0233cf">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261222-3413648a"><img style="object-position:0% 30%" src="/img/3413648a/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">손경식 경총 회장 — 정년연장 앞서 임금체계를 먼저 바꿔야 한다는 주장<span class="rc">인물의 스토리 · 2026-12-22</span></span></a></li><li><a href="/posts/2026/20260309-0bf20c60"><img src="/img/0bf20c60/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하정우, 정규 교육 없이 스스로 익힌 반복의 습관이 배우·감독·화가 이어<span class="rc">인물의 스토리 · 2026-03-09</span></span></a></li><li><a href="/posts/2026/20261223-d95a50a9"><img style="object-position:99% 30%" src="/img/d95a50a9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김성환 기후에너지환경부 장관, 지역별 전기요금과 전력 계획의 책임자<span class="rc">인물의 스토리 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261218-afe93a19"><img style="object-position:50% 0%" src="/img/afe93a19/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">곽노정 — 엔지니어 출신 SK하이닉스 사장, &#x27;AI 투자 불확실성&#x27; 속 호실적 다음을 <span class="rc">인물의 스토리 · 2026-12-18</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
