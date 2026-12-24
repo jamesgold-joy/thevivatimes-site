@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261224-50f9ba41">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261224-50f9ba41">
+<meta property="og:title" content="바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="패러글라이더 한 대가 산과 산 사이 호수 위에 떠 있는 바탕화면 사진의 무대는 이탈리아 북부 가르다 호수(Lago di Garda)다. 그 하늘을 직접 보려면 호숫가 마을 말체시네(Malcesine)에서 케이블카를 타고 몬테발도(Monte Baldo)산으로 오르면 된다">
+<meta property="og:description" content="패러글라이더 한 대가 산과 산 사이 호수 위에 떠 있는 바탕화면 사진의 무대는 이탈리아 북부 가르다 호수(Lago di Garda)다. 그 하늘을 직접 보려면 호숫가 마을 말체시네(Malcesine)에서 케이블카를 타고 몬테발도(Monte Baldo)산으로 오르면 된다">
+<meta property="og:image" content="https://thevivatimes.com/img/50f9ba41/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/50f9ba41/01.jpg">
+<meta name="twitter:title" content="바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기">
+<meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-24T11:19:32+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기", "description": "패러글라이더 한 대가 산과 산 사이 호수 위에 떠 있는 바탕화면 사진의 무대는 이탈리아 북부 가르다 호수(Lago di Garda)다. 그 하늘을 직접 보려면 호숫가 마을 말체시네(Malcesine)에서 케이블카를 타고 몬테발도(Monte Baldo)산으로 오르면 된다", "datePublished": "2026-12-24T09:00:00+09:00", "dateModified": "2026-12-24T11:19:32+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261224-50f9ba41"}, "url": "https://thevivatimes.com/posts/2026/20261224-50f9ba41", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 6032, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/50f9ba41/01.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기", "item": "https://thevivatimes.com/posts/2026/20261224-50f9ba41"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261224-50f9ba41</p><h1>바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 24일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41&amp;text=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41&amp;title=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0&amp;body=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">패러글라이더 한 대가 산과 산 사이 호수 위에 떠 있는 바탕화면 사진의 무대는 이탈리아 북부 가르다 호수(Lago di Garda)다. 그 하늘을 직접 보려면 호숫가 마을 말체시네(Malcesine)에서 케이블카를 타고 몬테발도(Monte Baldo)산으로 오르면 된다. 다만 케이블카는 3월과 11월에 쉬고 겨울에는 여객선이 끊기므로, 처음 가는 사람에게는 4월 하순부터 10월까지가 알맞다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">바탕화면 속 그 호수는 어디인가</a></li><li><a href="#s2">산과 바다를 합친 듯한 풍경은 어떻게 생겼나</a></li><li><a href="#s3">괴테는 왜 베로나를 미루고 이 호수로 왔나</a></li><li><a href="#s4">초보자도 하늘을 날 수 있나</a></li><li><a href="#s5">날지 않아도 좋은 하루는 어떻게 짜나</a></li><li><a href="#s6">한국에서 어떻게 가고 얼마나 드나</a></li><li><a href="#s7">언제 가야 후회하지 않을까</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>가르다는 이탈리아에서 가장 큰 호수로 넓이 약 370㎢, 가장 깊은 곳이 346m다.</li><li>말체시네에서 해발 1,760m 산 위까지 케이블카로 약 20분, 어른 왕복은 30유로다.</li><li>조종사와 함께 타는 2인승 비행은 약 30분이고, 초보자도 신청할 수 있다.</li><li>마을과 마을을 잇는 여객선은 2027년 3월 12일까지 멈춘다.</li><li>날지 않아도 케이블카 전망대와 괴테가 그린 성만으로 하루가 찬다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>2인승(탠덤) 비행</b>: 자격을 갖춘 조종사와 승객이 한 기체에 함께 매달려 나는 패러글라이딩이다.</li><li><b>펠레르(Pelér)</b>: 가르다 호수에서 밤부터 오전까지 북쪽에서 남쪽으로 부는 바람이다.</li><li><b>오라(Ora)</b>: 늦은 오전부터 오후까지 남쪽에서 북쪽으로 부는 호수 바람이다.</li></ul></div>
+<figure><img alt="바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기" height="675" loading="lazy" src="/img/50f9ba41/01.jpg" width="1200"/><figcaption>몬테발도 이륙장과 가르다 호수 (사진 Peter.stillhard, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">바탕화면 속 그 호수는 어디인가</h2><p>윈도우 컴퓨터를 켜면 해 질 녘 호수 위로 패러글라이더 하나가 떠 있는 사진이 나올 때가 있다. 마이크로소프트가 이 사진에 붙인 설명은 ‘이탈리아 가르다 호수’다. 알프스 산자락이 끝나고 평야가 시작되는 곳에 남북으로 길게 누운 호수로, 길이가 약 52㎞에 이른다.</p><p>사진처럼 산이 양쪽에서 물가로 바짝 내려온 곳은 호수의 북쪽이다. 그 동쪽 기슭에 말체시네라는 작은 마을이 있고, 마을 뒤로 몬테발도산이 솟아 있다. 산 위에 넓은 이륙장이 있어 패러글라이더들이 이곳에서 호수를 향해 날아오른다. 사진을 찍은 정확한 지점은 공개돼 있지 않지만, 같은 풍경을 만나려는 여행자에게는 말체시네가 가장 쉬운 출발점이다.</p>
+<h2 id="s2">산과 바다를 합친 듯한 풍경은 어떻게 생겼나</h2><p>가르다는 북쪽과 남쪽이 다른 호수처럼 보인다. 북쪽은 좁고 길며 가파른 산에 갇혀 있고, 남쪽은 둥글고 넓게 트여 있다. 빙하기에 알프스에서 내려온 빙하가 골짜기를 깊이 깎았고, 물러나면서 남긴 흙과 돌이 아래쪽을 둑처럼 막아 물이 고였다. 이탈리아 국립연구위원회 연구진은 빙하와 땅의 움직임이 함께 만든 호수로 설명한다.</p><p>이 지형이 바람을 만든다. 밤부터 오전까지는 북쪽에서 펠레르가 불어 내려오고, 늦은 오전부터는 방향이 바뀌어 남쪽에서 오라가 불어 올라간다. 햇볕이 좋은 여름날에 특히 규칙적이다. 요트와 윈드서핑, 패러글라이딩을 하는 사람들이 이 호수로 모이는 까닭이다.</p>
+<figure><img alt="바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기" height="900" loading="lazy" src="/img/50f9ba41/02.jpg" width="1200"/><figcaption>말체시네 마을과 스칼리제로 성 (사진 Ciccius 88, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s3">괴테는 왜 베로나를 미루고 이 호수로 왔나</h2><p>1786년 9월 12일, 이탈리아로 가던 독일 작가 괴테는 호수 북쪽 끝 토르볼레(Torbole)에 닿았다. 그날 저녁이면 베로나에 도착할 수 있었지만, 가까이 있는 이 호수를 놓치기 싫어 길을 돌아왔다고 여행기에 적었다. 자정이 지나면 바람이 남쪽으로 불고 해 지기 몇 시간 전에는 거꾸로 분다는 관찰도 남겼다. 오늘날 과학자들이 재는 두 바람 그대로다.</p><p>그 바람이 여행을 바꿨다. 이튿날 새벽 배를 타고 남쪽으로 가던 괴테는 말체시네를 막 지났을 때 바람이 뒤집혀 그 마을에 배를 대야 했다. 다음 날 옛 성에서 탑을 그리는데 사람들이 몰려들었고, 한 남자가 그림을 찢었다. 국경의 요새를 염탐하는 첩자로 의심한 것이다. 프랑크푸르트에서 일한 적 있는 주민이 나서서 이야기를 나눈 뒤에야 의심이 풀렸다.</p><p>그 성이 지금 말체시네의 상징인 스칼리제로 성(Castello Scaligero)이다. 1300년 무렵 다시 지은 성으로, 높이 31m의 탑이 호수 위로 솟아 있다. 옛 화약고는 괴테의 그림을 보여 주는 방이 됐다.</p>
+<h2 id="s4">초보자도 하늘을 날 수 있나</h2><p>케이블카 운영사 안내에 따르면 산 위 역에서 약 1㎞ 떨어진 곳에 이륙장이 있고, 처음인 사람은 전문 강사와 함께 난다. 비행은 약 30분이며 높이 차이 1,700m를 내려와 마을 북쪽 착륙장에 닿는다. 여름에는 물에 내릴 때를 대비한 구조 보트도 둔다. 비행은 겨울을 포함해 한 해 내내 한다.</p><p>예약하기 전에는 네 가지를 묻는 것이 좋다. 케이블카 요금이 비행 요금에 들어 있는지, 사진과 영상값은 따로인지, 바람 때문에 취소되면 돌려주는지, 몸무게와 나이 제한이 있는지다. 비행 요금은 업체마다 달라 여기에 적지 않는다. 산 위 역에서 이륙장까지 걸어야 하고 뜰 때와 내릴 때 몇 걸음 뛰게 되므로, 무릎이나 허리가 불편하면 예약할 때 먼저 알려야 한다. 여행자 보험이 이 활동을 보장하는지도 약관에서 확인한다.</p>
+<h3>철에 따라 달라지는 말체시네(운영사가 밝힌 예정)</h3><table><tr><th>때</th><th>케이블카</th><th>호수 여객선</th></tr><tr><td>12월 하순~2월 하순</td><td>12월 23일부터 2월 21일까지 운행</td><td>토리~마데르노 차량 여객선만</td></tr><tr><td>2월 하순~3월</td><td>2월 22일부터 쉼(봄 개장일 미정)</td><td>3월 13일부터 다시 운항</td></tr><tr><td>4월~10월</td><td>운행(2026년은 4월 4일부터)</td><td>운항</td></tr><tr><td>11월</td><td>정비 휴무(2026년은 2일부터)</td><td>토리~마데르노 차량 여객선만</td></tr></table>
+<figure><img alt="바탕화면 속 패러글라이딩 명소는 이탈리아 가르다 호수, 여행은 4월 하순~10월이 적기" height="799" loading="lazy" src="/img/50f9ba41/03.jpg" width="1200"/><figcaption>물가에서 본 말체시네 성과 탑 (사진 Tony Hisgett, CC BY 2.0)</figcaption></figure>
+<h2 id="s5">날지 않아도 좋은 하루는 어떻게 짜나</h2><p>케이블카는 두 구간이다. 마을에서 해발 약 562m의 산미켈레(San Michele)까지 간 뒤, 천천히 도는 둥근 객차로 갈아타고 1,760m까지 오른다. 객차가 스스로 한 바퀴 돌아 자리 다툼 없이 사방을 볼 수 있다. 여름에도 산 위는 마을보다 훨씬 서늘하니 겉옷을 챙긴다.</p><p>아래 순서는 바람과 빛을 따라 짠 예시다.</p>
+<ul><li>오전: 케이블카 첫차 무렵에 올라 전망을 보고 능선 산책</li><li>한낮: 마을로 내려와 점심, 골목과 작은 항구 구경</li><li>오후: 스칼리제로 성 탑에서 호수 전망, 괴테의 방 관람</li><li>저녁: 호숫가에서 건너편 산 너머로 지는 해 보기</li></ul>
+<h2 id="s6">한국에서 어떻게 가고 얼마나 드나</h2><p>가까운 공항은 베로나, 베르가모, 밀라노다. 기차로는 베로나를 거쳐 호수 남쪽 페스키에라 델 가르다(Peschiera del Garda)나 데센차노(Desenzano)까지 간 뒤 버스로 갈아탄다. 베로나주 버스 회사의 이용권은 베로나 시내와 공항버스, 호수 동쪽 노선에 두루 쓰이고, 베로나역과 공항, 말체시네의 자동발매기에서 판다. 버스는 철에 따라 시간표가 달라지므로 출발 전날 다시 확인한다.</p><p>입국 절차도 달라졌다. 2026년 4월 10일부터 유럽 29개국은 여권에 도장을 찍는 대신 지문과 얼굴 사진을 등록한다. 비자 없이 가는 여행자가 미리 받아야 하는 전자여행허가(ETIAS)는 아직 시작하지 않았고 신청도 받지 않는다. 지금 신청을 대신해 준다는 사이트가 있다면 믿지 말아야 한다.</p>
+<h3>말체시네 여행 기본 비용(12월 24일 확인, 1유로 1,429.46원 기준)</h3><table><tr><th>항목</th><th>요금</th><th>원화 어림값</th></tr><tr><td>케이블카 어른 왕복</td><td>30유로</td><td>약 4만 2,900원</td></tr><tr><td>케이블카 어른 편도</td><td>22유로</td><td>약 3만 1,400원</td></tr><tr><td>2012년 이후 출생 왕복</td><td>18유로</td><td>약 2만 5,700원</td></tr><tr><td>버스 하루 이용권</td><td>11유로</td><td>약 1만 5,700원</td></tr><tr><td>버스 사흘 이용권</td><td>22유로</td><td>약 3만 1,400원</td></tr></table>
+<h2 id="s7">언제 가야 후회하지 않을까</h2><p>가장 큰 함정은 계절이다. 케이블카는 2026년 12월 23일부터 2027년 2월 21일까지 겨울 운행을 하고, 해마다 3월과 11월에는 정비로 쉰다. 2026년에는 4월 4일부터 11월 1일까지가 봄부터 가을까지의 운행 기간이었다. 2027년 봄 날짜는 아직 안내되지 않았다.</p><p>배는 더 일찍 끊긴다. 2026년 11월 2일부터 2027년 3월 12일까지는 토리(Torri)와 마데르노(Maderno)를 잇는 차량 여객선만 다닌다. 말체시네에서 건너편 리모네(Limone)로 배를 타고 가려던 사람은 3월 13일 뒤로 잡아야 한다. 비행과 케이블카, 배를 모두 즐기려면 4월 하순부터 10월 사이가 알맞다. 한여름은 붐비므로 5월과 6월, 9월이 한결 낫다.</p>
+<div class="update"><strong>최근 소식</strong><br/>2026년 12월 24일 확인한 겨울 시간표로 케이블카는 오전 8시 15분에 문을 열고, 올라가는 마지막 차는 오후 4시, 내려오는 마지막 차는 오후 4시 45분이다. 겨울에는 인터넷으로 표를 팔지 않는다. 스칼리제로 성은 2027년 1월 6일까지 날마다, 1월 9일부터 31일까지는 토요일과 일요일에만 오전 10시 30분부터 오후 5시까지 연다.</div>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>케이블카 어른 왕복 원화(유럽중앙은행 12월 23일 환율): 30 × 1429.46 = 4만 2,900원</li><li>케이블카 어른 편도, 버스 사흘 이용권 원화: 22 × 1429.46 = 3만 1,400원</li><li>2012년 이후 출생 왕복 원화: 18 × 1429.46 = 2만 5,700원</li><li>버스 하루 이용권 원화: 11 × 1429.46 = 1만 5,700원</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>베로나에 묵으면서 하루에 다녀올 수 있나요?</h3><p>할 수 있다. 다만 버스를 갈아타거나 길이 막히면 오가는 데 시간이 많이 든다. 케이블카와 성을 모두 보려면 아침 일찍 나서고, 비행까지 하려면 말체시네에서 하룻밤 묵는 편이 안전하다. 바람 때문에 비행 시간이 바뀔 수 있어서다.</p><h3>휠체어나 유모차로도 산 위에 갈 수 있나요?</h3><p>운영사는 장애가 있는 사람도 탈 수 있게 만든 시설이라고 안내한다. 유모차는 접지 않고 실을 수 있다. 유럽 장애인 카드가 없으면 할인은 받기 어렵다. 산 위 길은 비탈이 있으니 전망대 둘레에 머무는 일정이 편하다.</p><h3>비가 오거나 바람이 세면 어떻게 하나요?</h3><p>케이블카와 비행 모두 날씨에 따라 멈출 수 있다. 비행 승객용 인터넷 케이블카 표는 날씨가 나빠도 돌려주지 않는다고 적혀 있다. 일정에 하루 여유를 두고, 못 오르는 날은 성과 골목을 먼저 본다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나는 하늘을 나는 30분과 산 위에서 천천히 보내는 반나절 가운데 무엇을 더 바라는가?</li><li>내가 가려는 날짜에 케이블카와 배가 모두 다니는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://funiviedelbaldo.it/en/timetable-rates/" rel="nofollow">몬테발도 케이블카(Funivie del Baldo), 「Timetable and rates: Malcesine Monte Baldo Cable Car」, 2026-12-24</a></li><li><a href="https://funiviedelbaldo.it/en/" rel="nofollow">몬테발도 케이블카(Funivie del Baldo), 「Funivia Malcesine Monte Baldo (season dates)」, 2026-12-24</a></li><li><a href="https://funiviedelbaldo.it/en/cable-car/" rel="nofollow">몬테발도 케이블카(Funivie del Baldo), 「The cable car: stations and rotating cabins」, 2026-12-24</a></li><li><a href="https://funiviedelbaldo.it/en/paragliding/" rel="nofollow">몬테발도 케이블카(Funivie del Baldo), 「Paragliding from Monte Baldo」, 2026-12-24</a></li><li><a href="https://www.navigazionelaghi.it/wp-content/uploads/2026/09/Orario-Battelli-Web-invernale-2026-2027.pdf" rel="nofollow">이탈리아 국영 호수 여객선(Navigazione Laghi), 「Orario Battelli invernale 2026-2027, Lago di Garda」, 2026-10-05</a></li><li><a href="https://venetoaroundme.regione.veneto.it/en/node/96963" rel="nofollow">베네토주 관광 안내(Veneto Around Me), 「Castello Scaligero, Malcesine」, 2026-12-24</a></li><li><a href="https://www.atv.verona.it/pass" rel="nofollow">베로나 버스 회사(ATV), 「Pass e ticket」, 2026-12-24</a></li><li><a href="https://sarlakes.irea.cnr.it/?page_id=84" rel="nofollow">이탈리아 국립연구위원회(CNR) SARLAKES, 「The key case study of SARLAKES is Lake Garda, Italy」, 2026-12-24</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8298655/fullTextXML" rel="nofollow">Scientific Data(Europe PMC), 「A multi-site, year-round turbulence microstructure atlas for the deep perialpine Lake Garda」, 2021-07-22</a></li><li><a href="https://www.gutenberg.org/cache/epub/53205/pg53205.txt" rel="nofollow">괴테, 이탈리아 여행기 영역본(Project Gutenberg), 「Letters from Switzerland and Travels in Italy」, 2016-10-04</a></li><li><a href="https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en" rel="nofollow">유럽연합 집행위원회, 「Entry/Exit System (EES)」, 2026-04-10</a></li><li><a href="https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en" rel="nofollow">유럽연합 집행위원회, 「European Travel Information and Authorisation System (ETIAS)」, 2026-12-24</a></li><li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-krw.en.html" rel="nofollow">유럽중앙은행(ECB), 「Euro reference exchange rate: South Korean won, 2026-12-23」, 2026-12-23</a></li></ul>
+<p class="src">최종 확인 2026-12-24. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#가르다호수 #말체시네 #몬테발도 #이탈리아여행 #패러글라이딩 #북이탈리아 #베로나근교 #괴테</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41&amp;text=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41&amp;title=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0&amp;body=%EB%B0%94%ED%83%95%ED%99%94%EB%A9%B4%20%EC%86%8D%20%ED%8C%A8%EB%9F%AC%EA%B8%80%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EB%AA%85%EC%86%8C%EB%8A%94%20%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84%20%EA%B0%80%EB%A5%B4%EB%8B%A4%20%ED%98%B8%EC%88%98%2C%20%EC%97%AC%ED%96%89%EC%9D%80%204%EC%9B%94%20%ED%95%98%EC%88%9C~10%EC%9B%94%EC%9D%B4%20%EC%A0%81%EA%B8%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261224-50f9ba41">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20250905-1c6cf931"><img src="/img/1c6cf931/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">고사우 호수와 다흐슈타인, 둘레길 5~10월만 열리고 수위는 6월 중하순 최고<span class="rc">여행과 미식 · 2025-09-05</span></span></a></li><li><a href="/posts/2025/20250923-4ee61568"><img src="/img/4ee61568/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">모로코 메르주가 사하라 여행, 모래언덕과 별을 제대로 보려면<span class="rc">여행과 미식 · 2025-09-23</span></span></a></li><li><a href="/posts/2025/20250818-d8b0f9f8"><img src="/img/d8b0f9f8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">카스텔루치오, 렌즈콩 꽃밭 라 피오리타를 보러 가는 법<span class="rc">여행과 미식 · 2025-08-18</span></span></a></li><li><a href="/posts/2025/20251110-8ce0ede3"><img src="/img/8ce0ede3/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">바흐알프제 호수, 그린델발트에서 피르스트를 거쳐 걷는 법<span class="rc">여행과 미식 · 2025-11-10</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
