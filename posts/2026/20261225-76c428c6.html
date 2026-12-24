@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>국적 항공사 10곳 국제선 정시 등급 모두 올라… 같은 회사도 노선 따라 1위·꼴찌권 갈려 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261225-76c428c6">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261225-76c428c6">
+<meta property="og:title" content="국적 항공사 10곳 국제선 정시 등급 모두 올라… 같은 회사도 노선 따라 1위·꼴찌권 갈려">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 상반기 국제선 정시 운항 평가에서 지난해와 견줄 수 있는 국적 항공사 10곳의 등급이 모두 올랐다. 다만 노선별 순위는 회사 전체 등급과 달라, 항공권을 고를 때는 가려는 지역의 순위를 먼저 보는 편이 낫다. 늦게 도착하면 지연 시간에 따라 운임의 10~30">
+<meta property="og:description" content="2026년 상반기 국제선 정시 운항 평가에서 지난해와 견줄 수 있는 국적 항공사 10곳의 등급이 모두 올랐다. 다만 노선별 순위는 회사 전체 등급과 달라, 항공권을 고를 때는 가려는 지역의 순위를 먼저 보는 편이 낫다. 늦게 도착하면 지연 시간에 따라 운임의 10~30">
+<meta property="og:image" content="https://thevivatimes.com/img/76c428c6/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/76c428c6/photo.jpg">
+<meta name="twitter:title" content="국적 항공사 10곳 국제선 정시 등급 모두 올라… 같은 회사도 노선 따라 1위·꼴찌권 갈려">
+<meta property="article:published_time" content="2026-12-25T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-25T09:00:00+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "국적 항공사 10곳 국제선 정시 등급 모두 올라… 같은 회사도 노선 따라 1위·꼴찌권 갈려", "description": "2026년 상반기 국제선 정시 운항 평가에서 지난해와 견줄 수 있는 국적 항공사 10곳의 등급이 모두 올랐다. 다만 노선별 순위는 회사 전체 등급과 달라, 항공권을 고를 때는 가려는 지역의 순위를 먼저 보는 편이 낫다. 늦게 도착하면 지연 시간에 따라 운임의 10~30", "datePublished": "2026-12-25T09:00:00+09:00", "dateModified": "2026-12-25T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261225-76c428c6"}, "url": "https://thevivatimes.com/posts/2026/20261225-76c428c6", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3271, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/76c428c6/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "국적 항공사 10곳 국제선 정시 등급 모두 올라… 같은 회사도 노선 따라 1위·꼴찌권 갈려", "item": "https://thevivatimes.com/posts/2026/20261225-76c428c6"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 국적 항공사 10곳 국제선 정시 등급 모두 올라… 같은 회사도 노선 따라 1위·꼴찌권 갈려</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261225-76c428c6</p><h1>국적 항공사 10곳 국제선 정시 등급 모두 올라… 같은 회사도 노선 따라 1위·꼴찌권 갈려</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 25일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6&amp;text=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6&amp;title=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4&amp;body=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="인천국제공항 관제탑과 계류장에 서 있는 비행기들(2023년 12월 촬영)" height="800" src="/img/76c428c6/photo.jpg" width="1200"/><figcaption>인천국제공항 관제탑과 계류장에 서 있는 비행기들(2023년 12월 촬영)<br/>사진: Andrzej Otrębski · <a href="https://commons.wikimedia.org/wiki/File:ICN_07.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">2026년 상반기 국제선 정시 운항 평가에서 지난해와 견줄 수 있는 국적 항공사 10곳의 등급이 모두 올랐다. 다만 노선별 순위는 회사 전체 등급과 달라, 항공권을 고를 때는 가려는 지역의 순위를 먼저 보는 편이 낫다. 늦게 도착하면 지연 시간에 따라 운임의 10~30%를 배상받는 기준도 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">이번 평가에서 무엇이 달라졌나</a></li><li><a href="#s2">A와 B는 무엇을 뜻하나</a></li><li><a href="#s3">지난 평가에서는 어땠나</a></li><li><a href="#s4">노선별로는 어느 항공사가 덜 늦었나</a></li><li><a href="#s5">비행기가 늦으면 얼마를 받을 수 있나</a></li><li><a href="#s6">다음 평가에서는 무엇을 볼까</a></li><li><a href="#s7">유럽에서 출발하는 비행기는 무엇이 다른가</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>대한항공·에어부산은 국내선과 국제선 모두 A등급대(매우 우수)를 받았다.</li><li>에어프레미아는 미주 노선 1위였지만 일본 노선에서는 14곳 중 12위였다.</li><li>트리니티항공은 국내선 등급이 B++에서 B+로 내려갔다.</li><li>안전성과 이용자 만족도는 이번 평가에 없고 2027년 5월쯤 나온다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>운항 신뢰성</b>: 비행기가 제시간에 다녔는지와 오래 늦은 일이 얼마나 잦았는지를 절반씩 반영한 점수다.</li><li><b>이용자 보호 충실성</b>: 피해구제 계획과 처리 결과, 행정처분, 민원 접수 비율 등으로 매긴 점수다.</li></ul></div>
+<h2 id="s1">이번 평가에서 무엇이 달라졌나</h2><p>국토교통부는 2026년 12월 23일 국적 항공사 11곳과 외국 항공사 44곳의 상반기(1~6월) 서비스 평가를 발표했다. 국적사 평균은 국내선이 B+에서 B++로, 국제선이 C++에서 A로 올랐다.</p><p>모두 좋아진 것은 아니다. 국내선에서 제주항공은 B+로 제자리였고 트리니티항공(옛 티웨이항공)은 한 단계 내려갔다. 외국 항공사의 이용자 보호 평균도 A에서 B++로 낮아졌다. 국토교통부는 올해 새로 넣은 민원 접수율의 영향이라고 설명했다.</p>
+<h2 id="s2">A와 B는 무엇을 뜻하나</h2><p>90점 이상이 A, 80점 이상이 B, 70점 이상이 C, 60점 이상이 D다. 같은 글자 안에서는 ++, +, 표시 없음 순으로 높다. 국내선은 지방 노선을 유지하거나 늘린 회사에 가점도 준다. 국내선 등급에는 정시 운항 말고 다른 요소도 섞여 있다는 뜻이다.</p><p>오래 늦었다고 보는 기준은 국내선 1시간, 국제선 2시간 이상이다. 새로 취항한 파라타항공은 운항 기간이 1년이 안 돼 시범 평가를 받았으므로 다른 회사와 나란히 견주기 어렵다.</p>
+<h2 id="s3">지난 평가에서는 어땠나</h2><p>2026년 4월에 나온 2025년 한 해 평가에서는 국내선 장시간 지연이 잦았던 에어로케이가 C, 국제선 장시간 지연이 많았던 에어프레미아가 C+를 받았다. 이번 상반기에는 에어로케이 국내선과 에어프레미아 국제선이 모두 A로 올랐다.</p><p>국토교통부는 인천공항 제4활주로 운영으로 관제·활주로 관련 지연이 줄었고, 공항과 항공사가 함께 지연을 줄인 효과라고 분석했다. 다만 동남아·대양주 노선은 운항 편수가 각각 1.9%, 10.5% 줄면서 정시율이 올랐다. 항공사의 노력만으로 좋아졌다고 단정하기는 어렵다.</p>
+<h2 id="s4">노선별로는 어느 항공사가 덜 늦었나</h2><p>국토교통부의 대륙별 순위는 회사 등급과 다른 그림을 보여 준다. 아시아나항공은 국제선 전체가 B++였지만 미주에서 7곳 중 6위, 유럽에서 9곳 중 8위였다. 에어서울은 중국 노선에서 18곳 중 최하위였다. 반대로 이스타항공은 유럽 노선 2위였다.</p><p>중동을 거쳐 유럽으로 가는 승객은 바깥 사정도 살펴야 한다. 에미레이트항공은 B++에서 B로, 에티하드항공은 A에서 B++로 내려갔다. 국토교통부는 중동 전쟁에 따른 하늘길 제한 등의 영향으로 봤다.</p>
+<h3>국적 항공사 상반기 평가 등급(괄호 안은 2025년 상반기)</h3><table><tr><th>항공사</th><th>국내선</th><th>국제선</th><th>이용자 보호</th></tr><tr><td>대한항공</td><td>A+ (B++)</td><td>A (B+)</td><td>A++</td></tr><tr><td>아시아나항공</td><td>A (B++)</td><td>B++ (B)</td><td>A++</td></tr><tr><td>에어로케이항공</td><td>A (B)</td><td>B++ (C++)</td><td>A</td></tr><tr><td>에어부산</td><td>A (B++)</td><td>A+ (A)</td><td>A++</td></tr><tr><td>에어서울</td><td>B++ (B)</td><td>B+ (C)</td><td>A+</td></tr><tr><td>에어프레미아</td><td>없음</td><td>A (F++)</td><td>A</td></tr><tr><td>이스타항공</td><td>B+ (C+)</td><td>A (B)</td><td>A++</td></tr><tr><td>제주항공</td><td>B+ (B+)</td><td>A+ (B++)</td><td>A++</td></tr><tr><td>진에어</td><td>B++ (B+)</td><td>B++ (B)</td><td>A++</td></tr><tr><td>트리니티항공</td><td>B+ (B++)</td><td>A (B+)</td><td>A+</td></tr><tr><td>파라타항공(시범)</td><td>A</td><td>A+</td><td>A</td></tr></table>
+<h2 id="s5">비행기가 늦으면 얼마를 받을 수 있나</h2><p>공정거래위원회의 소비자분쟁해결기준은 목적지 도착 시각을 기준으로 삼는다. 국내선은 1시간 이상 늦으면 운임의 10%, 2시간 이상 20%, 3시간 이상 30%다. 국제선은 2시간 이상 10%, 4시간 이상 20%, 12시간을 넘으면 30%다. 여기서 운임은 유류할증료와 공항이용료를 뺀 금액이다.</p><p>날씨나 공항 사정, 앞 비행기의 지연 같은 사유를 항공사가 증명하면 배상하지 않아도 된다. 이 기준은 합의를 위한 권고여서 한쪽이 거부하면 강제할 수 없다. 챙길 일은 다음과 같다.</p>
+<ul><li>예약 전에 가려는 지역의 노선별 순위 확인하기</li><li>공동운항 편은 실제로 비행기를 띄우는 회사 확인하기</li><li>갈아타는 시간과 도착 당일 일정에 여유 두기</li><li>지연 안내 문자, 탑승권, 숙식비 영수증 보관하기</li><li>항공사에 지연 사유를 글로 요청하기</li></ul>
+<h2 id="s6">다음 평가에서는 무엇을 볼까</h2><p>2026년 한 해를 합친 최종 결과는 2027년 5월쯤 나온다. 안전성과 이용자 만족도가 더해지므로 이번 등급과 순위가 달라질 수 있다.</p><p>볼 것은 두 가지다. 태풍과 여름 성수기가 낀 하반기에도 국제선 A가 유지되는지, 운항 편수가 다시 늘어도 정시율이 떨어지지 않는지다.</p>
+<h2 id="s7">유럽에서 출발하는 비행기는 무엇이 다른가</h2><p>유럽연합(EU)은 승객의 권리를 법으로 정해 두었다. 최종 목적지에 3시간 이상 늦게 도착하면 보상을 요구할 수 있다. 유럽연합에서 출발하는 비행기라면 한국 항공사를 타도 적용된다. 한국에서 유럽연합으로 가는 편은 유럽연합 항공사일 때 해당한다. 피할 수 없는 특별한 사정이었다고 항공사가 증명하면 보상 대상에서 빠진다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>일본 갈 때는 어느 항공사가 덜 늦었나요?</h3><p>상반기 일본 노선 14곳 가운데 전일본공수, 에어부산, 피치항공 순으로 좋았다. 12~14위는 에어프레미아, 에어서울, 집에어도쿄였다.</p><h3>등급이 높으면 더 안전한 항공사인가요?</h3><p>그렇게 볼 수 없다. 이번 평가는 정시 운항과 이용자 보호만 다뤘다. 안전성은 2027년 5월쯤 나올 종합평가에 들어간다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>다음 여행에서 몇 시간 늦어도 일정이 무너지지 않는가?</li><li>요금 차이와 지연 가능성 가운데 무엇을 더 무겁게 볼 것인가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://ebrief.korea.kr/fe/bbs/4/view/348395" rel="nofollow">국토교통부, 「2026년 상반기 항공사 서비스평가 결과」, 2026-12-23</a></li><li><a href="https://www.airportal.go.kr/file/htmlOpen/upload/consumer/34.%20%EC%9A%B4%EC%88%98%EC%97%85%289%EA%B0%9C%20%EC%97%85%EC%A2%85%29_%ED%95%AD%EA%B3%B5.pdf" rel="nofollow">항공정보포털, 「소비자분쟁해결기준 항공(국내여객·국제여객)」, 2026-12-25</a></li><li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1662/2-1-3-4/parsed/content.view.html" rel="nofollow">법제처 찾기쉬운 생활법령정보, 「비행기 이용하기: 항공권의 취소·환불·배상」, 2026-12-25</a></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=162224963" rel="nofollow">국토교통부, 「항공교통이용자 보호기준(국토교통부고시 제2026-116호)」, 2026-03-12</a></li><li><a href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" rel="nofollow">유럽연합, 「Air passenger rights」, 2026-12-25</a></li><li><a href="https://www.hankyung.com/article/202604177108g" rel="nofollow">한국경제, 「내가 탈 항공사 순위는?(2025년 항공교통서비스 평가)」, 2026-04-17</a></li></ul>
+<p class="src">최종 확인 2026-12-25. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#항공사서비스평가 #항공기지연 #지연배상 #국제선 #소비자분쟁해결기준 #항공권</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6&amp;text=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6&amp;title=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4&amp;body=%EA%B5%AD%EC%A0%81%20%ED%95%AD%EA%B3%B5%EC%82%AC%2010%EA%B3%B3%20%EA%B5%AD%EC%A0%9C%EC%84%A0%20%EC%A0%95%EC%8B%9C%20%EB%93%B1%EA%B8%89%20%EB%AA%A8%EB%91%90%20%EC%98%AC%EB%9D%BC%E2%80%A6%20%EA%B0%99%EC%9D%80%20%ED%9A%8C%EC%82%AC%EB%8F%84%20%EB%85%B8%EC%84%A0%20%EB%94%B0%EB%9D%BC%201%EC%9C%84%C2%B7%EA%BC%B4%EC%B0%8C%EA%B6%8C%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-76c428c6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261208-cad67df9"><img src="/img/cad67df9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">13일 유럽 열차 새 시간표…환승 놓치면 통합승차권만 EU 보호<span class="rc">여행과 미식 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261207-cc74b54b"><img src="/img/cc74b54b/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">방한객 3천만 목표 2028년으로…3명 중 1명 지방 입국 겨냥<span class="rc">여행과 미식 · 2026-12-07</span></span></a></li><li><a href="/posts/2025/20250924-cb4777e1"><img src="/img/cb4777e1/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">쿠알라룸푸르 공항 환승 4시간, 한 예약번호로 묶고 환승 구역에 머물면 비자 불필요<span class="rc">여행과 미식 · 2025-09-24</span></span></a></li><li><a href="/posts/2026/20261212-a3288984"><img src="/img/a3288984/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">세계 여행 예약 2027년 1.85조 달러, 온라인 66%…여행 예약 방식 변화<span class="rc">여행과 미식 · 2026-12-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
