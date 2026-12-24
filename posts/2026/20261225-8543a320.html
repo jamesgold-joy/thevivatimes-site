@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261225-8543a320">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261225-8543a320">
+<meta property="og:title" content="⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="무릎 관절염 치료의 중심은 근력 운동을 포함한 치료적 운동이고, 체중이 많이 나가면 감량이 함께 간다. 관절염에 하는 관절경 청소술은 무작위 시험에서 이득이 확인되지 않아 영국 진료지침이 하지 말라고 한다. 약과 주사는 통증을 덜어 운동을 돕는 보조 수단이며, 인공관절">
+<meta property="og:description" content="무릎 관절염 치료의 중심은 근력 운동을 포함한 치료적 운동이고, 체중이 많이 나가면 감량이 함께 간다. 관절염에 하는 관절경 청소술은 무작위 시험에서 이득이 확인되지 않아 영국 진료지침이 하지 말라고 한다. 약과 주사는 통증을 덜어 운동을 돕는 보조 수단이며, 인공관절">
+<meta property="og:image" content="https://thevivatimes.com/img/8543a320/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/8543a320/01.jpg">
+<meta name="twitter:title" content="⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어">
+<meta property="article:published_time" content="2026-12-25T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-25T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어", "description": "무릎 관절염 치료의 중심은 근력 운동을 포함한 치료적 운동이고, 체중이 많이 나가면 감량이 함께 간다. 관절염에 하는 관절경 청소술은 무작위 시험에서 이득이 확인되지 않아 영국 진료지침이 하지 말라고 한다. 약과 주사는 통증을 덜어 운동을 돕는 보조 수단이며, 인공관절", "datePublished": "2026-12-25T09:00:00+09:00", "dateModified": "2026-12-25T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261225-8543a320"}, "url": "https://thevivatimes.com/posts/2026/20261225-8543a320", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 7513, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/8543a320/01.jpg", "width": 1200, "height": 901}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 8}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어", "item": "https://thevivatimes.com/posts/2026/20261225-8543a320"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261225-8543a320</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 8편 / 전체 40편</p><h1>⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 25일 · 약 15분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320&amp;text=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320&amp;title=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4&amp;body=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">무릎 관절염 치료의 중심은 근력 운동을 포함한 치료적 운동이고, 체중이 많이 나가면 감량이 함께 간다. 관절염에 하는 관절경 청소술은 무작위 시험에서 이득이 확인되지 않아 영국 진료지침이 하지 말라고 한다. 약과 주사는 통증을 덜어 운동을 돕는 보조 수단이며, 인공관절은 일상이 크게 무너지고 다른 방법이 듣지 않을 때의 선택이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">많이 쓰면 닳으니 아껴야 할까</a></li><li><a href="#s2">무릎 안에서는 무슨 일이 생기나</a></li><li><a href="#s3">엑스레이 등급은 어떻게 읽나</a></li><li><a href="#s4">흔한 오해 다섯 가지, 지금 의학의 답</a></li><li><a href="#s5">운동과 감량, 효과는 얼마나 되나</a></li><li><a href="#s6">관절경 청소술, 가짜 수술이 뒤집은 상식</a></li><li><a href="#s7">약과 주사는 어디까지 기댈 수 있나</a></li><li><a href="#s8">인공관절은 언제 생각하나</a></li><li><a href="#s9">오늘 할 일, 병원에 물을 것, 바로 가야 할 때</a></li><li><a href="#s10">아직 모르는 것, 그리고 다음 회</a></li><li><a href="#s11">자주 묻는 질문</a></li><li><a href="#s12">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>국내 50세 이상의 35.1%에서 엑스레이상 무릎 관절염이 확인됐다(2010~2013년 조사 분석).</li><li>영국·국제 지침은 치료적 운동과 체중 관리, 정보 제공을 핵심 치료로 꼽는다.</li><li>퇴행성 무릎에 하는 관절경 세척·청소술은 가짜 수술보다 낫지 않았다.</li><li>히알루론산 주사의 통증 감소는 임상적으로 의미 있는 크기에 못 미쳤다.</li><li>글루코사민은 통증을 의미 있게 줄이지 못했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>골관절염</b>: 연골뿐 아니라 뼈와 주변 조직까지 관절 전체가 변하면서 아프고 뻣뻣해지는 병이며 흔히 퇴행성 관절염이라 부른다.</li><li><b>관절경 청소술</b>: 작은 구멍으로 내시경을 넣어 관절 안을 씻고 해진 조직을 다듬는 수술이다.</li><li><b>히알루론산 주사</b>: 관절액 성분을 무릎 안에 넣는 주사로 흔히 연골 주사라고 부른다.</li><li><b>비스테로이드 소염진통제(NSAID)</b>: 염증과 통증을 줄이는 약으로 바르는 형태와 먹는 형태가 있다.</li></ul></div>
+<figure><img alt="⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어" height="901" loading="lazy" src="/img/8543a320/01.jpg" width="1200"/><figcaption>경기 군포 반월호수공원의 야외 운동기구 (LandAndTree 촬영, CC0)</figcaption></figure>
+<h2 id="s1">많이 쓰면 닳으니 아껴야 할까</h2><p>2019년 국제골관절염학회(OARSI) 지침과 2022년 영국 국립보건임상연구원(NICE) 지침은 운동을 치료의 맨 앞에 놓는다. 국민건강영양조사(2010~2013년)에서 무릎 엑스레이를 찍은 50세 이상 1만2287명을 분석하니 35.1%에서 관절염 소견이 나왔다. 남성은 24.4%, 여성은 44.3%였고 80세 이상 여성은 78.7%였다.</p><p>「2026 의학 노트」 여덟 번째 회다. 근거 등급은 운동·감량이 '확립'(다만 운동의 효과 크기는 크지 않을 수 있다), 비만치료제를 이용한 감량은 '유망', 히알루론산·혈소판 주사와 글루코사민은 '과장'에 가깝다.</p>
+<h2 id="s2">무릎 안에서는 무슨 일이 생기나</h2><p>골관절염은 연골 한 겹만 닳는 병이 아니다. 뼈와 관절을 싸는 막, 주변 근육까지 관절 전체에 영향을 준다. 아파서 덜 움직이면 근육이 약해져 무릎이 더 힘들어지는 일이 이어진다. 세계보건기구(WHO)는 관절을 다친 적, 나이, 과체중, 여성, 유전, 당뇨 같은 대사 질환을 위험 요인으로 꼽는다.</p><p>비만은 눌리는 무게만의 문제가 아니라 염증과도 얽혀 있다. 국내 조사에서도 비만한 사람에게 약 2배 흔했다.</p>
+<figure><img alt="⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어" height="1200" loading="lazy" src="/img/8543a320/02.jpg" width="965"/><figcaption>왼쪽 무릎 골관절염 엑스레이 (James Heilman 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s3">엑스레이 등급은 어떻게 읽나</h2><p>병원에서 듣는 '2기', '3기'는 대개 켈그렌-로런스라는 엑스레이 등급이다. 0은 이상 없음, 1은 아주 작은 뼈 돌기, 2는 뼈 돌기가 분명한 가벼운 관절염, 3은 뼈 사이 간격이 중간 정도로 좁아진 상태, 4는 간격이 심하게 좁아지고 연골 아래 뼈가 단단해진 상태다.</p><p>NICE는 45세 이상이고 움직일 때 관절이 아프며 아침에 뻣뻣한 느낌이 없거나 30분을 넘지 않으면 영상 없이도 골관절염으로 진단한다. 치료도 등급이 아니라 증상과 생활 기능을 보고 정하라고 한다.</p>
+<h2 id="s4">흔한 오해 다섯 가지, 지금 의학의 답</h2><p>자주 듣는 말을 연구와 지침에 견줬다.</p>
+<ul><li>많이 쓰면 닳으니 아껴야 한다(오해) → 규칙적인 운동은 통증과 기능에 도움이 된다(사실)</li><li>달리면 무릎이 망가진다(오해) → 25개 연구 12만5810명 분석에서 고관절·무릎 관절염 비율은 취미로 달리는 사람 3.5%, 달리지 않는 대조군 10.2%, 선수급 13.3%였다. 관찰 연구라 달리기가 막아 준다는 뜻은 아니다(사실)</li><li>연골 영양제를 먹어야 한다(오해) → 큰 시험에서 글루코사민은 통증을 의미 있게 줄이지 못했다(사실)</li><li>찢어진 것이 있으면 내시경으로 다듬어야 한다(오해) → 관절염 없는 퇴행성 반달연골 파열은 잘라 내도 가짜 수술보다 낫지 않았다(사실)</li><li>관절염은 결국 인공관절로 간다(오해) → NHS는 골관절염이 반드시 시간이 갈수록 나빠지는 것은 아니며, 수술은 일부에게만 필요하다고 설명한다(사실)</li></ul>
+<h3>무릎 관절염 치료 선택지와 지금의 근거 (NICE 지침과 주요 시험 종합)</h3><table><tr><th>선택</th><th>기대할 수 있는 것</th><th>따져 볼 점</th></tr><tr><td>치료적 운동</td><td>통증·기능 개선, 지침의 핵심 치료</td><td>효과 크기는 크지 않을 수 있음</td></tr><tr><td>체중 감량</td><td>통증·기능 개선, 10%가 5%보다 유리</td><td>유지가 관건</td></tr><tr><td>바르는·먹는 NSAID</td><td>통증 완화</td><td>먹는 약은 위·콩팥·심장 위험</td></tr><tr><td>스테로이드 주사</td><td>2~10주 통증 완화</td><td>반복 주사의 연골 손실 보고</td></tr><tr><td>히알루론산·PRP 주사</td><td>평균 효과가 작거나 확인 안 됨</td><td>지침 간 의견 차이</td></tr><tr><td>관절경 청소술</td><td>이득 확인 안 됨</td><td>NICE는 하지 말라고 권고</td></tr><tr><td>인공관절</td><td>큰 통증·기능 개선</td><td>합병증 위험, 긴 회복</td></tr></table>
+<figure><img alt="⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술과 차이 없어" height="885" loading="lazy" src="/img/8543a320/03.jpg" width="1200"/><figcaption>경기 수원 당수동 물길 옆 산책로와 운동기구 (Jpbarrass 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s5">운동과 감량, 효과는 얼마나 되나</h2><p>코크란의 2024년 고찰은 무작위 시험 139개, 1만2468명을 모았다. 평소 진료나 아무것도 하지 않는 경우와 견주면 운동은 100점 만점에서 통증을 13.14점, 신체 기능을 12.53점 개선했다. 운동하는 척하는 대조군과 견주면 통증 차이는 8.70점으로 줄었다. 연구진은 근거의 확실성을 낮음~중간으로 봤고, 체감할 만한 크기인지는 불확실하다고 적었다.</p><p>감량도 통증을 줄인다. 미국 IDEA 시험은 55세 이상 과체중·비만 관절염 환자 454명을 18개월 살폈다. 식사 조절과 운동을 함께 한 쪽은 체중이 11.4%(10.6kg) 줄었고, 통증 점수(0~20, 낮을수록 덜 아픔)가 3.6으로 운동만 한 쪽의 4.7보다 낮았다. NICE는 과체중이면 조금만 빼도 도움이 되며, 5%보다 10% 감량이 더 낫겠다고 안내한다.</p><p>2024년 「뉴잉글랜드 의학저널(NEJM)」의 시험(407명, 68주)에서는 비만 치료 성분인 세마글루타이드를 쓴 쪽의 체중이 13.7%, 가짜 약 쪽이 3.2% 줄었고 통증 점수(100점 척도)는 각각 41.7점, 27.5점 내려갔다. 대상은 평균 체질량지수 40.3의 고도비만 환자였고 제약사가 연구비를 댔다. 부작용 중단은 6.7% 대 3.0%였다.</p>
+<h2 id="s6">관절경 청소술, 가짜 수술이 뒤집은 상식</h2><p>2002년 NEJM에 실린 시험은 무릎 관절염 환자 180명을 청소술, 세척술, 피부만 살짝 째는 가짜 수술로 나눴다. 2년 동안 어느 시점에서도 진짜 수술 쪽이 가짜보다 덜 아프거나 더 잘 움직이지 못했다. 2008년 캐나다 시험에서도 물리치료·약물에 관절경 수술을 더한 이득이 없었다.</p><p>2013년 핀란드 시험에서는 관절염이 없는 35~65세의 퇴행성 반달연골 파열 146명을 나눴는데, 12개월 뒤 부분 절제술과 가짜 수술의 결과가 비슷했다. NICE는 골관절염에 관절경 세척·청소술을 하지 말라고 못 박았다.</p>
+<h2 id="s7">약과 주사는 어디까지 기댈 수 있나</h2><p>약은 운동을 할 수 있게 돕는 자리다. NICE는 무릎에 바르는 NSAID를 먼저 쓰고, 듣지 않으면 먹는 NSAID를 위장 보호약과 함께 고려하라고 한다. 아세트아미노펜과 마약성 진통제는 늘 쓰도록 권하지 않는다.</p><p>히알루론산 주사는 2022년 「BMJ」 분석이 효과 크기를 따졌다. 시험 169개를 모았고, 큰 위약 대조 시험 24개(8997명)에서 통증 감소는 100mm 눈금의 2.0mm였다. 느낄 만한 차이에 못 미쳤고, 심각한 이상 반응 위험은 1.49배였다. NICE는 놓지 말라고 하지만 OARSI는 환자 상태에 따라 쓸 수 있는 선택지로 남겨 두어 지침 사이에 차이가 있다.</p><p>스테로이드 주사는 통증을 잠시 덜어 준다. NICE는 그 기간이 2~10주라고 설명하라고 한다. 2017년 「JAMA」 시험(140명)에서 12주마다 2년 맞은 쪽은 식염수보다 연골 두께가 더 줄었고 통증 차이는 없었다. 자가 혈소판 주사(PRP)는 2021년 시험(288명)에서 12개월 통증 변화가 2.1점 대 식염수 1.8점으로 뚜렷한 차이가 없었다.</p><p>글루코사민은 1583명 시험(GAIT)에서 전체적으로 가짜 약보다 뚜렷이 낫지 않았다.</p>
+<h2 id="s8">인공관절은 언제 생각하나</h2><p>덴마크 시험은 수술 대상이 되는 중등도 이상 환자 100명을 나눠 12개월을 봤다. 인공관절 수술 뒤 비수술 치료까지 받은 쪽은 통증·기능·삶의 질 점수가 32.5점 올랐고, 비수술 치료만 한 쪽은 16.0점 올랐다. 다만 심각한 이상 반응은 24건 대 6건으로 수술 쪽이 많았고, 비수술 쪽에서 1년 안에 수술로 넘어간 사람은 26%였다.</p><p>NICE는 통증과 기능 저하가 삶의 질을 크게 해치고 운동·감량·약 같은 비수술 치료가 듣지 않거나 맞지 않으면 의뢰를 고려하라고 한다. 영국 NHS에 따르면 인공관절은 대부분 25년쯤 쓰지만, 회복에 몇 달 이상 걸리고 감염·혈전·남는 통증 같은 문제가 생길 수 있다.</p>
+<h2 id="s9">오늘 할 일, 병원에 물을 것, 바로 가야 할 때</h2><p>효과가 확인된 것은 무릎 주변 근력 운동과 걷기 같은 유산소 운동을 꾸준히 하는 것, 과체중이면 체중을 줄이는 것이다. 처음에 통증이 조금 늘 수 있으나 꾸준히 하면 나아진다고 NICE는 안내한다. 지팡이는 고려할 만하지만 보조기·깔창은 늘 권하지는 않는다. 전기 치료와 침은 NICE가 권하지 않는데, 미국류마티스학회(ACR)는 침을 조건부로 권한다.</p><p>병원에서는 ① 내게 맞는 운동 종류와 횟수, 지도받을 곳 ② 체중 목표 ③ 내 병력에 먹는 소염진통제를 써도 되는지 ④ 권하는 주사의 효과 크기와 지속 기간, 비용 ⑤ 수술을 생각할 시점을 묻는다. 치료 방법은 의사와 상의해 정해야 한다.</p><p>바로 병원에 가야 할 때는 무릎이 붓고 뜨거울 때, 넘어지거나 다친 뒤 아플 때, 짧은 기간에 빠르게 나빠지거나 모양이 변할 때, 아침 뻣뻣함이 오래갈 때다. 인공관절 수술 뒤 다리가 붓고 아프면서 숨이 차거나 가슴이 아프면 응급실에 가야 한다.</p>
+<h2 id="s10">아직 모르는 것, 그리고 다음 회</h2><p>어떤 운동이 가장 좋은지, 효과가 몇 년 가는지는 더 연구가 필요하다. 이 연재는 개인의 진단과 처방을 대신하지 않는다. 다음 회는 허리 디스크·척추관 협착증이다.</p>
+<h2 id="s11">자주 묻는 질문</h2><h3>무릎이 아픈데 운동해도 괜찮나요?</h3><p>대개는 괜찮고 치료의 핵심이다. 붓고 뜨겁거나 다친 직후라면 먼저 진료를 받고, 강도는 천천히 올린다.</p><h3>연골 주사는 맞지 말아야 하나요?</h3><p>평균 효과는 매우 작다는 분석이 있고 지침 의견도 갈린다. 기대 효과와 비용, 부작용을 의사와 따져 정하면 된다.</p><h3>엑스레이가 3기면 수술해야 하나요?</h3><p>등급만으로 정하지 않는다. 통증과 생활 지장이 크고 운동·감량·약이 듣지 않을 때 수술을 상의한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>무릎이 아파 그만둔 활동 가운데 강도를 낮춰 다시 할 수 있는 것은 무엇인가</li><li>지금 쓰는 주사나 영양제의 근거를 물어본 적이 있는가</li></ol></div>
+<h2 id="s12">참고한 자료</h2><ul><li><a href="https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373" rel="nofollow">영국 국립보건임상연구원(NICE) 진료지침 NG226, 「Osteoarthritis in over 16s: diagnosis and management」, 2022-10-19</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39625083+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">코크란 고찰(Europe PMC 초록), 「Exercise for osteoarthritis of the knee」, 2024-12-03</a></li><li><a href="https://www.nhs.uk/conditions/osteoarthritis/treatment/" rel="nofollow">영국 국민보건서비스(NHS), 「Osteoarthritis: Treatment and support」, 2026-12-25</a></li><li><a href="https://www.nhs.uk/conditions/knee-replacement/" rel="nofollow">영국 국민보건서비스(NHS), 「Knee replacement」, 2026-12-25</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/osteoarthritis" rel="nofollow">세계보건기구(WHO), 「Osteoarthritis」, 2023-07-14</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5969" rel="nofollow">질병관리청 국가건강정보포털, 「무릎관절염, 올바로 운동하기」, 2026-12-25</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32196540+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">PLOS ONE(Europe PMC 초록), 「The prevalence of and demographic factors associated with radiographic knee osteoarthritis in Korean adults aged ≥ 50 years」, 2020-03-18</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31278997+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Osteoarthritis and Cartilage(Europe PMC 초록), 「OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis」, 2019-07-03</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31908149+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Arthritis Care &amp; Research(Europe PMC 초록), 「2019 ACR/Arthritis Foundation Guideline for the Management of Osteoarthritis」, 2020-01-06</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A12110735+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「A controlled trial of arthroscopic surgery for osteoarthritis of the knee」, 2002-07-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A18784099+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「A randomized trial of arthroscopic surgery for osteoarthritis of the knee」, 2008-09-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A24369076+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「Arthroscopic partial meniscectomy versus sham surgery for a degenerative meniscal tear」, 2013-12-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28504066+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JOSPT(Europe PMC 초록), 「The Association of Recreational and Competitive Running With Hip and Knee Osteoarthritis」, 2017-05-13</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A24065013+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(Europe PMC 초록), 「Effects of intensive diet and exercise on knee joint loads (IDEA)」, 2013-09-25</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39476339+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「Once-Weekly Semaglutide in Persons with Obesity and Knee Osteoarthritis」, 2024-10-31</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36333100+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMJ(Europe PMC 초록), 「Viscosupplementation for knee osteoarthritis: systematic review and meta-analysis」, 2022-07-06</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28510679+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(Europe PMC 초록), 「Effect of Intra-articular Triamcinolone vs Saline on Knee Cartilage Volume and Pain」, 2017-05-16</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34812863+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(Europe PMC 초록), 「Effect of Intra-articular Platelet-Rich Plasma vs Placebo Injection (RESTORE)」, 2021-11-23</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A16495392+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「Glucosamine, chondroitin sulfate, and the two in combination for painful knee osteoarthritis」, 2006-02-23</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A20847017+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMJ(Europe PMC 초록), 「Effects of glucosamine, chondroitin, or placebo: network meta-analysis」, 2010-09-16</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A26488691+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(Europe PMC 초록), 「A Randomized, Controlled Trial of Total Knee Replacement」, 2015-10-22</a></li></ul>
+<p class="src">최종 확인 2026-12-25. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#무릎관절염 #퇴행성관절염 #관절경수술 #연골주사 #글루코사민 #인공관절 #근력운동 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320&amp;text=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320&amp;title=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4&amp;body=%E2%91%A7%20%EB%AC%B4%EB%A6%8E%20%EA%B4%80%EC%A0%88%EC%97%BC%2C%20%EC%95%84%EB%81%BC%EA%B8%B0%EB%B3%B4%EB%8B%A4%20%EC%9A%B4%EB%8F%99%EC%9D%B4%201%EC%B0%A8%20%EC%B9%98%EB%A3%8C%E2%80%A6%EA%B4%80%EC%A0%88%EA%B2%BD%20%EC%B2%AD%EC%86%8C%EC%88%A0%2C%20%EA%B0%80%EC%A7%9C%20%EC%88%98%EC%88%A0%EA%B3%BC%20%EC%B0%A8%EC%9D%B4%20%EC%97%86%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-8543a320">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261224-af3104b3" rel="prev">← ⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 8편<ol class="eps" start="6"><li><a href="/posts/2026/20261224-904f273c">6편 · ⑥ 전립선 비대증, 암으로 안 변해…가벼우면 지켜보기도 정식 선택지</a></li><li><a href="/posts/2026/20261224-af3104b3">7편 · ⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%</a></li><li><strong><a href="/posts/2026/20261225-8543a320">8편 · ⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261224-904f273c"><img src="/img/904f273c/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑥ 전립선 비대증, 암으로 안 변해…가벼우면 지켜보기도 정식 선택지<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261221-b721791d"><img src="/img/b721791d/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">④ 오십견 &#x27;저절로 완치&#x27; 근거 약해…수술도 물리치료보다 뚜렷이 낫지 않아<span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261224-2274761e"><img src="/img/2274761e/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑦ 심폐 체력 낮은 사람, 사망 위험 1.7배… 33개 연구 10만 명 분석<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20260722-9a3c59f7"><img src="/img/9a3c59f7/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">50·60대 근력 운동, 튼튼한 의자 하나로 근감소증 예방 시작<span class="rc">건강과 의학 · 2026-07-22</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
