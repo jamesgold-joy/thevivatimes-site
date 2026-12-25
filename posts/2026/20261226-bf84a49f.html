@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>석유 최고가격 14차 동결, 정유사 손실 1조 원대 보전… 가격통제의 득과 실 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261226-bf84a49f">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261226-bf84a49f">
+<meta property="og:title" content="석유 최고가격 14차 동결, 정유사 손실 1조 원대 보전… 가격통제의 득과 실">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="산업통상부는 2026년 12월 25일부터 적용하는 14차 석유 최고가격을 리터당 휘발유 1,724원, 경유 1,713원, 등유 1,320원으로 동결했다. 기름값 급등을 눌러 물가를 낮추는 대신 정유사 손실은 재정이 메우며, 3분기 보전액은 1조 78억 원이다. 이 글의">
+<meta property="og:description" content="산업통상부는 2026년 12월 25일부터 적용하는 14차 석유 최고가격을 리터당 휘발유 1,724원, 경유 1,713원, 등유 1,320원으로 동결했다. 기름값 급등을 눌러 물가를 낮추는 대신 정유사 손실은 재정이 메우며, 3분기 보전액은 1조 78억 원이다. 이 글의">
+<meta property="og:image" content="https://thevivatimes.com/img/bf84a49f/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/bf84a49f/photo.jpg">
+<meta name="twitter:title" content="석유 최고가격 14차 동결, 정유사 손실 1조 원대 보전… 가격통제의 득과 실">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "석유 최고가격 14차 동결, 정유사 손실 1조 원대 보전… 가격통제의 득과 실", "description": "산업통상부는 2026년 12월 25일부터 적용하는 14차 석유 최고가격을 리터당 휘발유 1,724원, 경유 1,713원, 등유 1,320원으로 동결했다. 기름값 급등을 눌러 물가를 낮추는 대신 정유사 손실은 재정이 메우며, 3분기 보전액은 1조 78억 원이다. 이 글의", "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261226-bf84a49f"}, "url": "https://thevivatimes.com/posts/2026/20261226-bf84a49f", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3746, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/bf84a49f/photo.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "석유 최고가격 14차 동결, 정유사 손실 1조 원대 보전… 가격통제의 득과 실", "item": "https://thevivatimes.com/posts/2026/20261226-bf84a49f"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 석유 최고가격 14차 동결, 정유사 손실 1조 원대 보전… 가격통제의 득과 실</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261226-bf84a49f</p><h1>석유 최고가격 14차 동결, 정유사 손실 1조 원대 보전… 가격통제의 득과 실</h1><p class="meta"><a href="/invest/">투자</a> · 2026년 12월 26일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f&amp;text=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f&amp;title=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4&amp;body=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="국내 주유소와 가격 안내판(2012년 7월 촬영)" height="675" src="/img/bf84a49f/photo.jpg" width="1200"/><figcaption>국내 주유소와 가격 안내판(2012년 7월 촬영)<br/>사진: Dquai · <a href="https://commons.wikimedia.org/wiki/File:A_gas_station_in_South_Korea.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">산업통상부는 2026년 12월 25일부터 적용하는 14차 석유 최고가격을 리터당 휘발유 1,724원, 경유 1,713원, 등유 1,320원으로 동결했다. 기름값 급등을 눌러 물가를 낮추는 대신 정유사 손실은 재정이 메우며, 3분기 보전액은 1조 78억 원이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">14차 최고가격은 왜 동결됐나</a></li><li><a href="#s2">가격 상한은 기름값과 재정을 어떻게 움직이나</a></li><li><a href="#s3">가격 통제는 어떻게 사라졌다가 돌아왔나</a></li><li><a href="#s4">가격 상한의 득과 실은 무엇인가</a></li><li><a href="#s5">기름값 정책 뉴스는 어떤 순서로 보나</a></li><li><a href="#s6">정상화 시점은 무엇이 가르나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>14차 최고가격은 13차와 같고 2주간 적용한다.</li><li>손실보전액은 2분기 1조 674억 원, 3분기 1조 78억 원으로 확정됐다.</li><li>정부는 최고가격제의 단계적 정상화를 검토하고 있다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>석유 최고가격제</b>: 정유사가 주유소와 대리점에 넘기는 기름값에 상한선을 정하는 제도다.</li><li><b>손실보전</b>: 상한 때문에 정유사가 본 손실을 원가 등을 따져 정부 재정으로 메워 주는 절차다.</li><li><b>예비비</b>: 예산에 미리 잡지 못한 지출에 대비해 따로 둔 나랏돈이다.</li></ul></div>
+<h2 id="s1">14차 최고가격은 왜 동결됐나</h2><p>지금까지의 흐름은 급등기에 상한을 만들고, 유가가 내리면 낮추는 식이었다. 산업부는 12월 24일 국제유가가 13차 결정 때인 12월 초와 비슷한 배럴당 90달러대(브렌트유)라며 가격을 그대로 뒀다.</p><p>같은 날 SK에너지·GS칼텍스·S-OIL·HD현대오일뱅크·한화토탈에너지스의 3분기 손실보전액도 확정해 연내에 지급하기로 했다.</p>
+<h2 id="s2">가격 상한은 기름값과 재정을 어떻게 움직이나</h2><p>상한은 정유사 공급가격에 걸리며 주유소 판매가격은 대상이 아니다. 주유소는 여기에 운영비와 마진을 더해 판다. 원가가 올라도 공급가가 묶이면 그 차액은 정유사에 손실로 쌓인다. 상한이 낮을수록 당장의 물가 부담은 덜지만 메워야 할 몫은 커진다.</p><p>정부는 석유사업법 제23조에 따라 이를 보전할 수 있다. 국제 가격으로 팔았다면 얻었을 기대이익은 빼고, 실제 투입한 원가와 적정 마진을 따진다. 소비자가 주유소에서 덜 낸 값의 일부를 재정이 대신 내는 구조다.</p><p>정부는 상한만 쓰지 않았다. 3월 2차 지정 때 유류세 인하폭을 휘발유 7%에서 15%로, 경유 10%에서 25%로 넓혀 세금 쪽에서도 가격 인상을 줄였다.</p>
+<h2 id="s3">가격 통제는 어떻게 사라졌다가 돌아왔나</h2><p>국내 석유가격 자유화는 1997년 1월 시행된 석유사업법 전면개정을 거쳐, 1998년 2월 유가 사전보고제 폐지로 마무리됐다.</p><p>2026년 중동전쟁으로 유가가 뛰자 3월 13일 1차 최고가격(휘발유 1,724원·경유 1,713원·등유 1,320원)이 나왔다. 3월 27일 2차에서 세 유종을 210원씩 올렸고 3~6차는 동결했다. 6월 27일 7차에서 150원 내린 뒤 8~12차를 묶었다. 12월 12일 13차에서 60원을 낮춰 1차 수준으로 돌아왔고 14차가 이를 이었다.</p><p>미국도 1971년 닉슨 정부가 임금·가격 통제를 도입했다. 댈러스 연은 분석에 따르면 연방준비제도는 이를 믿고 돈을 푸는 정책을 폈고, 그 물가 영향은 간과됐다. 같은 분석은 당국이 그전부터 국내 원유 생산과 사실상의 가격을 통제해 증산 유인이 사라졌다고도 짚었다.</p>
+<h2 id="s4">가격 상한의 득과 실은 무엇인가</h2><p>산업부는 최고가격제가 3~8월 소비자물가 상승률을 평균 0.6%포인트 낮췄다고 밝혔다. 같은 3월 둘째 주부터 8월까지 주유소 판매량은 전년 동기보다 휘발유 2.1%, 경유 8.4% 줄었다며 소비를 늘렸다는 주장은 사실이 아니라고 했다.</p><p>국제에너지기구(IEA)는 2026년 4월 보편적 가격 지원이 빠르지만 절약 유인을 약하게 하고, 에너지를 많이 쓰는 고소득층에 더 큰 혜택이 가며 재정 부담도 크다고 지적했다. 대안으로는 취약계층 선별 지원을 꼽았다.</p><p>IEA는 네덜란드 연구를 들어, 유류세를 일괄 인하하면 그 혜택의 약 70%가 중상위·고소득층에 돌아간다고 추산했다. 2022년 에너지 위기 때 각국은 보조금·바우처·감세에 약 9,400억 달러를 썼지만 선별 지원은 25%에 그쳤다.</p><p>같은 2026년에도 방식은 갈렸다. 한국은 공급가 자체를 묶었고 일본은 12월에 보조금 기준가를 5엔 올린 뒤 추가 인상을 멈췄으며, 영국과 파키스탄은 대상을 좁혔다. 모두에게 싸게 할수록 체감은 빠르고 비용은 커진다.</p>
+<h3>2026년 연료값 급등 대응 비교(소비자 부담을 덜기 위한 방식, 발표 시점 기준)</h3><table><tr><th>나라</th><th>방식</th><th>내용</th><th>기준</th></tr><tr><td>한국</td><td>공급가 상한과 사후 보전</td><td>휘발유 1,724원/L</td><td>12월 24일</td></tr><tr><td>일본</td><td>기준가를 둔 연료 보조</td><td>기준가 175엔/L로 봄 초까지 유지</td><td>12월 18일</td></tr><tr><td>영국</td><td>취약 난방유 가구 선별 지원</td><td>5,300만 파운드 배정</td><td>4월 21일</td></tr><tr><td>파키스탄</td><td>운송업자 선별 지원</td><td>디지털 지갑으로 직접 지급</td><td>4월 21일</td></tr></table>
+<h2 id="s5">기름값 정책 뉴스는 어떤 순서로 보나</h2><p>상한제는 투자자에게 정유사 손익과 재정 지출이 정책에 따라 갈린다는 뜻이다. 보전액은 국제 가격 기준 기회손실과 다르다. 상한이 낮아진 날과 주유소 가격이 내려가는 날에는 재고 때문에 시차도 생긴다. 비슷한 정책이 나오면 다음 순서로 확인한다.</p>
+<ul><li>상한이 걸리는 단계: 정유사 공급가인지 주유소 판매가인지</li><li>빠지는 비용: 보전 원가에서 제외하는 항목</li><li>재원과 시점: 예비비 등 지출 근거와 지급 일정</li><li>함께 바뀌는 값: 유류세 인하폭, 국제 제품가격, 환율</li></ul>
+<h2 id="s6">정상화 시점은 무엇이 가르나</h2><p>산업부는 휘발유 국제가격 안정이 이어지면 연말까지 시장을 점검하며 단계적 정상화를 검토하겠다고 했다. 방안과 시점은 중동 정세, 국제유가, 민생 영향을 함께 본다. 14차 가격의 2주 적용 기간에 나올 판단이 다음 갈림길이다. 여건이 바뀌면 그사이에도 가격은 달라질 수 있다.</p><p>유가가 안정되면 상한을 푸는 쪽에, 다시 급등하면 상한을 유지하거나 조정하는 쪽에 무게가 실릴 수 있다. 분기마다 하는 정산이어서 4분기 보전 규모도 앞으로 지켜볼 숫자다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>최고가격 1,724원이면 주유소에서도 그 값에 살 수 있나?</h3><p>그렇지 않다. 1,724원은 정유사 공급가격의 상한이며, 주유소는 운영비와 마진을 더해 판매가를 정한다.</p><h3>손실보전금 1조 78억 원은 국제가격과의 차액을 모두 메운 것인가?</h3><p>아니다. 정부는 원가와 적정 마진을 기준으로 삼았고, 국제 제품가격으로 얻을 수 있었던 기대이익은 반영하지 않는 원칙을 밝혔다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>가격을 모두에게 낮추는 방식과 취약계층에 직접 주는 방식 가운데 어느 쪽이 나은가?</li><li>상한을 풀 때 가장 먼저 확인해야 할 지표는 무엇인가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172585/view" rel="nofollow">산업통상부, 「14차 최고가격 동결, 정유사 3분기 손실보전금액 확정」, 2026-12-24</a></li><li><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172532/view" rel="nofollow">산업통상부, 「13차 최고가격, 리터당 60원 인하」, 2026-12-11</a></li><li><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172481/view" rel="nofollow">산업통상부, 「최고가격제 시행에 따른 2026년 2분기 정유사 손실보전금액 확정」, 2026-12-01</a></li><li><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172207/view" rel="nofollow">산업통상부, 「최고가격제 이후 소비량 휘발유 2.1%, 경유 8.4% 감소」, 2026-09-16</a></li><li><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171968/view" rel="nofollow">산업통상부, 「7차 석유 최고가격, 150원 전격 인하」, 2026-06-26</a></li><li><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171642/view" rel="nofollow">산업통상부, 「국내 석유시장 가격안정 총력 대응」, 2026-03-27</a></li><li><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171589/view" rel="nofollow">산업통상부, 「정부, 석유제품 가격 안정에 총력」, 2026-03-13</a></li><li><a href="https://koreascience.kr/article/JAKO201443358900281.pdf" rel="nofollow">석유와 에너지(산업통상자원부 사무관 여영섭), 「우리나라의 석유관련 법령 변천사 - 5」, 2014-03-01</a></li><li><a href="https://www.iea.org/commentaries/how-governments-can-best-support-consumers-during-this-energy-crisis" rel="nofollow">국제에너지기구(IEA), 「How governments can best support consumers during this energy crisis」, 2026-04-21</a></li><li><a href="https://www.kantei.go.jp/jp/105/statement/2026/1218kaiken.html" rel="nofollow">일본 총리관저, 「安全保障関連「三文書」閣議決定等についての会見」, 2026-12-18</a></li><li><a href="https://www.dallasfed.org/research/economics/2026/0217" rel="nofollow">댈러스 연방준비은행, 「Lessons from the destabilization of inflation in the 1970s」, 2026-02-17</a></li></ul>
+<p class="src">최종 확인 2026-12-26. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#석유최고가격제 #유가 #정유사손실보전 #물가 #재정 #가격통제</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f&amp;text=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f&amp;title=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4&amp;body=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2014%EC%B0%A8%20%EB%8F%99%EA%B2%B0%2C%20%EC%A0%95%EC%9C%A0%EC%82%AC%20%EC%86%90%EC%8B%A4%201%EC%A1%B0%20%EC%9B%90%EB%8C%80%20%EB%B3%B4%EC%A0%84%E2%80%A6%20%EA%B0%80%EA%B2%A9%ED%86%B5%EC%A0%9C%EC%9D%98%20%EB%93%9D%EA%B3%BC%20%EC%8B%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-bf84a49f">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261213-efec651a"><img src="/img/efec651a/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">일본은행 금리 1.5% 인상 눈앞, 31년 만의 높이…엔화 자금 읽는 법<span class="rc">투자 · 2026-12-13</span></span></a></li><li><a href="/posts/2026/20261224-5e30aebe"><img src="/img/5e30aebe/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">국내주식 오래 들면 세금 혜택 추진… 미국·영국·일본의 장기투자 우대와 견주기<span class="rc">투자 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261219-bd88e2cc"><img src="/img/bd88e2cc/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">연준 두 번째 인상에 점도표 내년 말 4.6% 상향, 9월은 4.1%<span class="rc">투자 · 2026-12-19</span></span></a></li><li><a href="/posts/2026/20261210-11a0cd1e"><img src="/img/11a0cd1e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">연준 12월 FOMC, 금리 인상 국면에서 읽는 점도표와 의장 교체<span class="rc">투자 · 2026-12-10</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
