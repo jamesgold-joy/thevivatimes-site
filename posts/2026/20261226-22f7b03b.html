@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261226-22f7b03b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261226-22f7b03b">
+<meta property="og:title" content="⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="폐쇄성 수면무호흡은 자는 동안 목 안의 숨길이 되풀이해 막히는 병으로, 큰 코골이는 숙면의 증거가 아니라 검사를 생각해 볼 신호다. 양압기는 낮 졸음과 코골이를 줄이는 효과가 확인됐지만, 심장병과 뇌졸중을 막는다는 것은 무작위 시험에서 아직 입증되지 않았다. 이 글의 ">
+<meta property="og:description" content="폐쇄성 수면무호흡은 자는 동안 목 안의 숨길이 되풀이해 막히는 병으로, 큰 코골이는 숙면의 증거가 아니라 검사를 생각해 볼 신호다. 양압기는 낮 졸음과 코골이를 줄이는 효과가 확인됐지만, 심장병과 뇌졸중을 막는다는 것은 무작위 시험에서 아직 입증되지 않았다. 이 글의 ">
+<meta property="og:image" content="https://thevivatimes.com/img/22f7b03b/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/22f7b03b/01.jpg">
+<meta name="twitter:title" content="⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어", "description": "폐쇄성 수면무호흡은 자는 동안 목 안의 숨길이 되풀이해 막히는 병으로, 큰 코골이는 숙면의 증거가 아니라 검사를 생각해 볼 신호다. 양압기는 낮 졸음과 코골이를 줄이는 효과가 확인됐지만, 심장병과 뇌졸중을 막는다는 것은 무작위 시험에서 아직 입증되지 않았다. 이 글의 ", "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261226-22f7b03b"}, "url": "https://thevivatimes.com/posts/2026/20261226-22f7b03b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 7250, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/22f7b03b/01.jpg", "width": 1200, "height": 798}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 11}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어", "item": "https://thevivatimes.com/posts/2026/20261226-22f7b03b"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261226-22f7b03b</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 11편 / 전체 40편</p><h1>⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 26일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b&amp;text=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b&amp;title=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4&amp;body=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">폐쇄성 수면무호흡은 자는 동안 목 안의 숨길이 되풀이해 막히는 병으로, 큰 코골이는 숙면의 증거가 아니라 검사를 생각해 볼 신호다. 양압기는 낮 졸음과 코골이를 줄이는 효과가 확인됐지만, 심장병과 뇌졸중을 막는다는 것은 무작위 시험에서 아직 입증되지 않았다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">코골이는 왜 잠을 잘 잔다는 뜻이 아닌가</a></li><li><a href="#s2">자는 동안 목 안에서 무슨 일이 생기나</a></li><li><a href="#s3">내 검사 결과의 AHI 읽는 법</a></li><li><a href="#s4">흔한 오해 다섯 가지, 지금 의학의 답</a></li><li><a href="#s5">양압기는 심장병도 막을까, 시험이 답한 것</a></li><li><a href="#s6">양압기가 힘들면, 그리고 체중을 줄이면</a></li><li><a href="#s7">병원에서 물어볼 것과 바로 가야 할 때</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>코골이만으로는 수면무호흡인지 알 수 없고, 설문이 아니라 수면 검사로 진단한다.</li><li>한 시간에 숨이 멎거나 얕아지는 횟수(AHI)가 5 이상이면 경증, 15 이상이면 중등도로 나눈다.</li><li>양압기는 졸음이 심한 사람에게 미국수면의학회가 강하게 권고하는 치료다.</li><li>심혈관질환이 있는 사람 대상 시험에서는 양압기가 심혈관 사건을 줄이지 못했다.</li><li>비만이 있으면 체중 감량이 무호흡 횟수를 줄인다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>AHI</b>: 자는 한 시간 동안 숨이 멎거나(무호흡) 얕아지는(저호흡) 횟수를 센 지수다.</li><li><b>수면다원검사</b>: 자는 동안 뇌파·호흡·혈액 속 산소 등을 함께 기록하는 검사다.</li><li><b>양압기</b>: 마스크로 공기를 약하게 불어 넣어 숨길이 막히지 않게 하는 기계(CPAP)다.</li><li><b>구강 장치</b>: 자는 동안 아래턱을 앞으로 당겨 숨길을 넓히는, 치아에 끼우는 장치다.</li></ul></div>
+<figure><img alt="⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어" height="798" loading="lazy" src="/img/22f7b03b/01.jpg" width="1200"/><figcaption>양압기 본체와 마스크 (VSchagow 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">코골이는 왜 잠을 잘 잔다는 뜻이 아닌가</h2><p>코를 크게 골면 깊이 잔다고 여기기 쉽다. 그러나 큰 코골이 중간에 숨이 멎었다가 컥 하고 다시 쉬는 일이 되풀이되면 폐쇄성 수면무호흡일 수 있다. 영국 국민보건서비스(NHS)는 큰 코골이, 자다가 숨이 멎거나 헐떡이는 소리, 잦은 깸, 낮의 심한 피로를 주요 증상으로 꼽는다.</p><p>드문 병도 아니다. 2019년 「Lancet Respiratory Medicine」에 실린 추정에 따르면 세계의 30~69세 성인 9억3600만 명이 경증 이상, 4억2500만 명이 중등도 이상이다. 한국에서는 2004년 발표된 조사에서 40~69세 가운데 수면다원검사를 받은 457명을 보니 AHI 5 이상이 남성 27%, 여성 16%였다. 낮 졸음까지 함께 있는 사람은 남성 4.5%, 여성 3.2%였다. 20여 년 전 자료여서 지금 수치와는 다를 수 있다.</p><p>「2026 의학 노트」 열한 번째 주제는 수면무호흡이다. 근거 등급은 둘로 나뉜다. 양압기가 졸음을 줄이는 효과는 '확립', 심장병·뇌졸중 예방 효과는 '미확인'이다.</p>
+<h2 id="s2">자는 동안 목 안에서 무슨 일이 생기나</h2><p>잠이 들면 혀와 목 주변 근육의 힘이 풀린다. 숨길이 좁은 사람은 이때 공기가 지나며 주변이 떨려 소리가 나는데, 이것이 코골이다. 더 좁아져 숨길이 닫히면 무호흡이 되고, 덜 좁아져 공기가 줄면 저호흡이 된다. 혈액 속 산소가 떨어지면 뇌가 잠을 살짝 깨워 숨을 다시 쉬게 한다.</p><p>본인은 깬 줄을 모르는 경우가 많다. 그래서 오래 누워 있었는데도 개운하지 않고 낮에 졸리다. NHS는 비만, 굵은 목, 나이, 가족력, 음주, 흡연, 큰 편도, 바로 누워 자는 습관 등이 수면무호흡과 관련이 있다고 설명한다.</p>
+<h2 id="s3">내 검사 결과의 AHI 읽는 법</h2><p>진단은 설문이나 소리 녹음만으로 하지 않는다. 미국수면의학회(AASM)의 2017년 진료지침은 설문·예측 도구를 검사 없이 진단에 쓰지 말라고 강하게 권고했다. 다른 큰 병이 없고 중등도 이상이 의심되는 성인은 병원 수면다원검사나 가정용 검사를 쓸 수 있다. 가정용 검사가 음성이거나 결과가 불확실하면 병원 검사를 다시 해야 한다.</p><p>국내에서 양압기 보험 적용을 받을 때도 이 수치가 기준이 된다. 2026년 7월 개정된 의료급여 처방전 서식을 보면 지급 대상은 AHI 15 이상이다. AHI 10 이상이면서 불면증·주간졸음·인지기능 감소·기분장애 가운데 하나가 있거나, AHI 5 이상이면서 고혈압·심장질환·뇌졸중 병력·산소포화도 85% 미만 가운데 하나가 있어도 해당한다. 병원 검사인 제1형 수면다원검사 결과가 필요하다. 처음 90일 안에 연속 30일 중 하루 4시간 이상 쓴 날이 21일 이상이어야 이후 처방이 이어진다. 본인의 보험 자격별 적용 조건은 병원이나 건강보험공단에서 확인해야 한다.</p>
+<figure><img alt="⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어" height="592" loading="lazy" src="/img/22f7b03b/02.jpg" width="475"/><figcaption>수면다원검사 때 붙이는 감지기와 기록 예시를 그린 그림 (미국 국립심장·폐·혈액연구소, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s4">흔한 오해 다섯 가지, 지금 의학의 답</h2><p>미국예방서비스특별위원회(USPSTF)는 2022년 증상 없는 일반 성인 전체를 검사하는 것은 득실을 판단할 근거가 부족하다고 했다. 그러나 이는 증상이 있는 사람이 검사를 미뤄도 된다는 뜻이 아니다. 위원회는 치료하지 않은 수면무호흡이 심혈관·뇌혈관 질환, 당뇨병, 인지 저하, 교통사고와 연관이 있고, 중증은 사망 위험 증가와 연관이 있다고 정리했다. 다만 연관이 확인됐다고 해서 모두 원인으로 증명된 것은 아니다.</p>
+<ul><li>코골이는 잘 자는 증거다(오해) → 숨 멎음이나 낮 졸음이 함께 있으면 검사가 필요하다(사실)</li><li>마른 사람은 걸리지 않는다(오해) → 비만이 큰 위험 요인이지만 좁은 숨길·가족력·큰 편도도 관련된다(사실)</li><li>스마트워치나 녹음 앱이면 진단된다(오해) → 진단은 의사가 수면 검사 결과로 한다(사실)</li><li>술 한잔하면 푹 자서 낫다(오해) → 자기 전 음주는 증상을 나쁘게 할 수 있다(사실)</li><li>수면제를 먹으면 해결된다(오해) → 의사 권고 없는 수면제는 증상을 악화시킬 수 있다(사실)</li></ul>
+<h3>AHI에 따른 폐쇄성 수면무호흡 중증도 (성인)</h3><table><tr><th>AHI (시간당)</th><th>구분</th><th>할 일</th></tr><tr><td>5 미만</td><td>정상 범위</td><td>증상이 계속되면 다른 원인 확인</td></tr><tr><td>5 이상 15 미만</td><td>경증</td><td>증상·동반 질환 보고 치료 결정, 생활 개선</td></tr><tr><td>15 이상 30 미만</td><td>중등도</td><td>양압기 등 치료 상의</td></tr><tr><td>30 이상</td><td>중증</td><td>치료를 미루지 말고 상의</td></tr></table>
+<h2 id="s5">양압기는 심장병도 막을까, 시험이 답한 것</h2><p>AASM은 2019년 진료지침에서 낮 졸음이 심한 성인에게 양압기를 쓰라고 강하게 권고했다. 수면과 관련한 삶의 질이 떨어졌거나 고혈압이 함께 있는 경우는 조건부 권고다. 영국 NHS도 양압기가 고혈압 같은 문제의 위험을 낮추는 데 도움이 될 수 있다고 설명한다.</p><p>심장병 예방은 다른 문제다. 2016년 「NEJM」의 SAVE 시험은 중등도 이상 수면무호흡과 관상동맥·뇌혈관 질환이 있는 45~75세 2717명을 평균 3.7년 관찰했다. 심혈관 사건은 양압기군 17.0%, 일반 치료군 15.4%로 양압기가 줄이지 못했다. 코골이와 낮 졸음, 삶의 질, 기분은 좋아졌다. 다만 하루 평균 사용 시간이 3.3시간에 그쳤다. 졸음이 없는 급성 관상동맥증후군 환자를 본 ISAACC 시험(2020년 「Lancet Respiratory Medicine」)도 뚜렷한 차이를 찾지 못했다.</p><p>2023년 「JAMA」에 실린 분석은 세 시험 4186명의 개인 자료를 합쳤다. 양압기를 배정한 것 자체로는 차이가 없었지만(위험비 1.01), 하루 4시간 이상 꾸준히 쓴 사람은 위험이 낮았다(위험비 0.69). 열심히 쓰는 사람이 원래 건강 관리도 잘할 수 있어 인과로 단정하기 어렵다. 졸음 같은 증상을 덜려고 쓰더라도 꾸준히 써야 한다는 정도로 읽을 수 있다.</p>
+<h2 id="s6">양압기가 힘들면, 그리고 체중을 줄이면</h2><p>마스크가 답답해 중간에 벗는 사람이 적지 않다. 불편하면 기계를 포기하기 전에 마스크 모양과 압력, 건조함을 의료진과 조정해야 한다. AASM은 양압기를 시작할 때 사용 교육을 함께 하라고 강하게 권고한다.</p><p>구강 장치는 대안이다. AASM과 미국치과수면의학회의 2015년 지침은 양압기를 견디지 못하거나 다른 치료를 원하는 환자에게 고려하도록 권고했고, 치과의사가 조절할 수 있는 맞춤형을 제안했다. 126명을 배정해 각각 한 달씩 써 본 2013년 호주 연구에서 AHI는 양압기 사용 때 4.5, 구강 장치 때 11.1로 양압기가 더 낮췄다. 대신 하루 사용 시간은 구강 장치가 6.5시간, 양압기가 5.2시간이었다. 졸음 개선은 비슷했고, 두 치료 모두 혈압은 낮추지 못했다.</p><p>비만이 있으면 감량이 효과적이다. 2형 당뇨병이 있는 비만 환자 264명 대상의 Sleep AHEAD 무작위 시험에서 생활 개선 프로그램 참가자는 1년에 평균 10.8kg을 빼 대조군(0.6kg)보다 AHI가 9.7회 더 줄었다. 새 비만약 티르제파타이드도 2024년 「NEJM」 시험에서 효과를 보였다. 양압기를 쓰지 않는 비만 환자(평균 체질량지수 39.1)의 AHI는 평균 51.5회에서 52주 뒤 25.3회 줄었고, 가짜 약은 5.3회 줄었다. 미국수면의학회(AASM) 안내에 따르면 미국 식품의약국(FDA)은 2024년 12월 20일 이 약을 비만을 동반한 중등도~중증 수면무호흡 성인에게 식사·운동과 함께 쓰도록 승인했다. 가장 흔한 부작용은 위장 증상이었고, 제약사가 비용을 댄 시험이라는 점도 알아 둘 만하다. 국내 허가·보험 적용 여부는 따로 확인해야 한다.</p><p>생활 처방으로 NHS는 체중 관리, 규칙적인 운동, 금연, 자기 전 음주 줄이기, 일정한 시간에 자기, 옆으로 눕기를 권한다. 수술(큰 편도 제거 등)과 혀 신경 자극 장치는 일부 환자에게 선택지다.</p>
+<figure><img alt="⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어" height="900" loading="lazy" src="/img/22f7b03b/03.jpg" width="1200"/><figcaption>코에 대는 양압기 마스크와 호스 (Joe Mabel 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s7">병원에서 물어볼 것과 바로 가야 할 때</h2><p>진료 때는 ① 내 AHI와 산소포화도는 얼마인지 ② 바로 누웠을 때만 심한지 ③ 양압기와 구강 장치 중 내게 맞는 것은 무엇인지 ④ 체중을 얼마나 줄이면 좋은지 ⑤ 언제 다시 검사할지를 묻는다. 진단과 치료 선택, 양압기 중단은 의사와 상의해 정해야 한다.</p><p>졸음이 심해 운전 중 깜빡 조는 일이 있으면 증상이 조절될 때까지 운전하지 말고 곧 진료를 받아야 한다. 자다가 가슴 통증이나 심한 호흡곤란이 생기거나, 갑자기 한쪽 팔다리에 힘이 빠지고 말이 어눌해지면 수면 검사를 기다리지 말고 바로 119를 불러야 한다. 옆에서 자는 사람이 숨 멎는 모습을 본다면 함께 진료실에 가는 것이 도움이 된다.</p><p>어떤 환자에게서 양압기가 심혈관 사건을 막는지, 비만약 효과가 끊은 뒤에도 남는지는 아직 답이 없다. 다음 회는 역류성 식도염이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>코를 골면 모두 수면무호흡인가요?</h3><p>아니다. 코골이만 있는 경우도 있다. 숨 멎음이 목격되거나 낮에 심하게 졸리면 검사를 의사와 상의하는 것이 좋다.</p><h3>경증이면 치료하지 않아도 되나요?</h3><p>증상과 함께 있는 병에 따라 다르다. 경증은 체중 관리와 옆으로 자기 같은 생활 개선부터 하기도 하며, 의사와 정해야 한다.</p><h3>양압기를 쓰면 심장병이 예방되나요?</h3><p>지금까지의 무작위 시험에서는 입증되지 않았다. 졸음과 코골이, 삶의 질 개선을 목표로 꾸준히 쓰는 것이 현실적이다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>가족이 내가 자다가 숨을 멈추는 모습을 본 적이 있는가</li><li>낮에 앉아 있을 때나 운전 중에 졸음을 참기 어려운 때가 있는가</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.nhs.uk/conditions/sleep-apnoea/" rel="nofollow">영국 국민보건서비스(NHS), 「Sleep apnoea」, 2026-05-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31300334+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet Respiratory Medicine(Europe PMC 초록), 「Estimation of the global prevalence and burden of obstructive sleep apnoea」, 2019-08-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15347562+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">American Journal of Respiratory and Critical Care Medicine(Europe PMC 초록), 「Prevalence of sleep-disordered breathing in middle-aged Korean men and women」, 2004-11-15</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28162150+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Clinical Sleep Medicine(미국수면의학회 진단 지침, Europe PMC 초록), 「Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea」, 2017-03-15</a></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=166981847" rel="nofollow">국가법령정보센터(의료급여 양압기 처방전 서식), 「의료급여양압기처방전(별지 제4호서식, 2026.7.10. 개정)」, 2026-07-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36378202+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(미국예방서비스특별위원회 권고문, Europe PMC 초록), 「Screening for Obstructive Sleep Apnea in Adults」, 2022-11-15</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30736887+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Clinical Sleep Medicine(미국수면의학회 양압기 지침, Europe PMC 초록), 「Treatment of Adult Obstructive Sleep Apnea with Positive Airway Pressure」, 2019-02-15</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27571048+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(SAVE 시험, Europe PMC 초록), 「CPAP for Prevention of Cardiovascular Events in Obstructive Sleep Apnea」, 2016-09-08</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31839558+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet Respiratory Medicine(ISAACC 시험, Europe PMC 초록), 「Effect of obstructive sleep apnoea and its treatment with CPAP in patients with acute coronary syndrome」, 2020-04-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37787793+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(개인 자료 메타분석, Europe PMC 초록), 「Adherence to CPAP Treatment and the Risk of Recurrent Cardiovascular Events」, 2023-10-03</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A26094920+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Clinical Sleep Medicine(구강 장치 지침, Europe PMC 초록), 「Clinical Practice Guideline for the Treatment of OSA and Snoring with Oral Appliance Therapy」, 2015-07-15</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23413266+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">American Journal of Respiratory and Critical Care Medicine(Europe PMC 초록), 「Health outcomes of CPAP versus oral appliance treatment for obstructive sleep apnea」, 2013-04-15</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A19786682+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Archives of Internal Medicine(Sleep AHEAD 시험, Europe PMC 초록), 「A randomized study on the effect of weight loss on obstructive sleep apnea」, 2009-09-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38912654+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(SURMOUNT-OSA 시험, Europe PMC 초록), 「Tirzepatide for the Treatment of Obstructive Sleep Apnea and Obesity」, 2024-10-03</a></li><li><a href="https://aasm.org/zepbound-approved-fda-first-sleep-apnea-medication/" rel="nofollow">미국수면의학회(AASM) 소식, 「Zepbound approved by FDA as first sleep apnea medication」, 2024-12-21</a></li></ul>
+<p class="src">최종 확인 2026-12-26. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#수면무호흡 #코골이 #수면다원검사 #양압기 #구강장치 #AHI #낮졸음 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b&amp;text=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b&amp;title=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4&amp;body=%E2%91%AA%20%EC%88%98%EB%A9%B4%EB%AC%B4%ED%98%B8%ED%9D%A1%2C%20%ED%81%B0%20%EC%BD%94%EA%B3%A8%EC%9D%B4%EB%8A%94%20%EC%88%99%EB%A9%B4%20%EC%95%84%EB%8B%8C%20%EA%B2%80%EC%82%AC%20%EC%8B%A0%ED%98%B8%E2%80%A6%EC%96%91%EC%95%95%EA%B8%B0%2C%20%EB%82%AE%20%EC%A1%B8%EC%9D%8C%20%EB%8D%9C%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-22f7b03b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261226-398e1227" rel="prev">← ⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 11편<ol class="eps" start="9"><li><a href="/posts/2026/20261225-974e987f">9편 · ⑨ 허리 디스크·협착증, MRI 소견만으론 병 아냐…증상·진찰 맞아야</a></li><li><a href="/posts/2026/20261226-398e1227">10편 · ⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% </a></li><li><strong><a href="/posts/2026/20261226-22f7b03b">11편 · ⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261225-974e987f"><img src="/img/974e987f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 허리 디스크·협착증, MRI 소견만으론 병 아냐…증상·진찰 맞아야<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261224-af3104b3"><img src="/img/af3104b3/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20260508-d6176a84"><img src="/img/d6176a84/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">수면 자세, 수면무호흡은 바로 누웠을 때 가장 심해… 정답은 하나 아냐<span class="rc">건강과 의학 · 2026-05-08</span></span></a></li><li><a href="/posts/2026/20261224-2274761e"><img src="/img/2274761e/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑦ 심폐 체력 낮은 사람, 사망 위험 1.7배… 33개 연구 10만 명 분석<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
