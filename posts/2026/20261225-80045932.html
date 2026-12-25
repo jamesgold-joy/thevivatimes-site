@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261225-80045932">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261225-80045932">
+<meta property="og:title" content="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="김은기 태국 카놈(Khanom) 통신원이 12월 21일 월요일 시장에서 찍은 사진 스무 장을 보내왔다. 좌판마다 손으로 쓴 가격표가 꽂혀 있다. 새우 1킬로그램에 260밧(baht), 한국 돈으로 약 1만 100원이다. 통신원은 평소에도 태국은 과일이 싸고 맛있어서 자">
+<meta property="og:description" content="김은기 태국 카놈(Khanom) 통신원이 12월 21일 월요일 시장에서 찍은 사진 스무 장을 보내왔다. 좌판마다 손으로 쓴 가격표가 꽂혀 있다. 새우 1킬로그램에 260밧(baht), 한국 돈으로 약 1만 100원이다. 통신원은 평소에도 태국은 과일이 싸고 맛있어서 자">
+<meta property="og:image" content="https://thevivatimes.com/img/80045932/01-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/80045932/01-frame.jpg">
+<meta name="twitter:title" content="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표">
+<meta property="article:published_time" content="2026-12-25T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-25T18:18:56+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표", "description": "김은기 태국 카놈(Khanom) 통신원이 12월 21일 월요일 시장에서 찍은 사진 스무 장을 보내왔다. 좌판마다 손으로 쓴 가격표가 꽂혀 있다. 새우 1킬로그램에 260밧(baht), 한국 돈으로 약 1만 100원이다. 통신원은 평소에도 태국은 과일이 싸고 맛있어서 자", "datePublished": "2026-12-25T09:00:00+09:00", "dateModified": "2026-12-25T18:18:56+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261225-80045932"}, "url": "https://thevivatimes.com/posts/2026/20261225-80045932", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 8197, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/80045932/01.jpg", "width": 900, "height": 1200}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "태국 카놈 통신", "url": "https://thevivatimes.com/series/태국-카놈-통신/"}, "position": 4}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "태국 카놈 통신", "item": "https://thevivatimes.com/series/태국-카놈-통신/"}, {"@type": "ListItem", "position": 4, "name": "④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표", "item": "https://thevivatimes.com/posts/2026/20261225-80045932"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › <a href="/series/태국-카놈-통신/">태국 카놈 통신</a> › ④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261225-80045932</p><p class="series"><a href="/series/태국-카놈-통신/">태국 카놈 통신</a> · 4편 / 전체 4편</p><h1>④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 25일 · 약 16분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932&amp;text=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932&amp;title=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C&amp;body=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">김은기 태국 카놈(Khanom) 통신원이 12월 21일 월요일 시장에서 찍은 사진 스무 장을 보내왔다. 좌판마다 손으로 쓴 가격표가 꽂혀 있다. 새우 1킬로그램에 260밧(baht), 한국 돈으로 약 1만 100원이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">가격표 읽는 법</a></li><li><a href="#s2">새우와 오징어</a></li><li><a href="#s3">생선</a></li><li><a href="#s4">양념 채소: 라임과 샬롯, 마늘</a></li><li><a href="#s5">채소</a></li><li><a href="#s6">과일</a></li><li><a href="#s7">달걀</a></li><li><a href="#s8">한눈에 보는 가격</a></li><li><a href="#s9">숫자가 말해 주는 것</a></li><li><a href="#s10">이 비교를 읽을 때 주의할 점</a></li><li><a href="#s11">확인한 정보</a></li></ol></nav>
+<p>통신원은 평소에도 태국은 과일이 싸고 맛있어서 자주 사 먹는다고 전해 왔다. 값을 말할 때면 한국과 견주어 얼마나 싸고 맛있는지를 힘주어 이야기하게 된다고 한다. 장바구니 값을 견주어 보는 일이 태국에서 사는 낙 가운데 하나인 셈이다. 편집국은 사진 속 가격표를 읽고, 같은 날 한국과 태국의 정부 기관이 조사한 소매가격을 나란히 놓아 보았다.</p>
+<h2 id="s1">가격표 읽는 법</h2>
+<p>가격표에는 대개 숫자만 적혀 있다. 단위는 태국 돈 밧이다. 숫자 앞에 태국 글자가 붙은 것도 있다. '롤라(โลละ)'는 1킬로그램에 얼마, '뚜알라(ตัวละ)'는 한 마리에 얼마라는 뜻이다. 태국 시장에서는 킬로그램을 줄여 '로'라고 부른다.</p>
+<p>이 글의 원화 값은 12월 21일 환율인 1밧 39.02원으로 바꾼 어림값이다. 한국 가격은 한국농수산식품유통공사가 운영하는 농산물유통정보(KAMIS)의 12월 21일 전국 평균 소매가격이다. 태국 가격은 태국 상무부 국내무역국이 같은 날 조사한 방콕 지역 소매가격이다. 태국 카놈은 방콕에서 먼 남부의 바닷가 마을이어서 방콕 값과 똑같지는 않다. 방콕 값은 태국 안에서 그 값이 어느 수준인지 가늠하는 잣대로만 썼다.</p>
+<h2 id="s2">새우와 오징어</h2>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/01.jpg" width="900"/><figcaption>'1킬로 260밧' 가격표가 꽂힌 새우. 위쪽 쟁반에는 깐 조갯살 봉지와 깐 새우 그릇이 놓였다. 사진: 김은기</figcaption></figure>
+<p>얼음을 얹은 새우 쟁반에 '롤라 260'이라고 적혀 있다. 1킬로그램에 260밧, 약 1만 100원이다. 다른 좌판의 새우에는 숫자 220(약 8,600원)만 적혀 있다. 같은 날 방콕 소매가격은 흰새우가 1킬로그램에 40마리 드는 크기 230~240밧, 50마리 드는 크기 210~220밧이었다. 태국 카놈 시장의 새우 값은 방콕과 비슷한 수준이다.</p>
+<p>한국은 어떨까. 같은 날 수입 냉동 흰다리새우는 열 마리에 5,433원이었다. 사진만으로는 새우 크기를 잴 수 없다. 1킬로그램에 40마리 드는 크기라고 치면 260밧짜리 새우는 열 마리에 65밧, 약 2,500원꼴이다. 한국 값의 절반에 조금 못 미친다. 크기 기준이 서로 달라 어림일 뿐이다.</p>
+<p>같은 새우라도 크기와 사는 곳에 따라 값이 크게 다르다. 통신 ①에서 통신원이 어부에게서 바로 산 작고 투명한 새우는 2킬로그램에 100밧이었다.</p>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/02.jpg" width="900"/><figcaption>큰 대야에 담긴 오징어. 가격표에는 150이라고만 적혀 있다. 사진: 김은기</figcaption></figure>
+<p>오징어 대야에는 150이라고만 적혀 있다. 1킬로그램 값인지는 사진으로 확인하지 못했다. 방콕 소매가격은 크기를 섞은 오징어 1킬로그램에 220~260밧(약 8,600~1만 100원)이었다. 한국에서는 연근해산 냉장 물오징어 큰 것 한 마리가 8,118원이었다. 한국에서 한 마리를 살 돈이면 방콕에서는 1킬로그램 가까이 산다.</p>
+<h2 id="s3">생선</h2>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/03.jpg" width="900"/><figcaption>등이 푸르고 옆구리에 노란빛이 도는 생선. 가격표는 100이다. 사진: 김은기</figcaption></figure>
+<p>가격표 100이 꽂힌 생선은 태국에서 '쁠라투(ปลาทู)'라고 부르는 작은 고등어 종류로 보인다. 세계 어류 자료집 피시베이스(FishBase)는 쁠라투를 몸통의 위아래 폭이 넓고 보통 길이가 20센티미터인 열대 바닷물고기로 소개한다. 안다만해에서 태국, 인도네시아, 필리핀에 이르는 바다에 살고, 생물과 냉동, 통조림, 소금에 절여 말린 것, 훈제로 팔린다.</p>
+<p>방콕 소매가격은 1킬로그램에 9~12마리 드는 생물 쁠라투가 120~140밧(약 4,700~5,500원)이었다. 한 마리가 100그램 안팎인 셈이다. 한국에서는 국산 냉장 고등어 큰 것 한 마리가 4,736원이었다. 한국에서 고등어 한 마리를 사는 돈이 방콕에서는 쁠라투 열 마리 안팎의 값이다. 크기가 전혀 다른 생선이라 무게로 맞비교할 수는 없다.</p>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/04.jpg" width="900"/><figcaption>'한 마리 130밧' 가격표가 붙은 농어 종류. 위쪽 쟁반에는 몸이 넓적한 큰 생선이 놓였다. 사진: 김은기</figcaption></figure>
+<p>분홍 종이에 '뚜알라 130'이라고 쓴 생선은 한 마리에 130밧, 약 5,100원이다. 생김새는 태국에서 '쁠라까퐁카오(ปลากะพงขาว)'라고 부르는 농어 종류로 보인다. 영어 이름은 바라문디(barramundi)다. 피시베이스는 이 생선이 바닷가와 강어귀, 석호에 살며 어업과 양식으로 널리 거래된다고 적었다. 방콕 소매가격은 한 마리 0.7~2킬로그램짜리가 1킬로그램에 160~180밧(약 6,200~7,000원)이었다. 한국 조사 품목에는 농어가 없다. 한 마리씩 파는 생선으로는 국산 냉장 삼치 큰 것이 7,539원, 갈치 중간 것이 8,156원이었다.</p>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/05.jpg" width="900"/><figcaption>통신원이 사진에 '10마리 2300원'이라고 직접 적어 보낸 반쯤 말린 생선. 사진: 김은기</figcaption></figure>
+<p>통신원은 반쯤 말린 생선 사진에 '10마리 2300원'이라고 직접 적어 보냈다. 통신 ①에서도 통신원은 어부들이 꾸덕꾸덕하게 반쯤 말려 둔 조기를 열 마리쯤 샀다고 전했다. 한국에서는 냉장 참조기 작은 것 한 마리가 1,294원, 열 마리면 1만 2,940원이었다. 종류와 크기가 같은지는 알 수 없다. 그대로 견주면 다섯 배가 넘는 차이다.</p>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1024" loading="lazy" src="/img/80045932/06.jpg" width="1200"/><figcaption>바닥에 편 좌판. 생선 쟁반 앞에 호박과 채소 봉지가 놓였다. 사진: 김은기</figcaption></figure>
+<h2 id="s4">양념 채소: 라임과 샬롯, 마늘</h2>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/07.jpg" width="967"/><figcaption>라임과 마늘, 샬롯을 쌓아 놓은 좌판. 노란 가격표에 '1킬로 60밧'이라고 적혀 있다. 사진: 김은기</figcaption></figure>
+<p>초록색 작은 열매는 라임이다. 태국 말로 '마나오(มะนาว)'라고 한다. 레몬처럼 신맛을 내는 데 쓴다. 라임 더미 위쪽 노란 가격표에는 '롤라 60', 곧 1킬로그램에 60밧(약 2,300원)이라고 적혀 있다. 작은 바구니에 대여섯 개씩 따로 담아 놓은 것도 있다. 방콕 소매가격은 크기에 따라 한 개에 1.5~4밧(약 60~160원)이었다. 한국 조사 품목에는 라임이 없다. 수입 레몬은 열 개에 9,249원, 한 개에 약 925원이었다.</p>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/08.jpg" width="900"/><figcaption>다른 좌판의 샬롯. 가격표는 50이다. 사진: 김은기</figcaption></figure>
+<p>자줏빛 작은 양파처럼 생긴 것은 샬롯이다. 태국 말로는 '홈댕(หอมแดง)'이다. 사진 두 장에 찍힌 샬롯 가격표가 모두 50이다. 1킬로그램 값이라면 약 1,950원이다. 방콕 소매가격은 알이 큰 것 1킬로그램에 100~110밧(약 3,900~4,300원)으로 그 두 배였다. 그래서 가격표의 단위는 통신원께 확인할 참이다. 한국의 양파는 1킬로그램에 2,501원이었다. 샬롯은 한국 양파보다 싸다고 말하기 어려운 품목이다.</p>
+<p>마늘은 알이 잘다. 방콕 소매가격은 통마늘 큰 것 1킬로그램에 100~120밧(약 3,900~4,700원)이었다. 한국에서는 국산 깐마늘 1킬로그램이 1만 1,313원이었다. 껍질을 깐 것과 통마늘이라 그대로 견줄 수는 없다.</p>
+<p>새우와 샬롯은 태국의 새우탕 똠얌꿍(Tomyum Kung)에 들어가는 재료다. 유네스코는 2024년 똠얌꿍을 인류무형문화유산 대표목록에 올렸다. 유네스코의 소개에 따르면 똠얌꿍은 새우를 레몬그라스와 카피르라임 잎, 생강을 닮은 갈랑갈 뿌리, 샬롯 같은 향채와 함께 끓이고 양념한 국물 음식이다. 단맛과 신맛, 짭짤한 맛, 매운맛, 부드러운 맛, 약한 쓴맛이 한데 어우러진다.</p>
+<h2 id="s5">채소</h2>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/09.jpg" width="978"/><figcaption>양배추와 배추, 콜리플라워, 브로콜리, 풋고추, 그물망을 씌운 무, 상추, 방울토마토. 사진: 김은기</figcaption></figure>
+<p>채소 좌판의 절반은 한국 채소 가게와 다를 것이 없다. 양배추와 배추, 콜리플라워, 브로콜리, 토마토, 풋고추, 상추, 그물망을 씌운 무가 보인다. 이 좌판에는 가격표가 보이지 않아 방콕 소매가격으로 견주었다. 큰 토마토는 방콕에서 1킬로그램에 35~40밧(약 1,400~1,600원)이었다. 한국은 1킬로그램에 3,643원이었다. 방콕 값이 한국의 40퍼센트쯤이다. 양배추는 방콕에서 1킬로그램에 20~25밧(약 780~980원), 한국에서 한 포기에 3,610원이었다. 배추는 방콕에서 1킬로그램에 25~30밧(약 980~1,170원), 한국에서 가을배추 한 포기에 3,153원이었다. 포기와 킬로그램은 단위가 달라 그대로 견줄 수 없다.</p>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1168" loading="lazy" src="/img/80045932/10.jpg" width="1200"/><figcaption>단으로 묶은 잎채소와 줄콩. 오른쪽 아래는 고사리를 닮은 채소다. 사진: 김은기</figcaption></figure>
+<p>나머지 절반은 낯설다. 길게 늘어진 줄콩은 태국 말로 '투아팍야오(ถั่วฝักยาว)'다. 방콕 소매가격은 1킬로그램에 35~45밧(약 1,400~1,800원)이었다. 고사리를 닮은 잎을 단으로 묶은 것과 긴 줄기 끝에 갈라진 잎이 달린 것은 편집국이 사진만으로 이름을 가리지 못했다. 이름과 먹는 법은 통신원께 여쭐 참이다.</p>
+<h2 id="s6">과일</h2>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/11.jpg" width="900"/><figcaption>가지째 묶은 용안과 노란 망고, 초록 망고, 풋사과, 배. 용안 밑에는 한국 신문지가 깔려 있다. 사진: 김은기</figcaption></figure>
+<p>과일 좌판 앞쪽에는 갈색 열매를 가지째 고무줄로 묶은 다발이 쌓여 있다. 용안이다. 태국 말로 '람야이(ลำไย)'라고 한다. 미국 플로리다대학교 식품농업과학연구소의 재배 안내서는 용안을 이렇게 설명한다. 껍질은 연한 갈색으로 얇고 가죽 같으며 리치보다 매끈하다. 속살은 희고 반투명하다. 가운데에 윤이 나는 갈색 씨가 하나 들어 있고 속살은 씨에 붙지 않는다. 맛은 달고 풍미가 좋으며 당도는 12~21퍼센트다. 리치, 람부탄과 한 집안이다.</p>
+<p>방콕 소매가격은 용안 1킬로그램에 50~60밧(약 2,000~2,300원)이었다. 한국 조사 품목에는 용안이 없다.</p>
+<p>용안 뒤로는 노란 망고와 초록 망고가 쌓여 있다. 태국 상무부 가격표에 오르는 망고는 '남독마이(น้ำดอกไม้)'와 '키아오사워이(เขียวเสวย)' 두 품종이다. 플로리다대 자료는 남독마이를 노란빛과 분홍빛이 도는 340~570그램짜리 망고로, 키아오사워이를 초록빛과 노란빛이 도는 230~340그램짜리 망고로 적었다. 두 품종 모두 덜 익어 단단할 때 사과처럼 아삭하게 먹기도 한다고 덧붙였다.</p>
+<p>사진 속 망고가 어느 품종인지, 값이 얼마인지는 가격표가 없어 알 수 없다. 방콕 소매가격은 남독마이가 크기에 따라 1킬로그램에 90~140밧(약 3,500~5,500원), 키아오사워이가 70~100밧(약 2,700~3,900원)이었다. 남독마이 1킬로그램은 두세 개다. 한국에서는 수입 망고 한 개가 5,738원이었다. 한국에서 망고 한 개를 살 돈으로 방콕에서는 두세 개를 사는 셈이다.</p>
+<p>초록 사과와 그물망을 씌운 배, 아보카도, 고구마도 보인다. 배 상자에는 영어로 '센추리 페어(Century Pear)'라고 적혀 있다. 한국의 같은 날 값은 후지 사과 열 개에 1만 9,271원, 신고 배 열 개에 2만 8,512원, 수입 아보카도 한 개에 1,809원이었다. 태국 카놈 시장의 과일 값은 가격표가 없어 통신원께 여쭐 참이다.</p>
+<p>눈에 띄는 것이 하나 더 있다. 용안 밑에 깔린 종이가 한국 신문이다. 서울과 부산, 대전 같은 지명이 적힌 막대그래프와 '2024년 12월 말 기준'이라는 글자가 보인다. 어떻게 태국 남부 시장의 좌판까지 왔는지는 알 수 없다.</p>
+<h2 id="s7">달걀</h2>
+<figure><img alt="④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표" height="1200" loading="lazy" src="/img/80045932/12.jpg" width="900"/><figcaption>봉지에 담아 파는 알. 갈색 달걀 봉지에는 60, 흰 알 봉지에는 65와 70이 적혀 있다. 사진: 김은기</figcaption></figure>
+<p>알은 비닐봉지에 담아 판다. 갈색 달걀 봉지에는 60, 흰 알 봉지에는 65와 70이 적혀 있다. 한 봉지에 든 알은 열 개쯤으로 보인다. 흰 알은 오리알로 보이는데 확인하지는 못했다. 열 개라면 달걀은 한 알에 6밧, 약 230원이다. 방콕 소매가격은 달걀 가장 큰 등급이 한 알에 5.1~5.3밧(약 200~210원), 오리알 큰 것이 6.2~6.3밧(약 240~250원)이었다. 한국에서는 특란 서른 알 한 판이 7,013원으로 한 알에 약 234원, 열 알들이는 4,007원으로 한 알에 약 400원이었다. 달걀만큼은 두 나라 값이 비슷하다.</p>
+<h2 id="s8">한눈에 보는 가격</h2>
+<table><tr><th>품목</th><th>태국 카놈 시장 가격표</th><th>방콕 소매가격</th><th>한국 소매가격</th></tr><tr><td>새우</td><td>1킬로 260밧(약 1만 100원)</td><td>1킬로 230~240밧</td><td>수입 냉동 10마리 5,433원</td></tr><tr><td>오징어</td><td>150(단위 미확인)</td><td>1킬로 220~260밧</td><td>큰 것 1마리 8,118원</td></tr><tr><td>쁠라투와 고등어</td><td>100(단위 미확인)</td><td>쁠라투 1킬로 120~140밧</td><td>고등어 큰 것 1마리 4,736원</td></tr><tr><td>농어 종류</td><td>1마리 130밧(약 5,100원)</td><td>1킬로 160~180밧</td><td>조사 품목 없음</td></tr><tr><td>달걀</td><td>한 봉지 60밧(약 2,300원)</td><td>1알 5.1~5.3밧</td><td>30알 7,013원</td></tr><tr><td>라임과 레몬</td><td>라임 1킬로 60밧(약 2,300원)</td><td>라임 1개 1.5~4밧</td><td>레몬 10개 9,249원</td></tr><tr><td>샬롯과 양파</td><td>샬롯 50(단위 미확인)</td><td>샬롯 1킬로 100~110밧</td><td>양파 1킬로 2,501원</td></tr><tr><td>토마토</td><td>가격표 없음</td><td>1킬로 35~40밧</td><td>1킬로 3,643원</td></tr><tr><td>양배추</td><td>가격표 없음</td><td>1킬로 20~25밧</td><td>1포기 3,610원</td></tr><tr><td>망고</td><td>가격표 없음</td><td>남독마이 1킬로 90~140밧</td><td>수입 1개 5,738원</td></tr><tr><td>용안</td><td>가격표 없음</td><td>1킬로 50~60밧</td><td>조사 품목 없음</td></tr></table>
+<p>밧으로 적힌 값에 39를 곱하면 원화 어림값이 된다. 모두 2026년 12월 21일 값이다.</p>
+<h2 id="s9">숫자가 말해 주는 것</h2>
+<p>세 가지가 보인다. 첫째, 해산물과 과일, 채소는 태국 쪽이 뚜렷이 싸다. 같은 단위로 견줄 수 있는 토마토는 방콕 값이 한국의 40퍼센트쯤이다. 망고는 한국에서 한 개를 살 돈으로 두세 개를 산다. 둘째, 모든 것이 싸지는 않다. 달걀은 한 알 값이 두 나라가 비슷하다. 샬롯은 방콕 소매가격으로 보면 한국 양파보다 비싸다. 셋째, 바닷가 시장이라고 방콕보다 싸다는 보장은 없다. 적어도 새우는 태국 카놈 시장 값이 방콕 소매가격과 비슷했다.</p>
+<p>통신원이 과일을 자주 사 먹으며 한국 값과 견주어 보는 재미는 숫자로도 확인된다.</p>
+<h2 id="s10">이 비교를 읽을 때 주의할 점</h2>
+<ul><li>태국 카놈 시장 값은 사진 속 가격표를 편집국이 읽은 것이다. 숫자만 적힌 가격표는 단위를 확인하지 못했다.</li><li>방콕 소매가격은 방콕 지역 조사값이어서 태국 카놈의 실제 값과 다를 수 있다.</li><li>한국 값은 전국 평균이다. 품종과 크기, 파는 단위가 태국과 다른 품목이 많다.</li><li>환율은 날마다 바뀐다. 이 글은 12월 21일 값인 1밧 39.02원을 썼다.</li><li>맛은 통신원이 전해 온 말과 농업 연구 기관 자료에 적힌 설명만 옮겼다.</li></ul>
+<h2 id="s11">확인한 정보</h2><ul><li>한국 채소 소매가격(12월 21일 전국 평균): 토마토, 양배추, 배추, 양파, 깐마늘. <a href="https://www.kamis.or.kr/customer/price/agricultureRetail/catalogue.do?action=daily&amp;regday=2026-12-21&amp;countycode=&amp;itemcategorycode=200&amp;convert_kg_yn=N" rel="nofollow">한국농수산식품유통공사 농산물유통정보</a></li><li>한국 과일 소매가격(12월 21일): 망고, 레몬, 사과, 배, 아보카도. <a href="https://www.kamis.or.kr/customer/price/agricultureRetail/catalogue.do?action=daily&amp;regday=2026-12-21&amp;countycode=&amp;itemcategorycode=400&amp;convert_kg_yn=N" rel="nofollow">한국농수산식품유통공사 농산물유통정보</a></li><li>한국 수산물 소매가격(12월 21일): 흰다리새우, 물오징어, 고등어, 참조기, 삼치, 갈치. <a href="https://www.kamis.or.kr/customer/price/fisheriesRetail/catalogue.do?action=daily&amp;regday=2026-12-21&amp;countycode=&amp;itemcategorycode=600&amp;convert_kg_yn=N" rel="nofollow">한국농수산식품유통공사 농산물유통정보</a></li><li>한국 달걀 소매가격(12월 21일): 특란 30알 7,013원. <a href="https://www.kamis.or.kr/customer/price/livestockRetail/period.do?action=daily&amp;itemcategorycode=500&amp;startday=2026-12-14&amp;endday=2026-12-24&amp;itemcode=9903&amp;kindcode=23&amp;productrankcode=0&amp;countycode=" rel="nofollow">축산물품질평가원 조사, 농산물유통정보 화면</a></li><li>한국 달걀 소매가격(12월 21일): 특란 10알 4,007원. <a href="https://www.kamis.or.kr/customer/price/livestockRetail/period.do?action=daily&amp;itemcategorycode=500&amp;startday=2026-12-14&amp;endday=2026-12-24&amp;itemcode=9903&amp;kindcode=21&amp;productrankcode=0&amp;countycode=" rel="nofollow">축산물품질평가원 조사, 농산물유통정보 화면</a></li><li>방콕 소매가격(12월 21일): 흰새우 1킬로 40마리 크기 230~240밧. 다른 품목도 이 화면에서 골라 볼 수 있다. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P12000&amp;proname=P12001" rel="nofollow">태국 상무부 국내무역국 농산물 가격표</a></li><li>방콕 소매가격: 생물 쁠라투 1킬로 120~140밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P12000&amp;proname=P12014" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 농어(0.7~2킬로짜리) 1킬로 160~180밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P12000&amp;proname=P12024" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 오징어 1킬로 220~260밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P12000&amp;proname=P12009" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 달걀 0호 1알 5.1~5.3밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P11000&amp;proname=P11025" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 오리알 큰 것 1알 6.2~6.3밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P11000&amp;proname=P11020" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 라임 작은 것 1개 1.5~2.5밧(큰 것은 3~4밧). <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P13000&amp;proname=P13044" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 샬롯 큰 것 1킬로 100~110밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P15000&amp;proname=P15010" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 통마늘 큰 것 1킬로 100~120밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P15000&amp;proname=P15001" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 큰 토마토 1킬로 35~40밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P13000&amp;proname=P13019" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 양배추 1킬로 20~25밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P13000&amp;proname=P13011" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 남독마이 망고 1호 1킬로 90~100밧(0호는 120~140밧). <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P14000&amp;proname=P14013" rel="nofollow">태국 상무부 국내무역국</a></li><li>방콕 소매가격: 용안 1킬로 50~60밧. <a href="https://pricelist.dit.go.th/main_price.php?seltime=day&amp;day1=21/12/2569&amp;day2=21/12/2569&amp;protype=1&amp;progroup=P14000&amp;proname=P14030" rel="nofollow">태국 상무부 국내무역국</a></li><li>환율: 12월 21일 1밧은 39.02원이었다. <a href="https://api.frankfurter.dev/v1/2026-12-21?base=THB&amp;symbols=KRW" rel="nofollow">프랑크푸르터 환율 자료(유럽중앙은행 기준환율)</a></li><li>용안의 생김새와 맛, 당도. <a href="https://ask.ifas.ufl.edu/publication/MG049" rel="nofollow">미국 플로리다대학교 식품농업과학연구소 용안 재배 안내서</a></li><li>망고 품종별 무게와 빛깔, 덜 익었을 때 먹는 품종. <a href="https://ask.ifas.ufl.edu/publication/MG216" rel="nofollow">미국 플로리다대학교 식품농업과학연구소 망고 재배 안내서</a></li><li>쁠라투의 생김새와 크기, 사는 곳, 유통 형태. <a href="https://www.fishbase.se/summary/Rastrelliger-brachysoma.html" rel="nofollow">피시베이스</a></li><li>바라문디가 사는 곳과 쓰임. <a href="https://www.fishbase.se/summary/Lates-calcarifer.html" rel="nofollow">피시베이스</a></li><li>똠얌꿍의 재료와 맛, 2024년 인류무형문화유산 대표목록 등재. <a href="https://ich.unesco.org/en/RL/tomyum-kung-01879" rel="nofollow">유네스코 무형문화유산</a></li></ul>
+<p class="src">2026년 12월 21일에 찍어 보내온 사진이다. 김은기 태국 카놈 통신원(자원봉사)이 보낸 사진과 들려준 이야기를 바탕으로, 편집국이 AI의 도움을 받아 품목 설명과 한국·태국의 공식 가격 자료를 조사해 덧붙였다. 가격표를 읽은 값과 원화로 바꾼 값은 어림값이다.</p><div style="display:flex;align-items:center;gap:16px;margin:22px 0 10px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><img src="/brand/eungi_kim.jpg" alt="김은기 태국 카놈 통신원" width="84" height="84" loading="lazy" style="width:84px;height:84px;flex:none;margin:0;border-radius:50%;object-fit:cover"><div style="line-height:1.6"><strong style="font-size:17px">김은기</strong><br><span style="font-size:14.5px;color:var(--muted)">태국 카놈 통신원(자원봉사) · 사진</span></div></div><p class="byline">글 JamesGold</p><p class="tags">#태국카놈 #태국카놈통신 #태국살이 #태국물가 #태국시장</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932&amp;text=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932&amp;title=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C&amp;body=%E2%91%A3%20%EC%83%88%EC%9A%B0%201%ED%82%AC%EB%A1%9C%20260%EB%B0%A7%2C%20%ED%95%9C%EA%B5%AD%20%EB%8F%88%201%EB%A7%8C%20%EC%9B%90%3A%20%ED%83%9C%EA%B5%AD%20%EC%B9%B4%EB%86%88%20%EC%8B%9C%EC%9E%A5%EC%9D%98%20%EA%B0%80%EA%B2%A9%ED%91%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-80045932">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261223-4145393f" rel="prev">← ③ 거친 파도가 덮친 태국 카놈 바닷가, 커다란 덩어리가 드러</a><span></span></div><aside class="series-box"><strong><a href="/series/태국-카놈-통신/">태국 카놈 통신</a></strong> 전체 4편 중 4편<ol class="eps" start="2"><li><a href="/posts/2026/20261223-cc619a4e">2편 · ② 타국살이가 외롭지 않으냐고 묻는다면, 태국 카놈에서 찾은 하루의 리듬</a></li><li><a href="/posts/2026/20261223-4145393f">3편 · ③ 거친 파도가 덮친 태국 카놈 바닷가, 커다란 덩어리가 드러났다</a></li><li><strong><a href="/posts/2026/20261225-80045932">4편 · ④ 새우 1킬로 260밧, 한국 돈 1만 원: 태국 카놈 시장의 가격표</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/태국-카놈-통신/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261223-0ec4f6a0"><img src="/img/0ec4f6a0/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 새우 2킬로에 100밧, 태국 카놈 바닷가의 아침<span class="rc">여행과 미식 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261223-cc619a4e"><img src="/img/cc619a4e/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 타국살이가 외롭지 않으냐고 묻는다면, 태국 카놈에서 찾은 하루의 리듬<span class="rc">여행과 미식 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20260202-f99c4434"><img src="/img/f99c4434/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">태국 카놈의 분홍 돌고래, 방해하지 않고 바다에서 만나는 법<span class="rc">여행과 미식 · 2026-02-02</span></span></a></li><li><a href="/posts/2026/20261011-e921c650"><img src="/img/e921c650/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">아라비카·로부스타 값 따로 움직여 선물 가격 차 132.54센트로 벌어져<span class="rc">여행과 미식 · 2026-10-11</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
