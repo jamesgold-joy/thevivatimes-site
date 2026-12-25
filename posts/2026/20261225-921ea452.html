@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>박완수 경남지사, 공공기관 2차 이전 재검토를 요구하며 선 1인 시위 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261225-921ea452">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261225-921ea452">
+<meta property="og:title" content="박완수 경남지사, 공공기관 2차 이전 재검토를 요구하며 선 1인 시위">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="박완수 경남도지사가 2026년 12월 24일 청와대 앞에서 1인 시위를 하며 정부의 2차 공공기관 지방이전 계획을 전면 재검토하라고 요구했다. 전국 이전 대상 174개 기관 가운데 경남에 배정된 곳이 6개에 그쳤기 때문이다. 이 글의 핵심 박 지사는 국민의힘 소속으로,">
+<meta property="og:description" content="박완수 경남도지사가 2026년 12월 24일 청와대 앞에서 1인 시위를 하며 정부의 2차 공공기관 지방이전 계획을 전면 재검토하라고 요구했다. 전국 이전 대상 174개 기관 가운데 경남에 배정된 곳이 6개에 그쳤기 때문이다. 이 글의 핵심 박 지사는 국민의힘 소속으로,">
+<meta property="og:image" content="https://thevivatimes.com/img/921ea452/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/921ea452/photo-frame.jpg">
+<meta name="twitter:title" content="박완수 경남지사, 공공기관 2차 이전 재검토를 요구하며 선 1인 시위">
+<meta property="article:published_time" content="2026-12-25T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-25T18:42:06+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "박완수 경남지사, 공공기관 2차 이전 재검토를 요구하며 선 1인 시위", "description": "박완수 경남도지사가 2026년 12월 24일 청와대 앞에서 1인 시위를 하며 정부의 2차 공공기관 지방이전 계획을 전면 재검토하라고 요구했다. 전국 이전 대상 174개 기관 가운데 경남에 배정된 곳이 6개에 그쳤기 때문이다. 이 글의 핵심 박 지사는 국민의힘 소속으로,", "datePublished": "2026-12-25T09:00:00+09:00", "dateModified": "2026-12-25T18:42:06+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261225-921ea452"}, "url": "https://thevivatimes.com/posts/2026/20261225-921ea452", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3719, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/921ea452/photo.jpg", "width": 500, "height": 667}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "박완수 경남지사, 공공기관 2차 이전 재검토를 요구하며 선 1인 시위", "item": "https://thevivatimes.com/posts/2026/20261225-921ea452"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 박완수 경남지사, 공공기관 2차 이전 재검토를 요구하며 선 1인 시위</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261225-921ea452</p><h1>박완수 경남지사, 공공기관 2차 이전 재검토를 요구하며 선 1인 시위</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 25일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452&amp;text=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452&amp;title=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84&amp;body=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="박완수 경상남도지사" height="667" src="/img/921ea452/photo.jpg" width="500"/><figcaption>박완수 경상남도지사<br/>사진: Maryland GovPics · <a href="https://commons.wikimedia.org/wiki/File:Park_Wan-su_(53237197353).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="nofollow noopener" target="_blank">CC BY 2.0</a></figcaption></figure>
+<p class="lead">박완수 경남도지사가 2026년 12월 24일 청와대 앞에서 1인 시위를 하며 정부의 2차 공공기관 지방이전 계획을 전면 재검토하라고 요구했다. 전국 이전 대상 174개 기관 가운데 경남에 배정된 곳이 6개에 그쳤기 때문이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">박완수 지사는 왜 청와대 앞에 섰나</a></li><li><a href="#s2">도지사는 기관 배치에 어떤 역할을 하나</a></li><li><a href="#s3">경남이 따지는 지역의 셈은 무엇인가</a></li><li><a href="#s4">전자회사 직원에서 재선 지사까지 어떻게 왔나</a></li><li><a href="#s5">평가가 갈리는 지점과 남은 숙제는</a></li><li><a href="#s6">어떤 방식으로 일해 왔나</a></li><li><a href="#s7">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>박 지사는 국민의힘 소속으로, 2026년 6·3 지방선거에서 경남지사 재선에 성공했다.</li><li>경남도는 배정 기준과 지역별 배치 근거, 평가 결과를 공개하라고 정부에 요구했다.</li><li>정부는 기능 연계와 산업 여건 등을 따져 배치했다고 설명했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>2차 공공기관 지방이전</b>: 수도권에 남아 있는 공공기관을 비수도권으로 옮기는 정부 계획이다.</li><li><b>혁신도시</b>: 지방으로 옮긴 공공기관을 중심으로 기업과 대학이 모이도록 조성한 거점 도시다.</li><li><b>불송치</b>: 경찰이 수사한 사건을 혐의가 인정되지 않는다고 보고 검찰 쪽에 넘기지 않는 결정이다.</li></ul></div>
+<h2 id="s1">박완수 지사는 왜 청와대 앞에 섰나</h2><p>정부는 12월 23일 수도권 공공기관 174개를 지방으로 옮기는 계획을 발표했다. 경남에는 6개가 배정돼, 1개를 받은 제주 다음으로 적었다.</p><p>박 지사는 24일 오후 2시부터 약 40분 동안 청와대 앞에서 피켓을 들었다. 그는 "정부가 발표한 제2차 공공기관 이전계획이 경남을 소외시키고 홀대하는 결과를 가져왔기 때문에 경남은 이번 계획을 수용할 수 없는 상황"이라고 밝혔다(경남도 보도자료). 진주시장, 도의회 의장, 경제·상인단체 대표가 뒤를 이었다.</p>
+<h2 id="s2">도지사는 기관 배치에 어떤 역할을 하나</h2><p>도지사는 지방자치단체를 대표하는 선출직으로, 임기는 4년이고 3기 안에서만 계속 재임할 수 있다. 박 지사는 2026년 7월 두 번째 도지사 임기를 시작했다.</p><p>어느 기관을 어디로 보낼지는 정부가 정한다. 이번 계획은 지방시대위원회가 12월 22일 심의·의결했다. 도지사는 유치를 건의하고 결정에 이의를 제기하는 쪽이다.</p>
+<h2 id="s3">경남이 따지는 지역의 셈은 무엇인가</h2><p>많이 받은 곳은 세종 27개, 대전 19개, 강원 18개 순이고, 부산은 14개, 울산은 12개다. 경남의 6개는 전체의 3.4%다. 경남도는 옮겨 오는 종사자 비중도 3%에 그친다고 밝혔다.</p><p>경남도는 수도권에서 1시간대에 닿는 강원·충북·충남·세종·대전에 92곳(52.9%)이 몰렸고, 우주항공·방위산업·조선·원전을 직접 뒷받침할 기관이 없다고 지적했다. 추진 중인 통폐합이 이뤄지면 새로 오는 독립 기관은 사실상 4곳이라는 분석도 있다(서울경제).</p>
+<h2 id="s4">전자회사 직원에서 재선 지사까지 어떻게 왔나</h2><p>첫 장면은 늦게 잡은 학업이다. 1955년 통영에서 태어난 그는 마산공고를 나와 전자회사에 다니며 방송통신대에서 공부했고, 경남대에 편입했다. 1979년 행정고시에 합격해 경남도청에서 공직을 시작했다. 합천군수와 김해부시장 등을 거쳤다.</p><p>둘째는 창원이다. 2002년 창원시장 선거에서 낙선했지만 2004년 보궐선거에서 당선했고, 통합창원시 초대 시장까지 지냈다. 셋째는 도전과 실패다. 2012년 보궐선거와 2014년 당내 경선에서는 경남지사 도전에 실패했다. 이후 인천국제공항공사 사장, 창원 의창 재선 의원을 거쳐 2022년 지사가 됐다. 2026년에는 51.39%를 얻어 김경수 민주당 후보(48.61%)를 앞섰다(세계일보).</p>
+<h3>박완수 경남지사 생애 연표</h3><table><tr><th>연도</th><th>일</th></tr><tr><td>1955</td><td>경남 통영 출생</td></tr><tr><td>1979</td><td>행정고시 합격</td></tr><tr><td>2004</td><td>창원시장 보궐선거 당선</td></tr><tr><td>2014</td><td>경남지사 당내 경선 패배</td></tr><tr><td>2016</td><td>국회의원 당선(창원 의창)</td></tr><tr><td>2022</td><td>경남도지사 당선</td></tr><tr><td>2026</td><td>도지사 재선, 청와대 앞 1인 시위</td></tr></table>
+<h2 id="s5">평가가 갈리는 지점과 남은 숙제는</h2><p>정부는 이른바 '나눠먹기식' 배치를 배제하고 기존 이전기관과의 연계, 지역 산업 여건, 통폐합 계획, 유치 수요 등을 함께 고려했다고 설명한다. 경남은 중소기업 혁신과 주거·건설산업의 거점으로 키우겠다고 했다. 경남 정치권의 첫 반응은 갈렸다. 국민의힘은 재검토를 요구했고, 민주당은 환영했다(뉴스1). 이튿날 민주당 경남도당은 재검토 요구로 돌아섰고, 경남도의회는 재검토 촉구 결의안을 여야 만장일치로 의결했다(KBS).</p><p>법적 문제도 있었다. 경찰은 지방선거 홍보영상 제작과 관련한 선거법 위반 의혹으로 전·현직 도청 공무원 등 12명을 송치했고, 박 지사는 증거가 충분하지 않다며 불송치했다. 그는 "아직 사법적 판단이 끝나지 않은 만큼 예단하지 않고 향후 절차를 지켜보겠다"고 말했다(서울경제).</p>
+<h2 id="s6">어떤 방식으로 일해 왔나</h2><p>이번 사안에서 그는 단계를 밟았다. 23일에는 정부 설명을 먼저 듣고 최종 입장을 정하겠다고 했다. 24일 국토교통부 차관과 청와대 정무수석을 만나 결정 과정, 경남 배치가 적은 이유, 대안을 물었다. 명확한 답을 듣지 못했다고 밝힌 뒤 시위에 나섰다.</p><p>도정 안에도 같은 잣대를 내놨다. 22일 실국본부장회의에서 그는 "도 단위 기관 재배치의 기준은 균형발전"이라며 도 기관 배치를 점검하라고 지시했다. 창원시장 때는 공영자전거 '누비자'와 '기업사랑운동'을 추진했다. 요구와 답, 실제 변화를 나눠 보면 쉽다.</p>
+<h2 id="s7">앞으로 무엇을 지켜봐야 하나</h2><p>경남도는 29일 청와대 앞에서 도민 궐기대회를 열 예정이다(KBS). 첫째로 볼 것은 정부가 배치 평가의 근거를 공개하는지다. 최인호 정무수석은 대통령에게 전달하겠다고 답했다.</p><p>둘째는 후속 조치다. 정부는 2027년 1분기 중 혁신도시 정주여건 개선방안을 내고, 2027년 하반기부터 이전에 착수할 계획이다. 배정이 달라지는지, 주력산업과 이어지는 사업이 추가되는지가 성과를 가를 지표다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>박완수 경남지사의 나이와 학력은 어떻게 되나요?</h3><p>1955년 8월생이며 마산공고를 나와 경남대 행정학과에 편입했고 경남대 대학원에서 행정학 박사 학위를 받았다.</p><h3>2차 이전에서 경남에 오는 기관은 어디인가요?</h3><p>한국중소벤처기업유통원, 공영홈쇼핑, 대·중소기업·농어업협력재단, LH주거복지정보, 대한건설기계안전관리원, 한국저작권보호원 6곳이다.</p><h3>박완수 지사가 정부에 요구한 것은 무엇인가요?</h3><p>선정 기준과 지역별 배치 근거, 평가 결과를 공개하고 계획을 원점에서 재검토하라는 것이다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>공공기관 배치의 공정함은 기관 수, 종사자 수, 산업 연계 가운데 무엇으로 따져야 할까?</li><li>정부는 어떤 평가 자료를 공개해야 할까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.gyeongnam.go.kr/governor/board/view.gyeong?boardId=BBS_0000756&amp;menuCd=DOM_000002815002000000&amp;paging=ok&amp;startPage=1&amp;dataSid=42438054" rel="nofollow">경상남도 보도자료, 「박완수 지사, 청와대 앞 1인 시위... 공공기관 이전 재검토 촉구」, 2026-12-24</a></li><li><a href="https://www.gyeongnam.go.kr/governor/board/view.gyeong?boardId=BBS_0000756&amp;menuCd=DOM_000002815002000000&amp;paging=ok&amp;startPage=1&amp;dataSid=42438051" rel="nofollow">경상남도 보도자료, 「박완수 지사 "공공기관 이전계획, 원점에서 전면 재검토해야"」, 2026-12-24</a></li><li><a href="https://www.gyeongnam.go.kr/governor/board/view.gyeong?boardId=BBS_0000756&amp;menuCd=DOM_000002815002000000&amp;paging=ok&amp;startPage=1&amp;dataSid=42437873" rel="nofollow">경상남도 보도자료, 「(브리핑)박완수 지사 "정부의 균형발전 원칙은 어디로 갔나"」, 2026-12-23</a></li><li><a href="https://www.gyeongnam.go.kr/governor/board/view.gyeong?boardId=BBS_0000756&amp;menuCd=DOM_000002815002000000&amp;paging=ok&amp;startPage=1&amp;dataSid=42437589" rel="nofollow">경상남도 보도자료, 「박완수 지사, 도내 공공기관 재배치 검토 지시」, 2026-12-22</a></li><li><a href="https://www.gyeongnam.go.kr/governor/index.gyeong?menuCd=DOM_000002817002000000" rel="nofollow">경상남도, 「도지사 프로필(박완수)」, 2026-12-25</a></li><li><a href="https://www.korea.kr/common/download.do?fileId=198617153&amp;tblKey=GMN" rel="nofollow">국무조정실 보도자료(정책브리핑), 「제2차 공공기관 지방이전 계획 발표」, 2026-12-23</a></li><li><a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285291&amp;efYd=20261015" rel="nofollow">국가법령정보센터(지방자치법), 「지방자치법 제108조·제114조」, 2026-04-14</a></li><li><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8747864" rel="nofollow">KBS, 「경남 홀대…공공기관 이전 재검토 촉구 반발 확산」, 2026-12-24</a></li><li><a href="https://www.news1.kr/local/busan-gyeongnam/6396718" rel="nofollow">뉴스1, 「2차 공공기관 이전 경남 정치권 반응」, 2026-12-23</a></li><li><a href="https://m.sedaily.com/article/20130795" rel="nofollow">서울경제, 「공공기관 2차 이전 경남 홀대론, 박완수 원점 재검토하라」, 2026-12-24</a></li><li><a href="https://mobile.newsis.com/view/NISX20220601_0001893669" rel="nofollow">뉴시스, 「박완수 경남지사 당선자 약력」, 2022-06-01</a></li><li><a href="https://pressian.com/pages/articles/2022060211562713426" rel="nofollow">프레시안, 「박완수 경남지사 당선」, 2022-06-02</a></li><li><a href="https://www.segye.com/newsView/20260604511163" rel="nofollow">세계일보, 「박완수 경남지사 재선」, 2026-06-04</a></li><li><a href="https://m.sedaily.com/article/20119758" rel="nofollow">서울경제, 「박완수 경남지사 선거법 의혹 불송치, 관련자 12명 송치」, 2026-11-27</a></li></ul>
+<p class="src">최종 확인 2026-12-25. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#박완수 #경남지사 #국민의힘 #공공기관이전 #경상남도 #진주혁신도시 #1인시위 #균형발전 #인물</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452&amp;text=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452&amp;title=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84&amp;body=%EB%B0%95%EC%99%84%EC%88%98%20%EA%B2%BD%EB%82%A8%EC%A7%80%EC%82%AC%2C%20%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%202%EC%B0%A8%20%EC%9D%B4%EC%A0%84%20%EC%9E%AC%EA%B2%80%ED%86%A0%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%A9%B0%20%EC%84%A0%201%EC%9D%B8%20%EC%8B%9C%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261225-921ea452">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261224-e700df37"><img src="/img/e700df37/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">이철우 경북지사, 3선 광역단체장이 걸어온 길과 공공기관 2차 이전<span class="rc">인물의 스토리 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261225-8e5af5df"><img src="/img/8e5af5df/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">위성곤 제주지사, 1인 시위 계획을 접고 &#x27;제주 발전 TF&#x27;를 받은 선택<span class="rc">인물의 스토리 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261224-779a98ab"><img src="/img/779a98ab/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한성숙 국무총리, 공공기관 174곳 지방 이전 발표의 책임자가 걸어온 길<span class="rc">인물의 스토리 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261223-094d0876"><img style="object-position:29% 30%" src="/img/094d0876/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">임이자 국민의힘 정책위의장, 노동 현장에서 정책 책임자까지<span class="rc">인물의 스토리 · 2026-12-23</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
