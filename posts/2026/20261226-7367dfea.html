@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261226-7367dfea">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261226-7367dfea">
+<meta property="og:title" content="⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="성인을 오래 추적한 연구들을 모아 보면 하루 7시간 안팎을 자는 사람의 사망 위험이 가장 낮았고, 이보다 적게 자도 많이 자도 위험이 높았다. 다만 대부분 본인이 답한 수면시간을 쓴 관찰 연구여서 잠의 길이가 수명을 정한다고 단정할 수는 없다. 미국 수면 학회들은 18">
+<meta property="og:description" content="성인을 오래 추적한 연구들을 모아 보면 하루 7시간 안팎을 자는 사람의 사망 위험이 가장 낮았고, 이보다 적게 자도 많이 자도 위험이 높았다. 다만 대부분 본인이 답한 수면시간을 쓴 관찰 연구여서 잠의 길이가 수명을 정한다고 단정할 수는 없다. 미국 수면 학회들은 18">
+<meta property="og:image" content="https://thevivatimes.com/img/7367dfea/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7367dfea/01.jpg">
+<meta name="twitter:title" content="⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석", "description": "성인을 오래 추적한 연구들을 모아 보면 하루 7시간 안팎을 자는 사람의 사망 위험이 가장 낮았고, 이보다 적게 자도 많이 자도 위험이 높았다. 다만 대부분 본인이 답한 수면시간을 쓴 관찰 연구여서 잠의 길이가 수명을 정한다고 단정할 수는 없다. 미국 수면 학회들은 18", "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261226-7367dfea"}, "url": "https://thevivatimes.com/posts/2026/20261226-7367dfea", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6209, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7367dfea/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 11}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석", "item": "https://thevivatimes.com/posts/2026/20261226-7367dfea"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261226-7367dfea</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 11편 / 전체 20편</p><h1>⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 26일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea&amp;text=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea&amp;title=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D&amp;body=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">성인을 오래 추적한 연구들을 모아 보면 하루 7시간 안팎을 자는 사람의 사망 위험이 가장 낮았고, 이보다 적게 자도 많이 자도 위험이 높았다. 다만 대부분 본인이 답한 수면시간을 쓴 관찰 연구여서 잠의 길이가 수명을 정한다고 단정할 수는 없다. 미국 수면 학회들은 18~60세 성인에게 7시간 이상을 권하고, 잠잘 때 숨이 멎는 수면무호흡은 따로 검사받아야 할 문제로 본다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">한국인의 잠은 지금 어떤 상태인가</a></li><li><a href="#s2">추적 연구는 잠과 수명의 관계를 어떻게 보여 줬나</a></li><li><a href="#s3">오래 자는 사람의 위험이 높은 이유는 잠 때문일까</a></li><li><a href="#s4">몇 시간을 자야 하나, 전문학회의 권고</a></li><li><a href="#s5">코골이를 넘긴 수면무호흡, 얼마나 흔하고 위험한가</a></li><li><a href="#s6">내 잠은 무엇부터 살펴야 하나</a></li><li><a href="#s7">연구를 읽는 법과 다음 회</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>전향 연구를 모은 2017년 메타분석(358만여 명)에서 사망 위험은 하루 약 7시간에서 가장 낮았다.</li><li>같은 분석에서 7시간보다 1시간 덜 잘 때마다 사망 위험은 1.06배, 1시간 더 잘 때마다 1.13배였다.</li><li>질병관리청 분석에서 6시간 이하나 9시간 이상 자는 사람의 우울증상 가능성은 7~8시간 자는 사람의 2.1배였다(2025년 조사).</li><li>수면무호흡이 있는 30~69세는 전 세계에 9억3600만 명으로 추산됐다(2019년 랜싯 호흡기의학).</li><li>심혈관병이 있는 수면무호흡 환자 2717명 시험에서 양압기는 심혈관 사건을 줄이지 못했지만 코골이·졸림은 줄였다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>메타분석</b>: 같은 질문을 다룬 여러 연구의 자료를 모아 한꺼번에 계산하는 연구 방법이다.</li><li><b>관찰 연구</b>: 연구자가 생활을 바꾸지 않고 사람들이 사는 모습과 건강 결과를 지켜보는 연구다.</li><li><b>수면무호흡</b>: 잠자는 동안 숨이 반복해서 멈추거나 얕아지는 병이다.</li><li><b>양압기</b>: 자는 동안 마스크로 공기를 밀어 넣어 기도가 좁아지지 않게 받치는 기기다.</li><li><b>역인과</b>: 원인처럼 보이는 것이 실제로는 병의 결과인 관계를 말한다.</li></ul></div>
+<figure><img alt="⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석" height="900" loading="lazy" src="/img/7367dfea/01.jpg" width="1200"/><figcaption>수면다원검사 센서를 붙인 모델 (Clinique Somnomed 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">한국인의 잠은 지금 어떤 상태인가</h2><p>질병관리청은 2026년 4월 14일 지역사회건강조사(2025년 조사, 19세 이상 약 23만 명)를 분석해 발표했다. 하루 7~8시간 자는 사람과 견줘 6시간 이하이거나 9시간 이상 자는 사람은 우울증상을 보일 가능성이 2.1배였다. 질병관리청은 인과관계로 해석하는 데에는 주의가 필요하다고 덧붙였다.</p><p>국가데이터처의 2024년 생활시간조사에서는 국민의 수면시간이 1999년 조사를 시작한 뒤 처음으로 줄었다. 잠을 이루지 못했다고 답한 사람의 비율은 11.9%로 5년 전보다 4.6%p 올랐다.</p><p>「오래, 건강하게」 11편은 잠을 다룬다. 근거 등급은 이렇다. 잠이 지나치게 짧거나 긴 사람의 사망 위험이 높다는 연관은 여러 대규모 추적 연구에서 되풀이됐지만 관찰 연구여서 '유망'이고, 18~60세 성인에게 7시간 이상을 권하는 것은 전문학회의 합의다. 잠을 늘리면 오래 산다는 것은 아직 '미확인'이다.</p>
+<h2 id="s2">추적 연구는 잠과 수명의 관계를 어떻게 보여 줬나</h2><p>2010년 학술지 「Sleep」에 실린 메타분석은 전향 연구 16편, 남녀 138만2999명의 자료를 모았다. 4~25년 추적하는 동안 11만2566명이 숨졌다. 잠이 짧은 사람의 사망 위험은 1.12배, 긴 사람은 1.30배였다. 연구 사이의 결과 차이는 특히 긴 잠에서 컸다.</p><p>2017년 미국심장협회지(JAHA)의 메타분석은 논문 67편, 358만여 명으로 범위를 넓혔다. 사망 위험이 가장 낮은 지점은 하루 약 7시간이었고 남녀 차이는 거의 없었다. 위험을 그리면 U자 모양이 됐다. 7시간에서 1시간씩 줄 때 사망 위험은 1.06배, 1시간씩 늘 때 1.13배였다. 뇌졸중은 늘어나는 쪽이 1.18배로 더 가팔랐다.</p>
+<h2 id="s3">오래 자는 사람의 위험이 높은 이유는 잠 때문일까</h2><p>긴 잠의 위험을 그대로 '많이 자면 해롭다'로 읽으면 곤란하다. 미국수면의학회(AASM) 합의 패널을 이끈 너새니얼 왓슨(Nathaniel Watson)은 긴 수면시간이 병의 원인이라기보다 만성질환을 반영할 가능성이 더 크다고 설명했다(AASM 발표문). 몸이 아프면 오래 눕게 된다는 뜻이다. 이런 관계를 역인과라고 부른다.</p><p>수면시간을 본인의 기억에 기대 묻는다는 한계도 있다. 2017년 메타분석의 연구들은 거의 모두 설문이나 면접으로 잠을 쟀고, 수면무호흡처럼 잠의 질에 관한 요인은 따로 따지지 않았다. 연구진은 그래도 오래 지켜본 전향 연구가 지금 구할 수 있는 가장 좋은 근거라고 평가했다.</p><p>짧은 잠 쪽은 조금 더 나아간 증거가 있다. 2019년 미국심장학회지(JACC) 연구는 영국 바이오뱅크 46만1347명을 살폈다. 6시간 미만으로 자는 사람은 6~9시간 자는 사람보다 심근경색 위험이 1.20배, 9시간 넘게 자는 사람은 1.34배였다. 타고난 유전자 차이를 이용해 원인을 가려 보는 분석(멘델 무작위 분석)은 짧은 잠이 원인일 수 있다는 결과와 맞았다. 긴 잠에 대해서는 이런 원인 분석 결과를 제시하지 않았다.</p>
+<h2 id="s4">몇 시간을 자야 하나, 전문학회의 권고</h2><p>AASM과 수면연구학회(SRS)는 2015년 전문가 15명의 합의를 발표했다. 건강한 성인(18~60세)은 하룻밤 7시간 이상 자고, 6시간 이하는 건강과 안전을 지키기에 부족하다는 내용이다. 권고 시간의 위쪽 한계는 정하지 않았다. 젊은 성인, 밀린 잠을 갚는 사람, 아픈 사람에게는 9시간 넘는 잠이 알맞을 수 있다고 봤다. 60세가 넘는 사람은 이 권고의 대상이 아니었다.</p><p>학회 발표문은 시간뿐 아니라 규칙적인 시각, 잠의 질, 수면장애가 없는 것도 건강한 잠의 조건으로 꼽았다. 규칙성의 무게를 보여 준 연구도 있다. 2024년 「Sleep」에 실린 영국 바이오뱅크 연구는 손목 활동량계를 찬 약 6만 명(평균 62.8세)을 평균 6.3년 지켜봤다. 잠들고 깨는 시각이 가장 불규칙한 5분의 1과 견줘 나머지 집단의 전체 사망 위험은 20~48% 낮았고, 규칙성은 수면시간보다 사망 위험을 더 잘 예측했다. 관찰 연구이고 참가자 대부분이 백인이라는 한계가 있다.</p>
+<h3>잠과 건강에 관한 주요 연구(방식과 대상이 달라 수치를 직접 견주기는 어렵다)</h3><table><tr><th>연구(발표)</th><th>방식·대상</th><th>결과</th></tr><tr><td>Sleep 메타분석(2010)</td><td>전향 연구 16편, 138만2999명</td><td>짧은 잠 1.12배, 긴 잠 1.30배</td></tr><tr><td>JAHA 메타분석(2017)</td><td>논문 67편, 358만여 명</td><td>약 7시간에서 위험 최저</td></tr><tr><td>JACC 바이오뱅크(2019)</td><td>46만1347명, 유전 분석 병행</td><td>6시간 미만 심근경색 1.20배</td></tr><tr><td>Sleep 규칙성(2024)</td><td>활동량계 약 6만 명</td><td>규칙적일수록 사망 20~48% 낮음</td></tr><tr><td>SAVE 시험(2016)</td><td>무작위, 환자 2717명</td><td>양압기로 심혈관 사건 안 줄어</td></tr></table>
+<figure><img alt="⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석" height="787" loading="lazy" src="/img/7367dfea/02.jpg" width="1200"/><figcaption>수면무호흡 치료에 쓰는 양압기와 마스크 (Infrogmation 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s5">코골이를 넘긴 수면무호흡, 얼마나 흔하고 위험한가</h2><p>2019년 「랜싯 호흡기의학」 분석은 17개 연구(16개국)를 바탕으로 30~69세 가운데 9억3600만 명이 경증 이상의 수면무호흡을, 4억2500만 명이 중등도 이상을 앓는다고 추산했다. 이 연구는 양압기 회사 레스메드(ResMed)의 지원을 받았다.</p><p>2005년 「랜싯」에 실린 스페인의 관찰 연구는 남성을 평균 10.1년 추적했다. 치료하지 않은 중증 환자의 치명적 심혈관 사건은 100인·년당 1.06건으로 건강한 남성의 0.3건보다 많았고, 양압기를 쓴 환자는 0.35건이었다. 그런데 2016년 NEJM의 무작위 시험(SAVE)은 다른 결과를 냈다. 심장병이나 뇌혈관병이 있는 중등도 이상 환자 2717명을 나눠 평균 3.7년 지켜보니 심혈관 사건은 양압기 집단 17.0%, 일반 치료 집단 15.4%로 줄지 않았다. 양압기 사용 시간이 하룻밤 평균 3.3시간에 그쳤다는 점은 따져 볼 대목이다. 코골이와 낮 졸림, 삶의 질은 좋아졌다. 관찰 연구의 큰 효과가 무작위 시험에서 확인되지 않은 사례다.</p>
+<h2 id="s6">내 잠은 무엇부터 살펴야 하나</h2><p>영국 국민보건서비스(NHS)는 자는 동안 숨이 멎었다 다시 쉬거나, 헐떡이거나 캑캑거리는 소리를 내거나, 낮에 늘 심하게 피곤하면 진료를 받으라고 안내한다. 곁에서 본 사람이 함께 가면 도움이 된다. 검사에서는 시간당 호흡이 멈추거나 얕아지는 횟수(AHI)가 5~14면 경증, 15~30이면 중등도, 30을 넘으면 중증으로 본다.</p><p>불면이 이어지거나 수면제를 쓰고 있다면 의사와 상의해야 한다. 잠을 줄여 일하는 생활이 계속된다면 먼저 잠자리에 드는 시각부터 고정하는 편이 현실적이다.</p>
+<ul><li>7시간 이상 잘 시간 확보하기</li><li>주말에도 일어나는 시각 비슷하게 맞추기</li><li>심한 코골이와 숨 멎음 가족에게 확인하기</li><li>낮 졸림이 심하면 운전 전에 진료받기</li><li>수면시간이 갑자기 늘었다면 의사와 상의하기</li></ul>
+<h2 id="s7">연구를 읽는 법과 다음 회</h2><p>앞으로의 관건은 잠을 늘리거나 규칙적으로 만들었을 때 병과 사망이 실제로 줄어드는지 확인하는 시험이다. 길게 진행하기가 쉽지 않아 당분간은 관찰 연구, 유전 분석, 단기 시험을 함께 읽어야 한다. 기사에서 '몇 시간 자면 사망 위험 몇 배'라는 숫자를 만나면 수면시간을 어떻게 쟀는지, 아픈 사람을 걸러 냈는지, 무작위 시험인지부터 보는 것이 좋다. 다음 12편은 사람과의 관계와 외로움을 다룬다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>SAVE 시험 두 집단의 심혈관 사건 비율 차이: 17.0 − 15.4 = 1.6%p (양압기 집단이 약간 높았지만 통계적으로 의미 있는 차이는 아니다)</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>평일에 못 잔 잠을 주말에 몰아 자면 되나요?</h3><p>이 글에서 살핀 연구만으로는 몰아 자기가 부족한 잠을 온전히 갚는다고 말할 수 없다. 학회는 규칙적인 시각을 건강한 잠의 조건으로 꼽았다.</p><h3>9시간 넘게 자면 오히려 해로운가요?</h3><p>긴 잠과 높은 사망 위험이 함께 나타난 것은 맞지만, 이미 있는 병 때문에 오래 자는 경우가 섞여 있어 잠 자체가 해롭다고 단정할 수 없다.</p><h3>코를 골면 모두 수면무호흡인가요?</h3><p>아니다. 코골이만으로는 알 수 없고 수면 검사로 숨이 멈추는 횟수를 재야 한다. 숨 멎음이나 심한 낮 졸림이 있으면 진료를 받는 것이 좋다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>평일과 주말에 일어나는 시각은 몇 시간 차이가 나는가</li><li>가족 가운데 자다가 숨이 멎는 모습을 보인 사람이 있는가</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.kdca.go.kr/bbs/kdca/41/310745/artclView.do" rel="nofollow">질병관리청 보도자료, 「우울증상 관련요인 1위 ‘수면’, 적정 수면과 생활습관 관리 중요」, 2026-04-14</a></li><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156721673" rel="nofollow">대한민국 정책브리핑(국가데이터처), 「2024년 생활시간조사 결과 브리핑」, 2025-07-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A20469800+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Sleep(Europe PMC 초록), 「Sleep duration and all-cause mortality: a systematic review and meta-analysis of prospective studies」, 2010-05-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5634263/fullTextXML" rel="nofollow">Journal of the American Heart Association(Europe PMC 본문), 「Relationship of Sleep Duration With All-Cause Mortality and Cardiovascular Events」, 2017-09-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28889101+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of the American Heart Association(Europe PMC 초록), 「Sleep duration and mortality: dose-response meta-analysis」, 2017-09-09</a></li><li><a href="https://aasm.org/seven-or-more-hours-of-sleep-per-night-a-health-necessity-for-adults/" rel="nofollow">미국수면의학회(AASM), 「Seven or more hours of sleep per night: A health necessity for adults」, 2015-06-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31488267+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of the American College of Cardiology(Europe PMC 초록), 「Sleep Duration and Myocardial Infarction」, 2019-09-03</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10782501/fullTextXML" rel="nofollow">Sleep(Europe PMC 본문), 「Sleep regularity is a stronger predictor of mortality risk than sleep duration」, 2024-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31300334+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">The Lancet Respiratory Medicine(Europe PMC 초록), 「Estimation of the global prevalence and burden of obstructive sleep apnoea」, 2019-08-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15781100+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">The Lancet(Europe PMC 초록), 「Long-term cardiovascular outcomes in men with obstructive sleep apnoea-hypopnoea」, 2005-03-19</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27571048+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「CPAP for Prevention of Cardiovascular Events in Obstructive Sleep Apnea (SAVE)」, 2016-09-08</a></li><li><a href="https://www.nhs.uk/conditions/sleep-apnoea/" rel="nofollow">영국 국민보건서비스(NHS), 「Sleep apnoea」, 2026-12-26</a></li></ul>
+<p class="src">최종 확인 2026-12-26. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#수면시간 #수면건강 #수면무호흡 #양압기 #메타분석 #우울증상 #장수 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea&amp;text=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea&amp;title=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D&amp;body=%E2%91%AA%20%EC%9E%A0%207%EC%8B%9C%EA%B0%84%20%EC%95%88%ED%8C%8E%EC%84%9C%20%EC%82%AC%EB%A7%9D%20%EC%9C%84%ED%97%98%20%EC%B5%9C%EC%A0%80%E2%80%A6%20358%EB%A7%8C%20%EB%AA%85%20%EC%B6%94%EC%A0%81%20%EC%97%B0%EA%B5%AC%20%EB%B6%84%EC%84%9D%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-7367dfea">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261226-a33b223b" rel="prev">← ⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% </a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 20편 중 11편<ol class="eps" start="9"><li><a href="/posts/2026/20261225-98ac3d84">9편 · ⑨ 혈압약 시험 34만 명 분석… 5mmHg 낮추면 심혈관 사건 약 10</a></li><li><a href="/posts/2026/20261226-a33b223b">10편 · ⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결</a></li><li><strong><a href="/posts/2026/20261226-7367dfea">11편 · ⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261224-2274761e"><img src="/img/2274761e/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑦ 심폐 체력 낮은 사람, 사망 위험 1.7배… 33개 연구 10만 명 분석<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261225-98ac3d84"><img src="/img/98ac3d84/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 혈압약 시험 34만 명 분석… 5mmHg 낮추면 심혈관 사건 약 10% 감소<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261226-22f7b03b"><img src="/img/22f7b03b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2025/20250304-49505a29"><img src="/img/49505a29/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">중년 남성의 잠, 꾸준한 근력 운동이 수면의 질 높일 수 있으나 효과 크기 제각각<span class="rc">건강과 의학 · 2025-03-04</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
