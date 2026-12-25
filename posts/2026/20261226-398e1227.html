@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261226-398e1227">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261226-398e1227">
+<meta property="og:title" content="⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="골다공증은 뼈가 약해져 작은 충격에도 부러지는 병으로, 여성뿐 아니라 남성도 걸린다. 2024년 국민건강영양조사를 분석한 국내 연구에서 골밀도로 골다공증이 확인된 50세 이상 남성 가운데 의사의 진단을 받은 적이 있는 사람은 4.7%뿐이었다. 칼슘만 챙겨서는 부족하며,">
+<meta property="og:description" content="골다공증은 뼈가 약해져 작은 충격에도 부러지는 병으로, 여성뿐 아니라 남성도 걸린다. 2024년 국민건강영양조사를 분석한 국내 연구에서 골밀도로 골다공증이 확인된 50세 이상 남성 가운데 의사의 진단을 받은 적이 있는 사람은 4.7%뿐이었다. 칼슘만 챙겨서는 부족하며,">
+<meta property="og:image" content="https://thevivatimes.com/img/398e1227/01-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/398e1227/01-frame.jpg">
+<meta name="twitter:title" content="⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐", "description": "골다공증은 뼈가 약해져 작은 충격에도 부러지는 병으로, 여성뿐 아니라 남성도 걸린다. 2024년 국민건강영양조사를 분석한 국내 연구에서 골밀도로 골다공증이 확인된 50세 이상 남성 가운데 의사의 진단을 받은 적이 있는 사람은 4.7%뿐이었다. 칼슘만 챙겨서는 부족하며,", "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261226-398e1227"}, "url": "https://thevivatimes.com/posts/2026/20261226-398e1227", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 7039, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/398e1227/01.jpg", "width": 1200, "height": 1032}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 10}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐", "item": "https://thevivatimes.com/posts/2026/20261226-398e1227"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261226-398e1227</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 10편 / 전체 40편</p><h1>⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 26일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227&amp;text=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227&amp;title=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90&amp;body=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">골다공증은 뼈가 약해져 작은 충격에도 부러지는 병으로, 여성뿐 아니라 남성도 걸린다. 2024년 국민건강영양조사를 분석한 국내 연구에서 골밀도로 골다공증이 확인된 50세 이상 남성 가운데 의사의 진단을 받은 적이 있는 사람은 4.7%뿐이었다. 칼슘만 챙겨서는 부족하며, 골절 위험이 높은 사람은 약 치료와 낙상 예방을 함께 해야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">남성 골다공증, 왜 놓치기 쉬운가</a></li><li><a href="#s2">뼈는 어떻게 약해지는가</a></li><li><a href="#s3">내 검진표의 T점수 읽는 법</a></li><li><a href="#s4">흔한 오해 다섯 가지, 지금 의학의 답</a></li><li><a href="#s5">약은 얼마나 골절을 줄이고, 얼마나 오래 쓰나</a></li><li><a href="#s6">턱뼈 괴사는 얼마나 드물고, 치과에 갈 때 무엇을 말해야 하나</a></li><li><a href="#s7">약 말고 무엇이 효과가 있나</a></li><li><a href="#s8">병원에서 물어볼 것과 아직 모르는 것</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>50세 이상 골다공증 유병률은 2025년 남성 3.6%, 여성 21.4%였다.</li><li>골밀도 검사의 T점수가 -2.5 이하이면 골다공증, -1.0보다 낮고 -2.5보다 높으면 골감소증이다.</li><li>건강한 지역 거주 성인에게 칼슘·비타민 D 보충제를 준 시험들에서는 골절이 뚜렷이 줄지 않았다.</li><li>뼈 흡수를 막는 약은 골절을 줄이며, 턱뼈 괴사는 골다공증 치료 용량에서 드물게 생긴다.</li><li>데노수맙 주사는 마음대로 끊으면 안 되고, 끊을 때는 이어서 쓸 약을 미리 정해야 한다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>T점수</b>: 내 골밀도를 뼈가 가장 튼튼한 젊은 성인의 평균과 비교한 값으로, 낮을수록 뼈가 약하다.</li><li><b>DXA</b>: 약한 엑스선 두 가지를 써서 허리뼈와 엉덩이뼈의 뼈 밀도를 재는 검사다.</li><li><b>비스포스포네이트</b>: 뼈를 녹이는 세포의 활동을 억제해 골절을 줄이는 골다공증 치료제 계열이다.</li><li><b>취약 골절</b>: 선 자세에서 넘어지는 정도의 약한 힘에 뼈가 부러지는 것을 말한다.</li></ul></div>
+<figure><img alt="⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐" height="1032" loading="lazy" src="/img/398e1227/01.jpg" width="1200"/><figcaption>뼈 밀도를 재는 DXA 검사 장면 (Nick Smith photography 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s1">남성 골다공증, 왜 놓치기 쉬운가</h2><p>질병관리청이 2026년 9월 30일 발표한 2025년 국민건강영양조사 결과에 따르면 50세 이상의 골다공증 유병률은 남성 3.6%, 여성 21.4%였다. 골밀도가 낮아지기 시작한 골감소증은 남성 36.2%, 여성 58.4%였다. 남성도 셋 중 한 명 이상이 골감소증인 셈이다.</p><p>문제는 남성 환자가 자기 병을 모른다는 점이다. 대한골대사학회 연구진이 2026년 「Journal of Bone Metabolism」에 낸 2024년 조사 분석에서, 골밀도로 골다공증이 확인된 50세 이상 여성은 의사 진단을 받은 비율이 39.7%, 치료를 받은 비율이 26.5%였다. 남성은 4.7%와 2.1%에 그쳤다.</p><p>「2026 의학 노트」 열 번째 주제는 골다공증이다. 근거 등급은 '확립'이다. 골밀도 검사로 위험을 가려내고 약으로 골절을 줄일 수 있다는 것은 무작위 시험으로 확인됐다.</p>
+<h2 id="s2">뼈는 어떻게 약해지는가</h2><p>뼈는 굳은 돌이 아니라 낡은 부분을 녹이고 새로 만드는 일을 평생 되풀이하는 조직이다. 나이가 들면 녹이는 속도가 만드는 속도를 앞선다. 여성은 폐경 뒤 여성호르몬이 줄면서 이 균형이 빠르게 기운다. 남성도 나이가 들면서 서서히 뼈가 줄고, 술·흡연·스테로이드 약·전립선암 호르몬 치료 같은 원인이 겹치면 더 빨라진다.</p><p>골다공증은 아프지 않다. 세계보건기구(WHO)는 넘어지는 정도의 약한 힘으로 생기는 골절이 골다공증의 주된 결과이며, 척추·고관절(넓적다리뼈 윗부분)·손목·위팔에 흔하다고 설명한다. 키가 줄거나 등이 굽으면 척추 골절 신호일 수 있다.</p>
+<h2 id="s3">내 검진표의 T점수 읽는 법</h2><p>골밀도 검사 결과는 T점수로 나온다. 학회의 조사 분석은 허리뼈·대퇴골 목·고관절 전체를 재서 한 곳이라도 기준에 들면 해당한다고 본다. 판정 기준은 아래 표와 같다. 다만 척추나 고관절에 취약 골절이 생긴 적이 있다면 T점수와 상관없이 골다공증으로 본다는 것이 미국 골건강·골다공증재단의 설명이다.</p><p>검사를 언제 받을지는 기관마다 조금 다르다. 미국예방서비스특별위원회(USPSTF)는 2025년 1월 65세 이상 여성과 위험 요인이 있는 65세 미만 폐경 여성에게 선별검사를 권고했다. 남성은 근거가 부족하다며 판단을 보류했다. 같은 나라의 골건강·골다공증재단은 70세 이상 남성, 50세 이후 뼈가 부러진 사람, 위험 요인이 있는 50~69세 남성에게도 검사를 권한다.</p>
+<figure><img alt="⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐" height="900" loading="lazy" src="/img/398e1227/02.jpg" width="1200"/><figcaption>무게가 다른 아령 (Ser Amantio di Nicolao 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s4">흔한 오해 다섯 가지, 지금 의학의 답</h2><p>칼슘과 비타민 D는 뼈에 필요한 영양소다. 하지만 보충제만으로 골절을 막는다는 기대는 시험에서 확인되지 않았다. 2017년 「JAMA」에 실린 메타분석은 50세 이상 지역 거주 성인 5만 명 넘게 참여한 33개 무작위 시험에서 칼슘·비타민 D 보충제와 골절 감소 사이에 뚜렷한 연관이 없다고 밝혔다. 2022년 「NEJM」의 VITAL 시험도 2만5871명을 5.3년 추적한 결과 비타민 D를 먹어도 골절이 줄지 않았다. 다만 치료 중인 환자에게 그대로 적용할 결과는 아니어서 보충 여부는 의사와 정해야 한다.</p>
+<ul><li>골다공증은 폐경 여성의 병이다(오해) → 남성도 걸리며, 남성 환자는 진단과 치료를 놓치기 쉽다(사실)</li><li>칼슘제만 잘 먹으면 된다(오해) → 골절 위험이 높으면 약 치료가 필요하고 보충제는 그 대신이 아니다(사실)</li><li>아프지 않으니 뼈는 괜찮다(오해) → 골절이 첫 증상인 경우가 많다(사실)</li><li>골다공증 약은 턱뼈를 썩게 한다(오해) → 치료 용량에서 턱뼈 괴사는 드물다(사실)</li><li>약은 언제든 끊었다 다시 쓰면 된다(오해) → 데노수맙은 계획 없이 끊으면 척추 골절 위험이 커진다(사실)</li></ul>
+<h3>골밀도 T점수 판정 기준 (50세 이상, 골밀도 검사 DXA)</h3><table><tr><th>T점수</th><th>판정</th><th>할 일</th></tr><tr><td>-1.0 이상</td><td>정상</td><td>운동·금연·낙상 예방 유지</td></tr><tr><td>-1.0 미만 ~ -2.5 초과</td><td>골감소증</td><td>위험 요인 점검, 골절 위험 평가</td></tr><tr><td>-2.5 이하</td><td>골다공증</td><td>의사와 약 치료 상의</td></tr><tr><td>점수 무관, 척추·고관절 취약 골절</td><td>골다공증으로 봄</td><td>곧 진료받고 추가 골절 예방</td></tr></table>
+<h2 id="s5">약은 얼마나 골절을 줄이고, 얼마나 오래 쓰나</h2><p>뼈 흡수를 막는 약은 대규모 시험으로 효과가 확인됐다. 2018년 「NEJM」에는 골감소증이 있는 65세 이상 여성 2000명에게 6년 동안 정맥주사 약(졸레드론산)이나 가짜 약을 준 시험이 실렸다. 취약 골절은 가짜 약군에서 190명, 약을 준 군에서 122명에게 생겼다. 15명을 치료하면 1명의 골절을 막는 셈이다.</p><p>오래 쓰는 문제는 2006년 「JAMA」의 FLEX 시험이 답의 일부를 줬다. 먹는 약 알렌드로네이트를 5년 쓴 폐경 여성 1099명을 5년 더 쓰거나 끊게 했더니, 척추 외 골절은 19%와 18.9%로 차이가 없었다. 증상이 있는 척추 골절은 계속 쓴 쪽이 2.4%로 끊은 쪽 5.3%보다 적었다. 그래서 위험이 낮아진 사람은 '휴약기'를 검토하고, 척추 골절 위험이 큰 사람은 계속 쓰는 쪽을 따진다.</p><p>드문 부작용도 있다. 2020년 「NEJM」에 실린 미국 여성 19만6129명 분석에서는 약을 오래 쓸수록 넓적다리뼈가 이상한 모양으로 부러지는 '비전형 골절' 위험이 올라갔고, 끊으면 빠르게 줄었다. 아시아계는 백인보다 위험이 높았다. 3년 사용을 가정한 모형 계산에서 아시아계는 고관절 골절 91건을 막는 동안 비전형 골절 8건이 생겼다. 절대 위험은 막는 골절에 비해 여전히 낮았다.</p>
+<h2 id="s6">턱뼈 괴사는 얼마나 드물고, 치과에 갈 때 무엇을 말해야 하나</h2><p>턱뼈 괴사는 잇몸의 뼈가 드러난 채 낫지 않는 상태를 말한다. 2025년 대한골대사학회 등 국내 5개 학회의 입장문은 골다공증 환자에서 비스포스포네이트와 관련된 턱뼈 괴사 빈도를 0.01~0.10%로 정리했다. 암이 뼈에 퍼져 고용량을 쓰는 환자(1~15%)와는 사정이 다르다.</p><p>같은 입장문은 비스포스포네이트를 오래 썼거나 위험 요인이 큰 사람은 이를 뽑는 것처럼 뼈를 건드리는 치과 시술 전에 먹는 약을 2개월 쉬는 방안을 고려할 수 있다고 했다. 데노수맙은 마지막 주사 3~4개월 뒤에 시술 시점을 잡으라고 권고했다. 약을 쉬는 일은 골절 위험과 맞바꾸는 일이므로 혼자 정하지 말고 처방 의사와 치과의사가 함께 정해야 한다. 치료 전 치과 검진과 입안 위생도 예방법이다.</p><p>데노수맙은 6개월마다 맞는 주사다. 끊으면 뼈를 녹이는 활동이 되살아나 여러 곳의 척추 골절이 생길 수 있다. 2026년 메타분석(9개 연구, 1886명)은 끊은 뒤 다른 흡수 억제제로 이어 쓰면 반동성 척추 골절 위험이 절반 수준으로 낮아졌다고 보고했다. 다만 관찰연구도 섞인 분석이어서 가장 좋은 이어 쓰기 방법까지 정해진 것은 아니다.</p>
+<h2 id="s7">약 말고 무엇이 효과가 있나</h2><p>골절의 상당수는 넘어지면서 생긴다. 2019년 코크란 고찰은 지역에 사는 60세 이상 2만3407명이 참여한 108개 시험을 모아, 운동이 넘어지는 횟수를 23% 줄인다(근거 확실성 높음)고 결론 내렸다. 효과의 중심은 균형 잡기와 앉았다 일어서기 같은 동작 연습이며, 근력 운동만 하거나 걷기만 해서는 효과가 불확실했다. 넘어지는 횟수를 줄인 결과이지, 골절을 직접 줄였다는 뜻은 아니다.</p><p>영국 국민보건서비스(NHS)는 체중을 싣는 운동·근력 운동·균형 운동을 규칙적으로 하고, 담배를 끊고 술을 줄이며, 미끄럼 방지 신발과 욕실 매트 같은 낙상 예방을 하라고 안내한다. 음식으로는 칼슘이 든 식품과 단백질을 먹고 비타민 D를 챙기되, 칼슘 보충제는 의사가 처방하면 먹으라고 한다. 척추 골절이 있었다면 운동 방법을 진료실에서 먼저 확인하는 것이 안전하다.</p>
+<figure><img alt="⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐" height="904" loading="lazy" src="/img/398e1227/03.jpg" width="1200"/><figcaption>핀란드 헬싱키 산책길의 노르딕 워킹 (Anneli Salo 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s8">병원에서 물어볼 것과 아직 모르는 것</h2><p>진료 때는 ① 내 T점수와 10년 안 골절 위험 ② 골밀도 외에 척추 골절 확인 영상이 필요한지 ③ 다른 병이나 약이 뼈를 약하게 하는지 ④ 먹는 약과 주사 가운데 무엇이 맞는지 ⑤ 약을 언제까지 쓰고 다시 언제 평가할지를 물으면 좋다. 진단과 약 선택, 중단은 의사와 상의해 정해야 한다.</p><p>넘어지거나 가볍게 부딪힌 뒤 심한 통증이 있거나, 일어서지 못하거나, 다리 길이·모양이 이상하면 바로 응급실로 가거나 119를 불러야 한다. 특별히 다친 일 없이 갑자기 심한 등 통증이 생기거나, 약을 쓰는 중에 허벅지·사타구니가 계속 아프거나, 잇몸에 뼈가 드러나 낫지 않아도 곧 진료를 받아야 한다.</p><p>남성을 언제부터 검사하는 것이 이득인지, 데노수맙을 끊은 뒤 가장 좋은 이어 쓰기 방법이 무엇인지는 아직 답이 완전하지 않다. 다음 회는 수면무호흡이다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>남성도 골밀도 검사를 받아야 하나요?</h3><p>70세 이상이거나, 50세 이후 뼈가 부러진 적이 있거나, 위험 요인이 있으면 검사를 의사와 상의하는 것이 좋다. 남성 선별검사의 근거는 여성보다 약하다.</p><h3>골감소증이면 약을 먹어야 하나요?</h3><p>T점수만으로 정하지 않는다. 나이, 골절 경험, 가족력, 다른 병을 함께 본 골절 위험에 따라 약이 필요한지 의사가 판단한다.</p><h3>칼슘 보충제를 끊어도 되나요?</h3><p>치료약과 함께 처방된 경우가 있으므로 혼자 끊지 말고 의사와 상의해야 한다. 음식으로 얼마나 먹는지부터 확인하면 판단에 도움이 된다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>최근 몇 년 사이 키가 줄었거나 가볍게 넘어져 뼈가 부러진 적이 있는가</li><li>우리 집에서 밤에 넘어지기 쉬운 곳은 어디이며 무엇을 바꿀 수 있는가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://www.kdca.go.kr/bbs/kdca/42/312791/artclView.do" rel="nofollow">질병관리청 보도자료, 「「2025년 국민건강영양조사」 결과 발표」, 2026-09-30</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13284596/fullTextXML" rel="nofollow">Journal of Bone Metabolism(대한골대사학회 DXA 태스크포스, Europe PMC 전문), 「Trends in Osteoporosis Prevalence in Korea Using KNHANES 2024 and 2008-2011」, 2026-01-01</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/fragility-fractures" rel="nofollow">세계보건기구(WHO), 「Fragility fractures (팩트시트)」, 2026-12-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39808425+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(미국예방서비스특별위원회 권고문, Europe PMC 초록), 「Screening for Osteoporosis to Prevent Fractures: US Preventive Services Task Force Recommendation Statement」, 2025-01-14</a></li><li><a href="https://www.bonehealthandosteoporosis.org/patients/diagnosis-information/bone-density-examtesting/" rel="nofollow">미국 골건강·골다공증재단(BHOF), 「Bone Density Testing」, 2026-12-26</a></li><li><a href="https://www.nhs.uk/conditions/osteoporosis/" rel="nofollow">영국 국민보건서비스(NHS), 「Osteoporosis」, 2026-12-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29279934+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(Europe PMC 초록), 「Association Between Calcium or Vitamin D Supplementation and Fracture Incidence in Community-Dwelling Older Adults」, 2017-12-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35939577+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(VITAL 시험, Europe PMC 초록), 「Supplemental Vitamin D and Incident Fractures in Midlife and Older Adults」, 2022-07-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30575489+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Fracture Prevention with Zoledronate in Older Women with Osteopenia」, 2018-12-20</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A17190893+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(FLEX 시험, Europe PMC 초록), 「Effects of continuing or stopping alendronate after 5 years of treatment」, 2006-12-27</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32813950+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Atypical Femur Fracture Risk versus Fragility Fracture Prevention with Bisphosphonates」, 2020-08-20</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30703272+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Cochrane Database of Systematic Reviews(Europe PMC 초록), 「Exercise for preventing falls in older people living in the community」, 2019-01-31</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12765892/fullTextXML" rel="nofollow">Endocrinology and Metabolism(국내 5개 학회 입장문, Europe PMC 전문), 「Medication-Related Osteonecrosis of the Jaw: An Evidence-Based 2025 Position Statement」, 2025-12-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A43229123+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMC Musculoskeletal Disorders(Europe PMC 초록), 「The effect of sequential antiresorptive therapy after denosumab discontinuation on fracture risk」, 2026-01-01</a></li></ul>
+<p class="src">최종 확인 2026-12-26. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#골다공증 #골감소증 #골밀도검사 #T점수 #남성골다공증 #낙상예방 #고관절골절 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227&amp;text=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227&amp;title=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90&amp;body=%E2%91%A9%20%EA%B3%A8%EB%8B%A4%EA%B3%B5%EC%A6%9D%2C%20%EC%97%AC%EC%84%B1%EB%A7%8C%EC%9D%98%20%EB%B3%91%20%EC%95%84%EB%83%90%E2%80%A6%EA%B5%AD%EB%82%B4%20%EB%82%A8%EC%84%B1%20%ED%99%98%EC%9E%90%20%EC%A7%84%EB%8B%A8%EB%B0%9B%EC%9D%80%20%EB%B9%84%EC%9C%A8%204.7%25%20%EA%B7%B8%EC%B3%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-398e1227">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261225-974e987f" rel="prev">← ⑨ 허리 디스크·협착증, MRI 소견만으론 병 아냐…증상·진찰</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 10편<ol class="eps" start="8"><li><a href="/posts/2026/20261225-8543a320">8편 · ⑧ 무릎 관절염, 아끼기보다 운동이 1차 치료…관절경 청소술, 가짜 수술</a></li><li><a href="/posts/2026/20261225-974e987f">9편 · ⑨ 허리 디스크·협착증, MRI 소견만으론 병 아냐…증상·진찰 맞아야</a></li><li><strong><a href="/posts/2026/20261226-398e1227">10편 · ⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% </a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261218-3d327af2"><img src="/img/3d327af2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 당화혈색소 5.7%부터 당뇨 전단계…단 음식보다 체중·운동이 발생 58% 줄여<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20261221-4e05522f"><img src="/img/4e05522f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% <span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261225-98ac3d84"><img src="/img/98ac3d84/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 혈압약 시험 34만 명 분석… 5mmHg 낮추면 심혈관 사건 약 10% 감소<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261225-2483487e"><img src="/img/2483487e/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑧ 평균 87세, 10주 근력 운동에 힘 113% 늘어… 요양시설 100명 시험<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
