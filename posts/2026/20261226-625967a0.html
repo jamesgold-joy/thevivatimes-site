@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261226-625967a0">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261226-625967a0">
+<meta property="og:title" content="① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="집 안 고장은 풀림, 닳음, 막힘, 샘, 처짐과 뒤틀림, 굳음과 녹, 끊김과 접촉 불량, 깨짐과 떨어짐의 여덟 가지 방식으로 가를 수 있다. 어느 방식인지 가르고, 손대기 전에 물·전기·가스를 잠그고, 청소·조이기·윤활·조정·교체의 쉬운 손부터 쓴다. 가스 배관과 분전">
+<meta property="og:description" content="집 안 고장은 풀림, 닳음, 막힘, 샘, 처짐과 뒤틀림, 굳음과 녹, 끊김과 접촉 불량, 깨짐과 떨어짐의 여덟 가지 방식으로 가를 수 있다. 어느 방식인지 가르고, 손대기 전에 물·전기·가스를 잠그고, 청소·조이기·윤활·조정·교체의 쉬운 손부터 쓴다. 가스 배관과 분전">
+<meta property="og:image" content="https://thevivatimes.com/img/625967a0/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/625967a0/01.jpg">
+<meta name="twitter:title" content="① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T15:39:42+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터", "description": "집 안 고장은 풀림, 닳음, 막힘, 샘, 처짐과 뒤틀림, 굳음과 녹, 끊김과 접촉 불량, 깨짐과 떨어짐의 여덟 가지 방식으로 가를 수 있다. 어느 방식인지 가르고, 손대기 전에 물·전기·가스를 잠그고, 청소·조이기·윤활·조정·교체의 쉬운 손부터 쓴다. 가스 배관과 분전", "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T15:39:42+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261226-625967a0"}, "url": "https://thevivatimes.com/posts/2026/20261226-625967a0", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 6245, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/625967a0/01.jpg", "width": 1200, "height": 800}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "집수리의 원리: 내 손으로 고치는 집", "url": "https://thevivatimes.com/series/집수리의-원리/"}, "position": 1}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "집수리의 원리: 내 손으로 고치는 집", "item": "https://thevivatimes.com/series/집수리의-원리/"}, {"@type": "ListItem", "position": 4, "name": "① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터", "item": "https://thevivatimes.com/posts/2026/20261226-625967a0"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> › ① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261226-625967a0</p><p class="series"><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> · 1편 / 전체 30편</p><h1>① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 26일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0&amp;text=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0&amp;title=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0&amp;body=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">집 안 고장은 풀림, 닳음, 막힘, 샘, 처짐과 뒤틀림, 굳음과 녹, 끊김과 접촉 불량, 깨짐과 떨어짐의 여덟 가지 방식으로 가를 수 있다. 어느 방식인지 가르고, 손대기 전에 물·전기·가스를 잠그고, 청소·조이기·윤활·조정·교체의 쉬운 손부터 쓴다. 가스 배관과 분전반 속 배선, 건물을 받치는 벽과 기둥, 높은 곳은 전문가에게 맡긴다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">지은 지 30년 넘은 집이 열 채 중 세 채, 고장을 어떻게 읽을까</a></li><li><a href="#s2">어디까지 내 손으로 고쳐도 되나: 법과 공공기관이 그은 선</a></li><li><a href="#s3">물건은 왜 고장 나는가: 여덟 가지 방식의 뿌리</a></li><li><a href="#s4">고치는 손 열 가지는 무엇인가</a></li><li><a href="#s5">같은 규격이어야 맞물린다: 1904년 볼티모어 대화재가 남긴 것</a></li><li><a href="#s6">어떤 순서로 접근하나: 잠그기에서 시험까지</a></li><li><a href="#s7">처음 보는 고장은 어떻게 읽나: 응용 세 가지와 지도의 한계</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 고장을 여덟 가지 방식으로 가르고, 손대기 전에 물·전기·가스를 잠그고, 청소·조이기·윤활·조정·교체의 쉬운 손부터 쓴다.</li><li>가스 배관과 연통, 분전반 속 배선, 건물을 받치는 벽과 기둥, 높은 곳은 손대지 않는다.</li><li>전구류와 소켓, 개폐기(스위치)의 보수·교환은 법이 정한 ‘경미한 전기공사’에 든다.</li><li>셋집의 사소한 수리는 세입자, 누수와 보일러 고장 같은 큰 수선은 집주인 몫이다.</li><li>부품은 떼어 낸 것을 들고 가 같은 규격으로 산다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>분전반</b>: 집으로 들어온 전기를 집 안 여러 곳으로 나누어 보내는 상자로, 전기를 끊는 차단기가 모여 있다.</li><li><b>내력벽</b>: 지붕과 위층의 무게를 받아 아래로 전하는, 건물을 받치는 벽이다.</li><li><b>패킹</b>: 이음 틈을 막아 물이 새지 않게 하는 고무 따위의 고리다.</li></ul></div>
+<figure><img alt="① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터" height="800" loading="lazy" src="/img/625967a0/01.jpg" width="1200"/><figcaption>스패너와 펜치, 드라이버가 담긴 공구함 (Mike Finn 촬영, CC BY 4.0)</figcaption></figure>
+<h2 id="s1">지은 지 30년 넘은 집이 열 채 중 세 채, 고장을 어떻게 읽을까</h2><p>방문이 덜컹거리고 수도꼭지에서 물이 똑똑 떨어진다. 오래 쓴 집에서 흔히 만나는 장면이다.</p><p>국가데이터처(옛 통계청)가 2026년 7월 발표한 인구주택총조사 결과를 보면, 2025년 11월 1일 기준 전국 주택 2,018만 호 가운데 지은 지 20년 이상 된 집이 56%, 30년 이상 된 집이 30.6%다.</p><p>작은 고장도 그냥 두면 돈이 샌다. 미국 환경보호청(EPA)은 미국의 보통 가정에서 새는 물이 한 해 9,300갤런(약 3만 5천 리터)을 넘을 수 있고, 쉽게 고칠 누수만 잡아도 수도 요금을 10%쯤 아낄 수 있다고 밝힌다.</p><p>이 연재는 고장을 하나씩 외우는 대신 지도 한 장으로 읽는다. 가르고, 잠그고, 쉬운 손부터 쓴다는 것이 지도의 뼈대다. 그보다 먼저 손대지 않는 선부터 긋는다.</p>
+<figure><img alt="① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터" height="900" loading="lazy" src="/img/625967a0/02.jpg" width="1200"/><figcaption>손대지 않는 선, 일본 주택 분전반 속 배선 (Project Kei 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s2">어디까지 내 손으로 고쳐도 되나: 법과 공공기관이 그은 선</h2><p>전기공사업법 제3조에 따라 전기공사는 등록한 공사업자만 할 수 있고, 대통령령이 정한 경미한 전기공사만 예외다. 시행령 제5조가 든 예외의 첫머리는 "꽂음접속기, 소켓, 로제트, 실링블록, 접속기, 전구류, 나이프스위치, 그 밖에 개폐기의 보수 및 교환에 관한 공사"다. 전구를 갈고 소켓이나 스위치(개폐기) 같은 기구를 바꾸는 일이 여기에 든다. 단독주택 전기시설을 고치는 공사는 전기공사기술자가 할 때만 예외다. 분전반 속과 벽 속의 배선은 이 연재가 다루지 않는다.</p><p>가스는 공사비가 적어도 예외가 아니다. 건설산업기본법 시행령 제8조는 등록 없이 맡을 수 있는 경미한 건설공사에서 가스시설공사와 난방공사를 뺐다. 가스 냄새가 나면 밸브를 잠그고 창문과 출입문을 열되, 불꽃이 튈 수 있으니 전기기구는 조작하지 않는다는 것이 국민재난안전포털의 요령이다.</p><p>건물을 받치는 벽과 기둥도 선 밖이다. 건축법 시행령 제3조의2는 내력벽과 기둥을 늘리거나 헐어 내는 일을 대수선으로 정하고, 공동주택관리법 제35조는 공동주택의 대수선에 허가나 신고를 요구한다. 서울시가 1군 발암물질인 석면이 들어 있다고 밝힌 슬레이트 지붕재도 뜯지 않는다.</p><p>높은 곳도 맡긴다. 고용노동부 집계로 2018년부터 2021년 9월까지 일터의 사다리 사고 사망자 143명 가운데 22%는 2미터 이하에서 떨어졌다.</p><p>셋집은 누가 고칠 일인지부터 가른다. 민법 제623조는 집주인(임대인)이 계약 기간 동안 세입자가 집을 쓰는 데 필요한 상태를 유지해 줄 의무를 진다고 정한다. 다만 대법원의 안내 자료는 형광등이나 변기의 사소한 수리는 세입자가, 벽 균열과 누수, 보일러 고장 같은 큰 수선은 집주인이 맡는다고 설명한다. 고장을 발견하면 먼저 집주인에게 알린다.</p><p>선 안쪽의 고장을 이 연재는 아래 표의 여덟 가지 방식으로 묶었다.</p>
+<h3>고장 여덟 가지 방식과 먼저 쓸 손</h3><table><tr><th>방식</th><th>신호</th><th>먼저 쓸 손</th></tr><tr><td>풀림</td><td>흔들린다, 덜컹거린다</td><td>조이기, 채우고 붙이기</td></tr><tr><td>닳음</td><td>물이 샌다, 헛돈다</td><td>교체(소모품)</td></tr><tr><td>막힘</td><td>물이 안 내려간다, 약하게 나온다</td><td>청소(뚫기 포함)</td></tr><tr><td>샘</td><td>물 자국, 곰팡이, 바람</td><td>밀봉(실리콘·패킹·테이프)</td></tr><tr><td>처짐과 뒤틀림</td><td>문이 끼인다, 선반이 휜다</td><td>조정, 보강</td></tr><tr><td>굳음과 녹</td><td>뻑뻑하다, 삐걱거린다</td><td>청소, 윤활</td></tr><tr><td>끊김과 접촉 불량</td><td>깜빡인다, 안 켜진다</td><td>잠그기 뒤 조이기, 교체</td></tr><tr><td>깨짐과 떨어짐</td><td>금, 들뜸, 찍힘</td><td>채우고 붙이기</td></tr></table>
+<h2 id="s3">물건은 왜 고장 나는가: 여덟 가지 방식의 뿌리</h2><p>여덟 가지의 뿌리는 몇 안 된다. 힘이 되풀이해 걸리고, 맞닿은 면이 갈리고, 물과 공기가 스미고, 때가 쌓인다.</p><p>풀림은 대개 흔들림에서 온다. 미국 항공우주국(NASA)이 1990년에 낸 나사·볼트 설계 편람은 맞물린 나사산(나사에 돌아가며 솟은 줄)이 옆으로 미끄러지는 움직임이 진동 속에서 풀림을 일으킨다고 적었다. 닳음은 쓰는 만큼 재료가 깎이고 삭는 것이다. 환경보호청은 변기 물탱크의 고무 마개가 닳으므로 적어도 5년마다 갈라고 권한다.</p><p>처짐과 뒤틀림에는 무게와 습기가 얽힌다. 미국 퍼듀대가 낸 목재 자료는 공기가 습하면 나무가 수분을 머금어 부풀고 마르면 줄어들며, 칠과 마감은 이를 늦출 뿐 대개 멈추지 못한다고 설명한다.</p><p>녹은 금속의 성질에서 나온다. 항공우주국 케네디우주센터는 철을 비롯한 금속 대부분이 광석에서 뽑아낸 것이어서 더 안정된 광물 상태로 돌아가려 한다고 설명한다.</p><p>막힘은 때가 쌓인 것, 굳음은 기름이 마르고 때가 엉긴 것, 샘은 틈을 막던 고무와 실리콘이 낡은 것, 끊김과 접촉 불량은 전기가 지나는 길이 헐거워지거나 끊긴 것, 깨짐과 떨어짐은 충격을 받거나 붙인 힘이 다한 것이다.</p>
+<figure><img alt="① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터" height="799" loading="lazy" src="/img/625967a0/03.jpg" width="1200"/><figcaption>줄자로 판자의 치수를 재는 손 (Ivan Radic 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s4">고치는 손 열 가지는 무엇인가</h2><p>여덟 가지 고장에 쓰는 손은 열 가지다. 잠그기와 재기는 준비하는 손이고 나머지 여덟이 고치는 손이다. 뒤에 나올 29편은 모두 이 이름을 쓴다.</p>
+<h3>고치는 손 열 가지</h3><table><tr><th>손</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>잠그기</td><td>물·전기·가스를 끊어 사고를 막는다</td><td>고치는 손이 아니라 첫 순서다</td></tr><tr><td>청소</td><td>때와 먼지, 녹을 걷어 낸다</td><td>닳은 부품은 되살리지 못한다</td></tr><tr><td>조이기</td><td>풀린 나사와 너트를 다시 물린다</td><td>구멍이 망가졌으면 헛돈다</td></tr><tr><td>윤활</td><td>윤활제로 마찰과 소리를 줄인다</td><td>닳아 없어진 자리는 못 채운다</td></tr><tr><td>조정</td><td>높이와 기울기, 간격을 맞춘다</td><td>휘거나 부러진 부품은 못 고친다</td></tr><tr><td>채우고 붙이기</td><td>구멍과 금, 들뜬 곳을 메우고 붙인다</td><td>힘 받는 곳은 보강도 필요하다</td></tr><tr><td>밀봉</td><td>물과 바람이 새는 틈을 막는다</td><td>새는 자리를 찾은 뒤에 한다</td></tr><tr><td>보강</td><td>덧대어 힘을 나누어 받게 한다</td><td>건물을 받치는 벽과 기둥에는 쓰지 않는다</td></tr><tr><td>교체</td><td>닳은 부품을 새것으로 바꾼다</td><td>규격이 같아야 맞는다</td></tr><tr><td>재기</td><td>치수와 수평, 규격을 확인한다</td><td>눈대중으로 대신하지 않는다</td></tr></table>
+<h2 id="s5">같은 규격이어야 맞물린다: 1904년 볼티모어 대화재가 남긴 것</h2><p>떼어 낸 부품과 같은 것을 사면 맞는 것은 크기와 모양을 미리 맞춰 둔 약속, 곧 규격 덕분이다. 미국 국립표준기술연구소(NIST)의 연혁 자료를 보면, 1904년 볼티모어에 큰불이 났을 때 이웃 지역에서 온 소방차들은 호스 이음쇠의 나사산이 달라 소화전에 호스를 잇지 못했다.</p><p>연구소가 전국의 이음쇠 나사산을 조사했고, 1905년 미국방화협회가 이 자료를 바탕으로 소방 호스 이음쇠의 첫 표준을 채택했다. 환경보호청이 변기 고무 마개를 갈 때 헌 마개를 철물점에 들고 가라고 권하는 것도 같은 이유다.</p>
+<h2 id="s6">어떤 순서로 접근하나: 잠그기에서 시험까지</h2><p>순서는 아래 여섯 단계다. 살피는 일은 눈과 귀로 먼저 하고, 손을 대는 일은 잠근 뒤에 한다. 환경보호청도 수도꼭지를 고치기 전에 물부터 잠그라고 당부한다. 사진은 되돌아갈 길을 남긴다. 청소와 조이기를 먼저 쓰는 까닭은 돈이 들지 않고 되돌릴 수 있어서다. 교체는 원인을 확인한 뒤에 한다.</p><p>물이 흐르는 채로 부품을 풀지 않는다. 차단기를 내리지 않고 전등과 스위치를 열지 않는다. 가스는 잠그는 데까지만 하고 고치지 않는다. 가스 냄새가 날 때는 환풍기와 전등 스위치도 건드리지 않는다. 억지로 돌리거나 깎아 내는 일은 되돌릴 수 없으니 맨 나중이다.</p>
+<ul><li>물·전기·가스 잠그기: 손대기 전에 밸브와 차단기부터 잠금</li><li>원인 가르기: 보고 듣고 만져서 여덟 가지 가운데 무엇인지 확인</li><li>뜯기 전 사진 찍기: 부품의 자리와 순서 기록</li><li>쉬운 손부터 쓰기: 청소, 조이기, 윤활, 조정, 교체의 차례</li><li>같은 규격의 부품 쓰기: 떼어 낸 부품을 들고 가 같은 것으로 구입</li><li>시험하기: 밸브와 차단기를 다시 열고 새는 곳과 흔들림 확인</li></ul>
+<h2 id="s7">처음 보는 고장은 어떻게 읽나: 응용 세 가지와 지도의 한계</h2><p>처음 보는 고장 앞에서는 네 가지를 차례로 묻는다. 무엇이 달라졌나, 여덟 가지 가운데 어느 방식인가, 잠글 것은 무엇인가, 가장 쉬운 손은 무엇인가.</p><p>문이 틀에 끼인다면 처짐과 뒤틀림이다. 경첩 나사가 풀렸는지 먼저 조여 보고, 그래도 끼이면 조정으로 넘어간다. 장마철에만 끼인다면 습기로 나무가 부풀었을 수 있으니 깎는 일은 미룬다. 수도꼭지에서 물이 떨어진다면 닳음일 때가 많다. 수도 밸브를 잠그고 닳은 부품을 같은 규격으로 바꾼다. 서랍이 뻑뻑하다면 굳음과 녹이거나 뒤틀림이다. 레일을 청소하고 나사를 조인 뒤 윤활하고, 그대로면 조정한다.</p><p>지도가 통하지 않는 경우도 있다. 가스 냄새, 벽과 천장으로 번지는 금, 벽 속이나 윗집에서 오는 누수는 가르기 전에 전문가나 집주인, 관리사무소에 알릴 일이다.</p><p>헐거워진 경첩 나사 구멍에 나무 조각을 꽂아 다시 박는다는 흔한 요령과 처진 현관문, 삐걱거리는 창은 2편과 7편, 8편, 10편에서 근거와 주의할 점을 확인해 다룬다. 다음 2편은 첫 번째 기본 요소인 나사와 못이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>전구나 스위치는 자격증 없이 갈아도 되나?</h3><p>전구류와 소켓, 개폐기의 보수와 교환은 전기공사업법 시행령 제5조가 정한 경미한 전기공사여서 등록한 공사업자가 아니어도 할 수 있다. 차단기를 내린 뒤에 하고, 분전반 속은 열지 않는다. 콘센트를 비롯한 자세한 범위는 20편에서 조문과 함께 따진다.</p><h3>한 방울씩 새는 수도꼭지는 그냥 둬도 되나?</h3><p>환경보호청은 1초에 한 방울씩 새는 수도꼭지가 한 해 3,000갤런(약 1만 1천 리터) 넘는 물을 버릴 수 있다고 밝힌다. 샤워를 180번 넘게 할 양이다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집에서 지금 가장 거슬리는 고장은 여덟 가지 방식 가운데 어디에 드는가?</li><li>수도 밸브와 분전반 차단기, 가스 밸브가 어디에 있는지 바로 찾을 수 있는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156772432" rel="nofollow">국가데이터처(정책브리핑), 「2025년 인구주택총조사 결과 &lt;등록센서스 방식&gt; 브리핑」, 2026-07-28</a></li><li><a href="https://www.epa.gov/watersense/fix-leak-week" rel="nofollow">미국 환경보호청(EPA) 워터센스, 「Fix a Leak Week」, 2026-12-26</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=전기공사업법&amp;joNo=000300&amp;mode=2" rel="nofollow">국가법령정보센터(전기공사업법), 「제3조 전기공사의 제한 등」, 2026-09-18</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=전기공사업법 시행령&amp;joNo=000500&amp;mode=2" rel="nofollow">국가법령정보센터(전기공사업법 시행령), 「제5조 경미한 전기공사 등」, 2026-09-18</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=건설산업기본법 시행령&amp;joNo=000800&amp;mode=2" rel="nofollow">국가법령정보센터(건설산업기본법 시행령), 「제8조 경미한 건설공사등」, 2026-06-23</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=건축법 시행령&amp;joNo=000302&amp;mode=2" rel="nofollow">국가법령정보센터(건축법 시행령), 「제3조의2 대수선의 범위」, 2026-11-12</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=공동주택관리법&amp;joNo=003500&amp;mode=2" rel="nofollow">국가법령정보센터(공동주택관리법), 「제35조 행위허가 기준 등」, 2026-07-01</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=민법&amp;mode=2" rel="nofollow">국가법령정보센터(민법), 「제623조 임대인의 의무」, 2026-03-17</a></li><li><a href="https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=23&amp;seqNum=1737" rel="nofollow">대법원, 「임대차 목적물의 하자, 누가 수선해야 할까?」, 2017-04-13</a></li><li><a href="http://mepv2.safekorea.go.kr/safety_guide/safeGuide/showDetail_02019_19.html" rel="nofollow">행정안전부 국민재난안전포털, 「국민행동요령: 가스 사고」, 2026-12-26</a></li><li><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=12983" rel="nofollow">고용노동부, 「최근 사다리에서 사망사고 다발! 안전한 사다리 사용은 선택이 아니라 필수」, 2021-12-02</a></li><li><a href="https://news.seoul.go.kr/env/archives/514371" rel="nofollow">서울특별시, 「서울시, 주택 슬레이트 지붕 철거·개량 지속지원… 석면피해 예방」, 2021-09-01</a></li><li><a href="https://ntrs.nasa.gov/api/citations/19900009424/downloads/19900009424.pdf" rel="nofollow">미국 항공우주국(NASA), 「Fastener Design Manual (Reference Publication 1228)」, 1990-03</a></li><li><a href="https://public.ksc.nasa.gov/corrosion/corrosion-fundamentals/" rel="nofollow">미국 항공우주국(NASA) 케네디우주센터, 「Corrosion Fundamentals」, 2026-12-26</a></li><li><a href="https://www.extension.purdue.edu/extmedia/FNR/FNR-163.pdf" rel="nofollow">미국 퍼듀대 확장교육(Purdue Extension), 「The Shrinking and Swelling of Wood and Its Effect on Furniture (FNR-163)」, 2026-12-26</a></li><li><a href="https://www.nist.gov/history-0" rel="nofollow">미국 국립표준기술연구소(NIST), 「History (Fire Research)」, 2024-10-07</a></li></ul>
+<p class="src">최종 확인 2026-12-26. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#집수리 #셀프수리 #고장지도 #누수 #경미한전기공사 #수선의무 #가스안전 #생활정보</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0&amp;text=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0&amp;title=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0&amp;body=%E2%91%A0%20%EC%A7%91%20%EA%B3%A0%EC%9E%A5%20%EC%97%AC%EB%8D%9F%20%EA%B0%88%EB%9E%98%C2%B7%EA%B3%A0%EC%B9%98%EB%8A%94%20%EC%86%90%20%EC%97%B4%20%EA%B0%80%EC%A7%80%E2%80%A6%EB%AC%BC%C2%B7%EC%A0%84%EA%B8%B0%C2%B7%EA%B0%80%EC%8A%A4%20%EC%9E%A0%EA%B7%B8%EA%B3%A0%20%EC%89%AC%EC%9A%B4%20%EA%B2%83%EB%B6%80%ED%84%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-625967a0">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><span></span><span></span></div><aside class="series-box"><strong><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a></strong> 전체 30편 중 1편<ol class="eps" start="1"><li><strong><a href="/posts/2026/20261226-625967a0">1편 · ① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/집수리의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261226-3c2f81bb"><img src="/img/3c2f81bb/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261226-735345d9"><img src="/img/735345d9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 혀 지도는 오해, 맛은 혀·코·입안의 합…간 맞추는 손잡이 열 개<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261208-d082c8c9"><img src="/img/d082c8c9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">가스보일러 &#x27;계속 켜야 절약&#x27;은 틀려…해외 실험선 낮출수록 덜 써<span class="rc">생활정보·비교순위 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261211-00e39eba"><img src="/img/00e39eba/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">리듬을 탄다는 것, 운동과 일과 일상을 바꾸는 박자의 힘<span class="rc">생활정보·비교순위 · 2026-12-11</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

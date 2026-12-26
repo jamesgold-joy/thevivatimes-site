@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261226-3c2f81bb">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261226-3c2f81bb">
+<meta property="og:title" content="① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="얼룩은 지워지는 원리에 따라 여섯 갈래로 나뉘고, 지우는 힘은 세제의 화학 작용·온도·기계 작용·시간 넷이다. 어느 갈래인지 먼저 가린 뒤 덜어 내고, 기름을 먼저 풀고 색은 나중에 빼는 차례가 얼룩 지우기의 뼈대다. 염소계 표백제는 어떤 경우에도 산성 세제나 암모니아">
+<meta property="og:description" content="얼룩은 지워지는 원리에 따라 여섯 갈래로 나뉘고, 지우는 힘은 세제의 화학 작용·온도·기계 작용·시간 넷이다. 어느 갈래인지 먼저 가린 뒤 덜어 내고, 기름을 먼저 풀고 색은 나중에 빼는 차례가 얼룩 지우기의 뼈대다. 염소계 표백제는 어떤 경우에도 산성 세제나 암모니아">
+<meta property="og:image" content="https://thevivatimes.com/img/3c2f81bb/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3c2f81bb/01.jpg">
+<meta name="twitter:title" content="① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T15:38:00+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에", "description": "얼룩은 지워지는 원리에 따라 여섯 갈래로 나뉘고, 지우는 힘은 세제의 화학 작용·온도·기계 작용·시간 넷이다. 어느 갈래인지 먼저 가린 뒤 덜어 내고, 기름을 먼저 풀고 색은 나중에 빼는 차례가 얼룩 지우기의 뼈대다. 염소계 표백제는 어떤 경우에도 산성 세제나 암모니아", "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T15:38:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261226-3c2f81bb"}, "url": "https://thevivatimes.com/posts/2026/20261226-3c2f81bb", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 6324, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3c2f81bb/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "세탁의 원리: 얼룩은 이렇게 지워진다", "url": "https://thevivatimes.com/series/세탁의-원리/"}, "position": 1}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "세탁의 원리: 얼룩은 이렇게 지워진다", "item": "https://thevivatimes.com/series/세탁의-원리/"}, {"@type": "ListItem", "position": 4, "name": "① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에", "item": "https://thevivatimes.com/posts/2026/20261226-3c2f81bb"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/세탁의-원리/">세탁의 원리: 얼룩은 이렇게 지워진다</a> › ① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261226-3c2f81bb</p><p class="series"><a href="/series/세탁의-원리/">세탁의 원리: 얼룩은 이렇게 지워진다</a> · 1편 / 전체 30편</p><h1>① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 26일 · 약 13분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb&amp;text=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb&amp;title=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90&amp;body=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">얼룩은 지워지는 원리에 따라 여섯 갈래로 나뉘고, 지우는 힘은 세제의 화학 작용·온도·기계 작용·시간 넷이다. 어느 갈래인지 먼저 가린 뒤 덜어 내고, 기름을 먼저 풀고 색은 나중에 빼는 차례가 얼룩 지우기의 뼈대다. 염소계 표백제는 어떤 경우에도 산성 세제나 암모니아와 섞지 않는다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">찌개 국물 튄 셔츠, 세제만 더 넣으면 될까</a></li><li><a href="#s2">지우는 힘 넷, 왜 서로 메워야 하나</a></li><li><a href="#s3">도구 상자에는 무엇이 들었나, 아홉 가지</a></li><li><a href="#s4">1959년의 네 힘, 1996년의 얼룩 갈래</a></li><li><a href="#s5">대학과 시험기관은 얼룩을 어떻게 나누나</a></li><li><a href="#s6">섞지 말 것과 손대는 순서 여덟 가지</a></li><li><a href="#s7">복합 얼룩은 어떻게 푸나, 응용 셋과 지도의 한계</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 얼룩이 여섯 갈래 가운데 어디에 드는지 가리고, 덜어 낸 뒤 기름을 먼저 풀고 색은 나중에 뺀다.</li><li>염소계 표백제를 산성 세제·식초·암모니아와 섞으면 해로운 기체가 나온다. 표백제는 창을 열고 장갑을 끼고 쓴다.</li><li>여섯 갈래는 물에 녹는 것, 기름, 단백질, 탄닌과 색소, 입자와 무기물, 염료와 끈적이는 것이다.</li><li>지우는 힘 넷은 서로 메운다. 온도를 낮추면 시간을 늘려야 한다.</li><li>정체를 모르는 얼룩은 찬물부터 쓰고, 얼룩이 남은 옷은 건조기에 넣거나 다리지 않는다. 열이 얼룩을 굳힌다.</li><li>양모·실크에는 효소와 염소계 표백제를, 아세테이트 옷감에는 아세톤(매니큐어 제거제 성분)을 쓰지 않는다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>탄닌</b>: 차·커피·포도주·과일에 든 떫은맛 나는 식물 성분으로, 옷에 색 얼룩을 남긴다.</li><li><b>효소</b>: 단백질·녹말·지방 같은 큰 분자를 잘게 끊는 물질로, 세제와 얼룩 제거제에 들어간다.</li><li><b>산소계 표백제</b>: 물에 녹으면 과산화수소를 내어 색을 지우는 표백제로, 과탄산소다가 여기에 든다.</li><li><b>염소계 표백제</b>: 차아염소산나트륨을 녹인 표백제로 흔히 락스라 부른다. 산소계보다 세지만 옷감과 색이 상할 수 있다.</li></ul></div>
+<figure><img alt="① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에" height="900" loading="lazy" src="/img/3c2f81bb/01.jpg" width="1200"/><figcaption>대야에서 흰 천을 빠는 손 (Prácticas Intraescolares 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">찌개 국물 튄 셔츠, 세제만 더 넣으면 될까</h2><p>흰 셔츠에 김치찌개 국물이 튀었다. 급한 마음에 휴지로 문지르고, 집에 와서는 뜨거운 물에 세제를 듬뿍 풀어 비벼 빤다. 흔한 대처지만 문지르면 얼룩이 번지고, 뜨거운 물은 성분에 따라 얼룩을 굳힌다.</p><p>얼룩 지우기의 뼈대는 한 줄이다. 갈래를 가리고, 덜어 낸 뒤, 기름을 먼저 풀고 색은 나중에 뺀다.</p><p>세제 하나가 모든 얼룩에 고루 강하지는 않다. 한국소비자원은 2026년 8월 19일 캡슐형 세탁세제 8개 제품의 시험 결과를 발표하면서 세척 성능이 오염 종류와 제품에 따라 달랐다고 밝혔다. 피지(피부에서 나오는 기름) 오염과 붉은 고추 색소 오염에서는 '우수' 평가를 받은 제품이 없었다. 캡슐이 녹는 속도도 8℃ 냉수에서는 25℃ 상온수보다 2배가량 느렸다.</p>
+<h2 id="s2">지우는 힘 넷, 왜 서로 메워야 하나</h2><p>세탁은 물속에서 옷감의 때를 떼어 내는 일이다. 크로아티아 자그레브대 섬유공학부 연구진은 2021년 학술지 「폴리머스」 논문에서 이 일을 좌우하는 요소로 온도, 시간, 기계 작용, 화학 작용 넷을 들었다. 기계 작용은 문지르고 흔드는 힘이다. 물은 녹는 때를 녹이고 녹지 않는 때는 잘게 흩어 싣고 나가는 바탕이다.</p><p>네 힘은 한 원을 나눠 가진 네 조각과 같다. 한 조각이 줄면 다른 조각이 커져야 원이 찬다. 찬물로 빨면 시간을 늘리거나 세제의 힘을 키워야 하는 까닭이다. 독일 라인발 응용과학대 연구진의 2022년 총설(여러 연구를 모아 정리한 논문)도 낮춘 온도는 세탁 시간을 늘려 어느 정도 메울 수 있다고 정리했다.</p><p>힘을 키우면 옷도 힘을 받는다. 한국소비자원이 2024년 4월 내놓은 표백제 시험 결과를 보면, 표백제를 넣어 25℃로 빨았을 때는 염색 천의 색이 그대로였지만 표백제를 푼 40℃ 물에 30분 담갔을 때는 11개 제품 모두에서 색이 변했다.</p>
+<figure><img alt="① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에" height="797" loading="lazy" src="/img/3c2f81bb/02.jpg" width="1200"/><figcaption>가루 세탁세제에 놓인 계량컵 (Uncy 촬영, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s3">도구 상자에는 무엇이 들었나, 아홉 가지</h2><p>화학 작용을 맡는 도구는 여럿이다. 미국 뉴멕시코 주립대 확장센터(주립대가 연구 성과를 주민에게 전하는 기관)는 2012년 고친 안내서에서 가정용 세정제의 성분을 산, 알칼리, 표백제, 세제, 용제 등으로 나눴다. 녹은 보통 세탁으로 빠지지 않아 산이 필요하고, 기름때는 세제와 알칼리가 맡는다.</p><p>여기에 대학 얼룩 지침에 나오는 효소와 흡착 가루, 긁기·얼리기 같은 물리적 방법, 그리고 물을 더하면 도구는 아홉 가지다.</p>
+<ul><li>물: 녹는 얼룩을 녹이고 다른 도구를 실어 나르는 바탕</li><li>계면활성제: 기름때를 물로 떼어 내는 세제의 핵심 성분</li><li>알칼리(베이킹소다·탄산소다): 음식 때와 기름때 제거</li><li>산(구연산·식초): 녹과 물때 같은 무기물 제거</li><li>표백(산소계·염소계): 남은 색 지우기</li><li>효소: 단백질·녹말·지방 분해</li><li>용제(알코올·아세톤): 잉크와 기름 녹이기</li><li>흡착 가루: 활석 가루처럼 기름을 빨아들이는 가루</li><li>물리적 방법: 긁기, 얼려서 떼기, 열로 녹여 옮기기</li></ul>
+<h2 id="s4">1959년의 네 힘, 1996년의 얼룩 갈래</h2><p>네 요소를 하나의 체계로 묶은 사람은 헤르베르트 지너 박사다. 자그레브대 논문은 그 해를 1959년으로 적었고, 라인발 응용과학대 총설은 지너가 1960년에 낸 책을 근거로 든다. 이 틀은 그의 이름을 따 '지너의 원'으로 불린다.</p><p>얼룩을 갈래로 나누는 표는 미국 주립대 확장센터들이 다듬었다. 켄터키대 확장센터는 1996년 지침에 아이오와 주립대의 표를 고쳐 실으면서 얼룩을 단백질, 탄닌, 기름, 염료, 복합 다섯 가지로 나눴고, 아이오와 주립대는 2022년 12월 안내문에서도 같은 갈래를 썼다.</p><p>지침도 낡는다. 일리노이대 확장센터는 섬유가 많이 달라졌는데 내용을 자신 있게 고칠 전문성이 없다며 얼룩 안내 사이트를 닫았다. 오래된 요령일수록 안 보이는 곳 시험이 필요하다.</p>
+<h2 id="s5">대학과 시험기관은 얼룩을 어떻게 나누나</h2><p>나누는 방식은 기관마다 달라도 뼈대는 같다. 미국 대학들은 다섯 갈래로 나누고, 자그레브대 연구진은 세탁 시험에 쓰는 오염 천(일부러 때를 묻힌 천)을 안료(색 가루)와 기름, 탄닌, 단백질 세 무리로 나눈다. 한국소비자원도 피지, 혈액, 잉크, 붉은 고추 색소 오염을 따로 시험한다. 이 연재의 여섯 갈래는 이를 지워지는 원리에 따라 다시 묶고, 물에 녹는 것과 흙·녹 같은 입자와 무기물을 따로 세운 것이다.</p><p>갈래마다 통하는 요소도 다르다. 자그레브대 논문에 따르면 탄닌 얼룩은 표백제가, 단백질 얼룩은 단백질 분해 효소가 지운다. 켄터키대 지침은 단백질 얼룩에 뜨거운 물을 먼저 쓰면 단백질이 익어 섬유 사이에서 굳는다고 설명한다. 속설도 이 기준으로 가린다.</p>
+<ul><li>‘얼룩에는 뜨거운 물이 좋다’ → 조건부로 맞다. 기름·탄닌 얼룩에는 옷감이 견디는 한 맞고, 단백질 얼룩과 정체 모를 얼룩에는 틀리다.</li><li>‘비누로 문지르면 빠진다’ → 조건부로 맞다. 고형 비누는 빨기 전 처리에 쓰이지만, 천연 비누는 탄닌 얼룩을 더 지우기 어렵게 하고 세게 문지르면 번진다.</li><li>‘식초와 베이킹소다를 섞으면 더 세다’ → 근거가 부족하다. 한국소비자원은 산성과 알칼리성 세정제를 섞으면 제 기능이 떨어질 수 있다고 안내한다.</li><li>‘표백제면 다 하얘진다’ → 틀리다. 녹 얼룩은 염소계 표백제를 만나면 영영 남는다.</li></ul>
+<h3>얼룩 여섯 갈래 지도</h3><table><tr><th>갈래</th><th>보기</th><th>지우는 요소</th><th>하면 안 되는 것</th></tr><tr><td>물에 녹는 것</td><td>설탕물, 소금기, 색 없는 맑은 음료</td><td>물</td><td>마를 때까지 두기</td></tr><tr><td>기름</td><td>식용유, 피지, 화장품</td><td>세제(계면활성제), 따뜻한 물, 흡착 가루, 용제</td><td>물만으로 문지르기</td></tr><tr><td>단백질</td><td>피, 달걀, 우유, 아이스크림</td><td>찬물, 효소</td><td>뜨거운 물, 다림질</td></tr><tr><td>탄닌과 색소</td><td>커피, 차, 포도주, 과일</td><td>세제로 씻은 뒤 표백</td><td>비누로 문지르기</td></tr><tr><td>입자와 무기물</td><td>흙, 녹, 물때</td><td>말려서 털기, 세제, 산(녹·물때)</td><td>젖은 채 문지르기</td></tr><tr><td>염료와 끈적이는 것</td><td>잉크, 페인트, 껌, 접착제</td><td>용제(알코올·아세톤), 얼리기, 열로 옮기기</td><td>옷감을 녹이는 용제</td></tr></table>
+<figure><img alt="① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에" height="676" loading="lazy" src="/img/3c2f81bb/03.jpg" width="1200"/><figcaption>바람에 마르는 빨랫줄의 빨래 (Ciscofriend 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s6">섞지 말 것과 손대는 순서 여덟 가지</h2><p>미국 독성물질·질병등록청에 따르면 염소계 표백제에 산성 세제 같은 산이 섞이면 염소 가스가, 암모니아가 섞이면 클로라민 같은 매우 해로운 기체가 나온다. 식초도 산이다. 표백제를 쓸 때는 창을 열고 장갑을 낀다.</p><p>옷감의 한계는 세탁 라벨(취급 표시)에서 먼저 확인한다. 효소는 단백질을 분해하므로 양모와 실크에 쓰지 않는다. 염소계 표백제는 양모·실크·스판덱스에, 아세톤은 아세테이트에 쓰지 않는다. 가죽과 스웨이드, 드라이클리닝 표시가 붙은 옷은 세탁소에 맡긴다.</p><p>순서는 갈래를 가렸든 못 가렸든 같다. 켄터키대·아이오와 주립대·텍사스 A&amp;M 확장센터 지침에 나오는 요령을 차례로 놓으면 여덟 가지다.</p>
+<ul><li>빨리 손대기: 시간과 열이 얼룩을 굳히기 전에 처리</li><li>덜어 내기: 덩어리는 긁고 물기는 마른 천으로 눌러 흡수</li><li>찬물부터: 정체 모를 얼룩에 뜨거운 물은 금물</li><li>뒤에서 밀어내기: 얼룩 뒷면에서 처리해 옷감 밖으로 내보내기</li><li>안 보이는 곳 시험: 솔기나 밑단에서 색과 옷감이 견디는지 확인</li><li>약한 것부터: 찬물, 세제, 산소계 표백제 순으로 올리고 염소계는 마지막</li><li>마르기 전 확인: 얼룩이 남았으면 건조기와 다리미를 피하고 다시 처리</li><li>섞지 않기: 한 가지를 쓰고 충분히 헹군 뒤 다음 것 사용</li></ul>
+<h2 id="s7">복합 얼룩은 어떻게 푸나, 응용 셋과 지도의 한계</h2><p>실제 얼룩은 두 갈래 이상이 섞인 복합 얼룩이 많다. 갈래로 나눠 차례를 정하면 처음 보는 얼룩도 풀 길이 보인다. 김치찌개 국물은 기름과 붉은 고추 색소다. 켄터키대 지침이 케첩 같은 복합 얼룩에 권하는 차례를 그대로 쓴다. 액체 세탁세제 원액을 발라 살살 문질러 기름부터 풀고, 남은 색은 산소계 표백제로 뺀다. 립스틱은 기름·왁스와 안료다. 용제로 기름과 왁스를 녹이고 세제로 씻은 뒤 색을 뺀다. 목깃 때는 피지와 먼지다. 세제 원액을 문질러 넣고 옷감이 견디는 한 뜨거운 물로 빤다.</p><p>이 지도로 안 되는 경우도 있다. 건조기나 다리미의 열로 굳은 얼룩, 마른 수성 페인트, 일부 유성 펜 잉크는 집에서 지우기 어렵다. 켄터키대 지침도 어떤 얼룩은 끝내 지워지지 않는다고 적었다. 더 센 것을 거듭 쓰면 옷감이 상할 수 있으니, 이럴 때는 세탁소에 맡긴다.</p><p>이 연재는 도구, 얼룩, 물건, 세탁의 흐름 순으로 30편에 걸쳐 이 지도를 채운다. 2편은 물과 세제, 곧 계면활성제가 기름을 섬유에서 떼어 내는 원리다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>묻은 지 오래된 얼룩도 지워지나요?</h3><p>새 얼룩보다 어렵다. 아이오와 주립대는 묻은 지 24시간이 넘은 얼룩보다 새 얼룩이 훨씬 쉽게 빠진다고 안내한다. 켄터키대 지침은 오래된 탄닌 얼룩에는 표백이 필요할 수 있다고 적었다.</p><h3>산소계 표백제와 염소계 표백제를 함께 쓰면 더 잘 지워지나요?</h3><p>아니다. 한국소비자원은 두 가지가 섞이면 격렬한 반응이 일어나거나 염소 가스가 생길 수 있다고 경고한다. 2024년 4월 발표에서는 의류용 표백제 11개 가운데 3개에 이 주의 문구가 없었다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>최근에 묻힌 얼룩 하나를 떠올리면 여섯 갈래 가운데 어디에 드는가?</li><li>집에 있는 세제와 표백제 가운데 함께 쓰면 안 되는 조합은 무엇인가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://korea.kr/briefing/policyBriefingView.do?newsId=156774819" rel="nofollow">정책브리핑(한국소비자원 브리핑), 「캡슐형 세탁세제 8종 품질 비교정보 제공」, 2026-08-19</a></li><li><a href="https://www.kca.go.kr/webzine/board/view?menuId=MENU00307&amp;linkId=671&amp;div=kca_2404" rel="nofollow">한국소비자원 「소비자시대」, 「의류용 표백제 11개 제품 비교, 성능·안전성 등 차이 있어」, 2024-04</a></li><li><a href="https://www.kca.go.kr/webzine/board/view?menuId=MENU00307&amp;linkId=36&amp;div=kca_1904" rel="nofollow">한국소비자원 「소비자시대」, 「욕실세정제, 락스와 함께 쓰면 위험」, 2019-04</a></li><li><a href="https://publications.ca.uky.edu/files/fcs2840.pdf" rel="nofollow">미국 켄터키대 협동확장센터, 「Stain Removal for Washable Fabrics (FCS2-840)」, 1996-12</a></li><li><a href="https://blogs.extension.iastate.edu/answerline/2022/12/13/holiday-stains/" rel="nofollow">미국 아이오와 주립대 확장센터 앤서라인, 「Holiday Stains」, 2022-12-13</a></li><li><a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/Quick-Stain-Removal-Guide.pdf" rel="nofollow">미국 텍사스 A&amp;M 애그리라이프 확장센터, 「Quick Stain Removal Guide (L-5199)」, 1998-03</a></li><li><a href="https://site.extension.uga.edu/textiles/care/stain-removal/remove-stains-from-grease-automotive-cooling-vaseline/" rel="nofollow">미국 조지아대 확장센터, 「Remove Stains From Grease (Automotive, Cooling, Vaseline)」, 2026-12-26</a></li><li><a href="https://site.extension.uga.edu/textiles/care/stain-removal/remove-stains-from-candle-wax-paraffin/" rel="nofollow">미국 조지아대 확장센터, 「Remove Stains From Candle Wax, Paraffin」, 2026-12-26</a></li><li><a href="https://pubs.nmsu.edu/_g/G304/" rel="nofollow">미국 뉴멕시코 주립대 확장센터, 「Selection and Use of Home Cleaning Products (Guide G-304)」, 2012-09</a></li><li><a href="https://doi.org/10.3390/polym13071174" rel="nofollow">Višić·Pušić·Čurlin, 「폴리머스(Polymers)」, 「Carboxymethyl Cellulose and Carboxymethyl Starch as Surface Modifiers and Greying Inhibitors in Washing of Cotton Fabrics」, 2021-04-06</a></li><li><a href="https://doi.org/10.3390/pathogens11090993" rel="nofollow">Merettig·Bockmühl, 「패서전스(Pathogens)」, 「Virucidal Efficacy of Laundering」, 2022-08-31</a></li><li><a href="https://www.atsdr.cdc.gov/toxprofiles/tp172-c1.pdf" rel="nofollow">미국 독성물질·질병등록청(ATSDR), 「Toxicological Profile for Chlorine: Public Health Statement」, 2010-11</a></li><li><a href="https://extension.illinois.edu/stain-solutions" rel="nofollow">미국 일리노이대 확장센터, 「We have discontinued our stain solution website」, 2026-12-26</a></li></ul>
+<p class="src">최종 확인 2026-12-26. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#세탁의원리 #얼룩제거 #얼룩지도 #빨래 #세제 #표백제 #지너의원 #생활과학</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb&amp;text=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb&amp;title=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90&amp;body=%E2%91%A0%20%EC%96%BC%EB%A3%A9%EC%9D%80%20%EC%97%AC%EC%84%AF%20%EA%B0%88%EB%9E%98%2C%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%ED%9E%98%EC%9D%80%20%EB%84%B7%E2%80%A6%EA%B8%B0%EB%A6%84%20%EB%A8%BC%EC%A0%80%20%ED%92%80%EA%B3%A0%20%EC%83%89%EC%9D%80%20%EB%82%98%EC%A4%91%EC%97%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-3c2f81bb">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><span></span><span></span></div><aside class="series-box"><strong><a href="/series/세탁의-원리/">세탁의 원리: 얼룩은 이렇게 지워진다</a></strong> 전체 30편 중 1편<ol class="eps" start="1"><li><strong><a href="/posts/2026/20261226-3c2f81bb">1편 · ① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/세탁의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261226-735345d9"><img src="/img/735345d9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 혀 지도는 오해, 맛은 혀·코·입안의 합…간 맞추는 손잡이 열 개<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261211-a6fd4f4b"><img src="/img/a6fd4f4b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">우리가 어떤 사람을 &#x27;안다&#x27;는 것은<span class="rc">생활정보·비교순위 · 2026-12-11</span></span></a></li><li><a href="/posts/2026/20261206-bef3b74d"><img src="/img/bef3b74d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">식초물 농약 세척은 조건부로 맞아… 시험마다 맹물보다 낫기도 같기도<span class="rc">생활정보·비교순위 · 2026-12-06</span></span></a></li><li><a href="/posts/2026/20261211-00e39eba"><img src="/img/00e39eba/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">리듬을 탄다는 것, 운동과 일과 일상을 바꾸는 박자의 힘<span class="rc">생활정보·비교순위 · 2026-12-11</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
