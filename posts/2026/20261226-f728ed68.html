@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261226-f728ed68">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261226-f728ed68">
+<meta property="og:title" content="조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="조국은 조국혁신당 혁신정책연구원장이다. 법학 교수, 청와대 민정수석, 법무부 장관을 거쳐 당을 만들었고, 유죄 확정과 특별사면·복권을 겪었다. 지금은 국회 밖에서 조희대 대법원장 탄핵 국면에 의견을 내고 있다. 이 글의 핵심 12월 25일 조국 원장은 탄핵 반대 여론이">
+<meta property="og:description" content="조국은 조국혁신당 혁신정책연구원장이다. 법학 교수, 청와대 민정수석, 법무부 장관을 거쳐 당을 만들었고, 유죄 확정과 특별사면·복권을 겪었다. 지금은 국회 밖에서 조희대 대법원장 탄핵 국면에 의견을 내고 있다. 이 글의 핵심 12월 25일 조국 원장은 탄핵 반대 여론이">
+<meta property="og:image" content="https://thevivatimes.com/img/f728ed68/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/f728ed68/photo-frame.jpg">
+<meta name="twitter:title" content="조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T18:59:28+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길", "description": "조국은 조국혁신당 혁신정책연구원장이다. 법학 교수, 청와대 민정수석, 법무부 장관을 거쳐 당을 만들었고, 유죄 확정과 특별사면·복권을 겪었다. 지금은 국회 밖에서 조희대 대법원장 탄핵 국면에 의견을 내고 있다. 이 글의 핵심 12월 25일 조국 원장은 탄핵 반대 여론이", "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T18:59:28+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261226-f728ed68"}, "url": "https://thevivatimes.com/posts/2026/20261226-f728ed68", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3895, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/f728ed68/photo.jpg", "width": 480, "height": 673}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길", "item": "https://thevivatimes.com/posts/2026/20261226-f728ed68"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261226-f728ed68</p><h1>조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 26일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68&amp;text=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68&amp;title=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8&amp;body=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2017년 5월 청와대 민정수석 시절의 조국" height="673" src="/img/f728ed68/photo.jpg" width="480"/><figcaption>2017년 5월 청와대 민정수석 시절의 조국<br/>사진: 대한민국 청와대 · <a href="https://commons.wikimedia.org/wiki/File:Jo_Guk_(2017-05).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://www.kogl.or.kr/info/license.do" rel="nofollow noopener" target="_blank">KOGL Type 1</a></figcaption></figure>
+<p class="lead">조국은 조국혁신당 혁신정책연구원장이다. 법학 교수, 청와대 민정수석, 법무부 장관을 거쳐 당을 만들었고, 유죄 확정과 특별사면·복권을 겪었다. 지금은 국회 밖에서 조희대 대법원장 탄핵 국면에 의견을 내고 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">12월에 조국 원장은 무슨 말을 했나</a></li><li><a href="#s2">지금 맡은 자리는 무엇을 하는 곳인가</a></li><li><a href="#s3">법학 교수에서 당 대표까지 어떻게 왔나</a></li><li><a href="#s4">유죄 확정과 사면은 어떻게 진행됐나</a></li><li><a href="#s5">복귀 뒤 성적표와 남은 숙제는</a></li><li><a href="#s6">어떤 방식으로 의견을 내나</a></li><li><a href="#s7">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>12월 25일 조국 원장은 탄핵 반대 여론이 한준호 행정안전부 장관 임명과 맞물려 커졌다고 썼다(동아일보 전달).</li><li>법학 교수에서 민정수석·법무부 장관을 거쳐 2024년 조국혁신당을 만들었다.</li><li>2024년 12월 징역 2년이 확정됐고, 2025년 8월 특별사면·복권을 받았다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>탄핵소추</b>: 국회가 고위 공직자의 파면 여부를 가려 달라고 헌법재판소에 넘기는 절차다.</li><li><b>법원행정처</b>: 법원의 인사와 예산 같은 사법행정을 맡는 대법원 소속 조직이다.</li><li><b>특별사면·복권</b>: 대통령이 특정인의 형 집행을 면제하고 제한된 자격을 되살리는 조치다.</li></ul></div>
+<h2 id="s1">12월에 조국 원장은 무슨 말을 했나</h2><p>조국 조국혁신당 혁신정책연구원장은 12월 25일 페이스북에 조희대 대법원장 탄핵 반대 의견이 한준호 행정안전부 장관 임명과 맞물려 커졌고 현재 여론은 나쁘다고 적었다. 나쁜 여론의 '진짜 원인'을 찾아 해소해야 한다고도 했다. 더불어민주당 안에서 탄핵소추를 철회하자는 의원이 나오는 것에는 "비겁 그 자체"라고 비판했다(본인 페이스북, 동아일보가 전한 내용). 이 글을 두고는 대통령에게 장관 경질을 요구한 것이라는 해석이 나왔다고 같은 신문은 전했다.</p><p>앞서 21일에는 민주당 의원 세 사람의 이름을 들어 "개혁의 때를 놓친 데 대한 성찰은 없이" 책임부터 따진다고 지적했고, 조국혁신당이 탄핵과 사법개혁 방안을 내놓은 지 1년이 넘었다고 주장했다(본인 페이스북).</p>
+<h2 id="s2">지금 맡은 자리는 무엇을 하는 곳인가</h2><p>혁신정책연구원은 당의 정책을 연구하는 기관이다. 당은 7월 27일 조 원장을 지명하며 '사회투자 골든룰' 같은 정책 대안 설계에 주력할 것이라고 설명했다(뉴데일리). 국회의원이 아니어서 법안 표결에는 참여하지 않고, 정책 제안과 공개 발언으로 영향을 미친다.</p><p>그가 최근 가장 자주 다루는 주제는 사법제도다. 23일에는 헌법재판소가 재판소원(법원 판결을 헌법재판소에 다투는 제도) 1·2호를 모두 인용한 것을 사법개혁의 성과라고 평가했다(본인 페이스북). 12일에는 탄핵이 어떻게 결론 나든 법원행정처를 폐지하고 사법행정위원회를 설치하는 일정표가 필요하다고 주장했다(주간경향).</p>
+<h2 id="s3">법학 교수에서 당 대표까지 어떻게 왔나</h2><p>첫 장면은 강단과 시민단체다. 1965년 부산에서 태어난 그는 혜광고와 서울대 법대를 졸업하고 미국 캘리포니아대 버클리 로스쿨에서 법학 석·박사 학위를 받았다. 울산대와 동국대, 서울대에서 법을 가르쳤다. 참여연대 사법감시센터에서 활동했고 국가인권위원회 위원과 대법원 양형위원회 위원을 지냈다(법률신문).</p><p>둘째는 청와대와 법무부다. 문재인 정부 초대 민정수석으로 검찰개혁을 맡았고 2019년 9월 법무부 장관에 취임했다. 가족을 둘러싼 수사가 이어지자 10월 14일, 임명 35일 만에 스스로 물러났다(뉴시스).</p><p>셋째는 창당이다. 2024년 총선을 앞두고 조국혁신당을 만들어 비례대표 12석을 얻었고 본인도 의원이 됐다(주간경향).</p>
+<h3>조국 원장 생애 연표</h3><table><tr><th>시점</th><th>일</th></tr><tr><td>1965</td><td>부산 출생</td></tr><tr><td>2019년 9월</td><td>법무부 장관 취임</td></tr><tr><td>2019년 10월</td><td>장관직 자진 사퇴</td></tr><tr><td>2024년 4월</td><td>조국혁신당 비례대표 12석, 국회의원 당선</td></tr><tr><td>2024년 12월</td><td>징역 2년 확정, 의원직 상실</td></tr><tr><td>2025년 8월</td><td>특별사면·복권</td></tr><tr><td>2025년 11월</td><td>당 대표 재선출</td></tr><tr><td>2026년 6월</td><td>평택을 재선거 낙선, 대표 사퇴</td></tr><tr><td>2026년 7월</td><td>혁신정책연구원장 지명</td></tr></table>
+<h2 id="s4">유죄 확정과 사면은 어떻게 진행됐나</h2><p>그는 자녀 입시비리와 청와대 감찰 무마 등의 혐의로 2019년 12월 기소됐다. 대법원 3부는 2024년 12월 12일 징역 2년을 선고한 원심을 확정했고, 그는 의원직과 당 대표직을 잃었다(주간경향). 선고 당일 그는 "법원의 사실 판단과 법리 적용에 하고 싶은 말은 있으나 접어두겠다"고 말했다(경향신문).</p><p>2025년 8월 11일 법무부가 발표한 광복절 특별사면에서 사면·복권됐고, 15일 0시 서울남부교도소에서 나왔다. 그는 사면과 석방이 검찰권 오남용이 끝나는 상징적 장면의 하나로 기억될 것이라고 말했다(경향신문). 국민의힘은 "최악의 정치 사면"이라고 비판했다(뉴시스).</p>
+<h2 id="s5">복귀 뒤 성적표와 남은 숙제는</h2><p>2025년 11월 23일 그는 단독 후보로 당 대표에 다시 선출됐다. 찬성률은 98.6%였다(경향신문). 그러나 2026년 6월 3일 경기 평택을 국회의원 재선거에서는 유의동 국민의힘 후보, 김용남 민주당 후보에 이어 3위에 그쳤고, 다음 날 책임을 지고 대표직에서 물러났다(뉴시스).</p><p>강점은 당을 직접 만들고 사법개혁 의제를 이어 온 이력이다. 숙제는 유죄 전력을 둘러싼 평가, 원내 자리가 없는 상황, 민주당과의 견해차다.</p>
+<h2 id="s6">어떤 방식으로 의견을 내나</h2><p>그는 긴 글과 도표를 페이스북에 직접 올리는 방식을 자주 쓴다. 24일에는 탄핵 찬반 여론의 흐름을 주요 사건과 묶은 도표를 올려 시기별 변화를 살펴보라고 권했다(본인 페이스북). 20일에는 탄핵에 반대하는 대학생들의 선언을 존중한다면서도, 듣는 것과 물러서는 것은 다른 문제라고 썼다(주간경향).</p><p>그의 발언은 확인된 일정과 결정, 본인의 주장, 다른 쪽의 해석을 나눠 읽으면 쉽다. 장관 경질 요구라는 풀이는 해석에 해당한다.</p>
+<h2 id="s7">앞으로 무엇을 지켜봐야 하나</h2><p>가장 가까운 지점은 헌법재판소의 탄핵심판이다. 그는 25일 글에서 내년 봄까지 이어질 심판 절차에서 탄핵의 정당성과 필요성을 국민에게 하나하나 알려야 한다고 했다(동아일보 전달). 법원행정처 폐지 논의가 국회에서 일정표로 나오는지도 볼 대목이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>조국 원장은 지금 국회의원인가요?</h3><p>아니다. 2024년 12월 유죄 확정으로 의원직을 잃었고, 2026년 6월 평택을 재선거에서 낙선했다.</p><h3>조국 원장의 출생지와 학력은 어떻게 되나요?</h3><p>1965년 부산에서 태어나 혜광고와 서울대 법대를 졸업하고 버클리 로스쿨에서 법학 석·박사 학위를 받았다.</p><h3>지금 직함은 무엇인가요?</h3><p>조국혁신당 혁신정책연구원장이다. 2026년 7월 27일 신장식 대표가 지명했다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>탄핵을 둘러싼 여론과 헌법 절차는 어떻게 함께 살펴야 할까?</li><li>유죄가 확정된 뒤 사면받은 정치인의 활동을 평가할 때 무엇을 기준으로 삼아야 할까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.facebook.com/kukcho/posts/pfbid0NEUTZ8LGPD4vLwpjKXsxN7E9q4d5gtx1wxcej34sEWBHjTYnhNBqtYgfBapbgwgpl" rel="nofollow">조국 원장 페이스북(2026-12-21), 「더불어민주당 이언주 의원은 탄핵 기각 가능성을」, 2026-12-21</a></li><li><a href="https://www.facebook.com/kukcho/posts/pfbid0261X2QUzpH8ULXb8qvoDqHdrJSh8tHLPqNLvVwhJZ7KpfgRKTVCMSug58zn2YzFnwl" rel="nofollow">조국 원장 페이스북(2026-12-23), 「사법개혁의 일환으로 도입된 재판소원」, 2026-12-23</a></li><li><a href="https://www.facebook.com/kukcho/posts/pfbid0frnkZ4mT1hoRSFCEtkxLcB1UaFmhVoJ71J5Ja18QiZJsikRykYKHb4Kn38hJBwNXl" rel="nofollow">조국 원장 페이스북(2026-12-24), 「조희대 탄핵 찬반 여론조사 도해표」, 2026-12-24</a></li><li><a href="https://www.donga.com/news/Politics/article/all/20261225/135267606/1" rel="nofollow">동아일보, 「與 이건태 탄핵 철회? 정치 공세, 조국 비겁 그 자체」, 2026-12-25</a></li><li><a href="https://weekly.khan.co.kr/article/202612121353001" rel="nofollow">주간경향, 「헌재 어떤 결론 내든 법원행정처 그대로라면 실패」, 2026-12-12</a></li><li><a href="https://weekly.khan.co.kr/article/202612201139001" rel="nofollow">주간경향, 「조국, 대학생들 탄핵 반대 여론에 대한 입장」, 2026-12-20</a></li><li><a href="https://www.lawtimes.co.kr/news/154974" rel="nofollow">법률신문, 「법무부 장관 후보자 지명과 약력」, 2019-08-09</a></li><li><a href="https://mobile.newsis.com/view/NISX20191014_0000798244" rel="nofollow">뉴시스, 「조국, 취임 35일 만에 자진 사퇴」, 2019-10-14</a></li><li><a href="https://weekly.khan.co.kr/article/202412121200031" rel="nofollow">주간경향, 「조국 징역 2년 확정」, 2024-12-12</a></li><li><a href="https://www.khan.co.kr/article/202508150031001" rel="nofollow">경향신문, 「조국 전 대표 특별사면으로 출소」, 2025-08-15</a></li><li><a href="https://www.newsis.com/view/NISX20250811_0003286018" rel="nofollow">뉴시스, 「광복절 특별사면과 야당 반응」, 2025-08-11</a></li><li><a href="https://www.khan.co.kr/article/202511231610001/" rel="nofollow">경향신문, 「조국, 당 대표로 복귀」, 2025-11-23</a></li><li><a href="https://www.newdaily.co.kr/site/data/html/2026/07/27/2026072700271.html" rel="nofollow">뉴데일리, 「신장식 대표, 조국 혁신정책연구원장 지명」, 2026-07-27</a></li><li><a href="https://www.moj.go.kr/bbs/moj/182/597851/artclView.do" rel="nofollow">법무부 보도자료, 「2025년 제80주년 광복절 특별사면 실시」, 2025-08-11</a></li><li><a href="https://weekly.khan.co.kr/article/202404150600011" rel="nofollow">주간경향, 「조국혁신당의 앞날은」, 2024-04-15</a></li><li><a href="https://www.khan.co.kr/article/202412121400001" rel="nofollow">경향신문, 「조국, 선고 겸허히 받아들여 혁신당은 후퇴하지 않는다」, 2024-12-12</a></li><li><a href="https://mobile.newsis.com/view/NISX20260604_0003656914" rel="nofollow">뉴시스, 「조국, 재선거 낙선 책임지고 대표직 사퇴」, 2026-06-04</a></li></ul>
+<p class="src">최종 확인 2026-12-26. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#조국 #조국혁신당 #혁신정책연구원 #탄핵 #사법개혁 #재판소원 #법원행정처 #인물</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68&amp;text=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68&amp;title=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8&amp;body=%EC%A1%B0%EA%B5%AD%20%ED%98%81%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%2C%20%ED%83%84%ED%95%B5%20%EA%B5%AD%EB%A9%B4%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%8B%9C%20%EB%82%B8%20%EB%AA%A9%EC%86%8C%EB%A6%AC%EC%99%80%20%EA%B1%B8%EC%96%B4%EC%98%A8%20%EA%B8%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261226-f728ed68">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261212-036362e7"><img src="/img/036362e7/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한동훈 — 검사에서 법무장관·당대표를 거쳐 무소속 의원으로<span class="rc">인물의 스토리 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261208-175c3cc6"><img src="/img/175c3cc6/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">정점식 국민의힘 원내대표, 대법원장 탄핵 기각 땐 의원직 총사퇴 약속 요구<span class="rc">인물의 스토리 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261207-e7bdd4b8"><img src="/img/e7bdd4b8/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김민석 민주당 대표, 18년 야인 딛고 당권…당내 갈등·탄핵 시험대<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261214-23ebdc0b"><img src="/img/23ebdc0b/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">강유정 — 영화평론가에서 청와대 대변인, 그리고 문화체육관광부 장관으로<span class="rc">인물의 스토리 · 2026-12-14</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
