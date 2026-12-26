@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261227-a00cd9a1">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261227-a00cd9a1">
+<meta property="og:title" content="⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="성인을 오래 추적한 연구 90편을 모은 분석에서 사회적으로 고립된 사람의 사망 위험은 1.32배, 외로움을 느끼는 사람은 1.14배였다. 다만 모두 지켜보기만 한 관찰 연구여서, 건강이 나빠 사람을 덜 만나는 영향을 완전히 가려내지 못했다. 사람을 다시 이어 주면 실제">
+<meta property="og:description" content="성인을 오래 추적한 연구 90편을 모은 분석에서 사회적으로 고립된 사람의 사망 위험은 1.32배, 외로움을 느끼는 사람은 1.14배였다. 다만 모두 지켜보기만 한 관찰 연구여서, 건강이 나빠 사람을 덜 만나는 영향을 완전히 가려내지 못했다. 사람을 다시 이어 주면 실제">
+<meta property="og:image" content="https://thevivatimes.com/img/a00cd9a1/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/a00cd9a1/01.jpg">
+<meta name="twitter:title" content="⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배", "description": "성인을 오래 추적한 연구 90편을 모은 분석에서 사회적으로 고립된 사람의 사망 위험은 1.32배, 외로움을 느끼는 사람은 1.14배였다. 다만 모두 지켜보기만 한 관찰 연구여서, 건강이 나빠 사람을 덜 만나는 영향을 완전히 가려내지 못했다. 사람을 다시 이어 주면 실제", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-27T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261227-a00cd9a1"}, "url": "https://thevivatimes.com/posts/2026/20261227-a00cd9a1", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6330, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/a00cd9a1/01.jpg", "width": 1200, "height": 798}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 12}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배", "item": "https://thevivatimes.com/posts/2026/20261227-a00cd9a1"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261227-a00cd9a1</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 12편 / 전체 20편</p><h1>⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 27일 · 약 13분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1&amp;text=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1&amp;title=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0&amp;body=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">성인을 오래 추적한 연구 90편을 모은 분석에서 사회적으로 고립된 사람의 사망 위험은 1.32배, 외로움을 느끼는 사람은 1.14배였다. 다만 모두 지켜보기만 한 관찰 연구여서, 건강이 나빠 사람을 덜 만나는 영향을 완전히 가려내지 못했다. 사람을 다시 이어 주면 실제로 더 오래 사는지는 아직 확인되지 않았다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">혼자라는 것이 왜 건강 문제가 됐나</a></li><li><a href="#s2">하버드의 80년 추적은 무엇을 보여 줬나</a></li><li><a href="#s3">수십만, 수백만 명을 모은 분석은 무엇이라 말하나</a></li><li><a href="#s4">외로움이 몸을 망가뜨리는 것일까</a></li><li><a href="#s5">한국인은 얼마나 고립돼 있나</a></li><li><a href="#s6">관계를 늘리려면 무엇이 도움이 되나</a></li><li><a href="#s7">앞으로 확인할 것</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2023년 「네이처 인간행동」 분석(전향 연구 90편, 220만5199명)에서 사회적 고립의 사망 위험은 1.32배, 외로움은 1.14배였다.</li><li>영국 바이오뱅크 참가자 약 47만 명 분석에서는 생활습관·소득·우울 등을 함께 따지자 외로움과 사망의 연관이 사라졌고 고립의 연관은 남았다.</li><li>하버드 성인 발달 연구에서는 50세 때 관계에 가장 만족한 사람들이 80세에 가장 건강했다.</li><li>국가데이터처 2025년 사회조사에서 10명 중 4명은 평소 외롭다고 느꼈다.</li><li>노인 대상 시험에서 집단 치료와 인터넷 사용 교육은 외로움을 조금 줄였다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>사회적 고립</b>: 만나고 기댈 사람이 객관적으로 부족한 상태를 말한다.</li><li><b>외로움</b>: 바라는 관계와 실제 관계의 차이에서 생기는 괴로운 느낌이다.</li><li><b>메타분석</b>: 같은 질문을 다룬 여러 연구의 자료를 모아 한꺼번에 계산하는 연구 방법이다.</li><li><b>관찰 연구</b>: 연구자가 생활을 바꾸지 않고 사람들이 사는 모습과 건강 결과를 지켜보는 연구다.</li><li><b>전향 연구</b>: 건강할 때의 상태를 먼저 기록한 뒤 여러 해 지켜보는 연구다.</li></ul></div>
+<figure><img alt="⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배" height="798" loading="lazy" src="/img/a00cd9a1/01.jpg" width="1200"/><figcaption>비 오는 날 서울 탑골공원 옆의 장기판 (Tristan Surtel 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">혼자라는 것이 왜 건강 문제가 됐나</h2><p>세계보건기구(WHO) 사회적 연결 위원회는 2025년 6월 30일 보고서를 내고 세계 인구 6명 중 1명이 외로움을 겪는다고 밝혔다. 외로움은 해마다 87만 명이 넘는 죽음과 연관된 것으로 추산했다. 2025년 5월 세계보건총회는 사회적 연결에 관한 첫 결의도 채택했다.</p><p>국내에서도 정책의 초점이 바뀌고 있다. 보건복지부는 2026년 5월 13일 고독사를 사후에 막는 데 머물던 정책을 사회적 고립을 미리 막는 쪽으로 넓히겠다고 밝히고, 제1차관을 '사회적 고립 전담차관'으로 지정하기로 했다.</p><p>「오래, 건강하게」 12편은 사람과의 관계를 다룬다. 근거 등급은 이렇다. 고립되거나 외로운 사람의 사망 위험이 높다는 연관은 여러 대규모 추적 연구에서 되풀이됐지만 관찰 연구여서 '유망'이다. 관계를 늘려 수명이 길어진다는 것은 아직 '미확인'이다.</p>
+<h2 id="s2">하버드의 80년 추적은 무엇을 보여 줬나</h2><p>하버드 성인 발달 연구는 1938년에 시작했다. 하버드대 2학년생 268명을 따라가기 시작했고, 뒤에 보스턴 도심에서 자란 남성 456명의 집단이 더해져 모두 724명이 됐다(하버드 가제트). 처음 대상은 모두 남성이었고 이후 배우자와 자녀 세대로 넓어졌다.</p><p>연구 책임자 로버트 월딩어(Robert Waldinger)는 참가자가 80세에 이르렀을 때 중년의 어떤 특징이 노년의 건강과 행복을 가장 잘 맞히는지 되짚었다. 콜레스테롤이나 혈압이 더 중요할 것으로 봤지만, 관계에 대한 만족, 특히 결혼 만족이 가장 잘 맞혔다고 그는 2023년 인터뷰에서 설명했다. 2017년에는 50세에 관계에 가장 만족했던 사람들이 80세에 가장 건강했다는 취지로 말했다.</p><p>노년의 하루를 들여다본 분석도 있다. 월딩어와 마크 슐츠(Marc Schulz)는 2010년 「심리학과 노화」에 80대 부부 47쌍의 8일 기록을 실었다. 몸이 더 아프다고 느낀 날에도 결혼 생활에 만족하는 사람은 기분이 덜 가라앉았다.</p><p>이 연구는 오래 지켜본 귀한 자료지만 한계가 분명하다. 미국의 특정 세대 남성에서 출발했고, 관계가 좋아서 건강한 것인지 건강해서 관계가 좋은 것인지는 이 방식으로 가를 수 없다.</p>
+<h2 id="s3">수십만, 수백만 명을 모은 분석은 무엇이라 말하나</h2><p>2010년 「PLoS 메디신」의 메타분석은 148개 연구, 30만8849명의 자료를 모았다. 사회적 관계가 튼튼한 사람은 그렇지 않은 사람보다 추적 기간에 살아 있을 가능성이 50% 높았다. 여러 면을 함께 잰 사회 통합 지표에서는 연관이 가장 강했고, 혼자 사는지만 따진 경우는 통계적으로 뚜렷하지 않았다.</p><p>같은 연구진의 줄리앤 홀트-룬스타드(Julianne Holt-Lunstad) 등이 2015년에 낸 분석은 여러 교란 요인을 보정한 연구에서 사망 가능성이 사회적 고립 29%, 외로움 26%, 혼자 살기 32% 높다고 계산했다. 객관적 고립과 주관적 외로움 사이에 뚜렷한 차이는 없었고, 평균 65세보다 젊은 집단에서 연관이 더 강했다.</p><p>2023년 「네이처 인간행동」에 실린 분석은 전향 연구 90편, 220만5199명으로 규모를 키웠다. 일반 인구에서 사망 위험은 고립이 1.32배, 외로움이 1.14배였다. 고립은 심혈관 질환 사망 1.34배, 암 사망 1.24배와도 이어졌다.</p>
+<h3>사람과의 관계와 사망 위험을 다룬 주요 연구(방식과 기준이 달라 수치를 직접 견주기는 어렵다)</h3><table><tr><th>연구(발표)</th><th>방식·대상</th><th>결과</th></tr><tr><td>PLoS 메디신(2010)</td><td>148개 연구, 30만8849명</td><td>튼튼한 관계에서 생존 가능성 50% 높음</td></tr><tr><td>홀트-룬스타드 분석(2015)</td><td>1980~2014년 연구 메타분석</td><td>고립 29%·외로움 26% 높음</td></tr><tr><td>네이처 인간행동(2023)</td><td>전향 연구 90편, 220만5199명</td><td>고립 1.32배, 외로움 1.14배</td></tr><tr><td>랜싯 공중보건(2017)</td><td>영국 바이오뱅크 약 47만 명</td><td>충분히 보정하면 외로움 0.99배</td></tr></table>
+<h2 id="s4">외로움이 몸을 망가뜨리는 것일까</h2><p>월딩어는 가장 유력한 가설로 스트레스를 든다. 힘든 일이 생기면 심장이 빨리 뛰고 혈압이 오르는데, 곁에 사람이 있으면 가라앉기 쉽지만 고립되거나 외로운 상태에서는 긴장이 오래 남아 몸을 닳게 한다는 설명이다. 아직 가설 단계다.</p><p>원인이 다른 데 있을 수도 있다. 2017년 「랜싯 공중보건」에 실린 영국 바이오뱅크 분석은 약 47만 명의 중년 이후 남녀를 여러 해 지켜봤다. 나이·성별·인종·만성질환만 보정했을 때는 고립된 사람과 외로운 사람 모두 사망 위험이 뚜렷하게 높았다. 그러나 소득과 교육, 흡연·음주·운동, 우울 증상, 몸 상태까지 함께 따지자 고립은 1.26배로 줄었고 외로움은 0.99배, 곧 차이가 없는 수준이 됐다.</p><p>외로운 사람은 담배를 더 피우거나 형편이 어렵거나 우울한 경우가 많고, 그것이 사망 차이의 상당 부분을 설명한다는 뜻이다. 그렇다고 외로움이 중요하지 않다는 말은 아니다. 외로움이 이런 생활 조건을 거쳐 작용할 가능성도 있어 연구가 더 필요하다.</p>
+<figure><img alt="⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배" height="675" loading="lazy" src="/img/a00cd9a1/02.jpg" width="1200"/><figcaption>차를 마시며 마주 앉은 두 사람 (Matthew Henry 촬영, CC0)</figcaption></figure>
+<h2 id="s5">한국인은 얼마나 고립돼 있나</h2><p>국가데이터처가 2025년 11월 11일 낸 사회조사에서 10명 중 4명은 평소 외롭다고 느꼈다. '자주' 외롭다는 응답은 4.7%였다. 몸이 아파 집안일을 부탁해야 할 때 도움받을 사람이 있다는 응답은 75.1%, 낙심하거나 우울해서 이야기 상대가 필요할 때 있다는 응답은 78.8%였다.</p><p>뒤집어 말하면 네 명에 한 명꼴로 아플 때 부탁할 사람이 없고, 다섯 명에 한 명꼴로 마음을 털어놓을 사람이 없다. 행정안전부는 2026년 11월 26일 둘 중 하나라도 기댈 곳이 없으면 사회적 고립으로 본다며 그 비율이 33%라고 소개했다. 혼자 산다고 모두 고립된 것은 아니고, 가족과 함께 살아도 고립될 수 있다.</p><p>해외에서는 정부 조직이 먼저 움직인 사례가 있다. 영국 총리실은 2018년 1월 외로움 문제를 맡는 장관을 임명하고 범정부 전략을 만들겠다고 발표했다.</p>
+<h2 id="s6">관계를 늘리려면 무엇이 도움이 되나</h2><p>외로움을 줄이는 방법은 시험으로 일부 확인됐다. 2024년 「일반내과학회지」의 체계적 문헌 고찰은 지역에 사는 노인 대상 연구 60편(무작위 시험 36편)을 검토했다. 여럿이 함께 받는 집단 치료와 인터넷 사용 교육은 외로움을 작은 폭으로 줄였고, 근거의 확실성은 중간이었다. 집단 운동은 효과가 있더라도 매우 작았다. 전화로 하는 방법 등은 결론을 내릴 만큼 자료가 없었다.</p><p>WHO는 일상에서 할 수 있는 일로 힘든 친구에게 먼저 연락하기, 대화할 때 휴대전화 내려놓기, 이웃에게 인사하기, 지역 모임 가입, 자원봉사를 꼽았다. 이런 행동이 수명을 늘린다고 시험으로 확인된 것은 아니다. 외로움이 오래 가고 잠이나 식사가 무너지거나 죽고 싶은 생각이 든다면 의사와 상의해야 한다. 위급할 때는 자살예방 상담전화 109로 연락할 수 있다.</p>
+<ul><li>한 주에 한 번 안부 먼저 묻기</li><li>정해진 시간에 모이는 모임 하나 갖기</li><li>대화할 때 휴대전화 내려놓기</li><li>이웃과 인사 나누기</li><li>우울이 이어지면 의사와 상의하기</li></ul>
+<h2 id="s7">앞으로 확인할 것</h2><p>WHO 위원회는 정책, 연구, 개입 방법, 측정, 대중 참여의 다섯 갈래 과제를 제시했다. 가장 큰 빈칸은 관계를 이어 주는 사업이 외로움 점수를 넘어 병과 사망까지 바꾸는지다. 그 답이 나오기 전에는 '외로움은 담배만큼 해롭다' 같은 비교를 그대로 받아들이기보다, 어떤 사람을 얼마나 추적했고 무엇을 함께 따졌는지 살피는 편이 낫다. 다음 13편은 덜 먹기와 간헐적 단식을 다룬다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>아플 때 집안일을 부탁할 사람이 없는 비율: 100 − 75.1 = 24.9%</li><li>이야기 상대가 없는 비율: 100 − 78.8 = 21.2%</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>혼자 살면 더 일찍 죽나요?</h3><p>그렇게 단정할 수 없다. 2010년 분석에서 혼자 사는지만 따진 연관은 통계적으로 뚜렷하지 않았다. 함께 살아도 고립될 수 있고 혼자 살아도 잘 이어져 있을 수 있다.</p><h3>외로움과 고립은 같은 말인가요?</h3><p>다르다. 고립은 만나고 기댈 사람이 부족한 객관적 상태이고, 외로움은 바라는 만큼 이어져 있지 않다고 느끼는 마음이다.</p><h3>친구가 많을수록 좋은가요?</h3><p>이 글에서 살핀 연구는 친구 수만으로 답하지 않는다. 하버드 연구가 강조한 것은 수보다 관계에 대한 만족이었다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>몸이 아플 때 부탁할 수 있는 사람은 누구인가</li><li>최근 한 달 동안 먼저 안부를 물은 사람이 있는가</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death" rel="nofollow">세계보건기구(WHO), 「Social connection linked to improved health and reduced risk of early death」, 2025-06-30</a></li><li><a href="https://m.korea.kr/news/policyNewsView.do?newsId=148964300" rel="nofollow">보건복지부(정책브리핑), 「'사회적 고립 예방' 국가 과제로 관리…범정부 대응체계 구축」, 2026-05-13</a></li><li><a href="https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/" rel="nofollow">하버드 가제트(하버드대), 「Good genes are nice, but joy is better」, 2017-04-11</a></li><li><a href="https://news.harvard.edu/gazette/story/2023/02/work-out-daily-ok-but-how-socially-fit-are-you/" rel="nofollow">하버드 가제트(하버드대), 「Work out daily? OK, but how socially fit are you?」, 2023-02-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A20545426+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Psychology and Aging(Europe PMC 초록), 「What's love got to do with it? Social functioning, perceived health, and daily happiness in married octogenarians」, 2010-06-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A20668659+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">PLoS Medicine(Europe PMC 초록), 「Social relationships and mortality risk: a meta-analytic review」, 2010-07-27</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25910392+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Perspectives on Psychological Science(Europe PMC 초록), 「Loneliness and social isolation as risk factors for mortality: a meta-analytic review」, 2015-03-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37337095+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Human Behaviour(Europe PMC 초록), 「A systematic review and meta-analysis of 90 cohort studies of social isolation, loneliness and mortality」, 2023-08-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28626828+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">The Lancet Public Health(Europe PMC 초록), 「Contribution of risk factors to excess mortality in isolated and lonely individuals」, 2017-06-01</a></li><li><a href="https://mods.go.kr/board.es?mid=a10301060300&amp;act=view&amp;bid=219&amp;list_no=439196" rel="nofollow">국가데이터처 보도자료, 「2025년 사회조사 결과(복지, 사회참여, 여가, 소득과 소비, 노동)」, 2025-11-11</a></li><li><a href="https://m.korea.kr/multi/visualNewsView.do?newsId=148976542" rel="nofollow">행정안전부(정책브리핑), 「사회적 고립, 위기가 되기 전에 무엇을 해야 할까요?」, 2026-11-26</a></li><li><a href="https://www.gov.uk/government/news/pm-commits-to-government-wide-drive-to-tackle-loneliness" rel="nofollow">영국 총리실(GOV.UK), 「PM commits to government-wide drive to tackle loneliness」, 2018-01-17</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38200279+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of General Internal Medicine(Europe PMC 초록), 「Interventions to Reduce Loneliness in Community-Living Older Adults: a Systematic Review and Meta-analysis」, 2024-01-10</a></li></ul>
+<p class="src">최종 확인 2026-12-27. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#외로움 #사회적고립 #하버드성인발달연구 #메타분석 #사회적연결 #고독사 #장수 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1&amp;text=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1&amp;title=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0&amp;body=%E2%91%AB%20%EC%82%AC%ED%9A%8C%EC%A0%81%20%EA%B3%A0%EB%A6%BD%20%EB%95%90%20%EC%88%A8%EC%A7%88%20%EC%9C%84%ED%97%98%201.32%EB%B0%B0%2C%20%EC%99%B8%EB%A1%9C%EC%9B%80%EC%9D%80%201.14%EB%B0%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a00cd9a1">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261226-7367dfea" rel="prev">← ⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구</a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 20편 중 12편<ol class="eps" start="10"><li><a href="/posts/2026/20261226-a33b223b">10편 · ⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결</a></li><li><a href="/posts/2026/20261226-7367dfea">11편 · ⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석</a></li><li><strong><a href="/posts/2026/20261227-a00cd9a1">12편 · ⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261225-98ac3d84"><img src="/img/98ac3d84/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 혈압약 시험 34만 명 분석… 5mmHg 낮추면 심혈관 사건 약 10% 감소<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261226-a33b223b"><img src="/img/a33b223b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결 고쳐 재발표<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20260102-d618d8ba"><img src="/img/d618d8ba/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">기분을 지키는 생활 습관, 연구가 확인한 것과 한계는<span class="rc">건강과 의학 · 2026-01-02</span></span></a></li><li><a href="/posts/2026/20261218-675382ac"><img src="/img/675382ac/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 콜레스테롤, 달걀보다 LDL 숫자…낮출수록 좋다는 증거와 2026년 새 지침<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
