@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261227-b370f400">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261227-b370f400">
+<meta property="og:title" content="⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="비만이 아닌 성인 218명을 나눠 2년 동안 본 시험에서 덜 먹은 쪽은 몸무게와 혈압, 나쁜 콜레스테롤(LDL)이 낮아졌다. 그러나 사람이 덜 먹어서 더 오래 산다는 것은 아직 확인되지 않았다. 붉은털원숭이를 수십 년 지켜본 두 연구도 처음에는 생존 결과가 서로 달랐다">
+<meta property="og:description" content="비만이 아닌 성인 218명을 나눠 2년 동안 본 시험에서 덜 먹은 쪽은 몸무게와 혈압, 나쁜 콜레스테롤(LDL)이 낮아졌다. 그러나 사람이 덜 먹어서 더 오래 산다는 것은 아직 확인되지 않았다. 붉은털원숭이를 수십 년 지켜본 두 연구도 처음에는 생존 결과가 서로 달랐다">
+<meta property="og:image" content="https://thevivatimes.com/img/b370f400/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/b370f400/01.jpg">
+<meta name="twitter:title" content="⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인", "description": "비만이 아닌 성인 218명을 나눠 2년 동안 본 시험에서 덜 먹은 쪽은 몸무게와 혈압, 나쁜 콜레스테롤(LDL)이 낮아졌다. 그러나 사람이 덜 먹어서 더 오래 산다는 것은 아직 확인되지 않았다. 붉은털원숭이를 수십 년 지켜본 두 연구도 처음에는 생존 결과가 서로 달랐다", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-27T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261227-b370f400"}, "url": "https://thevivatimes.com/posts/2026/20261227-b370f400", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 7172, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/b370f400/01.jpg", "width": 1200, "height": 795}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 13}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인", "item": "https://thevivatimes.com/posts/2026/20261227-b370f400"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261227-b370f400</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 13편 / 전체 20편</p><h1>⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 27일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400&amp;text=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400&amp;title=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8&amp;body=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">비만이 아닌 성인 218명을 나눠 2년 동안 본 시험에서 덜 먹은 쪽은 몸무게와 혈압, 나쁜 콜레스테롤(LDL)이 낮아졌다. 그러나 사람이 덜 먹어서 더 오래 산다는 것은 아직 확인되지 않았다. 붉은털원숭이를 수십 년 지켜본 두 연구도 처음에는 생존 결과가 서로 달랐다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">덜 먹으면 오래 산다는 말, 어디까지 맞나</a></li><li><a href="#s2">원숭이 연구 두 개는 왜 다른 답을 냈나</a></li><li><a href="#s3">덜 먹는 것이 왜 몸에 영향을 줄까</a></li><li><a href="#s4">사람 2년 시험 CALERIE는 무엇을 보여 줬나</a></li><li><a href="#s5">간헐적 단식은 그냥 덜 먹기보다 나은가</a></li><li><a href="#s6">덜 먹기를 생각할 때 무엇을 따져야 하나</a></li><li><a href="#s7">앞으로 확인할 것</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>위스콘신대 원숭이 연구는 적게 먹인 쪽의 생존이 나아졌다고 보고했고, 미국 국립노화연구소(NIA) 연구에서는 생존 차이가 없었다. 두 연구진은 2017년 함께 분석해 건강과 생존에 이롭다고 결론 내렸다.</li><li>사람 시험 CALERIE는 25% 감량 식사를 목표로 했지만 실제로 줄인 열량은 11.7%였다.</li><li>같은 시험에서 덜 먹은 쪽은 골밀도와 지방을 뺀 몸무게도 함께 줄었다.</li><li>2026년 코크란 검토는 간헐적 단식이 일반적인 식사 지도보다 체중을 더 줄인다고 보기 어렵다고 밝혔다.</li><li>특별한 이유 없이 체중이 줄어드는 노인에게 덜 먹기는 맞지 않는다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>열량 제한</b>: 영양이 모자라지 않게 하면서 먹는 열량만 줄이는 식사법이다.</li><li><b>간헐적 단식</b>: 하루 중 먹는 시간을 좁히거나 며칠에 한 번 거의 먹지 않는 식사 방식을 묶어 부르는 말이다.</li><li><b>무작위 시험</b>: 참가자를 추첨하듯 여러 집단으로 나눠 방법의 효과를 비교하는 연구다.</li><li><b>골밀도</b>: 뼈에 무기질이 얼마나 촘촘히 들어 있는지를 나타내는 값이다.</li><li><b>체계적 문헌 고찰</b>: 정해 둔 기준으로 관련 연구를 빠짐없이 찾아 함께 평가하는 방법이다.</li></ul></div>
+<figure><img alt="⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인" height="795" loading="lazy" src="/img/b370f400/01.jpg" width="1200"/><figcaption>본문 연구와 무관한 미얀마 포파산의 붉은털원숭이 (Jakub Hałun 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">덜 먹으면 오래 산다는 말, 어디까지 맞나</h2><p>올해 2월 국제 연구 협력체 코크란(Cochrane)은 간헐적 단식을 검토한 결과를 내놓았다. 과체중이거나 비만인 성인에게 간헐적 단식은 일반적인 식사 지도나 아무것도 하지 않는 것과 견줘 의미 있는 체중 감량 차이를 더 만들 가능성은 낮다는 내용이다. 덜 먹거나 굶는 시간을 늘리면 젊음이 유지된다는 이야기가 소셜미디어에 넘치는 때에 나온 결론이다.</p><p>「오래, 건강하게」 13편은 덜 먹기를 다룬다. 근거 등급은 이렇다. 덜 먹으면 동물의 수명이 늘 수 있다는 결과는 여러 종에서 보고됐고, 사람에서 혈압 같은 위험 지표가 좋아지는 것은 무작위 시험으로 확인돼 '유망'이다. 사람의 수명이 늘어난다는 것은 '미확인'이다.</p>
+<h2 id="s2">원숭이 연구 두 개는 왜 다른 답을 냈나</h2><p>덜 먹기가 여러 생물의 수명을 늘린다는 사실은 효모와 벌레, 생쥐, 쥐 연구에서 쌓였다. 사람과 가까운 영장류에서도 그런지 알아보려고 1980년대 후반 미국에서 붉은털원숭이 연구 두 개가 나란히 시작됐다. 하나는 위스콘신대, 다른 하나는 미국 국립노화연구소(NIA)가 맡았다. 두 곳 모두 제한군에게 약 30% 적게 먹였다.</p><p>2009년 「사이언스」에 실린 위스콘신 연구의 20년 중간 결과에서는 노화와 관련된 사망이 적었다. 발표 시점에 마음껏 먹은 대조군은 50%가, 덜 먹은 쪽은 80%가 살아 있었다. 당뇨병, 암, 심혈관 질환, 뇌 위축도 덜 나타났다.</p><p>2012년 「네이처」에 실린 NIA 연구는 달랐다. 건강 지표에서는 좋은 점이 보였지만 생존은 나아지지 않았다. 연구진은 건강에 좋은 것과 오래 사는 것은 분리될 수 있고, 연구 설계와 기르는 방식, 먹이의 구성이 결과를 크게 좌우할 수 있다고 적었다.</p><p>2014년 위스콘신 연구진은 두 연구의 대조군 몸무게를 견줘 NIA의 대조군이 사실상 이미 열량을 제한한 상태였다고 주장했다. 2017년 두 연구진은 「네이처 커뮤니케이션즈」에 자료를 함께 분석해, 중간 정도의 열량 제한이 원숭이의 건강과 생존을 좋게 한다고 결론 내렸다. 효과가 나기에 알맞은 시작 시점과 먹이 구성은 동물 종에 따라 다르다는 설명이 붙었다.</p>
+<h2 id="s3">덜 먹는 것이 왜 몸에 영향을 줄까</h2><p>사람 몸에서 덜 먹기의 가장 분명한 변화는 체중, 특히 지방이 빠지는 것이다. 지방이 줄면 혈압과 혈당, 콜레스테롤 같은 값이 함께 움직인다. 2015년 발표된 CALERIE 결과에서는 갑상선 호르몬(T3)과 염증 물질 일부가 줄었고, 몸무게 감소분을 따지고도 쉴 때 쓰는 열량은 12개월에 더 감소했지만 24개월에는 차이가 뚜렷하지 않았다.</p><p>그러나 지표가 좋아지는 것과 수명이 늘어나는 것은 같지 않다. 2024년 「네이처」에 실린 생쥐 연구는 유전적으로 다양한 암컷 960마리에게 열량을 20% 또는 40% 줄이거나 일주일에 하루 또는 이틀 굶겼다. 두 방법 모두 제한이 셀수록 수명이 늘었지만, 수명에는 식사보다 유전의 영향이 더 컸다. 가장 센 40% 제한은 근육 같은 지방 아닌 조직이 줄고 감염에 약해질 수 있는 면역 변화를 일으켰다. 시작할 때 몸무게가 무거운 생쥐는 간헐적 단식으로 수명이 늘지 않았다. 생쥐 결과이며 사람에게 그대로 옮길 수 없다.</p>
+<h2 id="s4">사람 2년 시험 CALERIE는 무엇을 보여 줬나</h2><p>사람을 대상으로 한 대표적인 장기 시험이 CALERIE다. 2019년 「랜싯 당뇨병·내분비학」에 실린 분석에 따르면, 21~50세의 비만이 아닌 건강한 성인 218명을 열량을 25% 줄인 식사와 평소대로 먹는 식사에 2대 1로 배정했다. 25%를 목표로 했지만 2015년 발표된 결과를 보면 실제로 줄인 열량은 11.7%였다.</p><p>덜 먹은 쪽의 몸무게는 평균 7.5kg 줄어 그대로 유지됐고, 그중 지방이 71%였다. LDL 콜레스테롤과 혈압, 염증 지표인 C반응단백질, 인슐린 민감성이 함께 좋아졌다. 다만 이 분석의 위험 지표들은 미리 정한 핵심 목표가 아닌 탐색적 결과였고, 시험 기간은 2년이었다.</p><p>노화 속도를 피의 화학 표지로 재는 분석에서도 신호가 나왔다. 2023년 「네이처 노화」에 실린 CALERIE의 사후 분석에서 덜 먹은 쪽은 노화 속도를 재는 지표(DunedinPACE)가 조금 느려졌다. 그러나 다른 '생물학적 나이' 지표인 PhenoAge와 GrimAge에는 뚜렷한 변화가 없었고, 효과 크기도 작았다. 수명이 늘었다는 결과는 아니다.</p><p>대가도 있었다. 같은 시험의 뼈 분석(2016년)에서 덜 먹은 쪽은 허리뼈, 고관절, 대퇴골 목의 골밀도가 대조군보다 더 줄었다. 지방을 뺀 몸무게도 2.2kg 감소했다. 연구진은 골절 위험이 늘어나는지, 운동으로 막을 수 있는지 더 긴 연구가 필요하다고 했다.</p>
+<h3>덜 먹기와 간헐적 단식을 다룬 주요 연구(대상과 방식이 달라 수치를 직접 견주기는 어렵다)</h3><table><tr><th>연구(발표)</th><th>대상·방식</th><th>결과</th></tr><tr><td>위스콘신 원숭이(2009)</td><td>붉은털원숭이, 열량 제한</td><td>20년 중간 결과에서 노화 관련 사망 감소</td></tr><tr><td>NIA 원숭이(2012)</td><td>붉은털원숭이, 열량 제한</td><td>건강 지표는 개선, 생존은 차이 없음</td></tr><tr><td>CALERIE(2019)</td><td>성인 218명, 2년 무작위</td><td>체중 7.5kg 감소, 위험 지표 개선</td></tr><tr><td>BMJ 분석(2025)</td><td>시험 99편, 6582명</td><td>24주 이상에선 매일 덜 먹기와 비슷</td></tr><tr><td>코크란 검토(2026)</td><td>시험 22편, 1995명</td><td>식사 지도 대비 의미 있는 차이 없음</td></tr></table>
+<figure><img alt="⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인" height="800" loading="lazy" src="/img/b370f400/02.jpg" width="1200"/><figcaption>청국장찌개와 김치로 차린 한 끼 (Shene81 촬영, CC BY 3.0)</figcaption></figure>
+<h2 id="s5">간헐적 단식은 그냥 덜 먹기보다 나은가</h2><p>2025년 「BMJ」에 실린 분석은 무작위 시험 99편, 성인 6582명을 모아 여러 식사법을 비교했다. 간헐적 단식과 매일 조금씩 덜 먹기 모두 마음껏 먹을 때보다 체중을 줄였다. 매일 덜 먹기와 견줘 더 나았던 것은 하루걸러 단식뿐이었고 차이는 1.29kg이었다. 24주 이상 이어진 시험에서는 그 차이도 보이지 않았다.</p><p>먹는 시간을 좁히는 방식은 결과가 더 조심스럽다. 2022년 「뉴잉글랜드 의학저널」에 실린 시험은 비만 환자 139명을 1년간 시험했다. 오전 8시부터 오후 4시까지만 먹되 열량을 줄인 쪽은 8.0kg, 열량만 줄인 쪽은 6.3kg이 빠졌지만 두 집단의 차이는 통계적으로 뚜렷하지 않았다. 2020년 「JAMA 내과학」의 12주 시험(116명)에서는 다른 조치 없이 낮 12시부터 저녁 8시까지만 먹게 했더니, 하루 세 끼를 먹은 쪽과 체중 감량에서 차이가 없었다. 일부 참가자를 정밀하게 재 보니 시간을 좁힌 쪽에서 팔다리 근육량 지표가 더 줄었다.</p><p>2026년 코크란 검토는 22개 시험, 1995명의 자료를 썼다. 저자들은 연구 규모가 작고 부작용 보고가 고르지 않으며 대부분 12개월까지만 따라갔다고 지적했다. 결과에는 반론도 있을 수 있고, 여러 방식의 단식을 한데 묶었다는 점도 읽을 때 살펴야 한다.</p>
+<h2 id="s6">덜 먹기를 생각할 때 무엇을 따져야 하나</h2><p>비만 치료에서 식사 조절은 여러 방법 가운데 하나다. 질병관리청 국가건강정보포털은 비만의 정도와 동반 질환을 확인하고 개인에게 맞는 목표를 세우라고 안내한다. 어떤 방식이든 지킬 수 있는 것인지가 관건이고, 당뇨병 약을 먹는 사람, 임신·수유 중인 사람, 섭식장애를 겪은 사람은 식사 시간을 크게 바꾸기 전에 의사와 상의해야 한다.</p><p>노인은 특히 조심해야 한다. 같은 포털의 노인 영양 안내는 특별한 이유 없이 체중이 줄어드는 것은 영양 불량의 위험 신호라고 설명하고, 매 끼니 고기, 생선, 달걀, 콩 같은 단백질 반찬을 챙기라고 권한다. 어르신 10명 중 3명은 씹는 데 어려움을 느낀다고도 적었다. 마른 편이거나 근력이 떨어진 사람에게 덜 먹기는 맞지 않는다.</p>
+<ul><li>체중을 줄여야 하는 상태인지 먼저 확인하기</li><li>먹는 양을 줄여도 단백질 반찬은 챙기기</li><li>근력 운동을 함께 하기</li><li>이유 없이 체중이 줄면 의사와 상의하기</li><li>지킬 수 없는 단식 방식은 고집하지 않기</li></ul>
+<h2 id="s7">앞으로 확인할 것</h2><p>가장 큰 빈칸은 덜 먹기가 병에 걸리는 시기와 수명까지 바꾸는지다. 2023년 CALERIE 분석 저자들도 만성질환 발생과 사망을 끝까지 따라간 장기 시험이 있어야 확실한 결론이 난다고 밝혔다. 그런 시험은 수십 년이 걸려 당장 답을 얻기 어렵다. 그때까지는 '몇 시간 굶으면 젊어진다' 같은 말보다 어떤 사람을 얼마나 오래 시험했고 무엇이 좋아졌는지를 확인하는 편이 낫다. 다음 14편은 라파마이신과 메트포르민이라는 약을 둘러싼 연구를 다룬다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>CALERIE 참가자가 목표 가운데 실제로 줄인 비율: 11.7 ÷ 25 × 100 = 약 47% (목표 25% 감량 대비 실제 11.7%)</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>덜 먹으면 사람도 더 오래 사나요?</h3><p>아직 확인되지 않았다. 사람 시험은 2년 동안 위험 지표가 좋아지는 것을 보여 줬지만 수명까지 따라간 것은 아니다.</p><h3>간헐적 단식이 일반 다이어트보다 낫나요?</h3><p>뚜렷하게 낫다고 보기 어렵다. 코크란 검토와 BMJ 분석은 대체로 비슷하다고 봤고, BMJ 분석에서 하루걸러 단식만 짧은 기간에 약간 앞섰다.</p><h3>누구나 따라 해도 되나요?</h3><p>그렇지 않다. 노인, 마른 사람, 당뇨병 약을 먹는 사람, 임신·수유 중인 사람, 섭식장애를 겪은 사람은 먼저 의사와 상의해야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>지금 나는 체중을 줄여야 하는 상태인가</li><li>덜 먹는다면 단백질과 근력 운동을 어떻게 지킬 것인가</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.cochrane.org/about-us/news/evidence-behind-intermittent-fasting-weight-loss-fails-match-hype" rel="nofollow">코크란(Cochrane), 「Evidence behind intermittent fasting for weight loss fails to match hype」, 2026-02-16</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A19590001+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Science(Europe PMC 초록), 「Caloric restriction delays disease onset and mortality in rhesus monkeys」, 2009-07-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A22932268+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature(Europe PMC 초록), 「Impact of caloric restriction on health and survival in rhesus monkeys from the NIA study」, 2012-09-13</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A24691430+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Communications(Europe PMC 초록), 「Caloric restriction reduces age-related and all-cause mortality in rhesus monkeys」, 2014-04-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28094793+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Communications(Europe PMC 초록), 「Caloric restriction improves health and survival of rhesus monkeys」, 2017-01-17</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31303390+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">The Lancet Diabetes &amp; Endocrinology(Europe PMC 초록), 「2 years of calorie restriction and cardiometabolic risk (CALERIE)」, 2019-09-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A26187233+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journals of Gerontology(Europe PMC 초록), 「A 2-Year Randomized Controlled Trial of Human Caloric Restriction」, 2015-09-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A26332798+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Bone and Mineral Research(Europe PMC 초록), 「Effect of Two-Year Caloric Restriction on Bone Metabolism and Bone Mineral Density in Non-Obese Younger Adults」, 2016-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37118425+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Aging(Europe PMC 초록), 「Effect of long-term caloric restriction on DNA methylation measures of biological aging in healthy adults from the CALERIE trial」, 2023-02-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39385029+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature(Europe PMC 초록), 「Dietary restriction impacts health and lifespan of genetically diverse mice」, 2024-10-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40533200+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMJ(Europe PMC 초록), 「Intermittent fasting strategies and their effects on body weight and other cardiometabolic risk factors」, 2025-06-18</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35443107+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Calorie Restriction with or without Time-Restricted Eating in Weight Loss」, 2022-04-21</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32986097+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA Internal Medicine(Europe PMC 초록), 「Effects of Time-Restricted Eating on Weight Loss and Other Metabolic Parameters: The TREAT Randomized Clinical Trial」, 2020-11-01</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6694" rel="nofollow">질병관리청 국가건강정보포털, 「비만」, 2026-12-27</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6761" rel="nofollow">질병관리청 국가건강정보포털, 「노인의 영양」, 2026-12-27</a></li></ul>
+<p class="src">최종 확인 2026-12-27. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#열량제한 #간헐적단식 #원숭이연구 #CALERIE #코크란 #장수 #노화 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400&amp;text=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400&amp;title=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8&amp;body=%E2%91%AC%20%EB%8D%9C%20%EB%A8%B9%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%202%EB%85%84%20%EB%92%A4%20%ED%98%88%EC%95%95%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EB%82%AE%EC%95%84%EC%A0%B8%E2%80%A6%20%EC%88%98%EB%AA%85%20%ED%9A%A8%EA%B3%BC%EB%8A%94%20%EB%AF%B8%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-b370f400">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261227-a00cd9a1" rel="prev">← ⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배</a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 20편 중 13편<ol class="eps" start="11"><li><a href="/posts/2026/20261226-7367dfea">11편 · ⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석</a></li><li><a href="/posts/2026/20261227-a00cd9a1">12편 · ⑫ 사회적 고립 땐 숨질 위험 1.32배, 외로움은 1.14배</a></li><li><strong><a href="/posts/2026/20261227-b370f400">13편 · ⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261226-7367dfea"><img src="/img/7367dfea/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261226-a33b223b"><img src="/img/a33b223b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결 고쳐 재발표<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2025/20251105-1376b750"><img src="/img/1376b750/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하라하치부 배 80% 식사법, 직접 검증은 드물고 원리만 뒷받침<span class="rc">건강과 의학 · 2025-11-05</span></span></a></li><li><a href="/posts/2026/20261224-af3104b3"><img src="/img/af3104b3/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑦ 지방간, 술 안 마셔도 생겨…간 염증 잡는 감량 목표 7~10%<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
