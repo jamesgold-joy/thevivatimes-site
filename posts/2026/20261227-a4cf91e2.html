@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261227-a4cf91e2">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261227-a4cf91e2">
+<meta property="og:title" content="⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="통풍은 발작이 가라앉아도 핏속 요산이 높으면 관절에 결정이 계속 남는 병이다. 미국류마티스학회(ACR)와 유럽류마티스학회(EULAR) 지침은 요산저하제를 쓸 때 혈청 요산 6mg/dL 미만을 목표로 삼는다. 영국에서 517명을 나눈 무작위 시험에서는 이 목표를 따라 관">
+<meta property="og:description" content="통풍은 발작이 가라앉아도 핏속 요산이 높으면 관절에 결정이 계속 남는 병이다. 미국류마티스학회(ACR)와 유럽류마티스학회(EULAR) 지침은 요산저하제를 쓸 때 혈청 요산 6mg/dL 미만을 목표로 삼는다. 영국에서 517명을 나눈 무작위 시험에서는 이 목표를 따라 관">
+<meta property="og:image" content="https://thevivatimes.com/img/a4cf91e2/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/a4cf91e2/01.jpg">
+<meta name="twitter:title" content="⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야", "description": "통풍은 발작이 가라앉아도 핏속 요산이 높으면 관절에 결정이 계속 남는 병이다. 미국류마티스학회(ACR)와 유럽류마티스학회(EULAR) 지침은 요산저하제를 쓸 때 혈청 요산 6mg/dL 미만을 목표로 삼는다. 영국에서 517명을 나눈 무작위 시험에서는 이 목표를 따라 관", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-27T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261227-a4cf91e2"}, "url": "https://thevivatimes.com/posts/2026/20261227-a4cf91e2", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 7374, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/a4cf91e2/01.jpg", "width": 1024, "height": 768}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 13}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야", "item": "https://thevivatimes.com/posts/2026/20261227-a4cf91e2"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261227-a4cf91e2</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 13편 / 전체 40편</p><h1>⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 27일 · 약 15분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2&amp;text=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2&amp;title=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC&amp;body=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">통풍은 발작이 가라앉아도 핏속 요산이 높으면 관절에 결정이 계속 남는 병이다. 미국류마티스학회(ACR)와 유럽류마티스학회(EULAR) 지침은 요산저하제를 쓸 때 혈청 요산 6mg/dL 미만을 목표로 삼는다. 영국에서 517명을 나눈 무작위 시험에서는 이 목표를 따라 관리한 집단의 95%가 2년 뒤 목표에 이르렀고, 평소 진료 집단은 30%에 그쳤다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">통풍 치료의 목표는 왜 요산 6인가</a></li><li><a href="#s2">통증이 사라져도 결정은 어떻게 남나</a></li><li><a href="#s3">목표를 정해 재고 맞추는 치료가 바꾼 결과</a></li><li><a href="#s4">맥주만 끊으면 될까, 음식과 유전의 몫</a></li><li><a href="#s5">약을 시작하기 전에 무엇을 확인해야 하나</a></li><li><a href="#s6">흔한 오해 네 가지, 지금 의학의 답</a></li><li><a href="#s7">발작 때, 그리고 평소에 할 일</a></li><li><a href="#s8">아직 모르는 것, 증상 없는 높은 요산</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>통풍 치료는 지금의 통증을 끄는 약과 요산을 낮춰 재발을 막는 약, 두 갈래로 나뉜다.</li><li>요산저하제를 쓰는 환자의 목표는 6mg/dL 미만이며, 결절이 있거나 병이 심하면 더 낮게 잡는다.</li><li>술 가운데서는 맥주가 통풍 발병과 가장 강하게 연관됐고, 설탕 든 탄산음료도 위험을 높였다.</li><li>알로푸리놀을 처음 쓰기 전에는 심한 피부 부작용과 관련된 유전자 HLA-B*58:01 검사를 상의할 수 있다.</li><li>통풍 없이 요산 수치만 높은 사람이 약으로 낮춰 심장과 콩팥을 지킨다는 근거는 아직 확인되지 않았다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>요산</b>: 음식과 몸속 세포에 든 퓨린이 분해되고 남는 물질로, 대부분 콩팥을 거쳐 소변으로 빠진다.</li><li><b>요산저하제</b>: 요산이 덜 만들어지게 하거나 더 많이 빠지게 해 핏속 농도를 낮추는 약이다.</li><li><b>통풍결절</b>: 오래 쌓인 요산 결정이 피부 밑이나 관절 주위에 덩어리를 이룬 것이다.</li><li><b>HLA-B*58:01</b>: 면역과 관련된 유전자형의 하나로, 가진 사람은 알로푸리놀에 심한 피부 반응을 보일 위험이 크다.</li><li><b>무작위 시험</b>: 참가자를 제비뽑기처럼 나눠 서로 다른 치료를 받게 한 뒤 결과를 비교하는 연구다.</li></ul></div>
+<figure><img alt="⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야" height="768" loading="lazy" src="/img/a4cf91e2/01.jpg" width="1024"/><figcaption>편광현미경으로 본 바늘 모양의 요산 결정 (Bobjgalindo 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">통풍 치료의 목표는 왜 요산 6인가</h2><p>영국 노팅엄대 연구진 등은 2026년 「JAMA Internal Medicine」에 영국 일차의료 기록으로 통풍 환자를 분석한 결과를 실었다. 요산저하제를 새로 시작해 1년 안에 6mg/dL 미만에 이른 환자는 그러지 못한 환자보다 5년 동안 심근경색·뇌졸중 같은 주요 심혈관 사건 위험이 낮았고, 통풍 발작도 적었다. 다만 약을 제비뽑기로 나눈 시험이 아니라 진료 기록을 분석한 연구여서, 요산을 낮춘 것이 심장을 지켰다고 단정할 수는 없다.</p><p>한 줄 결론은 이렇다. 통풍은 아플 때만 다스리는 병이 아니라, 요산 수치를 재며 꾸준히 관리하는 병이다. 근거 등급은 대목마다 다르다. 요산을 목표까지 낮추면 발작과 결절이 줄어든다는 것은 '확립', 심혈관 위험까지 낮춘다는 것은 '유망', 증상 없는 높은 요산에 약을 쓰는 것은 '미확인'이다.</p>
+<h2 id="s2">통증이 사라져도 결정은 어떻게 남나</h2><p>퓨린이 분해되고 남는 요산은 콩팥이 걸러 내는 양보다 많이 만들어지거나 잘 빠지지 않으면 핏속에 쌓인다. 국가건강정보포털은 혈중 요산 7.0mg/dL 이상을 고요산혈증으로 설명한다. 농도가 높으면 요산이 바늘 모양 결정이 되어 관절과 힘줄에 가라앉고, 면역세포가 이 결정을 공격하면서 붓고 뜨거워지는 급성 발작이 일어난다.</p><p>첫 발작은 대개 한 관절, 흔히 엄지발가락에서 갑자기 시작하고 밤에 오는 경우가 많다. 영국 국민보건서비스(NHS)는 치료하지 않으면 발작이 보통 1~2주 이어진다고 안내한다. 통증이 저절로 가라앉아도 결정은 남는다. 국가건강정보포털에 따르면 증상이 없는 시기에도 환자의 12~58%에서 관절액의 요산 결정이 확인됐고, 첫 발작 뒤 2년 안에 60~80%가 다시 발작을 겪는다.</p><p>반대로 요산이 높다고 모두 통풍은 아니다. 같은 포털은 증상 없는 고요산혈증의 약 95%는 평생 발작이 나타나지 않는다고 설명한다.</p>
+<h2 id="s3">목표를 정해 재고 맞추는 치료가 바꾼 결과</h2><p>2018년 「랜싯」에 실린 영국 시험은 최근 1년 안에 발작을 겪은 517명을 두 집단으로 나눴다. 한쪽은 훈련받은 간호사가 병을 충분히 설명하고 요산 수치를 재 가며 약을 맞췄고, 다른 쪽은 평소처럼 일반의 진료를 받았다. 2년 뒤 목표에 이른 비율은 95% 대 30%였고, 발작 빈도와 결절, 삶의 질도 간호사 관리 쪽이 나았다.</p><p>지침도 같은 방향이다. 2020년 미국류마티스학회 지침은 결절이 있거나, 통풍으로 관절 손상이 영상에 보이거나, 발작이 잦은 환자에게 요산저하제를 강하게 권했다. 첫 선택 약은 콩팥병 환자를 포함해 알로푸리놀이다. 2016년 유럽류마티스학회 권고는 첫 발작부터 치료를 고려하고, 중한 통풍이면 5mg/dL 미만까지 낮추라고 했다.</p>
+<figure><img alt="⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야" height="900" loading="lazy" src="/img/a4cf91e2/02.jpg" width="1200"/><figcaption>핀란드 맥주 축제의 시음용 맥주 넉 잔 (JIP 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s4">맥주만 끊으면 될까, 음식과 유전의 몫</h2><p>미국 남성 의료인 4만 7150명을 12년 추적한 연구에서는 맥주를 하루 한 잔(약 355mL) 더 마실 때마다 통풍 발생 위험이 1.49배였다. 설탕 든 탄산음료도 위험을 높였지만, 다이어트 탄산음료는 관련이 없었다(아래 표).</p><p>2018년 「BMJ」에 실린, 유럽계 미국인 자료를 모은 분석에서 식단 유형은 사람마다 다른 요산 수치 차이의 0.3% 이하를 설명했고, 흔한 유전 변이는 23.9%를 설명했다. 통풍을 식탐 탓으로만 돌릴 수 없다는 뜻이다.</p><p>한국인도 유전의 영향이 확인됐다. 질병관리청 국립보건연구원이 참여한 약 103만 명 규모의 유전체 연구 발표(2024년)에 따르면, 한국인 가운데 유전 위험이 가장 높은 10%는 가장 낮은 10%보다 통풍 발병 위험이 7배였다.</p>
+<h3>음식·음료와 남성 통풍 발생 위험(미국 남성 의료인 12년 추적 연구, 관찰 연구)</h3><table><tr><th>음식·음료</th><th>비교 기준</th><th>위험</th></tr><tr><td>맥주</td><td>하루 한 잔(약 355mL) 늘 때마다</td><td>1.49배</td></tr><tr><td>증류주</td><td>하루 한 잔 늘 때마다</td><td>1.15배</td></tr><tr><td>와인</td><td>하루 한 잔(약 118mL) 늘 때마다</td><td>뚜렷한 증가 없음</td></tr><tr><td>설탕 든 탄산음료</td><td>하루 두 잔 이상 대 한 달 한 잔 미만</td><td>1.85배</td></tr><tr><td>고기</td><td>가장 많이 먹는 5분의 1 대 가장 적게 먹는 5분의 1</td><td>1.41배</td></tr><tr><td>해산물</td><td>가장 많이 먹는 5분의 1 대 가장 적게 먹는 5분의 1</td><td>1.51배</td></tr><tr><td>유제품</td><td>가장 많이 먹는 5분의 1 대 가장 적게 먹는 5분의 1</td><td>0.56배(낮음)</td></tr><tr><td>퓨린 많은 채소</td><td>적당한 섭취</td><td>관련 없음</td></tr></table>
+<h2 id="s5">약을 시작하기 전에 무엇을 확인해야 하나</h2><p>알로푸리놀은 널리 쓰이는 약이지만 드물게 피부와 점막이 심하게 헐고 생명을 위협하는 반응을 일으킨다. 국내 10개 병원이 만성 콩팥 기능 저하 환자 542명을 대상으로 한 연구에서는 HLA-B*58:01 유전자를 가진 39명(7.2%)에게 다른 약인 페북소스타트를, 없는 503명에게 알로푸리놀을 썼다. 90일 동안 알로푸리놀에 의한 심한 피부 반응은 한 건도 없었다. 과거 환자에게서는 0.95%였다.</p><p>무작위 시험은 아니지만, 약을 시작하기 전에 검사를 상의할 근거가 된다. 유전자가 없어도 복용 뒤 발진이 생기면 바로 진료를 받아야 한다.</p>
+<h2 id="s6">흔한 오해 네 가지, 지금 의학의 답</h2><p>미국 재향군인 병원의 무작위 이중맹검 시험은 통풍 환자 940명에게 알로푸리놀이나 페북소스타트를 주고 수치를 보며 용량을 맞췄다. 두 집단을 합쳐 약 80%가 목표 요산에 이르렀고, 마지막 관찰 기간에 발작을 겪은 비율은 36.5% 대 43.5%로 알로푸리놀이 뒤지지 않았다.</p><p>페북소스타트의 심장 안전성은 결과가 엇갈렸다. 2018년 「NEJM」의 CARES 시험(6190명, 심혈관병이 있는 환자)에서는 주요 심혈관 사건은 비슷했지만 사망이 더 많았다. 2020년 「랜싯」의 FAST 시험(6128명, 60세 이상)에서는 심혈관 사건이 알로푸리놀보다 많지 않았고 사망 증가도 없었다. 심장병이 있다면 의사에게 꼭 알려야 한다.</p>
+<ul><li>아플 때만 약을 먹으면 된다(오해) → 요산저하제는 증상이 없어도 꾸준히 먹어야 재발을 막는다(사실)</li><li>약을 시작했는데 발작이 왔으니 약이 안 맞는다(오해) → 시작 초기에는 발작이 늘 수 있어 예방약을 함께 쓰기도 한다(사실)</li><li>퓨린이 든 음식은 모두 피해야 한다(오해) → 퓨린이 많은 채소는 통풍 위험 증가와 관련이 없었다(사실)</li><li>요산만 높으면 누구나 약을 먹어야 한다(오해) → 통풍이 없는 사람에게 심장·콩팥 보호 목적의 효과는 확인되지 않았다(사실)</li></ul>
+<h2 id="s7">발작 때, 그리고 평소에 할 일</h2><p>발작이 오면 처방받은 약을 빨리 먹어야 한다. 지침은 콜히친, 비스테로이드 소염진통제, 스테로이드를 권한다. 남의 약을 나눠 먹으면 안 된다. NHS는 다리를 올리고 쉬며, 수건으로 싼 얼음주머니를 20분까지 대고, 의사가 제한하지 않았다면 물을 충분히 마시라고 안내한다. 국가건강정보포털은 이미 먹던 요산저하제를 발작 중에 끊지 말라고 설명한다.</p><p>요산저하제를 시작할 때는 발작을 막는 소염 예방약을 3~6개월 이상 함께 쓰라는 것이 미국 지침의 강한 권고다. 생활에서는 맥주와 설탕 음료를 줄이고, 과체중이면 급하지 않게 체중을 빼는 것이 먼저다. 이뇨제 같은 일부 약은 요산을 올릴 수 있지만 혼자 끊지 말고 의사와 상의해야 한다.</p><p>병원에서는 ① 내 요산 수치와 목표치 ② 요산저하제를 시작할 때인지 ③ HLA-B*58:01 검사가 필요한지 ④ 콩팥 기능과 함께 먹는 약에 문제가 없는지를 물어보면 좋다. 다음은 바로 병원에 가야 할 신호다.</p>
+<ul><li>관절 통증이 점점 심해지면서 높은 열이나 오한이 남(관절 감염 가능성)</li><li>메스꺼움과 함께 음식을 먹지 못할 만큼 상태가 나빠짐</li><li>요산저하제를 시작한 뒤 발진·물집·입안 헐음·발열이 생김</li><li>처음 겪는 관절 부기와 통증, 또는 평소 약이 듣지 않는 발작</li></ul>
+<h2 id="s8">아직 모르는 것, 증상 없는 높은 요산</h2><p>영국의 ALL-HEART 시험은 통풍이 없는 60세 이상 허혈성 심장병 환자에게 알로푸리놀을 더했지만, 5721명을 지켜본 결과 심근경색·뇌졸중·심혈관 사망이 줄지 않았다. 1형 당뇨병 환자의 콩팥을 살핀 미국 PERL 시험 결과도 같았다.</p><p>통풍 환자의 목표 치료가 심장까지 지키는지는 무작위 시험이 더 필요하다. 이 연재는 개인의 진단과 처방을 대신하지 않으며, 약을 시작하거나 바꾸거나 끊는 일은 의사와 상의해야 한다. 다음 회는 회전근개 파열이다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>통풍 약은 언제까지 먹어야 하나요?</h3><p>요산저하제는 먹는 동안 수치를 낮추는 약이어서 대개 오래 복용한다. 발작이 없다고 혼자 끊지 말고 수치를 보며 의사와 상의해야 한다.</p><h3>치킨에 맥주는 아예 안 되나요?</h3><p>관찰 연구에서 맥주는 술 가운데 통풍 위험과 가장 강하게 연관됐고 고기 섭취가 많은 집단도 위험이 높았다. 발작을 겪었다면 양과 횟수를 줄이는 것이 안전하다.</p><h3>건강검진에서 요산만 높게 나왔는데 약을 먹어야 하나요?</h3><p>증상이 없는 고요산혈증은 대부분 발작 없이 지낸다. 통풍 발작, 요로결석, 콩팥병 같은 다른 사정이 있는지를 의사와 함께 살펴 정해야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나는 통풍을 통증이 있을 때만의 병으로 여기고 있지는 않은가</li><li>내 최근 요산 수치와 목표치를 알고 있는가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6732" rel="nofollow">질병관리청 국가건강정보포털, 「통풍」, 2026-12-27</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/239590/download.do" rel="nofollow">질병관리청 보도자료, 「유전체분석으로 고요산혈증 고위험군 조기 발견 가능」, 2024-06-24</a></li><li><a href="https://www.nhs.uk/conditions/gout/" rel="nofollow">영국 국민보건서비스(NHS), 「Gout」, 2023-08-24</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32391934+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Arthritis Care &amp; Research(미국류마티스학회 지침, Europe PMC 초록), 「2020 American College of Rheumatology Guideline for the Management of Gout」, 2020-06-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27457514+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Annals of the Rheumatic Diseases(유럽류마티스학회 권고, Europe PMC 초록), 「2016 updated EULAR evidence-based recommendations for the management of gout」, 2017-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30343856+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(Europe PMC 초록), 「Efficacy and cost-effectiveness of nurse-led care for gout (abstract)」, 2018-10-20</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41587055+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA Internal Medicine(Europe PMC 초록), 「Treat-to-Target Urate-Lowering Treatment and Cardiovascular Outcomes in Patients With Gout」, 2026-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15094272+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(Europe PMC 초록), 「Alcohol intake and risk of incident gout in men: a prospective study」, 2004-04-17</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15014182+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Purine-rich foods, dairy and protein intake, and the risk of gout in men」, 2004-03-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A18244959+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMJ(Europe PMC 초록), 「Soft drinks, fructose consumption, and the risk of gout in men」, 2008-02-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30305269+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMJ(Europe PMC 초록), 「Evaluation of the diet wide contribution to serum urate levels」, 2018-10-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30580048+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Allergy and Clinical Immunology: In Practice(Europe PMC 초록), 「Efficacy of the HLA-B*58:01 screening test in preventing allopurinol-induced severe cutaneous adverse reactions」, 2019-04-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38925627+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Arthritis &amp; Rheumatology(Europe PMC 초록), 「Comparison of Gout Flares With the Initiation of Treat-to-Target Allopurinol and Febuxostat」, 2024-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35434725+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM Evidence(Europe PMC 초록), 「Comparative Effectiveness of Allopurinol and Febuxostat in Gout Management」, 2022-02-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29527974+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Cardiovascular Safety of Febuxostat or Allopurinol in Patients with Gout (CARES)」, 2018-03-29</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33181081+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(Europe PMC 초록), 「Long-term cardiovascular safety of febuxostat compared with allopurinol (FAST)」, 2020-11-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36216006+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(Europe PMC 초록), 「Allopurinol versus usual care in UK patients with ischaemic heart disease (ALL-HEART)」, 2022-10-08</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32579810+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Serum Urate Lowering with Allopurinol and Kidney Function in Type 1 Diabetes (PERL)」, 2020-06-25</a></li></ul>
+<p class="src">최종 확인 2026-12-27. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#통풍 #요산 #고요산혈증 #알로푸리놀 #페북소스타트 #맥주 #관절염 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2&amp;text=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2&amp;title=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC&amp;body=%E2%91%AC%20%ED%86%B5%ED%92%8D%2C%20%ED%86%B5%EC%A6%9D%20%EC%82%AC%EB%9D%BC%EC%A0%B8%EB%8F%84%20%EB%B3%91%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%E2%80%A6%EC%9A%94%EC%82%B0%206%20%EC%95%84%EB%9E%98%20%EA%BE%B8%EC%A4%80%ED%9E%88%20%EC%A7%80%EC%BC%9C%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-a4cf91e2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261227-32f5fa5a" rel="prev">← ⑫ 역류성 식도염, 가벼우면 약은 증상 있을 때만…중증은 매일</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 13편<ol class="eps" start="11"><li><a href="/posts/2026/20261226-22f7b03b">11편 · ⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어</a></li><li><a href="/posts/2026/20261227-32f5fa5a">12편 · ⑫ 역류성 식도염, 가벼우면 약은 증상 있을 때만…중증은 매일 꾸준히</a></li><li><strong><a href="/posts/2026/20261227-a4cf91e2">13편 · ⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261226-398e1227"><img src="/img/398e1227/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261226-22f7b03b"><img src="/img/22f7b03b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑪ 수면무호흡, 큰 코골이는 숙면 아닌 검사 신호…양압기, 낮 졸음 덜어<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261225-98ac3d84"><img src="/img/98ac3d84/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 혈압약 시험 34만 명 분석… 5mmHg 낮추면 심혈관 사건 약 10% 감소<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261226-7367dfea"><img src="/img/7367dfea/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
