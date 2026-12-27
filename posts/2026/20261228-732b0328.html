@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261228-732b0328">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261228-732b0328">
+<meta property="og:title" content="이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="그날, 지구에서는 · 12월 28일 오늘의 역사 1869년 12월 28일, 미국 오하이오주 마운트버넌의 윌리엄 셈플이 껌 특허 제98,304호를 받았다. 치과의사로 알려진 그가 내놓은 것은 단맛 나는 간식이 아니었다. 고무에 백악 가루 따위를 섞어, 씹으면 이가 닦이도">
+<meta property="og:description" content="그날, 지구에서는 · 12월 28일 오늘의 역사 1869년 12월 28일, 미국 오하이오주 마운트버넌의 윌리엄 셈플이 껌 특허 제98,304호를 받았다. 치과의사로 알려진 그가 내놓은 것은 단맛 나는 간식이 아니었다. 고무에 백악 가루 따위를 섞어, 씹으면 이가 닦이도">
+<meta property="og:image" content="https://thevivatimes.com/img/732b0328/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/732b0328/01.jpg">
+<meta name="twitter:title" content="이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="시사와 공부">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부 RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일", "description": "그날, 지구에서는 · 12월 28일 오늘의 역사 1869년 12월 28일, 미국 오하이오주 마운트버넌의 윌리엄 셈플이 껌 특허 제98,304호를 받았다. 치과의사로 알려진 그가 내놓은 것은 단맛 나는 간식이 아니었다. 고무에 백악 가루 따위를 섞어, 씹으면 이가 닦이도", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261228-732b0328"}, "url": "https://thevivatimes.com/posts/2026/20261228-732b0328", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부", "wordCount": 2918, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/732b0328/01.jpg", "width": 1280, "height": 599}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일", "item": "https://thevivatimes.com/posts/2026/20261228-732b0328"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부</a> › 이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261228-732b0328</p><h1>이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일</h1><p class="meta"><a href="/news/">시사와 공부</a> · 2026년 12월 28일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328&amp;text=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328&amp;title=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC&amp;body=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="kick-line"><strong>그날, 지구에서는</strong> · 12월 28일 오늘의 역사</p>
+<p>1869년 12월 28일, 미국 오하이오주 마운트버넌의 윌리엄 셈플이 껌 특허 제98,304호를 받았다. 치과의사로 알려진 그가 내놓은 것은 단맛 나는 간식이 아니었다. 고무에 백악 가루 따위를 섞어, 씹으면 이가 닦이도록 한 껌이었다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">고무를 녹여 만든 껌</a></li><li><a href="#s2">무슨 일이었나</a></li><li><a href="#s3">몰랐던 사실</a></li><li><a href="#s4">오늘의 껌</a></li><li><a href="#s5">참고한 자료</a></li></ol></nav>
+<figure><img alt="이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일" height="599" loading="lazy" src="/img/732b0328/01.jpg" width="1280"/><figcaption>오늘날의 알갱이 껌 '치클레츠'. 단단한 겉옷을 입힌 작은 네모 껌이다.<br/><small>사진: Evan-Amos · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<p>편의점에서 집어 드는 껌 한 통의 뒤에는 이렇게 고무와 송진, 나무 진액이 차례로 등장하는 사연이 있다.</p>
+<h2 id="s1">고무를 녹여 만든 껌</h2>
+<p>특허 문서에 적힌 만드는 법은 부엌보다 공방에 가깝다. 먼저 고무를 나프타와 알코올에 녹인다. 나프타는 석유 같은 데서 얻는 잘 녹이는 액체다. 고무가 젤리처럼 되면 백악 가루와 감초 뿌리 가루를 원하는 만큼 섞고, 녹이는 데 쓴 액체는 날려 보낸다.</p>
+<p>셈플은 고무만으로는 너무 단단해 씹을 수 없다고 적었다. 대신 흙 성분의 가루를 섞으면 이 사이에서 마음대로 주물러지는 덩어리가 된다고 설명했다. 그 가루가 이를 문질러 주니 치약 노릇까지 한다는 것이었다. 섞을 수 있는 재료로는 몰약, 설탕, 숯도 들었다. 모두 그 시절 치약 가루에 흔히 쓰던 것들이라고 문서는 적고 있다.</p>
+<p>그가 특허로 지켜 달라고 청한 것은 특정한 배합이 아니었다. 씹을 만한 껌이 되도록 고무를 다른 물질과 어떤 비율로든 섞는다는 것 자체였다. 청구 범위가 그만큼 넓었다.</p>
+<h2 id="s2">무슨 일이었나</h2>
+<p>셈플이 껌을 처음 만든 것은 아니다. 미국 정착민들은 원주민에게서 가문비나무의 송진을 씹는 버릇을 배웠다. 1848년에는 존 커티스가 이 송진으로 만든 껌을 처음 상품으로 팔았고, 1850년 무렵에는 석유에서 얻는 파라핀 왁스 껌이 나와 송진 껌보다 인기를 끌었다. 당시 껌은 맛이 밋밋해서 설탕 가루 접시를 옆에 두고 거듭 찍어 가며 씹기도 했다.</p>
+<p>1860년대에는 맛을 입힌 껌도 나왔다. 켄터키주 루이빌의 약사 존 콜건은 향이 나는 가루를 설탕에 섞어 작은 막대 껌을 만들었다. 껌은 약국과 가게에서 조금씩 상품이 되어 가고 있었다.</p>
+<p>셈플의 특허는 이 흐름에서 옆길에 가깝다. 핵심은 '고무를 다른 재료와 섞는다'는 것이었다. 훗날 껌의 바탕이 고무질 재료가 되었다는 점을 생각하면 앞선 생각이었다. 그러나 셈플은 이 껌을 만들어 팔지 않았다. 특허 문서는 남았지만 가게 진열대에는 오르지 않았다.</p>
+<figure><img alt="이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일" height="764" loading="lazy" src="/img/732b0328/02.jpg" width="1200"/><figcaption>19세기 말 가문비나무 송진 껌의 광고 카드. 왼쪽에는 '질 나쁜 고무 껌'을 깎아내리는 글이 보인다.<br/><small>사진: H. W. Martin 광고(Digital Commonwealth) · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s3">몰랐던 사실</h2>
+<p>셈플의 특허를 '최초의 껌 특허'라고 소개하는 글이 많다. 그런데 특허 문서를 찾아보면 그보다 다섯 달 앞선 1869년 7월 27일, 오하이오주 톨레도의 에이머스 타일러가 이미 '껌 배합물' 특허를 받았다. 타일러의 재료는 송진에서 얻는 수지와 기름이었다. 굳힌 뒤 늘여 하얗게 만들어 막대 모양으로 잘라 팔 수 있게 했다. 같은 해 같은 주에서 두 사람이 껌 특허를 받은 셈이다.</p>
+<p>껌 산업의 방향을 바꾼 것은 셈플이 아니라 뉴욕의 발명가 토머스 애덤스였다. 애덤스는 멕시코 대통령을 지낸 산타 안나와 알게 됐는데, 산타 안나는 치클이라는 나무 진액을 씹고 있었다. 치클은 멕시코의 사포딜라 나무에서 나온다. 애덤스는 처음에 치클을 고무 대신 쓸 재료로 만들어 타이어 따위를 만들려 했다. 실패하자 방향을 바꿔 씹는 껌으로 만들었고, 1871년에는 껌 만드는 기계의 특허도 냈다. 이어 감초 맛 '블랙 잭' 껌을 내놓았다. 고무가 되지 못한 재료가 껌의 주인이 된 것이다.</p>
+<p>껌이 널리 퍼진 데에는 다른 손들도 있었다. 1899년에는 겉을 단단하게 입힌 '치클레츠'가 나왔고, 제2차 세계대전 때는 미군이 배급받은 껌을 현지 사람들과 바꾸면서 세계 곳곳에 알려졌다.</p>
+<p>덤으로 주던 껌이 주인공이 된 일도 있다. 1891년 시카고에서 장사를 시작한 윌리엄 리글리는 처음에 비누를 팔았다. 비누를 사면 베이킹파우더를 얹어 주다가 덤이 더 잘 팔리자 베이킹파우더 장사로 바꾸었고, 이번에는 거기에 껌을 덤으로 끼워 주었다. 또다시 덤이 더 인기를 끌면서 리글리는 껌 회사에 힘을 쏟게 됐다.</p>
+<figure style="max-width:260px;margin:24px auto 28px;text-align:center"><img alt="이 닦는 껌, 오하이오 치과의사가 미국 특허 98,304호 받아 — 1869년 12월 28일" height="1200" loading="lazy" src="/img/732b0328/03.jpg" width="628"/><figcaption>1919년 잡지에 실린 애덤스 '블랙 잭' 껌 광고. '목에 좋다'고 내세웠다.<br/><small>사진: 작가 미상(American Chicle Co. 광고) · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s4">오늘의 껌</h2>
+<p>지금 우리가 씹는 껌의 바탕은 대부분 치클이 아니라 합성 고무나 합성 수지다. 치클 나무는 천천히 자라고 진액이 귀해서, 20세기 중반부터 값싸고 고르게 구할 수 있는 재료가 그 자리를 대신했다. 셈플이 바랐던 '이를 위한 껌'이라는 생각은 설탕을 넣지 않고 자일리톨 같은 감미료를 쓴 껌으로 다시 나타났다. 1869년의 백악 가루 껌은 사라졌지만, 씹으면서 입안을 챙긴다는 발상은 편의점 계산대 옆에 남아 있다.</p>
+<h2 id="s5">참고한 자료</h2><ul class="sources"><li>미국 특허 US98304(W. F. Semple, 1869) 원문</li><li>미국 특허 US93141(Amos H. Tyler, 1869) 원문</li><li>위키백과(영어) 'Chewing gum', 'American Chicle Company', 'William Wrigley Jr.'</li><li>Encyclopedia.com 'Chewing Gum'</li></ul>
+<aside class="otd-appendix" style="margin:40px 0 8px;padding:18px 20px 12px;border:1px solid #d9d4c7;border-left:4px solid #8a7f66;background:#f7f5ef;border-radius:6px;font-size:0.93em;line-height:1.65"><p style="margin:0 0 8px;font-weight:700;letter-spacing:0.02em">부록 · 그해, 세계에서는 · 1869년</p><ul style="margin:0 0 10px;padding-left:1.2em"><li>3월 6일 · 러시아 상트페테르부르크 · 멘델레예프의 원소 주기율표가 러시아 화학회에 발표</li><li>5월 10일 · 미국 · 동부와 서부를 잇는 대륙 횡단 철도가 개통</li><li>11월 17일 · 이집트 · 지중해와 홍해를 잇는 수에즈 운하가 개통</li><li>12월 8일 · 로마 · 가톨릭의 제1차 바티칸 공의회가 개막</li></ul><p style="margin:0;color:#6b6b6b;font-size:0.9em">부록 참고 자료: 위키백과(영어) 'Dmitri Mendeleev', 'First transcontinental railroad', 'Suez Canal', 'First Vatican Council'</p></aside>
+<p class="byline">글 JamesGold</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328&amp;text=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328&amp;title=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC&amp;body=%EC%9D%B4%20%EB%8B%A6%EB%8A%94%20%EA%BB%8C%2C%20%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%20%EC%B9%98%EA%B3%BC%EC%9D%98%EC%82%AC%EA%B0%80%20%EB%AF%B8%EA%B5%AD%20%ED%8A%B9%ED%97%88%2098%2C304%ED%98%B8%20%EB%B0%9B%EC%95%84%20%E2%80%94%201869%EB%85%84%2012%EC%9B%94%2028%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-732b0328">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261217-8ad2fdf7"><img src="/img/8ad2fdf7/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1903년 12월 17일, 첫 비행기가 20년 동안 영국에 가 있던 사연 — 라이트 형<span class="rc">시사와 공부 · 2026-12-17</span></span></a></li><li><a href="/posts/2026/20261209-49ea13b8"><img src="/img/49ea13b8/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나무 상자에 바퀴 둘, 컴퓨터 마우스 세상에 첫선 — 1968년 12월 9일<span class="rc">시사와 공부 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261227-0d7625b4"><img src="/img/0d7625b4/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">모스크바 3상회의 &#x27;신탁통치&#x27;, 발표 전에 거꾸로 전해진 미·소 제안 — 1945년 1<span class="rc">시사와 공부 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-2846995a"><img src="/img/2846995a/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1963년 12월 26일, 비틀스 &#x27;I Want to Hold Your Hand&#x27;가 미<span class="rc">시사와 공부 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
