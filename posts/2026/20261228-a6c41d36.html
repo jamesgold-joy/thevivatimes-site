@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261228-a6c41d36">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261228-a6c41d36">
+<meta property="og:title" content="⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="유럽 8개국 남성 16만2236명을 23년(중앙값) 추적한 무작위 시험에서 PSA 검사를 권유받은 집단은 전립선암 사망이 13% 적었다. 대신 암 진단은 30% 늘어, 사망 1건을 막으려면 456명을 검진에 초청해야 했다. PSA는 암만 가리키는 숫자가 아니므로, 검사">
+<meta property="og:description" content="유럽 8개국 남성 16만2236명을 23년(중앙값) 추적한 무작위 시험에서 PSA 검사를 권유받은 집단은 전립선암 사망이 13% 적었다. 대신 암 진단은 30% 늘어, 사망 1건을 막으려면 456명을 검진에 초청해야 했다. PSA는 암만 가리키는 숫자가 아니므로, 검사">
+<meta property="og:image" content="https://thevivatimes.com/img/a6c41d36/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/a6c41d36/01.jpg">
+<meta name="twitter:title" content="⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야", "description": "유럽 8개국 남성 16만2236명을 23년(중앙값) 추적한 무작위 시험에서 PSA 검사를 권유받은 집단은 전립선암 사망이 13% 적었다. 대신 암 진단은 30% 늘어, 사망 1건을 막으려면 456명을 검진에 초청해야 했다. PSA는 암만 가리키는 숫자가 아니므로, 검사", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261228-a6c41d36"}, "url": "https://thevivatimes.com/posts/2026/20261228-a6c41d36", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6279, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/a6c41d36/01.jpg", "width": 1200, "height": 800}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 15}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야", "item": "https://thevivatimes.com/posts/2026/20261228-a6c41d36"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261228-a6c41d36</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 15편 / 전체 40편</p><h1>⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 28일 · 약 13분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36&amp;text=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36&amp;title=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC&amp;body=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">유럽 8개국 남성 16만2236명을 23년(중앙값) 추적한 무작위 시험에서 PSA 검사를 권유받은 집단은 전립선암 사망이 13% 적었다. 대신 암 진단은 30% 늘어, 사망 1건을 막으려면 456명을 검진에 초청해야 했다. PSA는 암만 가리키는 숫자가 아니므로, 검사는 얻는 것과 잃는 것을 알고 의사와 상의해 정하는 편이 좋다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">전립선암이 남성암 1위가 된 지금, PSA 검사는 받아야 할까</a></li><li><a href="#s2">PSA 수치는 왜 암이 아니어도 올라갈까</a></li><li><a href="#s3">세 가지 대규모 시험은 왜 다른 답을 냈나</a></li><li><a href="#s4">흔한 오해 네 가지, 지금 의학의 답</a></li><li><a href="#s5">검진 권고는 어떻게 바뀌어 왔나</a></li><li><a href="#s6">진단을 받았다면 수술·방사선·감시 가운데 무엇이 나을까</a></li><li><a href="#s7">검사를 정하기 전에 의사와 무엇을 따져 볼까</a></li><li><a href="#s8">바로 병원에 가야 할 신호와 아직 모르는 것</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>PSA는 전립선에서 나오는 단백질이며 전립선비대증·전립선염·사정 뒤에도 올라간다.</li><li>유럽 시험에서는 전립선암 사망이 13% 줄었지만 미국 시험에서는 차이가 없었고, 미국 대조군 상당수가 이미 PSA를 받았다.</li><li>조직검사 전에 MRI를 찍으면 천천히 자라는 암을 덜 찾을 수 있다.</li><li>국소 전립선암 환자를 15년 따라간 영국 시험에서 암 사망은 2.7%였고 치료 방식에 따른 차이가 뚜렷하지 않았다.</li><li>한국에서 전립선암은 2023년 처음으로 남성암 1위가 됐고 국가암검진 항목에는 없다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>PSA(전립선특이항원)</b>: 전립선에서 만들어지는 단백질로, 피 속 농도를 재면 전립선에 문제가 있는지 살필 수 있다.</li><li><b>과잉진단</b>: 평생 증상이나 사망을 일으키지 않았을 암을 검사로 찾아내는 것을 말한다.</li><li><b>적극적 감시</b>: 위험이 낮은 암은 바로 수술하지 않고 정해진 간격으로 검사하며 지켜보는 방식이다.</li><li><b>무작위 시험</b>: 참가자를 제비뽑기처럼 나눠 다른 방법을 적용하고 결과를 비교하는 연구로, 효과를 가리는 가장 믿을 만한 방법이다.</li></ul></div>
+<figure><img alt="⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야" height="800" loading="lazy" src="/img/a6c41d36/01.jpg" width="1200"/><figcaption>원심분리기에 넣는 혈액 검체 (Goleisureintl 촬영, CC BY 4.0)</figcaption></figure>
+<h2 id="s1">전립선암이 남성암 1위가 된 지금, PSA 검사는 받아야 할까</h2><p>보건복지부가 2026년 1월 발표한 국가암등록통계에 따르면 전립선암은 2023년 처음으로 남성암 1위가 됐다. 2022년 1위였던 폐암을 앞질렀다. 전립선암의 5년 상대생존율은 96.9%로 높은 편이다.</p><p>2026년에는 미국암학회(ACS)가 검진 지침을 새로 냈다. 평균 위험의 50~69세 남성에게 2년마다 PSA 검사를 권하며, 검사 전에 이득과 한계, 해로움을 설명하고 저위험 암은 먼저 적극적 감시로 다룬다는 조건을 붙였다. 한국의 국가암검진에는 전립선암 항목이 없다. 검사를 받을지는 개인이 고르는 일이다.</p><p>「2026 의학 노트」 15회의 한 줄 결론은 이렇다. PSA 검사는 전립선암 사망을 조금 줄이지만 불필요한 진단도 늘린다. 근거 등급은 이 득실이 있다는 점이 '확립', 조직검사 전 MRI로 해로움을 줄이는 방식이 '유망', MRI 방식이 사망을 얼마나 줄이는지는 '아직 모름'이다.</p>
+<h2 id="s2">PSA 수치는 왜 암이 아니어도 올라갈까</h2><p>전립선은 방광 바로 아래에서 정액의 일부를 만드는 호두만 한 기관이다. PSA는 이곳에서 만들어져 정액을 묽게 하는 단백질 분해효소인데, 일부가 피로 들어간다. 암이 있으면 수치가 오를 수 있지만 암만 올리는 것은 아니다.</p><p>국가암정보센터에 따르면 PSA는 나이가 들수록 높아지고 인종에 따라서도 다르다. 전립선비대증이나 전립선염, 전립선 조직검사 같은 조작 뒤, 사정 뒤에도 오른다. 영국 국가보건서비스(NHS)는 검사 48시간 전에는 사정과 숨이 찰 만큼의 운동, 자전거 타기를 피하고, 요로감염이 있었다면 나은 뒤 4~6주를 기다리라고 안내한다.</p><p>그래서 수치 하나로 암을 확정할 수는 없다. 수치가 높으면 다시 재고, 영상과 진찰을 더해 조직검사가 필요한지 가린다. 거꾸로 수치가 낮아도 암이 있을 수 있어, 진찰에서 딱딱한 결절이 만져지면 따로 확인한다.</p>
+<figure><img alt="⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야" height="434" loading="lazy" src="/img/a6c41d36/02.jpg" width="573"/><figcaption>현미경으로 본 전립선암 조직 (Gordetsky·Epstein, CC BY 4.0)</figcaption></figure>
+<h2 id="s3">세 가지 대규모 시험은 왜 다른 답을 냈나</h2><p>검진의 효과를 가장 믿을 만하게 보여 주는 것은 검진을 권유받은 집단과 그렇지 않은 집단을 나눠 오래 지켜본 무작위 시험이다. 2025년 「뉴잉글랜드 의학저널」에 실린 유럽 시험(ERSPC)은 55~69세 남성의 전립선암 사망이 검진군에서 13% 낮았다. 절대 차이는 0.22%포인트였고, 전립선암 사망 1건을 막을 때 12명꼴로 추가 진단이 따랐다.</p><p>미국 시험(PLCO)은 15년 안팎 추적에서 전립선암 사망에 차이가 없었다. 다만 검진 대상이 아니었던 대조군의 86%도 시험 기간에 PSA 검사를 받았다. 연구진은 이 결과를 조직적 검진이 개인이 알아서 하는 검사보다 낫지 않았다는 뜻으로 읽을 수 있다고 했다. 영국 시험(CAP)은 검진 초청을 한 번만 했는데, 중앙값 15년 뒤 전립선암 사망이 초청군 0.69%, 대조군 0.78%로 차이가 작았다.</p>
+<h3>PSA 검진 대규모 무작위 시험 비교 (전립선암 사망)</h3><table><tr><th>시험</th><th>방식·추적</th><th>결과</th></tr><tr><td>유럽 ERSPC</td><td>8개국 55~69세 16만2236명, 중앙값 23년</td><td>사망 13% 감소, 암 진단 30% 증가</td></tr><tr><td>미국 PLCO</td><td>해마다 PSA 6년, 중앙값 약 15년</td><td>차이 없음(대조군 86%도 PSA 검사)</td></tr><tr><td>영국 CAP</td><td>50~69세에 검진 초청 1회, 중앙값 15년</td><td>사망 0.69% 대 0.78%(대조군)</td></tr></table>
+<h2 id="s4">흔한 오해 네 가지, 지금 의학의 답</h2><p>오해는 PSA 숫자를 암의 유무로 바로 읽는 데서 많이 생긴다.</p>
+<ul><li>PSA가 높으면 암이다(오해) → 전립선비대증·염증·사정 뒤에도 올라간다(사실)</li><li>암은 빨리 찾을수록 무조건 좋다(오해) → 평생 문제를 일으키지 않을 암도 찾아내 불필요한 치료로 이어질 수 있다(사실)</li><li>암 진단을 받으면 바로 수술해야 한다(오해) → 위험이 낮은 국소암은 적극적 감시가 선택지다(사실)</li><li>증상이 없으니 괜찮다(오해) → 전립선암은 초기에는 증상이 없는 경우가 많다(사실)</li></ul>
+<h2 id="s5">검진 권고는 어떻게 바뀌어 왔나</h2><p>미국 예방서비스특별위원회(USPSTF)는 2018년 권고에서 55~69세 남성은 의사와 득실을 따져 각자 정하고, 70세 이상은 정례 검진을 하지 말라고 했다. 이 위원회의 추정으로는 검진 1000명당 약 13년 동안 전립선암 사망 1.3건과 전이암 3건을 막는다. 대신 가짜 양성, 조직검사, 과잉진단, 치료 뒤 요실금·발기부전 같은 해로움이 따른다.</p><p>이후 MRI가 흐름을 바꿨다. 2018년 암이 의심되는 남성 500명을 나눈 시험(PRECISION)에서 조직검사 전 MRI를 먼저 찍는 쪽은 28%가 조직검사를 받지 않았고, 임상적으로 중요한 암은 38% 대 26%로 더 많이 찾았다. 스웨덴의 예테보리 검진 시험(Göteborg-2)에서는 PSA가 높은 사람에게 MRI를 찍고 의심 부위만 조직을 떼자 천천히 자라는 등급 1 암의 발견이 절반 아래(상대위험 0.43)로 줄었고, 진행되거나 고위험인 암은 15건 대 23건으로 늘지 않았다.</p><p>반면 MRI 방식이 사망까지 줄이는지는 아직 장기 결과가 없다.</p>
+<h2 id="s6">진단을 받았다면 수술·방사선·감시 가운데 무엇이 나을까</h2><p>영국의 ProtecT 시험은 PSA로 발견한 국소 전립선암 환자 1643명을 적극적 감시, 수술, 방사선 치료로 나눠 중앙값 15년을 따라갔다. 전립선암으로 숨진 사람은 45명(2.7%)이었고 세 집단의 차이는 뚜렷하지 않았다. 모든 원인의 사망도 비슷했다.</p><p>차이는 다른 데 있었다. 뼈나 림프절 등으로 퍼진 비율은 감시군 9.4%, 수술군 4.7%, 방사선군 5.0%였다. 감시군의 24.4%는 추적이 끝날 때까지 아무 치료도 받지 않고 살았다. 암 사망이 적다는 점을 놓고, 퍼질 위험과 치료의 부작용을 견줘 정해야 한다. 이 시험의 환자는 검진에서 발견된 국소암이며 3분의 1이 넘게 중간·고위험군이었다.</p>
+<h2 id="s7">검사를 정하기 전에 의사와 무엇을 따져 볼까</h2><p>검사가 내게 이득인지는 나이, 남은 수명, 가족력과 걱정의 크기에 따라 다르다. 미국암학회는 기대수명이 10년 미만이면 검진을 권하지 않으며 75세에는 그만두라고 한다. 아버지나 형제가 전립선암이면 45세부터 살피는 편을 권한다. 영국 NHS는 일상적 PSA 검사를 하지 않되 BRCA2 유전자 변이가 확인된 사람은 예외로 둔다.</p><p>수치의 기준도 기관마다 다르다. 미국암학회는 45~69세는 3.0ng/mL 이상이면 추가 평가를 권하고, 대체로 반복 검사에서 높으면 MRI나 검증된 생체표지자 검사를 먼저 하도록 한다. 국가암정보센터는 동양인의 PSA 정상값이 서양인보다 낮아 서구 기준을 그대로 쓰면 암을 놓칠 수 있다고 설명한다. 그러므로 내 수치의 뜻은 나이와 함께 의사와 상의해야 한다.</p>
+<ul><li>검사 48시간 전 사정·격한 운동·자전거 타기 피하기</li><li>소변 감염이 있었다면 나은 뒤 4~6주 기다리기</li><li>병원에서 물을 것: 내 나이와 가족력에서 검사의 득실은 어느 정도인가</li><li>수치가 높게 나오면 다시 재 보고 MRI를 먼저 할지 묻기</li><li>암이 나오면 위험 등급과 적극적 감시가 가능한지 묻기</li></ul>
+<h2 id="s8">바로 병원에 가야 할 신호와 아직 모르는 것</h2><p>소변에 피가 섞이거나 정액에 피가 보이거나, 허리 아래쪽 통증과 이유 없는 체중 감소가 있으면 미루지 말고 진료를 받아야 한다. 영국 NHS는 요통과 체중 감소가 진행된 전립선암의 증상일 수 있다고 안내한다. 소변이 가늘거나 자주 마려운 증상은 전립선비대증에서도 흔하니 먼저 진료로 가려야 한다. 소변이 전혀 나오지 않으면 곧바로 응급실로 가야 한다.</p><p>아직 모르는 것은 MRI를 앞세운 검진이 사망을 얼마나 줄이는지, 누구에게 몇 년 간격으로 검사하는 것이 가장 나은지다. 이 글은 개인 진단·처방을 대신하지 않는다. 다음 회는 대장 용종과 대장내시경이다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>PSA가 정상이면 전립선암이 없다고 볼 수 있나요?</h3><p>그렇지 않다. 전립선암 환자 일부는 PSA가 정상으로 나온다. 증상이 있거나 진찰에서 이상이 만져지면 의사와 상의해 더 살펴야 한다.</p><h3>국가건강검진에 PSA 검사가 들어 있나요?</h3><p>국가암검진에는 전립선암 항목이 없다. 개인이 받는 건강검진에 PSA를 넣는 경우가 많으니, 받기 전에 득실을 듣고 고르면 된다.</p><h3>70대도 PSA 검사를 받아야 하나요?</h3><p>기관마다 다르다. 미국 예방서비스특별위원회는 70세 이상 정례 검진을 권하지 않고, 미국암학회는 70~74세는 개별로 정하라고 한다. 건강 상태를 놓고 의사와 상의해야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나는 검사에서 암이 나올 수 있다는 것과 조직검사까지 받을 수 있다는 점을 알고 검사를 받는가</li><li>암이 발견되면 감시와 치료 가운데 무엇을 먼저 묻겠는가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156740440" rel="nofollow">보건복지부(정책브리핑), 「암환자 273만 명 시대, 10명 중 7명은 5년 이상 생존」, 2026-01-20</a></li><li><a href="https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4949&amp;menu_seq=4961" rel="nofollow">국가암정보센터, 「전립선암」, 2026-12-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A43018083+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">CA: A Cancer Journal for Clinicians(미국암학회 지침, Europe PMC 초록), 「American Cancer Society guideline for the early detection of prostate cancer, 2026」, 2026-01-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41160819+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(ERSPC, Europe PMC 초록), 「European Study of Prostate Cancer Screening - 23-Year Follow-up」, 2025-10-30</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27911486+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Cancer(PLCO, Europe PMC 초록), 「Extended mortality results for prostate cancer screening in the PLCO trial with median follow-up of 15 years」, 2017-02-15</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38581198+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(CAP, Europe PMC 초록), 「Prostate-Specific Antigen Screening and 15-Year Prostate Cancer Mortality」, 2024-04-06</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36912538+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(ProtecT, Europe PMC 초록), 「Fifteen-Year Outcomes after Monitoring, Surgery, or Radiotherapy for Prostate Cancer」, 2023-03-11</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29552975+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(PRECISION, Europe PMC 초록), 「MRI-Targeted or Standard Biopsy for Prostate-Cancer Diagnosis」, 2018-03-19</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39321360+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Göteborg-2, Europe PMC 초록), 「Results after Four Years of Screening for Prostate Cancer with PSA and MRI」, 2024-09-26</a></li><li><a href="https://uspreventiveservicestaskforce.org/uspstf/recommendation/prostate-cancer-screening" rel="nofollow">미국 예방서비스특별위원회(USPSTF), 「Screening for Prostate Cancer: Recommendation Statement」, 2018-05-08</a></li><li><a href="https://www.nhs.uk/conditions/prostate-cancer/psa-testing/" rel="nofollow">영국 국가보건서비스(NHS), 「PSA test」, 2024-09-02</a></li><li><a href="https://www.nhs.uk/conditions/prostate-cancer/symptoms/" rel="nofollow">영국 국가보건서비스(NHS), 「Symptoms of prostate cancer」, 2025-07-31</a></li></ul>
+<p class="src">최종 확인 2026-12-28. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#전립선암 #PSA검사 #전립선암검진 #전립선MRI #적극적감시 #남성건강 #과잉진단 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36&amp;text=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36&amp;title=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC&amp;body=%E2%91%AE%20%EC%A0%84%EB%A6%BD%EC%84%A0%EC%95%94%20%EA%B2%80%EC%A7%84%2C%20PSA%20%EB%86%92%EB%8B%A4%EA%B3%A0%20%EC%95%94%20%EC%95%84%EB%83%90%E2%80%A6%EA%B2%80%EC%82%AC%20%EC%A0%84%20%EA%B3%BC%EC%9E%89%EC%A7%84%EB%8B%A8%EA%B9%8C%EC%A7%80%20%EB%94%B0%EC%A0%B8%EC%95%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-a6c41d36">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261228-8a2a480b" rel="prev">← ⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 15편<ol class="eps" start="13"><li><a href="/posts/2026/20261227-a4cf91e2">13편 · ⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야</a></li><li><a href="/posts/2026/20261228-8a2a480b">14편 · ⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아</a></li><li><strong><a href="/posts/2026/20261228-a6c41d36">15편 · ⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-a4cf91e2"><img src="/img/a4cf91e2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야<span class="rc">건강과 의학 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-398e1227"><img src="/img/398e1227/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 골다공증, 여성만의 병 아냐…국내 남성 환자 진단받은 비율 4.7% 그쳐<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261223-bd9cee56"><img src="/img/bd9cee56/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아<span class="rc">건강과 의학 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261226-a33b223b"><img src="/img/a33b223b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결 고쳐 재발표<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
