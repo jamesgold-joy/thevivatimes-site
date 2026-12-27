@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261227-3a3c43f9">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261227-3a3c43f9">
+<meta property="og:title" content="② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="소금은 짠맛을 내는 데 그치지 않고 쓴맛을 눌러, 가려졌던 단맛 같은 다른 맛을 드러낸다. 간은 소금·액젓·간장·된장의 서로 다른 세기를 알고 조금씩 넣어 맞춘다. 넣어도 비는 맛은 감칠맛과 신맛으로 채운다. 이 글의 핵심 한 줄 공식: 간은 짠맛 재료를 세기에 맞춰 ">
+<meta property="og:description" content="소금은 짠맛을 내는 데 그치지 않고 쓴맛을 눌러, 가려졌던 단맛 같은 다른 맛을 드러낸다. 간은 소금·액젓·간장·된장의 서로 다른 세기를 알고 조금씩 넣어 맞춘다. 넣어도 비는 맛은 감칠맛과 신맛으로 채운다. 이 글의 핵심 한 줄 공식: 간은 짠맛 재료를 세기에 맞춰 ">
+<meta property="og:image" content="https://thevivatimes.com/img/3a3c43f9/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3a3c43f9/01.jpg">
+<meta name="twitter:title" content="② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T13:37:54+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라", "description": "소금은 짠맛을 내는 데 그치지 않고 쓴맛을 눌러, 가려졌던 단맛 같은 다른 맛을 드러낸다. 간은 소금·액젓·간장·된장의 서로 다른 세기를 알고 조금씩 넣어 맞춘다. 넣어도 비는 맛은 감칠맛과 신맛으로 채운다. 이 글의 핵심 한 줄 공식: 간은 짠맛 재료를 세기에 맞춰 ", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-27T13:37:54+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261227-3a3c43f9"}, "url": "https://thevivatimes.com/posts/2026/20261227-3a3c43f9", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 6159, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3a3c43f9/01.jpg", "width": 1200, "height": 800}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "맛의 원리: 섞으면 이렇게 바뀐다", "url": "https://thevivatimes.com/series/맛의-원리/"}, "position": 2}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "맛의 원리: 섞으면 이렇게 바뀐다", "item": "https://thevivatimes.com/series/맛의-원리/"}, {"@type": "ListItem", "position": 4, "name": "② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라", "item": "https://thevivatimes.com/posts/2026/20261227-3a3c43f9"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> › ② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261227-3a3c43f9</p><p class="series"><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> · 2편 / 전체 30편</p><h1>② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 27일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9&amp;text=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9&amp;title=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC&amp;body=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">소금은 짠맛을 내는 데 그치지 않고 쓴맛을 눌러, 가려졌던 단맛 같은 다른 맛을 드러낸다. 간은 소금·액젓·간장·된장의 서로 다른 세기를 알고 조금씩 넣어 맞춘다. 넣어도 비는 맛은 감칠맛과 신맛으로 채운다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">국이 싱거울 때 소금은 무슨 일을 하나</a></li><li><a href="#s2">소금이 다른 맛을 살리는 까닭</a></li><li><a href="#s3">'소금이 맛을 키운다'는 통념과 식탁의 나트륨, 어떻게 달라졌나</a></li><li><a href="#s4">실험으로 판정한 소금 속설 세 가지</a></li><li><a href="#s5">소금·액젓·간장·된장, 짠맛의 세기</a></li><li><a href="#s6">언제 넣나, 국·조림·무침·고기의 순서</a></li><li><a href="#s7">처음 보는 요리의 간, 응용과 한계</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 간은 짠맛 재료를 세기에 맞춰 조금씩 넣어 쓴맛을 누르고, 비는 맛은 감칠맛·신맛으로 채우는 것이다.</li><li>2001년 연구진의 실험 정리에서 소금은 '요소'라는 화학물질의 쓴맛을 76% 눌렀지만 황산마그네슘의 쓴맛은 4%만 눌렀다.</li><li>국물은 뜨거우면 덜 짜게 느낄 수 있어, 한 김 식혀 맛보는 편이 낫다.</li><li>소금은 고기와 채소 속으로 천천히 들어가고, 채소에서는 물이 빠져나온다.</li><li>소금을 쳐도 고기와 달걀의 익힘 기준은 그대로이고, 재울 때는 냉장고에 둔다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>염도</b>: 음식이나 양념의 무게 가운데 소금기가 차지하는 비율이다.</li><li><b>확산</b>: 소금 알갱이 같은 물질이 진한 곳에서 옅은 곳으로 서서히 퍼지는 현상이다.</li><li><b>삼투</b>: 얇은 막을 사이에 두고 물이 소금기가 옅은 쪽에서 진한 쪽으로 옮겨 가는 현상이다.</li><li><b>액젓</b>: 생선을 소금에 절여 삭힌 뒤 얻는 액체 양념이다.</li></ul></div>
+<figure><img alt="② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라" height="800" loading="lazy" src="/img/3a3c43f9/01.jpg" width="1200"/><figcaption>밥과 맑은 국, 나물·전이 놓인 밥상 (국립국어원, CC BY-SA 2.0 KR)</figcaption></figure>
+<h2 id="s1">국이 싱거울 때 소금은 무슨 일을 하나</h2><p>콩나물국이 밍밍해 소금을 조금 넣었더니 짠맛만이 아니라 국물 맛이 통째로 살아나는 때가 있다. 1편의 손잡이 열 개 가운데 첫째이자 간 맞추는 순서의 첫 단계인 짠맛 이야기다. 이 회의 공식은 이렇다. 간은 짠맛 재료를 세기에 맞춰 조금씩 넣어 쓴맛을 누르고, 비는 맛은 감칠맛과 신맛으로 채운다.</p><p>손잡이를 아껴 돌릴 까닭은 통계에 있다. 질병관리청이 2026년 9월 30일 발표한 국민건강영양조사에서 2025년 한국인의 하루 나트륨 섭취량은 3,043mg이었다. 세계보건기구(WHO)가 어른에게 권하는 2,000mg 미만(소금으로 5g 미만)의 약 1.5배다. 나트륨은 소금을 이루는 성분으로, 소금 1g에 400mg이 들어 있다.</p>
+<h2 id="s2">소금이 다른 맛을 살리는 까닭</h2><p>소금을 맛의 음량 손잡이에 빗대곤 하지만, 모든 맛을 똑같이 키우지는 않는다. 거슬리는 쓴맛을 줄여 묻혀 있던 맛이 드러나게 하는 쪽에 가깝다.</p><p>미국 모넬 화학감각연구소의 키스트(Keast)·브레슬린(Breslin)·보챔프(Beauchamp)가 2001년 스위스 학술지 『키미아』에 실험들을 정리했다. 소금은 '요소'라는 이름의 쓴 화학물질의 쓴맛을 76% 눌렀고, 황산마그네슘의 쓴맛은 4%밖에 누르지 못했다. 쓴맛이라고 다 눌리는 것은 아니다. 1편의 조합 규칙 가운데 '짠맛은 쓴맛을 누른다'가 바로 이 일이다.</p><p>쓴맛과 단맛은 서로를 누른다. 연구진은 설탕과 요소를 섞은 물에 나트륨 성분(아세트산나트륨)을 넣자 쓴맛이 단맛보다 더 많이 눌려 단맛이 드러났다고 적었다. 요소 없이 설탕물에만 넣었을 때는 단맛이 세지지 않았다.</p>
+<figure><img alt="② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라" height="1161" loading="lazy" src="/img/3a3c43f9/02.jpg" width="1200"/><figcaption>굵은 소금 결정과 통후추 (Mikael Häggström 촬영, CC0)</figcaption></figure>
+<h2 id="s3">'소금이 맛을 키운다'는 통념과 식탁의 나트륨, 어떻게 달라졌나</h2><p>식품업계에는 소금이 좋은 맛을 직접 키운다는 믿음이 널리 있었다. 브레슬린과 보챔프는 1997년 『네이처』에 '소금은 쓴맛을 눌러 풍미를 높인다'는 제목의 짧은 논문을 냈다. 이 논문은 원문을 읽지 못해 제목과 뒤의 종설이 정리한 내용을 따른다. 위의 2001년 글을 쓴 세 사람 가운데 둘이 이들이다.</p><p>식탁의 나트륨도 달라졌다. 식품의약품안전처 자료에 실린 2010년 하루 4,831.1mg에 견주면 2025년 3,043mg은 많이 줄었다. 그래도 권고선 위에 있다.</p>
+<h2 id="s4">실험으로 판정한 소금 속설 세 가지</h2><p>'소금은 짠맛만 더한다'는 틀리다. 쓴맛을 누르고 단맛을 드러낸다. 호주 디킨대 연구진의 2011년 『뉴트리언츠』 종설(여러 연구를 모아 정리한 논문)도 나트륨이 쓴맛을 줄이고 단맛 같은 어울리는 맛을 키운다고 정리했다.</p><p>'소금을 넣으면 단맛이 는다'는 조건부로 맞다. 2001년 글은 아주 옅은 농도를 빼면 소금과 단 물질이 서로를 직접 키우지 않는다고 했다. 쓴맛이 함께 있을 때 드러나는 효과가 크다.</p><p>'뜨거울 때 간을 맞추면 짜지기 쉽다'도 조건부로 맞다. 2015년 학술지 『애피타이트』의 실험에서 훈련받지 않은 소비자 62명은 70~80도 닭 국물과 일본 된장국을 40~60도 때보다 덜 짜다고 매겼다. 소금물에서는 차이가 없었고 훈련받은 8명도 차이를 가리지 못했다. 초록 수준의 결과다.</p>
+<h3>이 회의 요소, 하는 일과 주의</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>짠맛: 소금</td><td>향 없이 간 맞춤, 쓴맛 누름</td><td>모든 쓴맛을 누르지는 못함</td></tr><tr><td>짠맛: 액젓</td><td>간과 함께 감칠맛·발효 향</td><td>염도 높아 조금씩</td></tr><tr><td>짠맛: 간장</td><td>간과 함께 향과 색</td><td>유형마다 나트륨 다름</td></tr><tr><td>짠맛: 된장</td><td>간과 함께 콩 발효 맛</td><td>국물이 걸쭉해짐, 대두</td></tr><tr><td>감칠맛: 맛국물</td><td>비는 바탕 채움</td><td>짠 재료를 다 대신하지는 못함</td></tr><tr><td>신맛: 식초·레몬</td><td>찬 국물의 맛 보완</td><td>소금처럼 간을 대신하지는 못함</td></tr></table>
+<h2 id="s5">소금·액젓·간장·된장, 짠맛의 세기</h2><p>짠맛을 내는 재료는 세기와 향이 다르다. 아래 염도 표의 액젓 값은 부경대 연구진 등이 2011년 낸 시판 멸치·까나리액젓 20종 분석이다. 간장·된장·고추장 값은 경북대 연구진 등이 2019년 『저널 오브 뉴트리션 앤드 헬스』에 낸 분석으로, 2013~2014년 가정·급식·식당에서 모은 것이다. 서로 다른 연구의 값이라 크기를 어림하는 데 쓴다.</p><p>간장은 종류에 따라 다시 갈린다. 한국소비자원이 2016년 16개 제품을 시험하니 100mL당 나트륨이 저염 양조간장 4,502mg, 한식간장 8,585mg이었다. 국간장이라 적힌 병은 식품유형 표시를 살피고, 한식간장이면 양조간장과 같은 양을 넣지 않는 것이 좋다.</p>
+<h3>짠맛 재료의 염도(연구에서 잰 값)</h3><table><tr><th>재료</th><th>염도</th></tr><tr><td>까나리액젓</td><td>22.46~26.11%</td></tr><tr><td>멸치액젓</td><td>20.50~25.60%</td></tr><tr><td>간장(평균)</td><td>14.65%</td></tr><tr><td>된장(평균)</td><td>10.99%</td></tr><tr><td>고추장(평균)</td><td>5.71%</td></tr></table>
+<figure><img alt="② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라" height="1200" loading="lazy" src="/img/3a3c43f9/03.jpg" width="1200"/><figcaption>뚝배기에서 끓는 콩나물국 (Shene81 촬영, CC BY 3.0)</figcaption></figure>
+<h2 id="s6">언제 넣나, 국·조림·무침·고기의 순서</h2><p>먼저 지킬 것이 있다. 고기·달걀이 든 음식은 날것일 때 맛보지 않고, 중심온도 75도에서 1분 이상 익힌 뒤 간을 확인한다. 소금에 재우는 고기는 냉장고에 둔다. 간장·된장의 대두, 원재료에 밀이 든 간장의 밀, 새우젓의 새우는 알레르기 표시 대상이니 먹는 사람에게 먼저 확인한다.</p><p>소금 성분이 진한 겉에서 옅은 속으로 퍼지는 것이 확산이고, 물이 소금기 진한 쪽으로 빠져나오는 것이 삼투다. 소금이 속까지 가는 데는 시간이 걸린다. 2025년 드 비보(De Vivo) 연구진이 『이노베이티브 푸드 사이언스 앤드 이머징 테크놀로지스』에 낸 실험(초록)에서는 4g짜리 돼지고기 조각도 섭씨 4도의 15% 소금물에서 소금이 거의 다 배는 데 18~24시간이 걸렸다. 2012년 『인터내셔널 저널 오브 푸드 프로퍼티스』에 실린 셀러리·버섯·마름 조직 실험(초록)에서는 온도에 따라 소금이 퍼지는 정도가 달라졌다.</p><p>채소는 물이 함께 움직인다. 단국대·경희대 연구진이 1993년 배추를 섭씨 50도의 25% 소금물에 절였더니 물 빠짐과 소금 흡수가 처음 6시간에 빨랐다. 24시간 뒤 배추 100g에서 물 33.35g이 빠지고 소금 6.26g이 들어갔다. 부엌 온도와는 다른 실험 조건이다. 미국 클렘슨대의 가정·정원 정보센터는 칠면조에 마른 소금을 문지르면 처음에는 수분이 빠졌다가 다시 고루 퍼진다고 안내한다.</p><p>아래 차례는 이 결과와 조리 경험에서 끌어낸 작업 순서다. 국물은 졸면 진해지므로 마지막에 한 번 더 확인한다.</p>
+<ul><li>국·찌개: 맛국물로 감칠맛 바탕 먼저 깔기</li><li>액젓·국간장은 조금씩 넣고 섞은 뒤 다시 맛보기</li><li>한 김 식힌 국물로 마지막 간 확인</li><li>조림: 졸며 진해질 몫을 남겨 처음엔 싱겁게 잡기</li><li>무침·나물: 물이 덜 나오게 먹기 직전에 간하기</li><li>두꺼운 고기: 미리 간해 냉장고에 두기</li></ul>
+<h2 id="s7">처음 보는 요리의 간, 응용과 한계</h2><p>경북대 연구진이 가정식·급식에서 잰 염도는 평균 미역국 0.64%, 된장국 0.88%, 된장찌개 0.96%였다. 연구진은 저감 기준으로 맑은 국 0.5% 미만, 된장찌개 0.8% 미만을 제안했다. 같은 조사에서 배추김치는 2.01%였고, 나물 무침의 값은 이 연구에 없다. 염도계가 있으면 내 국의 자리를 견줄 수 있다.</p><p>응용 첫째, 쌈채소 겉절이가 쓰면 설탕을 늘리기 전에 간을 살짝 맞춰 본다. 다만 모든 쓴맛이 눌리지는 않는다. 둘째, 국이 싱거우면 멸치·다시마 국물을 먼저 진하게 한다. 식품의약품안전처의 2014년 조리법 책도 맛국물로 소금과 장류를 줄이라고 안내한다. 셋째, 찬 국물은 식초나 레몬즙으로 비는 맛을 채운다. 같은 책의 방법이다.</p><p>처음 보는 요리를 만나면 이렇게 묻는다. 짠 재료가 이미 들어 있는가, 끓이며 졸아드는가, 간이 속까지 배야 하는가. 안 되는 경우도 있다. 이미 짜진 음식에서 소금만 골라 빼기는 어려워, 물이나 재료를 더해 양을 늘리는 수밖에 없다. 다음 회는 둘째 손잡이인 단맛이다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>권고 기준과 비교: 3043 ÷ 2000 = 약 1.5배</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>액젓과 간장은 같은 양을 바꿔 넣어도 되나?</h3><p>그대로 바꾸면 안 된다. 연구에서 잰 액젓의 염도는 20%가 넘고 간장 평균은 14.65%였다. 액젓은 적게 넣고 맛본 뒤 더한다.</p><h3>저염 간장을 쓰면 마음껏 넣어도 되나?</h3><p>아니다. 2016년 시험에서 저염 양조간장에도 100mL당 4,502mg의 나트륨이 있었다. 넣는 양이 늘면 줄인 효과가 사라진다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>집에 있는 간장·액젓 병의 식품유형과 나트륨 표시를 견주면 어느 것이 가장 센가.</li><li>늘 소금부터 넣던 음식에서 맛국물이나 식초를 먼저 넣어 보면 무엇이 달라지는가.</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.kdca.go.kr/bbs/kdca/42/312791/artclView.do" rel="nofollow">질병관리청, 「「2025년 국민건강영양조사」 결과 발표」, 2026-09-30</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/sodium-reduction" rel="nofollow">세계보건기구(WHO), 「Sodium reduction (fact sheet)」, 2026-12-27</a></li><li><a href="https://mfds.go.kr/brd/m_629/view.do?seq=14" rel="nofollow">식품의약품안전처, 「식품통계로 알아보는 나트륨 줄이기 이야기」, 2019-12-09</a></li><li><a href="https://www.chimia.ch/chimia/article/download/2001_441/2724/13409" rel="nofollow">Keast·Breslin·Beauchamp, 『키미아』, 「Suppression of Bitterness Using Sodium Salts」, 2001-05</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A9177340+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Breslin·Beauchamp, 『네이처』(Europe PMC 서지), 「Salt enhances flavour by suppressing bitterness」, 1997-06</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=3257639" rel="nofollow">Liem·Miremadi·Keast, 『뉴트리언츠』(미국 국립의학도서관 PMC 전문), 「Reducing sodium in foods: the effect on flavor」, 2011-06-20</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25265155+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Kim 외, 『애피타이트』(Europe PMC 초록), 「Variation in saltiness perception of soup with respect to soup serving temperature and consumer dietary habits」, 2015-01</a></li><li><a href="https://koreascience.kr/article/JAKO201123934306041.pdf" rel="nofollow">김보경 외(부경대 등), 한국과학기술정보연구원 논문, 「국내 시판 액젓의 성분 분석(멸치·까나리액젓)」, 2011-12</a></li><li><a href="https://koreascience.kr/article/JAKO201914456458776.pdf" rel="nofollow">지앙린 외, 『저널 오브 뉴트리션 앤드 헬스』, 「장류와 고나트륨 한식 대표 음식의 나트륨 함량 및 염도 저감화 기준치 개발」, 2019-04</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=156153008" rel="nofollow">한국소비자원(정책브리핑), 「간장 비교정보생산 결과」, 2016-09-02</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Enhancing+brining+efficiency+and+pork+quality+through+electro-heating+pretreatments%22&amp;resultType=core&amp;format=json" rel="nofollow">De Vivo 외, 『이노베이티브 푸드 사이언스 앤드 이머징 테크놀로지스』(Europe PMC 초록), 「Enhancing brining efficiency and pork quality through electro-heating pretreatments」, 2025-08</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1080%2F10942912.2010.516050%22&amp;resultType=core&amp;format=json" rel="nofollow">Kusnadi·Sastry, 『인터내셔널 저널 오브 푸드 프로퍼티스』(Europe PMC 초록), 「Effect of Temperature on Salt Diffusion into Vegetable Tissue」, 2012-09</a></li><li><a href="https://koreascience.or.kr/article/JAKO199311921772640.do" rel="nofollow">김동관·김명환·김병용, 『한국식품영양과학회지』, 「배추의 염절임 및 탈염 공정중 물질이동」, 1993-06</a></li><li><a href="https://hgic.clemson.edu/how-to-brine-a-turkey-wet-and-dry-brining/" rel="nofollow">미국 클렘슨대 확장센터(HGIC), 「How to Brine a Turkey: Wet and Dry Brining」, 2026-12-27</a></li><li><a href="https://www.foodsafetykorea.go.kr/upload/20170417/20170417053825_1492418305266.pdf" rel="nofollow">식품의약품안전처(식품안전나라), 「우리 몸이 원하는 삼삼한 밥상 Ⅲ」, 2014-12</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148932938" rel="nofollow">정책브리핑(식품의약품안전처), 「‘9월 식중독 주의’…식품 상온 보관 등 부주의로 다수 발생」, 2024-08-22</a></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=156389449&amp;bylClsCd=110201" rel="nofollow">국가법령정보센터, 「식품 등의 표시·광고에 관한 법률 시행규칙 [별표 2] 소비자 안전을 위한 표시사항」, 2024-12-30</a></li></ul>
+<p class="src">최종 확인 2026-12-27. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#맛의원리 #짠맛 #소금 #간맞추기 #국간장 #액젓 #나트륨줄이기 #요리기초</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9&amp;text=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9&amp;title=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC&amp;body=%E2%91%A1%20%EC%86%8C%EA%B8%88%2C%20%EC%93%B4%EB%A7%9B%20%EB%88%8C%EB%9F%AC%20%EB%8B%A8%EB%A7%9B%20%EC%82%B4%EB%A0%A4%E2%80%A6%EC%95%A1%EC%A0%93%C2%B7%EA%B0%84%EC%9E%A5%C2%B7%EB%90%9C%EC%9E%A5%EC%9D%80%20%EC%A7%A0%EB%A7%9B%20%EC%84%B8%EA%B8%B0%20%EB%8B%AC%EB%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-3a3c43f9">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261226-735345d9" rel="prev">← ① 혀 지도는 오해, 맛은 혀·코·입안의 합…간 맞추는 손잡이</a><span></span></div><aside class="series-box"><strong><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a></strong> 전체 30편 중 2편<ol class="eps" start="1"><li><a href="/posts/2026/20261226-735345d9">1편 · ① 혀 지도는 오해, 맛은 혀·코·입안의 합…간 맞추는 손잡이 열 개</a></li><li><strong><a href="/posts/2026/20261227-3a3c43f9">2편 · ② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/맛의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261212-ba436a4b"><img src="/img/ba436a4b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">새우젓·생새우·소금, 넣는 짝 따라 김장 김치 맛 다섯 갈래로 갈라<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261212-1ac43e52"><img src="/img/1ac43e52/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li><li><a href="/posts/2026/20261227-111d6218"><img src="/img/111d6218/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261211-00e39eba"><img src="/img/00e39eba/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">리듬을 탄다는 것, 운동과 일과 일상을 바꾸는 박자의 힘<span class="rc">생활정보·비교순위 · 2026-12-11</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

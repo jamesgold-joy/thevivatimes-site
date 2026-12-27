@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261227-111d6218">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261227-111d6218">
+<meta property="og:title" content="② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="옷의 기름 얼룩은 물을 붙드는 쪽과 기름을 붙드는 쪽을 함께 가진 계면활성제가 떼어 낸다. 기름 얼룩은 덜어 내고 액체 세제를 발라 살살 푼 뒤 옷감이 견디는 따뜻한 물에서 정한 양의 세제로 빠는데, 세제는 넘쳐도 모자라도 때를 남길 수 있다. 염소계 표백제는 산성 세">
+<meta property="og:description" content="옷의 기름 얼룩은 물을 붙드는 쪽과 기름을 붙드는 쪽을 함께 가진 계면활성제가 떼어 낸다. 기름 얼룩은 덜어 내고 액체 세제를 발라 살살 푼 뒤 옷감이 견디는 따뜻한 물에서 정한 양의 세제로 빠는데, 세제는 넘쳐도 모자라도 때를 남길 수 있다. 염소계 표백제는 산성 세">
+<meta property="og:image" content="https://thevivatimes.com/img/111d6218/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/111d6218/01.jpg">
+<meta name="twitter:title" content="② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T13:37:06+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어", "description": "옷의 기름 얼룩은 물을 붙드는 쪽과 기름을 붙드는 쪽을 함께 가진 계면활성제가 떼어 낸다. 기름 얼룩은 덜어 내고 액체 세제를 발라 살살 푼 뒤 옷감이 견디는 따뜻한 물에서 정한 양의 세제로 빠는데, 세제는 넘쳐도 모자라도 때를 남길 수 있다. 염소계 표백제는 산성 세", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-27T13:37:06+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261227-111d6218"}, "url": "https://thevivatimes.com/posts/2026/20261227-111d6218", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 5920, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/111d6218/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "세탁의 원리: 얼룩은 이렇게 지워진다", "url": "https://thevivatimes.com/series/세탁의-원리/"}, "position": 2}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "세탁의 원리: 얼룩은 이렇게 지워진다", "item": "https://thevivatimes.com/series/세탁의-원리/"}, {"@type": "ListItem", "position": 4, "name": "② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어", "item": "https://thevivatimes.com/posts/2026/20261227-111d6218"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/세탁의-원리/">세탁의 원리: 얼룩은 이렇게 지워진다</a> › ② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261227-111d6218</p><p class="series"><a href="/series/세탁의-원리/">세탁의 원리: 얼룩은 이렇게 지워진다</a> · 2편 / 전체 30편</p><h1>② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 27일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218&amp;text=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218&amp;title=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4&amp;body=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">옷의 기름 얼룩은 물을 붙드는 쪽과 기름을 붙드는 쪽을 함께 가진 계면활성제가 떼어 낸다. 기름 얼룩은 덜어 내고 액체 세제를 발라 살살 푼 뒤 옷감이 견디는 따뜻한 물에서 정한 양의 세제로 빠는데, 세제는 넘쳐도 모자라도 때를 남길 수 있다. 염소계 표백제는 산성 세제나 암모니아와 섞지 않는다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">물로만 헹군 셔츠의 기름 자국은 왜 남나</a></li><li><a href="#s2">한쪽은 물, 한쪽은 기름을 붙드는 분자</a></li><li><a href="#s3">가루·액체·캡슐·중성세제, 무엇이 다른가</a></li><li><a href="#s4">잿물에서 합성세제까지</a></li><li><a href="#s5">많이 넣고 거품이 많아야 깨끗할까</a></li><li><a href="#s6">기름 얼룩을 푸는 여섯 단계</a></li><li><a href="#s7">처음 보는 기름 얼룩에 묻는 네 가지</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 기름 얼룩 = 덜어 내기 + 계면활성제 바르기 + 살살 문지르기 + 옷감이 견디는 따뜻한 물 + 정한 양의 세제.</li><li>염소계 표백제(락스)를 산성 세제·식초·암모니아와 섞으면 해로운 기체가 나온다. 쓸 때는 창을 열고 장갑을 낀다.</li><li>계면활성제는 기름을 적셔 떼어 내고, 미셀이라는 작은 덩어리를 이뤄 속에 품는다.</li><li>세제를 많이 넣으면 거품이 늘어 때가 덜 빠질 수 있고, 적게 넣으면 피지와 먼지가 남을 수 있다.</li><li>단백질이 섞였을 수 있는 얼룩에는 뜨거운 물을 먼저 쓰지 않고, 얼룩이 남은 옷은 건조기에 넣거나 다리지 않는다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>계면활성제</b>: 한 분자에 물과 친한 부분과 기름과 친한 부분을 함께 가진 물질로, 세제의 주성분이다.</li><li><b>미셀</b>: 물속의 계면활성제가 일정한 농도를 넘으면 모여 만드는 아주 작은 덩어리로, 속이 기름과 친하다.</li><li><b>유화</b>: 물과 섞이지 않는 기름이 아주 작은 방울로 나뉘어 물속에 고루 흩어진 상태를 말한다.</li><li><b>센물</b>: 칼슘과 마그네슘이 많이 녹아 있는 물로, 비누가 잘 풀리지 않고 찌꺼기를 만든다.</li><li><b>중성세제</b>: 산성도 알칼리성도 강하지 않은 세제로, 울이나 실크처럼 약한 옷감에 흔히 쓴다.</li></ul></div>
+<figure><img alt="② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어" height="900" loading="lazy" src="/img/111d6218/01.jpg" width="1200"/><figcaption>드럼세탁기 통 안에 담긴 흰 빨래 (IgorCalzone1 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">물로만 헹군 셔츠의 기름 자국은 왜 남나</h2><p>흰 셔츠에 고기 기름이 튀었다. 물로 헹궈도 둥근 자국은 그대로이고, 세탁기에 세제를 한 컵 더 부어도 마음이 놓이지 않는다. 기름은 물에 잘 젖지 않아 물만으로는 떼기 어렵고, 세제는 많다고 좋은 것이 아니다.</p><p>1편의 지도로 보면 이번 회는 여섯 갈래 가운데 '기름', 지우는 힘 넷 가운데 '세제의 화학 작용', 도구 아홉 가지 가운데 '물'과 '계면활성제'의 자리다. 한 줄로 줄이면 덜어 내고, 계면활성제로 풀고, 따뜻한 물에 정한 양의 세제로 빠는 것이다.</p><p>먼저 지킬 것이 하나 있다. 염소계 표백제에 산성 세제나 식초가 섞이면 염소 가스가, 암모니아가 섞이면 매우 해로운 기체가 나온다(미국 독성물질·질병등록청). 기름 얼룩이 급해도 여러 세정제를 한 통에 붓지 않는다.</p>
+<figure><img alt="② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어" height="1070" loading="lazy" src="/img/111d6218/02.jpg" width="1200"/><figcaption>기름(1)·계면활성제(2)·물(3) 손 그림 (BQmUB2009050, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s2">한쪽은 물, 한쪽은 기름을 붙드는 분자</h2><p>계면활성제 분자는 기름과 친한 친유기(親油基)와 물과 친한 친수기(親水基)를 함께 지닌다. 성냥개비에 견주면 둥근 머리는 물 쪽에, 긴 자루는 기름 쪽에 선다. 사진의 손 그림에서는 1이 기름, 2가 계면활성제, 3이 물이다.</p><p>첫 일은 적시기다. 독일 라인발 응용과학대 연구진은 2025년 학술지 「켐플러스켐」에 낸 식기세척기 세제 총설(여러 연구를 모아 정리한 논문)에서 계면활성제가 물의 표면장력(물 표면이 서로 당겨 뭉치는 힘)을 낮춰 지방과 기름에 잘 스며들고, 이를 유화한다고 설명했다. 한국민족문화대백과사전에 따르면 계면활성제가 때와 물체의 경계에 스며 달라붙으면, 문지르고 흔드는 힘의 도움으로 때가 떨어져 더 작은 알갱이로 흩어진다.</p><p>둘째는 품기다. 스웨덴 찰머스공대 연구진의 2013년 총설(학술지 「머티리얼스」)에 따르면 계면활성제는 일정한 농도를 넘으면 미셀을 이룬다. 미셀의 한가운데는 기름과 친해 물에 녹지 않는 것이 들어가 자리를 잡는데, 그 농도에 못 미치면 이런 녹여 품기는 일어나지 않는다. 총설은 염료를 다뤘지만 물을 싫어하는 다른 물질에도 같은 개념이 적용된다고 밝혔다.</p><p>셋째는 되돌아 붙지 못하게 하기다. 미국 뉴멕시코 주립대 확장센터(주립대가 연구 성과를 주민에게 전하는 기관)는 세제가 때를 풀어 빨래 물속에 붙잡아 두어 옷에 다시 붙지 않게 한다고 안내한다.</p>
+<h2 id="s3">가루·액체·캡슐·중성세제, 무엇이 다른가</h2><p>형태가 달라도 일하는 주인공은 계면활성제다. 여기에 세척을 돕는 성분이 더해진다. 한국민족문화대백과사전은 알칼리성을 보태고, 센물을 부드럽게 하고, 때의 분산을 돕는 약제들을 예로 든다. 설거지용 액체 세제도 같은 합성세제 무리여서 접시의 기름을 떼는 원리가 옷에서도 통한다. 켄터키대 확장센터의 얼룩 지침은 얼룩 빼기 용품에 손 설거지용 액체 세제를 올려 두었다.</p><p>중성과 약알칼리성은 용기의 액성 표시로 가린다. 한국소비자원이 따른 환경부 고시 기준으로 pH(산성과 알칼리성의 정도를 재는 값) 6 이상 8 이하가 중성이고, 8을 넘고 11 이하이면 약알칼리성이다.</p>
+<h3>세탁세제 형태별 특징과 살필 점</h3><table><tr><th>형태</th><th>특징</th><th>살필 점</th></tr><tr><td>가루</td><td>미국에서 가장 흔하고 싼 편</td><td>찬물에는 더운물에 먼저 풀기</td></tr><tr><td>액체</td><td>찬물 빨래용, 더운물도 가능</td><td>얼룩에 바른 뒤 바로 세탁</td></tr><tr><td>캡슐</td><td>한 알씩 넣는 방식</td><td>8℃에서는 25℃보다 2배가량 느리게 녹음</td></tr><tr><td>중성세제</td><td>울·실크 같은 약한 옷감</td><td>옷의 취급 표시 확인</td></tr></table>
+<h2 id="s4">잿물에서 합성세제까지</h2><p>합성세제 이전의 우리 살림에는 잿물이 있었다. 조선시대 살림책 『규합총서』에는 묵은 때가 콩깍지 잿물에 잘 빠진다고 적혀 있다. 국내에서 비누는 1882년 이후 시판되기 시작했다.</p><p>비누의 약점은 센물이었다. 브라질 상파울루 주립대 연구진이 2017년 「사우디 약학저널」에 낸 총설에 따르면 칼슘·마그네슘과 만난 비누 성분은 물에 녹지 않으며, 이 문제가 합성세제 개발로 이어졌다. 총설은 2016년을 합성세제 100돌로 적었다.</p><p>새 세제도 문제를 낳았다. 가지 달린 모양의 계면활성제는 잘 분해되지 않아 물에 거품을 남겼고, 유럽과 미국은 1965년부터 금지를 시작했다. 우리나라는 1966년 원료를 수입해 합성세제를 생산하기 시작했고, 1980년 8월 생분해(미생물이 분해함)가 잘되는 세제로 바꿨다.</p>
+<h2 id="s5">많이 넣고 거품이 많아야 깨끗할까</h2><p>뉴멕시코 주립대 확장센터의 세탁 안내는 세제를 포장 설명대로 재어 넣으라고 권한다. 지나치게 넣으면 돈을 낭비하고 거품이 너무 많아져 옷이 깨끗해지지 않을 수 있다. 거품은 빨래의 움직임을 줄이고 헹구기도 어려워, 거품이 많이 나는 세제는 드럼세탁기에 권하지 않는다. 반대로 모자라면 피지와 먼지가 남고, 흰옷은 잿빛이 될 수 있다. 빨래가 몹시 더럽거나 물이 아주 셀 때, 세탁기가 아주 클 때는 더 넣어야 할 수 있다.</p><p>찬물 빨래에는 엇갈리는 대목이 있다. 같은 안내는 찬물에는 찬물용 세제가 필요하고 따뜻한 물보다 세제가 더 든다고 적었다. 한국소비자원이 2015년 일반 세탁기용 분말세제 7개를 10℃ 냉수와 25℃ 상온수에서 시험해 보니, 찬물에 특화한 제품은 잘 녹는 장점이 있으나 냉수 세척력은 일반 제품과 큰 차이가 없었다. 속설은 이렇게 갈린다.</p>
+<ul><li>‘세제를 많이 넣을수록 깨끗해진다’ → 틀리다. 넘치면 거품 탓에 덜 빠질 수 있다.</li><li>‘거품이 많아야 잘 빨린다’ → 틀리다. 거품이 지나치면 세탁 작용이 줄어든다.</li><li>‘찬물 전용이라야 찬물에서 때가 잘 빠진다’ → 근거가 부족하다. 2015년 시험에서는 차이가 크지 않았다.</li></ul>
+<h3>2편의 요소 표: 기름 얼룩에서 맡는 일</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>물</td><td>녹는 때를 녹이고 떨어진 때를 실어 냄</td><td>혼자서는 기름을 떼기 어려움</td></tr><tr><td>계면활성제(세제)</td><td>기름을 적셔 떼고 물에 흩음</td><td>녹·물때는 산의 몫</td></tr><tr><td>온도(따뜻한 물)</td><td>심한 때를 빼고 가루를 녹임</td><td>단백질 얼룩에는 먼저 쓰지 않기</td></tr><tr><td>기계 작용(문지름·흔듦)</td><td>때를 섬유에서 떼어 냄</td><td>세게 비비면 번지고 옷감 손상</td></tr><tr><td>시간</td><td>낮은 온도를 어느 정도 메움</td><td>얼룩이 말라붙도록 두지 않기</td></tr></table>
+<h2 id="s6">기름 얼룩을 푸는 여섯 단계</h2><p>순서의 뜻은 이렇다. 먼저 덜어 내면 풀어야 할 기름이 줄고, 액체 세제를 얼룩에 바로 바르면 세제가 기름에 곧장 닿는다. 켄터키대 확장센터는 진한 액체 세탁세제를 얼룩에 문질러 넣으라고 안내한다. 조지아대 확장센터는 기름때를 활석 가루로 먼저 빨아들인 뒤 진한 액체 세제로 빨라고 권한다.</p><p>하면 안 되는 것도 있다. 염소계 표백제를 다른 세정제와 섞지 않고, 창을 열고 장갑을 낀다. 섬유유연제는 세제와 처음부터 함께 넣으면 서로 효과를 지우므로 마지막 헹굼에 넣는다. 피·달걀·우유가 섞였을 수 있으면 뜨거운 물 대신 찬물부터 쓴다.</p>
+<ul><li>취급 표시로 물세탁 여부와 견디는 온도 확인</li><li>휴지로 눌러 흡수하고 활석 가루를 날리지 않게 조금 뿌렸다 털어 내기</li><li>안 보이는 솔기나 밑단에 세제를 먼저 시험</li><li>액체 세탁세제를 얼룩에 발라 살살 문질러 넣기</li><li>옷감이 견디는 따뜻한 물에 정한 양의 세제로 세탁</li><li>말리기 전에 확인, 자국이 남았으면 건조기·다리미를 피하고 다시 처리</li></ul>
+<h2 id="s7">처음 보는 기름 얼룩에 묻는 네 가지</h2><p>처음 보는 얼룩 앞에서는 차례로 묻는다. 기름이 섞였나, 단백질이 섞였을 수 있나, 옷감은 몇 도까지 견디나, 기름을 뺀 뒤 색이 남았나.</p><p>같은 원리는 세 곳에 더 통한다. 목깃과 소매 때는 액체 세제를 발라 문질러 넣고 빤다. 식탁보에 튄 식용유나 버터는 눌러 덜어 낸 뒤 같은 순서를 밟는다. 립스틱 같은 화장품은 기름과 왁스를 먼저 풀고 남은 색은 표백으로 넘긴다.</p><p>안 되는 경우도 있다. 녹 얼룩은 계면활성제의 몫이 아니라 산이 필요하고, 염소계 표백제를 쓰면 영영 남을 수 있다. 다음 3편은 산과 알칼리, 곧 베이킹소다·탄산소다·구연산·식초가 하는 일과 못 하는 일이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>주방세제를 세탁기에 넣어도 되나요?</h3><p>얼룩에 조금 발라 쓰는 것과 세탁조에 붓는 것은 다르다. 거품이 많은 세제는 드럼세탁기에 권하지 않으므로, 세탁기에는 세탁세제를 정한 양만큼 넣는다.</p><h3>우리 집 물이 센물이면 어떻게 하나요?</h3><p>합성세제는 물이 아주 세지 않으면 잘 작동한다. 비누는 센물에서 찌꺼기를 만든다. 물이 아주 세면 세제를 더 넣어야 할 수 있다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>지난번 빨래에서 세제를 눈대중으로 넣었는가, 포장의 기준대로 재어 넣었는가?</li><li>지금 옷에 있는 기름 얼룩은 건조기에 들어가기 전에 확인했는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://encykorea.aks.ac.kr/Article/E0029848" rel="nofollow">한국학중앙연구원 「한국민족문화대백과사전」, 「세제」, 2023-07-21</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=11826111" rel="nofollow">Bockmühl·Tewes, 「켐플러스켐(ChemPlusChem)」, 「With a Little Help from My Friends: The Role of Detergents for Energy, Efficiency, and Hygiene in Domestic Dishwashing」, 2025-02</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=5452102" rel="nofollow">Tehrani-Bagha·Holmberg, 「머티리얼스(Materials)」, 「Solubilization of Hydrophobic Dyes in Surfactant Solutions」, 2013-02</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=5605839" rel="nofollow">Kogawa 외, 「사우디 약학저널(Saudi Pharmaceutical Journal)」, 「Synthetic detergents: 100 years of history」, 2017-02-14</a></li><li><a href="https://pubs.nmsu.edu/_c/C503.pdf" rel="nofollow">미국 뉴멕시코 주립대 확장센터, 「Getting Clothes Clean (Guide C-503)」, 2026-12-27</a></li><li><a href="https://pubs.nmsu.edu/_g/G304/" rel="nofollow">미국 뉴멕시코 주립대 확장센터, 「Selection and Use of Home Cleaning Products (Guide G-304)」, 2012-09</a></li><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156088994" rel="nofollow">정책브리핑(한국소비자원 브리핑), 「의류용 합성세제 비교정보 생산 결과」, 2015-12-07</a></li><li><a href="https://korea.kr/briefing/policyBriefingView.do?newsId=156774819" rel="nofollow">정책브리핑(한국소비자원 브리핑), 「캡슐형 세탁세제 8종 품질 비교정보 제공」, 2026-08-19</a></li><li><a href="https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1079293&amp;cntntsId=00000566&amp;searchGbn=REGIST_DT" rel="nofollow">한국소비자원(소비자24), 「[비교공감 제2022-16호] 의류용 중성세제」, 2026-12-27</a></li><li><a href="https://publications.ca.uky.edu/files/fcs2840.pdf" rel="nofollow">미국 켄터키대 협동확장센터, 「Stain Removal for Washable Fabrics (FCS2-840)」, 1996-12</a></li><li><a href="https://site.extension.uga.edu/textiles/care/stain-removal/remove-stains-from-grease-automotive-cooling-vaseline/" rel="nofollow">미국 조지아대 확장센터, 「Remove Stains From Grease (Automotive, Cooling, Vaseline)」, 2026-12-27</a></li><li><a href="https://www.atsdr.cdc.gov/toxprofiles/tp172-c1.pdf" rel="nofollow">미국 독성물질·질병등록청(ATSDR), 「Toxicological Profile for Chlorine: Public Health Statement」, 2010-11</a></li></ul>
+<p class="src">최종 확인 2026-12-27. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#세탁의원리 #계면활성제 #세탁세제 #기름얼룩 #중성세제 #찬물세탁 #주방세제 #생활과학</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218&amp;text=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218&amp;title=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4&amp;body=%E2%91%A1%20%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%96%BC%EB%8A%94%20%EA%B1%B4%20%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C%E2%80%A6%EC%84%B8%EC%A0%9C%2C%20%EB%84%98%EC%B3%90%EB%8F%84%20%EB%AA%A8%EC%9E%90%EB%9D%BC%EB%8F%84%20%EB%95%8C%20%EB%82%A8%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261227-111d6218">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261226-3c2f81bb" rel="prev">← ① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 </a><span></span></div><aside class="series-box"><strong><a href="/series/세탁의-원리/">세탁의 원리: 얼룩은 이렇게 지워진다</a></strong> 전체 30편 중 2편<ol class="eps" start="1"><li><a href="/posts/2026/20261226-3c2f81bb">1편 · ① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에</a></li><li><strong><a href="/posts/2026/20261227-111d6218">2편 · ② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/세탁의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-3a3c43f9"><img src="/img/3a3c43f9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-735345d9"><img src="/img/735345d9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 혀 지도는 오해, 맛은 혀·코·입안의 합…간 맞추는 손잡이 열 개<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261206-bef3b74d"><img src="/img/bef3b74d/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">식초물 농약 세척은 조건부로 맞아… 시험마다 맹물보다 낫기도 같기도<span class="rc">생활정보·비교순위 · 2026-12-06</span></span></a></li><li><a href="/posts/2026/20261226-625967a0"><img src="/img/625967a0/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
