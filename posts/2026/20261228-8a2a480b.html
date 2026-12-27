@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261228-8a2a480b">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261228-8a2a480b">
+<meta property="og:title" content="⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="핀란드 성인 602명의 양쪽 어깨를 MRI로 찍은 연구에서 98.7%에게 회전근개 이상이 보였고, 아프지 않은 어깨에서도 대부분 발견됐다. MRI에 파열이 적혀 있다는 것만으로 수술이 정해지지는 않는다. 작거나 중간 크기의 전층 파열은 운동치료와 수술 모두 증상을 좋게">
+<meta property="og:description" content="핀란드 성인 602명의 양쪽 어깨를 MRI로 찍은 연구에서 98.7%에게 회전근개 이상이 보였고, 아프지 않은 어깨에서도 대부분 발견됐다. MRI에 파열이 적혀 있다는 것만으로 수술이 정해지지는 않는다. 작거나 중간 크기의 전층 파열은 운동치료와 수술 모두 증상을 좋게">
+<meta property="og:image" content="https://thevivatimes.com/img/8a2a480b/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/8a2a480b/01.jpg">
+<meta name="twitter:title" content="⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아", "description": "핀란드 성인 602명의 양쪽 어깨를 MRI로 찍은 연구에서 98.7%에게 회전근개 이상이 보였고, 아프지 않은 어깨에서도 대부분 발견됐다. MRI에 파열이 적혀 있다는 것만으로 수술이 정해지지는 않는다. 작거나 중간 크기의 전층 파열은 운동치료와 수술 모두 증상을 좋게", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261228-8a2a480b"}, "url": "https://thevivatimes.com/posts/2026/20261228-8a2a480b", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6560, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/8a2a480b/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 14}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아", "item": "https://thevivatimes.com/posts/2026/20261228-8a2a480b"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261228-8a2a480b</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 14편 / 전체 40편</p><h1>⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 28일 · 약 13분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b&amp;text=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b&amp;title=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84&amp;body=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">핀란드 성인 602명의 양쪽 어깨를 MRI로 찍은 연구에서 98.7%에게 회전근개 이상이 보였고, 아프지 않은 어깨에서도 대부분 발견됐다. MRI에 파열이 적혀 있다는 것만으로 수술이 정해지지는 않는다. 작거나 중간 크기의 전층 파열은 운동치료와 수술 모두 증상을 좋게 하지만, 다친 뒤 갑자기 팔을 못 들게 된 경우는 서둘러 진찰을 받아야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">40대가 넘으면 MRI에 '파열'이 왜 이렇게 흔할까</a></li><li><a href="#s2">회전근개는 어떤 힘줄이고 왜 해질까</a></li><li><a href="#s3">MRI 판독지의 말, 어떻게 읽을까</a></li><li><a href="#s4">흔한 오해 네 가지, 지금 의학의 답</a></li><li><a href="#s5">수술과 운동치료를 겨룬 시험들은 무엇을 보여 줬나</a></li><li><a href="#s6">내 어깨라면 수술과 재활 중 무엇을 먼저 따질까</a></li><li><a href="#s7">병원 치료와 집에서 하는 관리, 효과가 확인된 것은</a></li><li><a href="#s8">바로 병원에 가야 할 때와 아직 모르는 것</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>핀란드의 41~76세 인구 표본에서 MRI상 회전근개 이상은 98.7%였고, 대부분 증상과 잘 맞지 않았다.</li><li>미국정형외과학회(AAOS)의 2025년 지침은 작거나 중간 크기의 전층 파열에 운동치료와 수술 모두 호전을 가져온다고 강하게 권고했다.</li><li>55세 이상의 작은 비외상성 파열을 평균 6.2년 추적한 무작위 시험에서는 수술이 물리치료보다 낫지 않았다.</li><li>3cm 이하 파열 103명을 15년 따라간 무작위 시험에서는 처음부터 봉합한 쪽의 점수가 더 좋았다.</li><li>수술하지 않으면 파열이 커질 수 있어 증상 변화를 살피는 추적이 필요하다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>회전근개</b>: 어깨뼈에서 시작해 위팔뼈 머리를 감싸는 네 근육의 힘줄 묶음으로, 팔을 들고 돌리는 일을 돕는다.</li><li><b>건병증</b>: 힘줄이 끊어지지는 않았지만 두꺼워지거나 성질이 변한 상태를 말한다.</li><li><b>전층 파열</b>: 힘줄이 두께 전체에 걸쳐 끊겨 구멍이 난 상태이고, 일부만 해진 것은 부분층 파열이라 한다.</li><li><b>무작위 시험</b>: 참가자를 제비뽑기처럼 나눠 다른 치료를 주고 결과를 비교하는 연구로, 치료 효과를 가리는 가장 믿을 만한 방법이다.</li></ul></div>
+<figure><img alt="⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아" height="900" loading="lazy" src="/img/8a2a480b/01.jpg" width="1200"/><figcaption>전시된 MRI 촬영 장비 (Mj-bird 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s1">40대가 넘으면 MRI에 '파열'이 왜 이렇게 흔할까</h2><p>2026년 「JAMA 내과학」에 실린 핀란드 연구는 41~76세 성인을 전국에서 무작위로 뽑은 602명의 양쪽 어깨를 3테슬라 MRI로 찍었다. 회전근개에 이상이 있는 사람은 595명(98.7%)이었다. 건병증이 25%, 부분층 파열이 62%, 전층 파열이 11%였다. 이상은 아프지 않은 어깨의 96%, 아픈 어깨의 98%에서 보였다.</p><p>전층 파열만은 아픈 어깨(14.6%)가 아프지 않은 어깨(6.5%)보다 많았다. 그러나 나이·성별과 진찰 소견 등을 함께 따지자 차이는 0.8%포인트로 줄었고 통계적으로 뚜렷하지 않았다. 연구진은 상당수 이상 소견이 병이라기보다 나이에 따른 변화일 수 있다고 봤다.</p><p>「2026 의학 노트」 14회의 한 줄 결론은 이렇다. 파열이라는 말보다 다친 경위, 힘이 빠졌는지, 통증이 얼마나 생활을 막는지를 함께 봐야 한다. 근거 등급은 MRI 이상이 흔하다는 점은 '확립', 작은 파열은 운동치료로 시작할 수 있다는 점은 '유망', 어떤 사람이 수술에서 더 얻는지는 '아직 모름'이다.</p>
+<h2 id="s2">회전근개는 어떤 힘줄이고 왜 해질까</h2><p>어깨는 위팔뼈의 둥근 머리가 얕은 접시 모양의 어깨뼈 홈에 얹힌 관절이다. 접시가 얕아 팔을 크게 돌릴 수 있지만, 대신 근육과 힘줄이 머리를 붙잡아 줘야 한다. 그 일을 하는 것이 회전근개이며 가장 많이 다치는 곳은 위쪽의 극상근 힘줄이다. 힘줄과 위쪽 뼈 사이에는 미끄러짐을 돕는 점액주머니가 있어 힘줄이 다치면 함께 염증이 생기기도 한다.</p><p>파열은 두 길로 생긴다. 하나는 넘어지거나 무거운 것을 급히 들다가 생기는 외상성 파열이고, 다른 하나는 힘줄이 여러 해에 걸쳐 닳는 퇴행성 파열이다. 2014년 30개 연구 6112개 어깨를 모은 분석에서 이상 비율은 20세 이하 9.7%에서 80세 이상 62%로 높아졌다. 이 분석은 여러 검사법을 섞었으므로 앞의 MRI 연구와 숫자를 직접 견주기는 어렵다.</p>
+<figure><img alt="⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아" height="861" loading="lazy" src="/img/8a2a480b/02.jpg" width="1200"/><figcaption>뒤에서 본 어깨 근육 (O-mega Enterprise, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s3">MRI 판독지의 말, 어떻게 읽을까</h2><p>검진에는 콜레스테롤처럼 정상 범위가 정해진 수치가 없고, 어깨 영상은 말로 적힌다. 아래 표는 판독지에 흔한 세 표현과 핀란드 연구에서 그 비율을 정리한 것이다. 비율은 핀란드 일반 인구의 값이며 병원에 온 환자에게 그대로 옮길 수는 없다. 전층 파열이라도 크기(3cm를 넘는지)와 근육이 지방으로 바뀌었는지에 따라 뜻이 달라진다.</p><p>비슷하게 아픈 오십견은 구분해야 한다. 영국 NHS는 오십견을 여러 달, 때로는 여러 해 어깨가 아프고 뻣뻣한 상태로 설명한다. 어느 쪽인지는 의사가 팔을 직접 움직여 보는 진찰로 가린다.</p>
+<h3>MRI 판독지의 회전근개 표현과 핀란드 일반 인구(41~76세 602명)에서의 비율</h3><table><tr><th>판독 표현</th><th>뜻</th><th>비율</th></tr><tr><td>건병증</td><td>힘줄이 변했으나 끊기지 않음</td><td>25%</td></tr><tr><td>부분층 파열</td><td>힘줄 두께의 일부가 해짐</td><td>62%</td></tr><tr><td>전층 파열</td><td>두께 전체가 끊겨 구멍이 남</td><td>11%</td></tr></table>
+<h2 id="s4">흔한 오해 네 가지, 지금 의학의 답</h2><p>오해는 대개 'MRI에 보인 것'과 '지금 아픈 이유'를 같은 것으로 보는 데서 생긴다.</p>
+<ul><li>파열이 있으면 무조건 수술해야 한다(오해) → 작거나 중간 크기의 전층 파열은 운동치료와 수술 모두 환자가 느끼는 결과를 좋게 했다(사실)</li><li>MRI에 파열이 있으니 그것이 통증의 원인이다(오해) → 아프지 않은 어깨에도 이상이 흔해 진찰 소견과 맞춰 봐야 한다(사실)</li><li>아프지 않으면 그대로 둬도 영원히 괜찮다(오해) → 일부는 시간이 지나며 파열이 커지고 통증이 생긴다(사실)</li><li>어깨가 아프면 쓰지 말고 푹 쉬어야 한다(오해) → 영국 NHS는 완전히 쓰지 않으면 회복이 늦어질 수 있다며 부드럽게 움직이라고 안내한다(사실)</li></ul>
+<h2 id="s5">수술과 운동치료를 겨룬 시험들은 무엇을 보여 줬나</h2><p>2019년 코크란 고찰(9개 시험 1007명) 가운데 수술과 운동치료를 직접 견준 것은 3개였다. 1년 시점 통증은 운동치료군이 10점 만점에 1.6점이었고 수술이 0.87점 더 낮췄다. 고찰진은 임상적으로 의미 있는 이득이 거의 없을 수 있으나 확실하지 않다고 결론 냈고, 외상성 파열·큰 파열·젊은 사람에게는 결과를 옮기기 어렵다고 덧붙였다. 가짜 수술과 견준 시험은 없었다.</p><p>핀란드의 무작위 시험은 55세 이상의 외상 없는 작은 극상근 파열 어깨 180개를 물리치료, 어깨뼈 끝을 깎는 수술 더하기 물리치료, 힘줄 봉합까지 더한 수술의 세 집단으로 나눴다. 평균 6.2년 뒤 점수·통증·만족도에 뚜렷한 차이가 없었다. 연구진은 처음 치료로 보존 치료가 합리적이라고 했다.</p><p>반대 방향의 증거도 있다. 노르웨이에서 3cm 이하 전층 파열 103명을 봉합 수술과 물리치료(필요하면 나중에 수술)로 나눠 15년 따라간 시험이다. 어깨 점수(Constant)는 처음부터 수술한 쪽이 11.8점 높았고 통증은 10cm 척도에서 1.8cm 덜했다. 물리치료군 51명 중 15명은 뒤에 수술을 받았다. 수술하지 않은 26개 파열의 평균 길이는 16.2mm에서 31.6mm로 늘었다. 다만 참가자가 어느 치료를 받는지 알았던 시험 한 건이므로 모든 사람에게 적용할 답은 아니다.</p>
+<h2 id="s6">내 어깨라면 수술과 재활 중 무엇을 먼저 따질까</h2><p>두 시험의 차이는 대상과 추적 기간이 다른 데서 일부 설명될 수 있다. 그래서 나이, 파열 크기와 넓어지는 속도, 일과 운동에 필요한 힘, 증상 기간을 함께 놓고 의사와 정해야 한다.</p><p>작은 파열을 먼저 운동치료로 다루더라도 파열이 커지는지 정해진 때에 다시 확인하는 것이 좋다. 다친 뒤 갑자기 힘이 빠진 파열은 다르다. 코크란 고찰진은 외상성 파열에는 자신들의 결론을 옮기기 어렵다고 했으므로 일찍 상담해야 한다.</p>
+<figure><img alt="⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아" height="900" loading="lazy" src="/img/8a2a480b/03.jpg" width="1200"/><figcaption>어깨 근력 운동에 쓰는 탄력 밴드 (Corn cheese 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s7">병원 치료와 집에서 하는 관리, 효과가 확인된 것은</h2><p>운동치료는 회전근개와 어깨뼈 주변 근육을 키우는 것이 핵심이다. 영국의 다기관 무작위 시험(GRASP)은 회전근개 질환 환자 708명에게 최대 6회의 단계적 운동 프로그램과 물리치료사의 1회 조언을 비교했다. 12개월 동안 통증·기능 점수에 뚜렷한 차이가 없었다. 다만 아무 치료도 하지 않은 집단이 없었으므로 운동이 소용없다는 뜻으로 읽을 수는 없다. 수술이 필요한 전층 파열 환자는 이 시험에서 빠졌다.</p><p>스테로이드 주사는 통증과 기능을 잠깐 좋게 할 수 있어 한 번은 고려할 수 있지만(미국정형외과학회 지침), GRASP에서는 장기 이득이 없었다. 지침은 여러 번 맞으면 힘줄이 약해져 나중에 봉합에 영향을 줄 수 있다고 본다. 혈소판풍부혈장(PRP) 주사는 일상적으로 쓰는 것을 지지하지 않았다. 히알루론산 주사는 파열이 없는 회전근개 질환에서 고려할 수 있다는 제한적 권고다.</p><p>수술은 끊긴 힘줄을 뼈에 다시 붙이는 봉합이 흔하다. 지침은 봉합이 잘 아문 경우 비수술 치료보다 환자가 느끼는 결과가 좋다고 봤다(중간 강도 근거). 수술에는 긴 재활이 따르고 다시 끊어지는 일도 있다.</p>
+<ul><li>통증이 심한 동작은 잠시 줄이되 팔을 완전히 묶어 두지 않기</li><li>처음 운동은 물리치료사나 의사에게 배우고 통증을 보며 천천히 늘리기</li><li>병원에서 물을 것: 파열의 크기와 종류, 근육에 지방이 쌓였는지</li><li>운동치료를 몇 주 해 보고 언제 다시 평가할지 묻기</li><li>수술을 미루면 내 파열에 생길 수 있는 일 묻기</li></ul>
+<h2 id="s8">바로 병원에 가야 할 때와 아직 모르는 것</h2><p>넘어지거나 다친 뒤 갑자기 팔을 들 수 없거나, 팔·어깨 모양이 변하거나 심하게 붓고, 감각이 없어지거나 저림이 계속되면 곧바로 진료를 받아야 한다. 어깨가 뜨겁거나 차갑고 열이 나며 몸이 안 좋을 때도 그렇다. 이 내용은 영국 NHS의 긴급 진료 안내를 따른 것이다. 가슴 통증이나 숨 가쁨이 함께 오면 119에 연락해야 한다.</p><p>아직 모르는 것은 누가 수술에서 더 큰 이득을 얻는지, 수술하지 않은 파열 가운데 어느 것이 커질지다. 미국의 추적 연구에서 65세 이하이고 반대쪽 어깨가 아팠던 229명의 증상 없는 파열을 중앙값 7.1년 지켜보니 60%에서 커지고 57%에서 통증이 생겼다. 이미 반대쪽이 아팠던 사람들이라 일반 인구에 그대로 옮기기는 어렵다. 이 글은 개인 진단·처방을 대신하지 않으므로 치료는 의사와 상의해야 한다. 다음 회는 전립선암 검진(PSA)이다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>파열된 힘줄은 운동하면 다시 붙나요?</h3><p>운동치료는 주변 근육을 키워 통증과 기능을 좋게 하는 치료이며, 끊긴 힘줄을 다시 붙인다고 보기는 어렵다. 수술하지 않은 파열은 커질 수 있어 증상을 살펴야 한다.</p><h3>어깨가 아프면 영상부터 찍어야 하나요?</h3><p>핀란드 연구진은 다친 적 없는 어깨 통증에 일상적으로 영상을 찍는 가치에 의문을 던졌다. 다친 뒤 힘이 빠졌거나 치료해도 낫지 않으면 의사와 검사를 상의해야 한다.</p><h3>주사를 맞으면 완치되나요?</h3><p>스테로이드 주사는 짧은 기간의 통증을 줄일 수 있지만 파열을 고치는 치료가 아니다. 반복 주사는 힘줄에 좋지 않을 수 있다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 어깨 통증은 다친 뒤에 생겼는가, 서서히 생겼는가</li><li>팔의 힘이 실제로 빠졌는가, 아파서 들기 싫은 것인가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41697693+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA Internal Medicine(Europe PMC 초록), 「Incidental Rotator Cuff Abnormalities on Magnetic Resonance Imaging」, 2026-02-16</a></li><li><a href="https://www.aaos.org/globalassets/quality-and-practice-resources/rotator-cuff/rotator_cuff_cpg_corrected.pdf" rel="nofollow">미국정형외과학회(AAOS), 「Management of Rotator Cuff Injuries Evidence-Based Clinical Practice Guideline」, 2025-08-18</a></li><li><a href="https://www.nhs.uk/conditions/frozen-shoulder/" rel="nofollow">영국 국가보건서비스(NHS), 「Frozen shoulder」, 2026-12-28</a></li><li><a href="https://www.nhs.uk/conditions/shoulder-pain/" rel="nofollow">영국 국가보건서비스(NHS), 「Shoulder pain」, 2026-12-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31813166+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Cochrane Database of Systematic Reviews(Europe PMC 초록), 「Surgery for rotator cuff tears」, 2019-12-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33774172+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Shoulder and Elbow Surgery(Europe PMC 초록), 「Operative versus conservative treatment of small, nontraumatic supraspinatus tears in patients older than 55 years: over 5-year follow-up」, 2021-11-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39197154+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Bone and Joint Surgery(Europe PMC 초록), 「Fifteen-Year Results of a Comparative Analysis of Tendon Repair Versus Physiotherapy」, 2024-10-02</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34265255+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(GRASP, Europe PMC 초록), 「Progressive exercise compared with best practice advice, with or without corticosteroid injection (GRASP)」, 2021-07-31</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25441568+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Shoulder and Elbow Surgery(Europe PMC 초록), 「A systematic review and pooled analysis of the prevalence of rotator cuff disease with increasing age」, 2014-12-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37024038+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Shoulder and Elbow Surgery(Europe PMC 초록), 「Evaluation of survivorship of asymptomatic degenerative rotator cuff tears in patients 65 years and younger」, 2023-08-01</a></li></ul>
+<p class="src">최종 확인 2026-12-28. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#회전근개파열 #어깨통증 #회전근개 #MRI #운동치료 #어깨수술 #오십견 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b&amp;text=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b&amp;title=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84&amp;body=%E2%91%AD%20%ED%9A%8C%EC%A0%84%EA%B7%BC%EA%B0%9C%20%ED%8C%8C%EC%97%B4%2C%2040%EB%8C%80%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%9E%98%EC%A4%84%20%EC%9D%B4%EC%83%81%20%ED%9D%94%ED%95%B4%E2%80%A6%EC%88%98%EC%88%A0%20%EC%A0%84%20%EB%94%B0%EC%A7%88%20%EA%B2%83%20%EB%A7%8E%EC%95%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-8a2a480b">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261227-a4cf91e2" rel="prev">← ⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 14편<ol class="eps" start="12"><li><a href="/posts/2026/20261227-32f5fa5a">12편 · ⑫ 역류성 식도염, 가벼우면 약은 증상 있을 때만…중증은 매일 꾸준히</a></li><li><a href="/posts/2026/20261227-a4cf91e2">13편 · ⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야</a></li><li><strong><a href="/posts/2026/20261228-8a2a480b">14편 · ⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261225-974e987f"><img src="/img/974e987f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 허리 디스크·협착증, MRI 소견만으론 병 아냐…증상·진찰 맞아야<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261221-b721791d"><img src="/img/b721791d/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">④ 오십견 &#x27;저절로 완치&#x27; 근거 약해…수술도 물리치료보다 뚜렷이 낫지 않아<span class="rc">건강과 의학 · 2026-12-21</span></span></a></li><li><a href="/posts/2026/20261227-b370f400"><img src="/img/b370f400/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑬ 덜 먹은 사람들 2년 뒤 혈압·콜레스테롤 낮아져… 수명 효과는 미확인<span class="rc">건강과 의학 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-7367dfea"><img src="/img/7367dfea/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑪ 잠 7시간 안팎서 사망 위험 최저… 358만 명 추적 연구 분석<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
