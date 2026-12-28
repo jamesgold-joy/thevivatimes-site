@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261229-4a29ade2">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261229-4a29ade2">
+<meta property="og:title" content="⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="대장 용종을 떼어 냈다고 대장암 걱정이 끝나는 것은 아니다. 국내 지침은 떼어 낸 용종의 크기·개수·조직 모양에 따라 다음 내시경을 3년 뒤로 당기기도 하고 5~10년 뒤로 두기도 한다. 2026년 3월 발표된 국내 대장암 검진 권고안은 45~74세에게 10년 간격 대">
+<meta property="og:description" content="대장 용종을 떼어 냈다고 대장암 걱정이 끝나는 것은 아니다. 국내 지침은 떼어 낸 용종의 크기·개수·조직 모양에 따라 다음 내시경을 3년 뒤로 당기기도 하고 5~10년 뒤로 두기도 한다. 2026년 3월 발표된 국내 대장암 검진 권고안은 45~74세에게 10년 간격 대">
+<meta property="og:image" content="https://thevivatimes.com/img/4a29ade2/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/4a29ade2/01.jpg">
+<meta name="twitter:title" content="⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려", "description": "대장 용종을 떼어 냈다고 대장암 걱정이 끝나는 것은 아니다. 국내 지침은 떼어 낸 용종의 크기·개수·조직 모양에 따라 다음 내시경을 3년 뒤로 당기기도 하고 5~10년 뒤로 두기도 한다. 2026년 3월 발표된 국내 대장암 검진 권고안은 45~74세에게 10년 간격 대", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261229-4a29ade2"}, "url": "https://thevivatimes.com/posts/2026/20261229-4a29ade2", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6530, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/4a29ade2/01.jpg", "width": 800, "height": 450}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 16}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려", "item": "https://thevivatimes.com/posts/2026/20261229-4a29ade2"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261229-4a29ade2</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 16편 / 전체 40편</p><h1>⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 29일 · 약 13분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2&amp;text=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2&amp;title=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4&amp;body=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">대장 용종을 떼어 냈다고 대장암 걱정이 끝나는 것은 아니다. 국내 지침은 떼어 낸 용종의 크기·개수·조직 모양에 따라 다음 내시경을 3년 뒤로 당기기도 하고 5~10년 뒤로 두기도 한다. 2026년 3월 발표된 국내 대장암 검진 권고안은 45~74세에게 10년 간격 대장내시경이나 1~2년 간격 분변검사를 함께 선택지로 제시했다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">검진 권고안이 10년 만에 바뀌었다</a></li><li><a href="#s2">용종은 어떻게 암이 되나, 모두 떼야 하나</a></li><li><a href="#s3">용종을 떼면 암이 줄까, 시험이 보여 준 것</a></li><li><a href="#s4">분변검사와 내시경, 어느 쪽이 나은가</a></li><li><a href="#s5">용종을 뗀 뒤 다음 내시경은 언제 받나</a></li><li><a href="#s6">흔한 오해 다섯 가지, 지금 의학의 답</a></li><li><a href="#s7">예방과 병원에서 확인할 것</a></li><li><a href="#s8">아직 모르는 것</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>용종은 모두 같지 않다. 선종과 일부 톱니 모양 병변은 암으로 자랄 수 있어 떼어 낸다.</li><li>국내 2025년 개정 권고안은 45~74세에게 10년 간격 대장내시경 또는 1~2년 간격 분변면역화학검사(FIT)를 권한다.</li><li>북유럽 무작위 시험에서 내시경 검진에 초청한 집단은 13년 뒤 대장암이 적었지만, 대장암 사망 감소는 통계적으로 뚜렷하지 않았다.</li><li>국내 지침은 고위험 소견이 있으면 대개 3년 뒤(선종이 10개를 넘으면 1년 뒤), 없으면 5~10년 뒤 추적 내시경을 권한다.</li><li>용종을 막겠다고 아스피린을 스스로 먹는 것은 권할 근거가 부족하고 출혈 위험이 있다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>용종</b>: 대장 안쪽 점막이 혹처럼 튀어나온 것을 통틀어 부르는 말이다.</li><li><b>선종</b>: 용종 가운데 그대로 두면 대장암으로 진행할 수 있는 종류다.</li><li><b>분변면역화학검사(FIT)</b>: 대변에 눈에 보이지 않는 사람의 피가 섞였는지 확인하는 검사다.</li><li><b>이형성</b>: 세포의 모양과 배열이 정상에서 벗어난 정도로, 심할수록 암에 가깝다고 본다.</li><li><b>추적 내시경</b>: 용종을 떼어 낸 뒤 새 병변을 찾으려고 정해진 간격을 두고 다시 받는 대장내시경이다.</li></ul></div>
+<figure><img alt="⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려" height="450" loading="lazy" src="/img/4a29ade2/01.jpg" width="800"/><figcaption>대장내시경을 하며 화면을 살피는 의료진 (미국 해군 촬영, 퍼블릭 도메인, 일부 잘라 냄)</figcaption></figure>
+<h2 id="s1">검진 권고안이 10년 만에 바뀌었다</h2><p>국립암센터 등이 만든 「국가 대장암 검진 권고안 2025년 개정판」이 2026년 3월 대한의사협회지에 실렸다. 증상이 없고 특별한 위험 요인이 없는 45~74세에게 10년 간격 대장내시경 검사 또는 1~2년 간격 분변면역화학검사(FIT)를 권한다. 2015년 권고안은 분변검사가 기본이고 내시경은 선택 사항이었다. 검진 상한 나이는 80세에서 74세로 낮아졌다.</p><p>주의할 점이 있다. 권고안과 실제 국가암검진 사업은 다르다. 국가암검진은 지금도 50세 이상에게 해마다 분변검사를 하고, 양성이면 대장내시경으로 확인한다. 권고안에 따르면 대장암은 2022년 기준 새 환자 3만3158명으로 전체 암의 11.8%를 차지해 국내에서 두 번째로 많이 진단됐다.</p><p>「2026 의학 노트」 16회의 결론은 이렇다. 검진으로 대장암을 줄이고 암이 되기 전의 용종을 떼는 것은 근거 등급 '확립'에 가깝다. 다만 내시경 한 번이 대장암 사망을 얼마나 줄이는지는 무작위 시험에서 아직 뚜렷이 확인되지 않았다.</p>
+<h2 id="s2">용종은 어떻게 암이 되나, 모두 떼야 하나</h2><p>대장 안쪽 점막의 세포가 지나치게 늘어 혹처럼 솟은 것이 용종이다. 질병관리청 국가건강정보포털은 용종이 선종, 톱니 모양 용종, 염증성 용종 등 여러 종류를 아우르는 이름이라고 설명한다. 톱니 모양 용종에는 증식성 용종, 목 없는 톱니병변, 전통 톱니선종이 들어간다.</p><p>이 가운데 선종과 목 없는 톱니병변, 전통 톱니선종은 그대로 두면 대장암으로 진행할 수 있어 발견되면 제거해야 한다. 영국 국민보건서비스(NHS)는 대부분의 용종이 암이 되지 않지만 일부는 여러 해에 걸쳐 암이 될 수 있다고 설명한다.</p><p>용종은 대개 증상이 없다. 큰 용종이 드물게 점액이나 피가 섞인 변, 배변 습관 변화를 일으키는 정도다. 그래서 증상이 아니라 검진으로 찾는다.</p>
+<h2 id="s3">용종을 떼면 암이 줄까, 시험이 보여 준 것</h2><p>미국 국립용종연구는 1980~1990년에 첫 내시경을 받고 선종을 떼어 낸 2602명을 가운데값 15.8년 추적해 2012년 의학 학술지 「뉴잉글랜드 저널 오브 메디신(NEJM)」에 결과를 냈다. 대장암으로 숨진 사람은 12명으로, 일반 인구에서 예상한 25.4명보다 53% 적었다. 다만 일반 인구 통계와 견준 비교여서 무작위 시험만큼 강한 증거는 아니다.</p><p>더 엄격한 시험은 노르웨이·폴란드·스웨덴 등에서 진행한 NordICC 연구다. 55~64세 8만여 명을 대장내시경에 초청한 집단과 초청하지 않은 집단으로 무작위로 나눴다. 초청받은 사람의 42.0%만 실제로 검사를 받았다. 2022년 NEJM에 실린 10년 결과에서 대장암 위험은 초청군 0.98%, 비초청군 1.20%였다.</p><p>2026년 5월 의학 학술지 「랜싯」에 실린 13년 결과도 같은 방향이다. 대장암 발생은 초청군 1.46%, 비초청군 1.80%였다(상대위험 0.81). 실제 검사를 받은 사람만 따지면 차이는 더 컸다. 반면 대장암 사망은 0.41% 대 0.47%로 통계적으로 뚜렷한 차이가 없었다. 연구진은 두 집단 모두 사망률이 설계 때 예상보다 낮았다고 밝혔다.</p>
+<h2 id="s4">분변검사와 내시경, 어느 쪽이 나은가</h2><p>스페인에서 50~69세 5만여 명을 모은 COLONPREV 시험은 한 번의 내시경 초청과 2년마다 하는 분변검사 초청을 비교해 2025년 「랜싯」에 실었다. 10년 대장암 사망 위험은 내시경군 0.22%, 분변검사군 0.24%로 분변검사가 뒤지지 않았다. 검진에 참여한 비율은 분변검사군이 더 높았다.</p><p>국내 권고안이 모은 근거도 두 검사 모두 지지한다. 분변검사는 코호트 연구를 묶은 분석에서 대장암 사망이 53% 적은 연관을 보였다. 검사의 정확도를 모은 분석에서 암을 찾아내는 민감도는 0.74, 암이 아닌 사람을 정상으로 가려내는 특이도는 0.94였다. 음성이어도 놓치는 암이 있을 수 있다는 뜻이다. 그래서 분변검사는 1~2년마다 거듭해야 하고 양성이면 반드시 내시경으로 확인해야 한다.</p><p>내시경은 용종을 보는 즉시 뗄 수 있는 것이 강점이다. 대신 장을 비워야 하고 드물게 합병증이 있다. 권고안이 국내 대장내시경 2881만5919건을 분석하니 1주 안 합병증은 0.47%였고 출혈이 0.42%, 천공(장에 구멍이 나는 것)이 0.03%였다. 나이가 많을수록 높았다. 어느 검사를 받을지는 의사와 상의해 정하면 된다.</p>
+<h3>용종 절제 뒤 추적 대장내시경 (국내 2022년 개정 지침의 핵심 권고)</h3><table><tr><th>떼어 낸 용종의 소견</th><th>위험 구분</th><th>다음 내시경</th></tr><tr><td>10mm 이상 선종, 융모 성분 선종, 고도 이형성</td><td>고위험</td><td>3년 뒤</td></tr><tr><td>전통 톱니선종, 이형성 있는 목 없는 톱니병변, 10mm 이상 톱니 용종</td><td>고위험</td><td>3년 뒤</td></tr><tr><td>선종(또는 목 없는 톱니병변) 3~4개, 다른 고위험 소견 없음</td><td>주의</td><td>3~5년 뒤</td></tr><tr><td>선종 5~10개(톱니병변은 5개 이상)</td><td>고위험</td><td>3년 뒤</td></tr><tr><td>선종이 10개를 넘음</td><td>고위험</td><td>1년 뒤</td></tr><tr><td>20mm 이상 용종을 여러 조각으로 떼어 낸 경우</td><td>잔여 확인 필요</td><td>6개월 뒤</td></tr><tr><td>위 소견이 모두 없는 경우</td><td>낮음</td><td>5~10년 뒤</td></tr></table>
+<figure><img alt="⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려" height="855" loading="lazy" src="/img/4a29ade2/02.jpg" width="1200"/><figcaption>대장내시경 장비 (melvil 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s5">용종을 뗀 뒤 다음 내시경은 언제 받나</h2><p>국내 소화기내시경·소화기학회 등이 함께 만든 「용종절제 후 추적 지침 2022년 개정판」은 새 암이나 큰 선종이 생길 위험이 높은 소견을 정해 두었다. 아래 표가 핵심이다. 내 결과지의 조직검사 결과와 크기·개수를 이 표에 맞춰 본 뒤 의사에게 다음 검사 시기를 확인하면 된다.</p><p>표의 간격은 장을 충분히 비우고 꼼꼼히 본 내시경을 전제로 한다. 장 정결이 부족하면 용종을 놓칠 수 있어 간격이 달라질 수 있다. 선종이 10개를 넘는 것처럼 매우 많으면 유전성 질환 가능성도 따져야 한다. 가족 중에 대장암 환자가 있을 때도 따로 상담해야 한다.</p>
+<h2 id="s6">흔한 오해 다섯 가지, 지금 의학의 답</h2><p>아래는 지금까지의 근거로 바로잡은 것들이다.</p>
+<ul><li>용종을 떼었으니 이제 안전하다(오해) → 위험 소견에 따라 3년이나 5~10년 뒤 다시 본다(사실)</li><li>용종은 모두 암이 된다(오해) → 대부분은 암이 되지 않지만 선종과 일부 톱니 병변은 떼야 한다(사실)</li><li>증상이 없으면 괜찮다(오해) → 용종은 대개 증상이 없어 검진으로 찾는다(사실)</li><li>분변검사가 음성이면 암이 없다(오해) → 놓칠 수 있어 정해진 간격으로 반복해야 한다(사실)</li><li>아스피린을 먹으면 대장암을 막는다(오해) → 근거가 불확실하고 출혈 위험이 있어 혼자 먹지 않는다(사실)</li></ul>
+<h2 id="s7">예방과 병원에서 확인할 것</h2><p>효과가 비교적 분명한 것부터 보면, 국가건강정보포털은 비만과 흡연이 바꿀 수 있는 대장 선종의 중요한 위험 요인이며 규칙적인 운동, 올바른 식습관, 금연이 예방에 도움이 될 수 있다고 안내한다. 국립암센터 국가암정보센터는 음주와 대장암의 연관이 분명하고, 붉은 고기와 햄·소시지 같은 육가공품을 즐기면 위험이 높아진다고 설명한다.</p><p>약은 다르다. 2026년 4월 코크란 고찰(여러 무작위 시험을 모아 평가하는 국제 기준 고찰)은 일반인 12만4837명이 참여한 시험 10건을 검토했다. 아스피린이 15년 이상에서 대장암을 줄일 가능성은 있었지만 근거의 확실성이 매우 낮았고, 5~15년 사이에는 대장암 발생에 거의 차이가 없었다. 반면 뇌 밖의 심각한 출혈 위험이 1.59배였고 이 근거는 확실했다. 예방 목적으로 혼자 먹지 말고 의사와 상의해야 한다.</p><p>병원에서는 ① 떼어 낸 용종의 종류·크기·개수·이형성 정도 ② 장 정결과 내시경이 충분했는지 ③ 다음 내시경 시기 ④ 가족이 검진을 앞당겨야 하는지를 물으면 좋다. 용종을 뗀 뒤나 내시경 뒤에 피가 많이 나거나 늘어날 때, 심한 배 통증, 열과 오한이 있으면 곧바로 병원이나 119에 연락해야 한다. 검은 변이나 피 섞인 변, 3주 넘게 이어지는 점액·혈변, 배변 습관 변화, 이유 없는 체중 감소도 검진 예정일을 기다리지 말고 진료를 받아야 한다.</p>
+<h2 id="s8">아직 모르는 것</h2><p>NordICC 연구는 계속 이어지고 있다. 내시경 검진이 대장암 사망을 더 긴 기간에 얼마나 줄이는지는 더 지켜봐야 한다. 국내 추적 지침도 톱니 병변이나 선종 3~4개의 적정 간격은 근거가 더 필요하다고 본다. 이 연재는 개인 진단·처방을 대신하지 않는다. 다음 회는 비만 치료제다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>용종을 떼었는데 조직검사에서 선종이면 암인가요?</h3><p>선종은 암이 아니라 암으로 진행할 수 있는 병변이다. 떼어 냈다면 크기·개수·조직 모양에 따라 추적 내시경 시기를 정하면 된다.</p><h3>45세인데 증상이 없어도 검사를 받아야 하나요?</h3><p>국내 2025년 권고안은 45~74세에게 10년 간격 대장내시경이나 1~2년 간격 분변검사를 권한다. 국가암검진 사업의 분변검사는 50세부터라 본인 부담 여부를 확인하는 것이 좋다.</p><h3>분변검사에서 양성이 나오면 암인가요?</h3><p>양성은 대변에서 피가 검출됐다는 뜻일 뿐이다. 암이 아닌 경우가 많지만 내시경으로 원인을 반드시 확인해야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 마지막으로 받은 대장 검사는 무엇이고 그 결과를 알고 있는가</li><li>용종을 뗀 적이 있다면 다음 검사 날짜를 적어 두었는가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://jkma.org/journal/view.php?doi=10.5124%2Fjkma.26.0002" rel="nofollow">대한의사협회지(J Korean Med Assoc) 69(3), 「무증상 평균위험의 성인을 위한 국가 대장암 검진 권고안: 2025년 개정판」, 2026-03-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9726446/fullTextXML" rel="nofollow">Clinical Endoscopy(대한소화기내시경학회 등, Europe PMC 원문), 「Korean guidelines for postpolypectomy colonoscopic surveillance: 2022 revised edition」, 2022-10-13</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9911266/fullTextXML" rel="nofollow">Intestinal Research(국내 학회 공동 지침, Europe PMC 원문), 「Korean Guidelines for Postpolypectomy Colonoscopic Surveillance: 2022 revised edition」, 2023-01-31</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6531" rel="nofollow">질병관리청 국가건강정보포털, 「대장용종」, 2026-12-29</a></li><li><a href="https://www.cancer.go.kr/lay1/program/S1T211C214/cancer/view.do?cancer_seq=3797&amp;menu_seq=3804" rel="nofollow">국립암센터 국가암정보센터, 「대장암 위험요인」, 2026-12-29</a></li><li><a href="https://www.nhs.uk/conditions/bowel-polyps/" rel="nofollow">영국 국민보건서비스(NHS), 「Bowel polyps」, 2023-07-28</a></li><li><a href="https://www.nhs.uk/conditions/colonoscopy/" rel="nofollow">영국 국민보건서비스(NHS), 「Colonoscopy」, 2024-04-04</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A22356322+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(미국 국립용종연구, Europe PMC 초록), 「Colonoscopic polypectomy and long-term prevention of colorectal-cancer deaths」, 2012-02-23</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36214590+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(NordICC, Europe PMC 초록), 「Effect of Colonoscopy Screening on Risks of Colorectal Cancer and Related Death」, 2022-10-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42102826+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(NordICC 13년, Europe PMC 초록), 「Long-term effects of colonoscopy screening on colorectal cancer incidence and mortality」, 2026-05-05</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40158525+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Lancet(COLONPREV, Europe PMC 초록), 「Effect of invitation to colonoscopy versus faecal immunochemical test screening on colorectal cancer mortality」, 2025-03-27</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41919561+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Cochrane Database of Systematic Reviews(Europe PMC 초록), 「Aspirin and other NSAIDs for preventing colorectal cancer and colorectal adenoma in the general population」, 2026-04-01</a></li></ul>
+<p class="src">최종 확인 2026-12-29. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#대장용종 #대장내시경 #대장암검진 #분변잠혈검사 #선종 #용종절제 #대장암예방 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2&amp;text=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2&amp;title=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4&amp;body=%E2%91%AF%20%EB%8C%80%EC%9E%A5%20%EC%9A%A9%EC%A2%85%2C%20%EB%96%BC%EB%A9%B4%20%EB%81%9D%20%EC%95%84%EB%83%90%E2%80%A6%EC%A1%B0%EC%A7%81%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%94%B0%EB%9D%BC%20%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%8B%9C%EA%B2%BD%20%EC%8B%9C%EA%B8%B0%20%EA%B0%88%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-4a29ade2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261228-a6c41d36" rel="prev">← ⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까</a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 16편<ol class="eps" start="14"><li><a href="/posts/2026/20261228-8a2a480b">14편 · ⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아</a></li><li><a href="/posts/2026/20261228-a6c41d36">15편 · ⑮ 전립선암 검진, PSA 높다고 암 아냐…검사 전 과잉진단까지 따져야</a></li><li><strong><a href="/posts/2026/20261229-4a29ade2">16편 · ⑯ 대장 용종, 떼면 끝 아냐…조직검사 결과 따라 다음 내시경 시기 갈려</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261228-8a2a480b"><img src="/img/8a2a480b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑭ 회전근개 파열, 40대 넘으면 힘줄 이상 흔해…수술 전 따질 것 많아<span class="rc">건강과 의학 · 2026-12-28</span></span></a></li><li><a href="/posts/2026/20261227-a4cf91e2"><img src="/img/a4cf91e2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야<span class="rc">건강과 의학 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261223-bd9cee56"><img src="/img/bd9cee56/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">FDA, 피 한 번으로 여러 암 찾는 검사 첫 승인… 놓치는 암도 많아<span class="rc">건강과 의학 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261226-a33b223b"><img src="/img/a33b223b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결 고쳐 재발표<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
