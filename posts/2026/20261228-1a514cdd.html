@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261228-1a514cdd">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261228-1a514cdd">
+<meta property="og:title" content="④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="접착은 접착제가 표면을 넓게 적신 뒤 굳어 버티는 일이다. 그래서 붙일 재료, 메울 틈, 닿는 물과 열, 걸리는 힘을 먼저 보고 고른다. 기름때와 먼지를 닦고 제품이 적은 시간만큼 기다려야 하며, 가스 배관과 구조 벽의 큰 균열은 접착제로 해결하지 않는다. 이 글의 핵">
+<meta property="og:description" content="접착은 접착제가 표면을 넓게 적신 뒤 굳어 버티는 일이다. 그래서 붙일 재료, 메울 틈, 닿는 물과 열, 걸리는 힘을 먼저 보고 고른다. 기름때와 먼지를 닦고 제품이 적은 시간만큼 기다려야 하며, 가스 배관과 구조 벽의 큰 균열은 접착제로 해결하지 않는다. 이 글의 핵">
+<meta property="og:image" content="https://thevivatimes.com/img/1a514cdd/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/1a514cdd/01.jpg">
+<meta name="twitter:title" content="④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T13:59:08+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어", "description": "접착은 접착제가 표면을 넓게 적신 뒤 굳어 버티는 일이다. 그래서 붙일 재료, 메울 틈, 닿는 물과 열, 걸리는 힘을 먼저 보고 고른다. 기름때와 먼지를 닦고 제품이 적은 시간만큼 기다려야 하며, 가스 배관과 구조 벽의 큰 균열은 접착제로 해결하지 않는다. 이 글의 핵", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T13:59:08+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261228-1a514cdd"}, "url": "https://thevivatimes.com/posts/2026/20261228-1a514cdd", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 6930, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/1a514cdd/01.jpg", "width": 1200, "height": 950}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "집수리의 원리: 내 손으로 고치는 집", "url": "https://thevivatimes.com/series/집수리의-원리/"}, "position": 4}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "집수리의 원리: 내 손으로 고치는 집", "item": "https://thevivatimes.com/series/집수리의-원리/"}, {"@type": "ListItem", "position": 4, "name": "④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어", "item": "https://thevivatimes.com/posts/2026/20261228-1a514cdd"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> › ④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261228-1a514cdd</p><p class="series"><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> · 4편 / 전체 30편</p><h1>④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 28일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd&amp;text=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd&amp;title=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4&amp;body=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">접착은 접착제가 표면을 넓게 적신 뒤 굳어 버티는 일이다. 그래서 붙일 재료, 메울 틈, 닿는 물과 열, 걸리는 힘을 먼저 보고 고른다. 기름때와 먼지를 닦고 제품이 적은 시간만큼 기다려야 하며, 가스 배관과 구조 벽의 큰 균열은 접착제로 해결하지 않는다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">붙였는데 왜 또 떨어질까</a></li><li><a href="#s2">접착제는 어떤 힘으로 붙나</a></li><li><a href="#s3">접착제와 충전재, 하는 일이 어떻게 다른가</a></li><li><a href="#s4">순간접착제는 어떻게 태어났나</a></li><li><a href="#s5">연구가 말하는 것과 두 가지 속설</a></li><li><a href="#s6">붙이는 순서와 다쳤을 때</a></li><li><a href="#s7">처음 보는 물건은 무엇을 물을까</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 깨끗한 면에 재료·틈·물과 열·힘에 맞는 것을 바르고, 굳을 때까지 움직이지 않는다.</li><li>환기하고 불꽃을 멀리하며, 장갑(순간접착제에 면장갑은 금물)과 보안경을 쓰고 아이 손이 닿지 않는 곳에 둔다.</li><li>순간접착제는 면 옷에 쏟으면 열이 나 깊은 화상을 낼 수 있다.</li><li>폴리에틸렌(PE)·폴리프로필렌(PP)은 표면 처리 없이는 잘 붙지 않는다.</li><li>가스 배관·연통, 구조 벽의 큰 균열, 석면 의심 자재, 분전반 속은 접착제의 일이 아니다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>젖음</b>: 액체가 방울로 맺히지 않고 고체 표면에 넓게 퍼져 닿는 성질이다.</li><li><b>굳음(경화)</b>: 바를 때 흐르던 접착제가 물이 빠지거나 반응하거나 식어 단단해지는 일이다.</li><li><b>에폭시</b>: 주제와 경화제 두 성분이 반응해 굳는 접착제다.</li><li><b>실란트</b>: 틈을 메워 물과 바람을 막는 탄력 있는 충전재로, 실리콘이 대표적이다.</li><li><b>PE·PP</b>: 폴리에틸렌과 폴리프로필렌이라는 플라스틱으로, 표면이 접착제를 잘 받지 않는다.</li></ul></div>
+<figure><img alt="④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어" height="950" loading="lazy" src="/img/1a514cdd/01.jpg" width="1200"/><figcaption>카트리지에서 짜낸 실란트 (Achim Hering 촬영, CC BY 3.0)</figcaption></figure>
+<h2 id="s1">붙였는데 왜 또 떨어질까</h2><p>떨어진 컵 손잡이, 벌어진 서랍 바닥, 욕조 둘레의 틈은 접착제를 꺼내게 만든다. 1편의 지도에서 이 회는 ‘깨짐과 떨어짐’과 ‘샘’을 다루는 자리이고, 쓰는 손은 ‘채우고 붙이기’와 ‘밀봉’이다.</p><p>결론은 ‘닦고, 맞는 것을 바르고, 굳힌다’이다. 맞는 것은 재료, 틈, 물과 열, 걸리는 힘의 네 가지로 고른다. 목공풀은 2편에서 나사 구멍 속 나무 마개를 붙들었다.</p><p>뚜껑을 열기 전에 지킬 것이 있다. 미국 환경보호청(EPA)은 휘발성 유기화합물(공기로 날아가는 화학물질)이 나오는 제품을 쓸 때는 환기를 늘리고 어린이와 반려동물의 손이 닿지 않게 두라고 안내한다. 창문을 열고, 가스레인지 불이나 난로 같은 불꽃은 멀리한다. 피부와 눈은 장갑과 보안경으로 가린다.</p><p>선도 먼저 긋는다. 가스 배관과 연통, 건물을 받치는 벽의 큰 균열, 분전반 속, 석면이 의심되는 자재는 접착제로 해결하지 않는다. EPA는 석면이 의심되면 만지지 말라고 안내한다. 자르거나 갈거나 긁으면 섬유가 날릴 수 있어서다.</p>
+<h2 id="s2">접착제는 어떤 힘으로 붙나</h2><p>붙는 일은 두 단계다. 먼저 액체가 표면에 퍼져 닿아야 하고, 다음에 그 자리에서 굳어야 한다. 앞의 것이 젖음이다. 접착제가 방울로 맺히면 닿는 면이 적다.</p><p>영국 브루넬대 연구진이 2025년 학술지 ‘머티리얼스’에 낸 종설(여러 연구를 모아 정리한 논문)은 버티는 힘을 둘로 나눴다. 하나는 접착제가 표면의 거친 틈에 스며 굳어 맞물리는 것이고, 다른 하나는 분자끼리 당기거나 결합하는 것이다. 같은 글은 표면의 기름, 때, 입자가 접착을 망치므로 접착 전 표면 손질이 강도를 높이는 핵심 단계라고 적었다.</p><p>굳는 방식은 갈래가 다르다. 목공풀은 물이 빠지며 굳는다. 에폭시는 두 성분이 반응한다. 종설에 따르면 순간접착제와 실리콘, 폴리우레탄 계열은 공기 중 수분이 굳음을 일으킨다. 글루건 심은 열에 녹았다가 식으며 굳는다.</p>
+<figure><img alt="④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어" height="935" loading="lazy" src="/img/1a514cdd/02.jpg" width="1200"/><figcaption>섞기 전의 에폭시 퍼티 두 성분 (Salil Kumar Mukherjee 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s3">접착제와 충전재, 하는 일이 어떻게 다른가</h2><p>목공풀(초산비닐 수지)은 나무처럼 빨아들이는 면에 좋다. 헝가리 소프론대 연구진은 2023년 학술지 ‘머티리얼스’에서 이 접착제가 유연한 이음을 만들지만 구조용으로는 쓸 수 없다고 적었다. 에폭시는 금속·유리·도자기에도 붙는 두 성분 접착제다. 순간접착제는 빠르지만 충격과 수분에 약하다.</p><p>실리콘은 붙이기보다 물 틈을 막는 데 많이 쓰는 탄력 있는 재료다. 우레탄 폼은 뿜은 뒤 부풀어 빈틈을 채운다. 글루건은 녹여 붙이는 임시 고정에 편하고, 열을 받으면 다시 물러진다. 양면테이프는 살짝 눌러도 붙는다. 메꿈이·퍼티는 파인 곳을 메워 표면을 고르는 재료이며, 힘을 받치는 부품은 아니다.</p>
+<h3>상황에 따라 먼저 고를 것</h3><table><tr><th>상황</th><th>먼저 볼 것</th><th>주의</th></tr><tr><td>나무끼리, 실내</td><td>목공풀</td><td>물 닿는 곳·큰 힘은 피함</td></tr><tr><td>금속·유리·도자기</td><td>에폭시</td><td>그릇 입 닿는 곳은 표시 확인</td></tr><tr><td>작은 조각, 급할 때</td><td>순간접착제</td><td>충격·물·옷 쏟음 주의</td></tr><tr><td>욕실·창 둘레 틈</td><td>실리콘</td><td>마른 면에 바름</td></tr><tr><td>큰 빈틈</td><td>우레탄 폼</td><td>환기, 불 멀리</td></tr><tr><td>가벼운 것 임시 고정</td><td>글루건·양면테이프</td><td>무게·열 금지</td></tr><tr><td>얕게 파인 벽·나무</td><td>메꿈이·퍼티</td><td>힘 받는 곳은 부적합</td></tr><tr><td>PE·PP 플라스틱</td><td>전용 표시 제품</td><td>아니면 교체</td></tr></table>
+<h2 id="s4">순간접착제는 어떻게 태어났나</h2><p>MIT 레멜슨 프로그램에 따르면 화학자 해리 쿠버(Harry Coover)는 1942년 조준기에 쓸 투명 플라스틱을 연구하다 시아노아크릴레이트(순간접착제의 성분)를 만났다. 너무 잘 달라붙어 다루기 어렵다며 연구진은 이 물질을 접었다. 수분이 있으면 중합(작은 분자가 이어져 굳는 것)이 일어나는데, 거의 모든 물체 표면에는 얇은 수분층이 있기 때문이었다.</p><p>1951년 테네시의 공장에서 쿠버가 이 물질을 다시 접했고, 이번에는 열과 압력 없이 붙는다는 점이 쓸모로 읽혔다. 상품으로 팔리기 시작한 것은 1958년이다.</p>
+<figure><img alt="④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어" height="1171" loading="lazy" src="/img/1a514cdd/03.jpg" width="1200"/><figcaption>심을 끼운 글루건 (Durova 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s5">연구가 말하는 것과 두 가지 속설</h2><p>슬로베니아 류블랴나대 연구진은 2021년 학술지 ‘폴리머스’에서 3D 프린터로 찍은 플라스틱 세 종류를 목공풀로 나무에 붙여 시험했다. 사포질은 세 재료 모두에서 강도를 높였고, 표면을 플라스마(전기로 만든 활성 기체)로 처리하기까지 하면 ABS 플라스틱은 0.05MPa(메가파스칼, 압력 단위)에서 4.83MPa로 올랐다. 다만 플라스마는 가정에 없는 장비다.</p><p>PE·PP는 더 까다롭다. 체코 토마스바타대 연구진은 2019년 ‘폴리머스’ 논문에서 이 플라스틱들이 극성이 없어 표면 처리 없이는 붙이기 어렵다고 적었다. 바닥의 재질 표시를 본다.</p><p>굳는 데 걸리는 시간은 브루넬대 종설의 표가 기준선이 된다. 순간접착제는 1분 안에 굳고 2시간 안에 온전한 강도가 난다. 에폭시는 몇 분에서 1시간 안에 굳고 24시간, 실리콘은 1시간 안에 굳고 8~72시간 안에 온전해진다. 성분과 온도에 따라 달라지므로 제품 설명서가 먼저다.</p><p>속설 하나, ‘많이 바를수록 잘 붙는다’는 ‘대체로 틀리다’. 같은 종설은 접착층이 두꺼우면 대개(늘 그렇지는 않지만) 이음이 약해진다고 정리했다. 다만 틈 메우기용 제품은 설명서의 두께를 따른다. 속설 둘, ‘옷에 흘린 순간접착제는 솜이나 휴지로 닦으면 된다’는 ‘틀리다’. 미국 남플로리다대 의료진의 2020년 증례 보고에 따르면 순간접착제는 면섬유에 닿으면 열이 나는 반응을 일으켜 깊은 화상을 낼 수 있다. 솜, 휴지, 면장갑으로 문지르지 않는다.</p>
+<h3>접착제·충전재 요소 표</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>목공풀</td><td>나무를 유연하게 잇는다</td><td>구조용 아님, 물에 약함</td></tr><tr><td>에폭시</td><td>금속·유리도 잇는 2성분</td><td>미경화분 피부 주의</td></tr><tr><td>순간접착제</td><td>작은 면을 빨리 붙임</td><td>충격·물에 약함, 면섬유 화상</td></tr><tr><td>실리콘</td><td>탄력 있게 틈을 막음</td><td>일부 용제·강산에 약함</td></tr><tr><td>우레탄 폼</td><td>부풀며 큰 틈을 채움</td><td>불·환기·피부 주의</td></tr><tr><td>글루건</td><td>녹였다 식혀 임시 고정</td><td>열에 물러짐, 화상</td></tr><tr><td>양면테이프</td><td>눌러 바로 붙임</td><td>오래 받는 무게에 늘어남</td></tr><tr><td>메꿈이·퍼티</td><td>파인 곳을 메움</td><td>힘을 받치지 않음</td></tr></table>
+<h2 id="s6">붙이는 순서와 다쳤을 때</h2><p>에폭시는 굳기 전 성분이 피부를 자극하고 알레르기를 일으킬 수 있다. 미국 캘리포니아주 보건부의 1989년 안내는 장갑과 보안경을 쓰고, 묻으면 비누와 물로 씻되 용제로 손을 닦지 말라고 했다. 우레탄 폼의 원료인 이소시아네이트는 미국 산업안전보건청(OSHA)이 피부·눈·호흡기 자극과 직업성 천식을 경고하는 물질이다. 단열재용 경질 폴리우레탄 폼은 난연 처리가 없으면 쉽게 불이 붙고 유독가스를 낸다.</p><p>접착제가 눈에 들어가면 미국 국립의학도서관의 안내대로 흐르는 수돗물로 15분 씻고 곧장 병원에 간다. 비비거나 붙은 눈꺼풀을 억지로 떼지 않는다. 일본 시마네대 의료진이 2020년 보고한 5세 아이는 순간접착제를 안약으로 여기고 넣어 눈이 붙은 채 응급실에 왔다. 안약과 떨어뜨려 둔다. 순간접착제를 옷에 쏟으면 억지로 뜯지 말고 찬물로 식히며 119에 묻는다. 남플로리다대 보고의 저자들은 찬물과 비누가 열을 낮추고 접착제를 떼는 데 도움이 됐을 수 있다고 적었다.</p><p>실리콘은 곰팡이 핀 면에 덧바르지 않는다. EPA는 곰팡이를 씻어내고 바싹 말린 뒤에 칠하거나 메우라고 안내한다. 셋집이면 형광등처럼 사소한 것은 세입자, 누수처럼 큰 수선은 집주인 몫이라는 것이 대법원의 안내이니, 벽과 욕실 방수에 손대기 전에 집주인에게 알린다.</p>
+<ul><li>잠그기: 물이 새는 자리는 수도 밸브, 전기 근처는 차단기 내리기</li><li>가르기: 재료, 틈, 물·열, 걸리는 힘 확인</li><li>닦고 말리기: 먼지·기름·헌 접착제 제거, 필요하면 사포질</li><li>맞춰 보기: 바르기 전 조각의 자리 확인과 고정 도구 준비</li><li>바르기: 얇고 고르게, 환기하며 면이 아닌 장갑 착용</li><li>눌러 두기: 설명서의 시간 동안 움직이지 않게 고정</li><li>시험하기: 강도가 다 날 때까지 기다린 뒤 가벼운 힘부터</li></ul>
+<h2 id="s7">처음 보는 물건은 무엇을 물을까</h2><p>네 가지를 차례로 묻는다. 무슨 재료인가. 틈이 있는가. 물이나 열에 닿는가. 어느 방향의 힘이 얼마나 오래 걸리는가. 미국 메릴랜드대 연구진의 2021년 시험처럼, 눌러 붙이는 점착제는 힘이 오래 걸리면 서서히 늘어난다.</p><p>같은 원리로 볼 수 있는 경우가 셋이다. 욕조 둘레 실리콘은 헌 것을 걷고 말린 뒤 다시 쏜다(18편). 벽의 못 구멍은 메꿈이로 채운다(24편). 벌어진 서랍 바닥은 목공풀로 다시 붙인다(26편).</p><p>이 원리로 안 되는 경우는 무게를 받치는 이음이 부러졌을 때다. 사다리, 난간, 높이 단 선반은 접착제에 맡기지 않고 부품을 바꾸거나 전문가를 부른다. 다음 5편은 윤활과 녹이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>굳은 것 같은데 바로 써도 되나?</h3><p>겉이 굳는 시간과 강도가 다 나는 시간은 다르다. 설명서의 시간을 채우기 전에는 힘을 걸지 않고, 처음에는 가벼운 힘부터 건다.</p><h3>가스 연통 틈을 실리콘으로 막아도 되나?</h3><p>안 된다. 가스 배관과 연통은 손대지 않는다. 가스 냄새가 나면 밸브를 잠그고 창문을 연 뒤 전기기구를 건드리지 않고 신고한다.</p><h3>벽에 난 금은 퍼티로 메우면 되나?</h3><p>가는 마감 금은 메꿈이로 덮을 수 있어도, 건물을 받치는 벽의 큰 균열은 덮지 않고 관리사무소나 전문가에게 먼저 알린다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집에서 다시 떨어진 접착 자리는 네 가지 가운데 무엇을 놓쳤을까?</li><li>접착제는 아이 손과 안약에서 떨어진 곳에 있는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=12195023" rel="nofollow">Materials (영국 브루넬대 종설), 「Towards Reliable Adhesive Bonding: A Comprehensive Review of Mechanisms, Defects, and Design Considerations」, 2025-06-10</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=8069302" rel="nofollow">Polymers (류블랴나대), 「Effect of Sanding and Plasma Treatment of 3D-Printed Parts on Bonding to Wood with PVAc Adhesive」, 2021-04-09</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=6918195" rel="nofollow">Polymers (토마스바타대), 「Effect of Beta Radiation on the Quality of the Bonded Joint for Difficult to Bond Polyolefins」, 2019-11-12</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=10004202" rel="nofollow">Materials (소프론대), 「Studying the Wettability and Bonding Properties of Acetylated Hornbeam Wood Using PVAc and PUR Adhesives」, 2023-03-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9332328" rel="nofollow">Polymers (난연 폴리우레탄 폼 종설), 「A Systematic Review and Bibliometric Analysis of Flame-Retardant Rigid Polyurethane Foam」, 2022-07-25</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=8307980" rel="nofollow">Materials (메릴랜드대), 「Predictive Mechanistic Model of Creep Response of Single-Layered Pressure-Sensitive Adhesive Joints」, 2021-07-08</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=13468549" rel="nofollow">Materials (칼라브리아대 종설), 「Adhesives and Sealants in Packaging (Part II)」, 2026-08-04</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=7335472" rel="nofollow">J Cutan Aesthet Surg (남플로리다대), 「Full-thickness Pediatric Burn following Reaction between Cyanoacrylate Nail Adhesive and Cotton Shirt」, 2020-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=7443645" rel="nofollow">Case Reports in Ophthalmology (시마네대), 「A Case of Pediatric Cyanoacrylate Adhesive Injury to the Eye」, 2020-05-01</a></li><li><a href="https://lemelson.mit.edu/resources/harry-coover" rel="nofollow">MIT 레멜슨 프로그램, 「Harry Coover」, 2026-12-28</a></li><li><a href="https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality" rel="nofollow">미국 환경보호청(EPA), 「Volatile Organic Compounds' Impact on Indoor Air Quality」, 2026-12-28</a></li><li><a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" rel="nofollow">미국 환경보호청(EPA), 「A Brief Guide to Mold, Moisture and Your Home」, 2026-12-28</a></li><li><a href="https://www.epa.gov/asbestos/protect-your-family" rel="nofollow">미국 환경보호청(EPA), 「Protect Your Family (Asbestos)」, 2026-12-28</a></li><li><a href="https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/OHB/HESIS/CDPH%20Document%20Library/epoxy.pdf" rel="nofollow">미국 캘리포니아주 보건부, 「Epoxy Resin Systems (HESIS Fact Sheet)」, 1989-06</a></li><li><a href="https://www.osha.gov/isocyanates" rel="nofollow">미국 산업안전보건청(OSHA), 「Isocyanates」, 2026-12-28</a></li><li><a href="https://medlineplus.gov/ency/article/000054.htm" rel="nofollow">미국 국립의학도서관(MedlinePlus), 「Eye emergencies」, 2026-12-28</a></li><li><a href="https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=23&amp;seqNum=1737" rel="nofollow">대법원, 「임대차 목적물의 하자, 누가 수선해야 할까?」, 2017-04-13</a></li><li><a href="http://mepv2.safekorea.go.kr/safety_guide/safeGuide/showDetail_02019_19.html" rel="nofollow">행정안전부 국민재난안전포털, 「국민행동요령: 가스 사고」, 2026-12-28</a></li></ul>
+<p class="src">최종 확인 2026-12-28. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#집수리 #접착제 #실리콘 #에폭시 #순간접착제 #우레탄폼 #목공풀 #생활정보</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd&amp;text=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd&amp;title=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4&amp;body=%E2%91%A3%20%EC%A0%91%EC%B0%A9%EC%A0%9C%EB%8A%94%20%EC%9E%AC%EB%A3%8C%C2%B7%ED%8B%88%C2%B7%EB%AC%BC%C2%B7%ED%9E%98%20%EB%94%B0%EC%A0%B8%20%EA%B3%A8%EB%9D%BC%E2%80%A6%EA%B8%B0%EB%A6%84%EB%95%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EC%9E%98%20%EC%95%88%20%EB%B6%99%EC%96%B4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-1a514cdd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261227-a0b445e5" rel="prev">← ③ 석고보드 선반은 판보다 뒤 뼈대에…콘크리트는 벌어지는 앵커</a><span></span></div><aside class="series-box"><strong><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a></strong> 전체 30편 중 4편<ol class="eps" start="2"><li><a href="/posts/2026/20261227-c36f6a01">2편 · ② 헐거운 나사, 무른 나무 마개로 다시 물려…‘새것처럼’은 확인 안 돼</a></li><li><a href="/posts/2026/20261227-a0b445e5">3편 · ③ 석고보드 선반은 판보다 뒤 뼈대에…콘크리트는 벌어지는 앵커로</a></li><li><strong><a href="/posts/2026/20261228-1a514cdd">4편 · ④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/집수리의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-c36f6a01"><img src="/img/c36f6a01/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 헐거운 나사, 무른 나무 마개로 다시 물려…‘새것처럼’은 확인 안 돼<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-625967a0"><img src="/img/625967a0/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261227-111d6218"><img src="/img/111d6218/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-3c2f81bb"><img src="/img/3c2f81bb/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

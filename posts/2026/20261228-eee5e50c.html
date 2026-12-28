@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261228-eee5e50c">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261228-eee5e50c">
+<meta property="og:title" content="④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="아주 옅은 식초를 섞은 소금물에서 사람들이 짠맛을 더 낮은 농도부터 알아챈 실험이 있다. 다만 산을 많이 넣으면 짠맛이 오히려 눌린다는 것이 연구를 모은 종설의 정리다. 회에 식초나 레몬을 뿌리는 것은 가열이나 냉동을 대신하는 안전 조치가 아니다. 이 글의 핵심 한 줄">
+<meta property="og:description" content="아주 옅은 식초를 섞은 소금물에서 사람들이 짠맛을 더 낮은 농도부터 알아챈 실험이 있다. 다만 산을 많이 넣으면 짠맛이 오히려 눌린다는 것이 연구를 모은 종설의 정리다. 회에 식초나 레몬을 뿌리는 것은 가열이나 냉동을 대신하는 안전 조치가 아니다. 이 글의 핵심 한 줄">
+<meta property="og:image" content="https://thevivatimes.com/img/eee5e50c/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/eee5e50c/01.jpg">
+<meta name="twitter:title" content="④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T13:58:32+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐", "description": "아주 옅은 식초를 섞은 소금물에서 사람들이 짠맛을 더 낮은 농도부터 알아챈 실험이 있다. 다만 산을 많이 넣으면 짠맛이 오히려 눌린다는 것이 연구를 모은 종설의 정리다. 회에 식초나 레몬을 뿌리는 것은 가열이나 냉동을 대신하는 안전 조치가 아니다. 이 글의 핵심 한 줄", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T13:58:32+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261228-eee5e50c"}, "url": "https://thevivatimes.com/posts/2026/20261228-eee5e50c", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 7361, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/eee5e50c/01.jpg", "width": 1200, "height": 800}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "맛의 원리: 섞으면 이렇게 바뀐다", "url": "https://thevivatimes.com/series/맛의-원리/"}, "position": 4}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "맛의 원리: 섞으면 이렇게 바뀐다", "item": "https://thevivatimes.com/series/맛의-원리/"}, {"@type": "ListItem", "position": 4, "name": "④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐", "item": "https://thevivatimes.com/posts/2026/20261228-eee5e50c"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> › ④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261228-eee5e50c</p><p class="series"><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> · 4편 / 전체 30편</p><h1>④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 28일 · 약 15분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c&amp;text=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c&amp;title=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90&amp;body=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">아주 옅은 식초를 섞은 소금물에서 사람들이 짠맛을 더 낮은 농도부터 알아챈 실험이 있다. 다만 산을 많이 넣으면 짠맛이 오히려 눌린다는 것이 연구를 모은 종설의 정리다. 회에 식초나 레몬을 뿌리는 것은 가열이나 냉동을 대신하는 안전 조치가 아니다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">싱거운 무침에 식초 한 방울, 소금 대신이 될까</a></li><li><a href="#s2">혀가 신맛을 알아채는 길과 섞임의 규칙</a></li><li><a href="#s3">pH 눈금에서 신맛 수용체까지</a></li><li><a href="#s4">회에 식초·레몬을 뿌리면 균이 죽는다?</a></li><li><a href="#s5">식초·레몬·토마토·김치 국물의 산과 색</a></li><li><a href="#s6">신맛은 어떻게, 언제 넣나</a></li><li><a href="#s7">처음 보는 요리에 쓰는 법과 한계</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 신맛은 짠맛·감칠맛으로 간을 잡은 뒤 조금씩 더해 맛을 또렷하게 하는 것이고, 살균은 맡기지 않는다.</li><li>식초·레몬에 담근 생선은 익은 것처럼 보여도 날것이다. 기생충(고래회충)은 냉동이나 가열이 확실하다.</li><li>옅은 산은 짠맛을 돕고 짙은 산은 누른다. 단맛과 신맛은 진할 때 서로 누른다.</li><li>초록 채소는 산을 만나면 누런 갈색 쪽으로 변하기 쉽다.</li><li>'신맛이 느끼함을 끊는다'는 조리 경험이며, 신맛만 시험한 근거는 찾지 못했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>유기산</b>: 식초의 아세트산, 레몬의 구연산, 김치의 젖산처럼 음식에 든 산 성분이다.</li><li><b>pH</b>: 산의 세기를 나타내는 눈금으로, 숫자가 낮을수록 산성이 강하다.</li><li><b>역치</b>: 어떤 맛이 있다고 알아채기 시작하는 가장 옅은 농도다.</li><li><b>아니사키스</b>: 생선과 오징어에 기생하는 선충으로, 흔히 고래회충이라 부른다.</li></ul></div>
+<figure><img alt="④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐" height="800" loading="lazy" src="/img/eee5e50c/01.jpg" width="1200"/><figcaption>압착기로 짠 레몬즙이 유리그릇에 흐르는 모습 (Kristin 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s1">싱거운 무침에 식초 한 방울, 소금 대신이 될까</h2><p>오이무침이 밍밍할 때 소금보다 식초 몇 방울이 맛을 살리는 때가 있다. 신맛은 1편 손잡이 열 개 가운데 셋째이고, 간 맞추는 여섯 단계의 셋째 '신맛으로 또렷하게 하기'다. 이 회의 공식은 짠맛과 감칠맛으로 간을 잡은 뒤 신맛을 조금씩 더해 맛을 또렷하게 하되, 살균은 맡기지 않는다는 것이다.</p><p>이 손잡이를 따로 볼 까닭은 나트륨에도 있다. 식품의약품안전처 분석에서 2023년 한국인의 하루 평균 나트륨 섭취량은 3,136mg으로 세계보건기구(WHO) 권고기준 2,000mg의 1.6배였다.</p>
+<h2 id="s2">혀가 신맛을 알아채는 길과 섞임의 규칙</h2><p>신맛은 산의 맛이다. 2025년 『케미컬 센시스』 종설(여러 연구를 모아 정리한 논문)에 따르면 레몬즙이나 식초의 수소 이온(양성자)이 맛세포의 OTOP1이라는 통로로 들어가 신호를 일으킨다. 2편의 소금이 맡는 짠맛 신호와는 주로 다른 세포를 쓴다.</p><p>pH만으로 신 정도를 알 수는 없다. 2022년 『생리학 연례 리뷰』에 따르면 식초의 아세트산 같은 약한 산은 같은 pH의 강한 산보다 신경 반응이 크다. 그 까닭은 아직 다 풀리지 않았다.</p><p>다른 맛과 만나면 농도가 결과를 가른다. 2022년 『푸즈』 종설은 유기산이 옅을 때는 짠맛을 키우고 진할 때는 줄였으며, 산이 늘수록 감칠맛은 덜 느껴졌다고 정리했다. 단맛과 신맛은 진할 때 서로 눌렀고, 쓴맛과의 관계는 농도마다 달랐다. 자료가 아직 모자라 일부는 확정하기 어렵다는 단서도 달았다. 1편의 규칙 '단맛과 신맛은 서로 누른다'는 여기서도 유지된다.</p>
+<h2 id="s3">pH 눈금에서 신맛 수용체까지</h2><p>신맛의 화학은 용액 속 수소 이온을 재는 방법과 함께 발전했다. 덴마크 과학자 쇠렌센(Sørensen)이 1909년 pH 눈금을 내놓았고, 1934년에는 아놀드 베크먼(Arnold Beckman)의 상업용 pH 측정기가 나왔다.</p><p>신맛을 받는 단백질은 오랫동안 수수께끼였다. 2018년 투(Tu) 연구진이 OTOP1 통로를 찾아냈고, 이 유전자를 없앤 생쥐의 혀에서 산에 대한 신경 반응이 크게 줄어든 것이 뒤이어 확인됐다. 사람의 맛 평가로 본 것은 아니다.</p>
+<figure><img alt="④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐" height="865" loading="lazy" src="/img/eee5e50c/02.jpg" width="1200"/><figcaption>라임과 적양파를 올린 생선 세비체 (Wilfredo Rodríguez 촬영, CC0)</figcaption></figure>
+<h2 id="s4">회에 식초·레몬을 뿌리면 균이 죽는다?</h2><p>판정은 '틀리다'이다. 뿌리는 정도로 안전해진다고 볼 근거가 없다. 산이 균을 전혀 못 건드리는 것은 아니다. 2013년 『식품보호 저널』 실험에서 틸라피아 살을 갓 짠 라임즙에 30분과 120분 담그자 장염비브리오균은 약 5로그(1로그는 10분의 1로 줄어든 것) 줄었지만 살모넬라균은 약 1~2로그만 줄었다. 2022년 『푸즈』 연구는 라임즙으로 30분 재운 회 요리(세비체)에서 리스테리아 등이 뚜렷하게 줄지 않았다고 했다.</p><p>기생충은 더 버틴다. 2025년 『실험 기생충학』 연구에서 고래회충 유충은 아세트산 8% 식초에서 6시간, 6%에서 29시간이 지나서야 죽었다. 유럽식품안전청(EFSA)은 냉동(중심 영하 20도 24시간 이상)과 가열(중심 60도 1분 이상)이 가장 확실하고 전통적인 절임 방식 상당수는 부족하다고 판단했다(2010년 결론, 2024년 재평가 문서에 수록). 식약처는 2025년 9월 비브리오균에 오염된 어패류를 날로 먹지 않도록 당부했다. 하얗게 변해도 날것이다.</p>
+<h3>이 회의 요소, 하는 일과 주의</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>신맛: 식초</td><td>신맛과 향, 옅으면 짠맛 도움</td><td>살균·살충 대신 못 함, 빙초산 주의</td></tr><tr><td>신맛: 레몬·라임즙</td><td>신맛과 상큼한 향</td><td>익힌 듯 보여도 날것</td></tr><tr><td>신맛: 토마토</td><td>산과 감칠맛</td><td>산도 편차, 알레르기</td></tr><tr><td>신맛: 김치 국물</td><td>산·짠맛, 익을수록 시어짐</td><td>나트륨 더해짐</td></tr><tr><td>신맛: 요구르트</td><td>재움 pH 낮춤</td><td>우유 알레르기</td></tr><tr><td>신맛: 와인</td><td>주석산 든 포도의 신맛</td><td>아황산류 표시 확인</td></tr><tr><td>짠맛: 소금</td><td>간의 크기 정함</td><td>산이 진하면 눌림</td></tr></table>
+<figure><img alt="④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐" height="942" loading="lazy" src="/img/eee5e50c/03.jpg" width="1200"/><figcaption>파이·소시지롤에 곁들인 적양배추 피클 (Kolforn 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s5">식초·레몬·토마토·김치 국물의 산과 색</h2><p>2022년 『푸즈』 종설에 따르면 과일에는 흔히 구연산(레몬·오렌지에 많다), 발효 식품에는 아세트산이 많고, 포도에는 주석산이 있다. 김치는 익을수록 아세트산과 젖산이 쌓인다(2024년 『헬리욘』). 토마토는 대개 산성 식품이지만 일부는 pH가 4.6을 조금 넘는다(미국 국립가정식품보존센터). 요구르트는 2026년 『푸드 사이언스 앤드 뉴트리션』 실험에서 칠면조 가슴살의 pH를 낮췄다.</p><p>향과 신맛은 따로 움직인다. 식초의 아세트산은 끓는점이 117.9도인 액체이고, 레몬의 구연산은 끓지 않고 분해되는 물질이다(미국 국립보건원 펍켐). 그래서 식초는 끓이면 일부가 김과 함께 빠지고 구연산의 신맛은 남기 쉽다고 짐작할 수 있으나, 조리 중에 잰 자료는 찾지 못했다. '향은 마지막에'도 조리 경험이다.</p><p>색도 바뀐다. 냉동 채소를 다룬 2026년 『푸드 사이언스 앤드 뉴트리션』 종설은 초록 색소(클로로필)가 산성 쪽에서 누런 갈색 물질로 바뀌기 쉽다고 정리했다. 초록 채소의 식초 양념은 먹기 직전에 하는 편이 낫다. 자색 양배추의 안토시아닌은 pH에 따라 색이 달라진다(2021년 『식품과학·영양 비평 리뷰』).</p>
+<h3>한국 발효식초의 총산(산의 양)</h3><table><tr><th>구분</th><th>총산</th></tr><tr><td>식품공전 기준: 발효식초</td><td>4% 이상</td></tr><tr><td>식품공전 기준: 감식초</td><td>2.6% 이상</td></tr><tr><td>곡물식초 15종 실측</td><td>4.70~9.70%</td></tr><tr><td>감식초 14종 실측</td><td>2.42~5.96%</td></tr></table>
+<h2 id="s6">신맛은 어떻게, 언제 넣나</h2><p>안전이 먼저다. 빙초산(진한 아세트산)은 피부와 눈에 심한 화상을 일으키는 물질이라 원액을 맛보거나 튀기지 않게 한다. 우유(요구르트), 토마토, 아황산류(10mg/kg 이상 남으면 표시, 와인 등)는 법이 정한 알레르기 유발 물질 표시 대상이니 먹는 사람에게 먼저 묻는다. 장아찌·병조림은 식초를 넣었다고 저절로 안전하지 않다. 미국에서 끓는 물 병조림이 가능한 산성 식품의 선은 pH 4.6 이하다.</p><p>아래 차례는 위 규칙에서 끌어낸 작업 순서이지 시험으로 정한 법칙이 아니다. 식초는 총산이 종류마다 달라 같은 한 술도 신 정도가 다르다. 전통 방식 식초 7종과 공장식 4종은 향을 내는 휘발 성분도 달랐다(2021년 『메타볼라이츠』). 향을 살리는 무침에는 발효식초, 향을 보태지 않으려면 맑은 식초를 고르는 것은 조리 경험이다. 양은 맛으로 맞추고, 너무 시면 3편의 단맛으로 모서리를 깎는다.</p>
+<ul><li>짠맛·감칠맛으로 간 먼저 잡기</li><li>식초·레몬즙은 몇 방울부터 섞어 맛보기</li><li>초록 채소는 먹기 직전에 무치기</li><li>국·찌개는 끓인 뒤 마지막에 넣어 맛보기</li><li>너무 시면 단맛을 조금, 또는 재료 늘려 묽히기</li><li>날생선·조개의 안전은 냉동·가열에 맡기기</li></ul>
+<h2 id="s7">처음 보는 요리에 쓰는 법과 한계</h2><p>소금을 줄이는 근거는 '조금 도움'까지다. 2009년 『식품과학 저널』에서 젊은 여성 35~40명에게 각자 신맛을 못 느끼는 농도의 식초를 소금물에 섞자 짠맛을 알아채는 농도가 낮아졌다. 쌀흑초가 쌀식초보다 그 경향이 뚜렷했다. 반대로 옅은 소금은 식초의 신맛 감지를 바꾸지 않았다. 2022년 종설은 저염 국에서 식초가 짠맛을 뚜렷하게 높였다는 연구를 소개했다. 그러나 우리 찌개에서 소금을 몇 g 덜 넣어도 되는지는 이 자료로 정할 수 없다.</p><p>응용 첫째, 생선구이에 레몬즙을 뿌려 향과 신맛을 더한다(익힌 뒤다). 둘째, 밍밍한 저염 나물에 식초를 몇 방울 넣어 본다. 셋째, 기름진 볶음에 신 김치를 곁들인다. 다만 '신맛이 느끼함을 끊는다'는 조리 경험이고, 신맛만 시험한 연구는 찾지 못했다.</p><p>처음 보는 요리 앞에서는 이렇게 묻는다. 간은 잡혔나, 산이 이미 들어 있나, 색이 중요한가, 날것인가. 안 되는 경우는 상한 재료다. 신맛으로 냄새를 덮어도 균은 남는다. 다음 회는 넷째 손잡이인 감칠맛이다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>레몬즙에 오래 재운 생선은 날것이 아닌가?</h3><p>날것이다. 겉이 하얘지고 식감이 익은 것처럼 바뀌어도 가열한 것은 아니다. 기생충과 일부 균은 남을 수 있어 냉동이나 가열을 거친 재료인지 확인해야 한다.</p><h3>식초를 넣으면 소금을 얼마나 줄일 수 있나?</h3><p>정해진 양은 없다. 옅은 식초가 짠맛 감지를 도왔다는 실험은 맛을 겨우 느끼는 농도의 결과다. 조금씩 줄여 가며 가족이 맛보고 정한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 나물과 국에서 소금을 조금 덜고 식초 한 방울을 더하면 맛이 어떻게 달라지는가.</li><li>날생선을 먹을 때 식초나 레몬을 믿고 지나친 절차는 없었는가.</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.mfds.go.kr/brd/m_99/down.do?brd_id=ntc0021&amp;seq=49163&amp;data_tp=A&amp;file_seq=2" rel="nofollow">식품의약품안전처, 「식약처, 국민의 나트륨·당류 섭취 실태분석 결과 발표(보도자료 본문)」, 2025-07-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A41395914+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Wilson·Kinnamon, 『케미컬 센시스』(Europe PMC 초록), 「Receptors and signaling for sour and salty: the ionic taste qualities」, 2025-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=10191257" rel="nofollow">Turner·Liman, 『생리학 연례 리뷰』(미국 국립의학도서관 PMC 전문), 「The Cellular and Molecular Basis of Sour Taste」, 2021-11-09</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9654595" rel="nofollow">Shi 외, 『푸즈』(미국 국립의학도서관 PMC 전문), 「Recent Progress in the Study of Taste Characteristics and the Nutrition and Health Properties of Organic Acids in Foods」, 2022-10-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A19490341+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Hatae 외, 『식품과학 저널』(Europe PMC 초록), 「Saltiness and acidity: detection and recognition thresholds and their interaction near the threshold」, 2009-05-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23726199+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Mathur·Schaffner, 『식품보호 저널』(Europe PMC 초록), 「Effect of lime juice on Vibrio parahaemolyticus and Salmonella enterica inactivation during the preparation of the raw fish dish ceviche」, 2013-06-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=8950590" rel="nofollow">Zakrzewski 외, 『푸즈』(미국 국립의학도서관 PMC 전문), 「Ceviche-Natural Preservative: Possibility of Microbiota Survival and Effect on L. monocytogenes」, 2022-03-18</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A40113069+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Biary 외, 『실험 기생충학』(Europe PMC 초록), 「Evaluation of the resistance of Anisakis spp. larvae to products regularly used in the industry and households」, 2025-03-18</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=11033839" rel="nofollow">유럽식품안전청(EFSA), 『EFSA 저널』(미국 국립의학도서관 PMC 전문), 「Re-evaluation of certain aspects of the EFSA Scientific Opinion of April 2010 on risk assessment of parasites in fishery products, Part 1」, 2024-04-22</a></li><li><a href="https://www.mfds.go.kr/brd/m_99/down.do?brd_id=ntc0021&amp;seq=49312&amp;data_tp=A&amp;file_seq=2" rel="nofollow">식품의약품안전처, 「해수온도 상승, 비브리오 식중독 주의 당부(보도자료)」, 2025-09-05</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39315224+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Kang 외, 『헬리욘』(Europe PMC 초록), 「Organic acid type in kimchi is a key factor for determining kimchi starters for kimchi fermentation control」, 2024-08-26</a></li><li><a href="https://nchfp.uga.edu/how/can/general-information/ensuring-safe-canned-foods" rel="nofollow">미국 국립가정식품보존센터(조지아대), 「Ensuring Safe Canned Foods」, 2026-12-28</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42528934+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Biçakci·Sarica, 『푸드 사이언스 앤드 뉴트리션』(Europe PMC 초록), 「Impact of Lactic Acid and Fermented Dairy-Based Marinades on Quality Attributes and Biogenic Amine Formation in Turkey Breast Meat」, 2026-07-28</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/176/JSON?heading=Boiling+Point" rel="nofollow">미국 국립보건원 펍켐(아세트산 끓는점), 「Acetic Acid, Boiling Point」, 2026-12-28</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/311/JSON?heading=Boiling+Point" rel="nofollow">미국 국립보건원 펍켐(구연산 끓는점), 「Citric Acid, Boiling Point」, 2026-12-28</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/176/JSON?heading=GHS+Classification" rel="nofollow">미국 국립보건원 펍켐(아세트산 유해성), 「Acetic Acid, GHS Classification」, 2026-12-28</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=13239076" rel="nofollow">Mahmud 외, 『푸드 사이언스 앤드 뉴트리션』(미국 국립의학도서관 PMC 전문), 「Mechanistic Insights Into Color and Texture Stability of Frozen Tropical Vegetables」, 2026-06-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32543217+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Roy·Rhim, 『식품과학·영양 비평 리뷰』(Europe PMC 초록), 「Anthocyanin food colorant and its application in pH-responsive color change indicator films」, 2020-06-16</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=12346884" rel="nofollow">Yu 외, 『푸즈』(미국 국립의학도서관 PMC 전문, 한국식품연구원), 「Quality Status and Skin-Related Functional Properties of Traditional Korean Fermented Vinegars」, 2025-08-04</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34436419+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Shin 외, 『메타볼라이츠』(Europe PMC 초록), 「Comparative Metabolite Profiling of Traditional and Commercial Vinegars in Korea」, 2021-07-24</a></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=156389449&amp;bylClsCd=110201" rel="nofollow">국가법령정보센터, 「식품 등의 표시·광고에 관한 법률 시행규칙 [별표 2] 소비자 안전을 위한 표시사항」, 2024-12-30</a></li></ul>
+<p class="src">최종 확인 2026-12-28. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#맛의원리 #신맛 #식초 #레몬 #저염 #고래회충 #식중독예방 #요리기초</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c&amp;text=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c&amp;title=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90&amp;body=%E2%91%A3%20%EC%98%85%EC%9D%80%20%EC%8B%A0%EB%A7%9B%2C%20%EC%A7%A0%EB%A7%9B%20%EA%B0%90%EC%A7%80%20%EB%8F%84%EC%99%80%E2%80%A6%ED%9A%8C%EC%97%90%20%EB%BF%8C%EB%A6%B0%20%EB%A0%88%EB%AA%AC%C2%B7%EC%8B%9D%EC%B4%88%EB%8A%94%20%EC%82%B4%EA%B7%A0%20%EC%95%84%EB%83%90%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261228-eee5e50c">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261227-bfe3ed53" rel="prev">← ③ 설탕, 신맛·매운맛 누그러뜨려…&#x27;설탕 먼저&#x27;는 근거 부족</a><span></span></div><aside class="series-box"><strong><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a></strong> 전체 30편 중 4편<ol class="eps" start="2"><li><a href="/posts/2026/20261227-3a3c43f9">2편 · ② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라</a></li><li><a href="/posts/2026/20261227-bfe3ed53">3편 · ③ 설탕, 신맛·매운맛 누그러뜨려…&#x27;설탕 먼저&#x27;는 근거 부족</a></li><li><strong><a href="/posts/2026/20261228-eee5e50c">4편 · ④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/맛의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-3a3c43f9"><img src="/img/3a3c43f9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-735345d9"><img src="/img/735345d9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 혀 지도는 오해, 맛은 혀·코·입안의 합…간 맞추는 손잡이 열 개<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261227-8ec78380"><img src="/img/8ec78380/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 물때·녹엔 산, 기름때엔 알칼리…섞으면 거품 내며 서로 상쇄<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261212-ba436a4b"><img src="/img/ba436a4b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">새우젓·생새우·소금, 넣는 짝 따라 김장 김치 맛 다섯 갈래로 갈라<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
