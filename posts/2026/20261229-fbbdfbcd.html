@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261229-fbbdfbcd">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261229-fbbdfbcd">
+<meta property="og:title" content="⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="한 달 짐은 많이 가져갈 필요가 없다. 약과 안경처럼 내 몸에 맞춘 것은 꼭 챙기고, 세제와 생활용품은 도착해서 사면 된다. 더 중요한 것은 가져가면 안 되는 물건을 미리 빼는 일이다. 옷과 신발을 담은 여행 가방과 짐 목록 (Familydestinationsguide">
+<meta property="og:description" content="한 달 짐은 많이 가져갈 필요가 없다. 약과 안경처럼 내 몸에 맞춘 것은 꼭 챙기고, 세제와 생활용품은 도착해서 사면 된다. 더 중요한 것은 가져가면 안 되는 물건을 미리 빼는 일이다. 옷과 신발을 담은 여행 가방과 짐 목록 (Familydestinationsguide">
+<meta property="og:image" content="https://thevivatimes.com/img/fbbdfbcd/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/fbbdfbcd/01.jpg">
+<meta name="twitter:title" content="⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만", "description": "한 달 짐은 많이 가져갈 필요가 없다. 약과 안경처럼 내 몸에 맞춘 것은 꼭 챙기고, 세제와 생활용품은 도착해서 사면 된다. 더 중요한 것은 가져가면 안 되는 물건을 미리 빼는 일이다. 옷과 신발을 담은 여행 가방과 짐 목록 (Familydestinationsguide", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261229-fbbdfbcd"}, "url": "https://thevivatimes.com/posts/2026/20261229-fbbdfbcd", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3157, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/fbbdfbcd/01.jpg", "width": 1200, "height": 800}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "태국 한달살기", "url": "https://thevivatimes.com/series/태국-한달살기/"}, "position": 6}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "태국 한달살기", "item": "https://thevivatimes.com/series/태국-한달살기/"}, {"@type": "ListItem", "position": 4, "name": "⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만", "item": "https://thevivatimes.com/posts/2026/20261229-fbbdfbcd"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › <a href="/series/태국-한달살기/">태국 한달살기</a> › ⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261229-fbbdfbcd</p><p class="series"><a href="/series/태국-한달살기/">태국 한달살기</a> · 6편 / 전체 20편</p><h1>⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 29일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd&amp;text=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd&amp;title=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C&amp;body=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">한 달 짐은 많이 가져갈 필요가 없다. 약과 안경처럼 내 몸에 맞춘 것은 꼭 챙기고, 세제와 생활용품은 도착해서 사면 된다. 더 중요한 것은 가져가면 안 되는 물건을 미리 빼는 일이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">가져갈 것과 거기서 살 것</a></li><li><a href="#s2">전자담배는 가지고만 있어도 불법</a></li><li><a href="#s3">음식은 양이 정해져 있다</a></li><li><a href="#s4">보조배터리와 전기</a></li><li><a href="#s5">옷은 얇게, 사원용 한 벌</a></li><li><a href="#s6">돌아올 때 가져오면 안 되는 것</a></li><li><a href="#s7">짐 싸기 점검 목록</a></li><li><a href="#s8">확인한 정보</a></li></ol></nav>
+<figure><img alt="⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만" height="800" loading="lazy" src="/img/fbbdfbcd/01.jpg" width="1200"/><figcaption>옷과 신발을 담은 여행 가방과 짐 목록 (Familydestinationsguide.com 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s1">가져갈 것과 거기서 살 것</h2>
+<table><tr><th>한국에서 가져갈 것</th><th>태국에서 살 것</th></tr><tr><td>먹는 약과 영문 처방전</td><td>세제, 휴지, 물티슈</td></tr><tr><td>쓰는 안경과 여분 안경, 돋보기</td><td>샴푸, 비누 같은 큰 용기 제품</td></tr><tr><td>발에 익은 운동화</td><td>옷걸이, 빨랫줄</td></tr><tr><td>보청기 전지 등 몸에 맞는 소모품</td><td>선풍기 같은 큰 물건</td></tr><tr><td>여권 사본, 비상 연락 카드</td><td>슬리퍼, 얇은 여벌 옷</td></tr></table>
+<p>장년에게는 작은 손전등, 밤에 켜 두는 작은 등, 미끄럽지 않은 실내화가 쓸모 있다. 낯선 집에서는 문턱과 욕실 바닥이 위험하다. 화장품은 개인 사용분이라도 종류마다 3개, 모두 15개까지라는 태국 규정이 있다.</p>
+<p>짐을 쌀 때는 '태국에 없으면 곤란한가'를 따져 본다. 도시의 마트와 편의점에서 살 수 있는 물건은 빼도 된다. 다만 작은 마을에서 지낸다면 살 곳이 멀 수 있으니 처음 며칠 쓸 만큼은 챙긴다. 내 발에 맞는 신발, 내 눈에 맞는 안경처럼 다시 맞추기 번거로운 것이 우선이다.</p>
+<p>무게가 나가는 것은 대개 옷과 먹거리다. 옷은 사나흘 치를 준비해 빨아 입으면 가방이 훨씬 가벼워진다. 돌아올 때 늘어날 짐도 생각해 가방에 빈자리를 남긴다.</p>
+<figure><img alt="⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만" height="900" loading="lazy" src="/img/fbbdfbcd/02.jpg" width="1200"/><figcaption>의자와 가전 상자가 쌓인 태국 대형 마트의 생활용품 진열대 (Philsacor 촬영, CC0)</figcaption></figure>
+<h2 id="s2">전자담배는 가지고만 있어도 불법</h2>
+<p>태국에서는 전자담배를 들여오는 것은 물론 지니거나 쓰는 것도 불법이다. 액상, 가열식 담배도 마찬가지다. 영국 정부는 벌금이 보통 5,000~3만 밧(baht), 약 20만~118만 원이며 여행객과 개인용에도 예외가 없다고 안내한다. 태국 관광청도 관련 물건을 가져오지 말라고 알린다.</p>
+<p>일반 담배는 200개비까지, 시가나 담뱃잎은 250그램까지 세금 없이 가져갈 수 있다. 술은 1리터까지다. 개인 물품은 합쳐서 2만 밧, 약 79만 원 어치까지가 면세 범위다. 한도를 넘는 담배와 술은 세관이 마련한 함에 넣어야 하며, 그러지 않으면 처벌받을 수 있다.</p>
+<p>모르고 가져왔다는 말은 통하지 않을 수 있다. 쓰다 남은 기기, 액상 한 병도 가방에 남아 있으면 문제가 된다. 함께 가는 가족이나 친구의 짐도 확인한다. 현지에서 파는 것을 보더라도 사거나 받아서는 안 된다.</p>
+<h2 id="s3">음식은 양이 정해져 있다</h2>
+<p>개인이 먹을 식품은 모두 합쳐 10킬로그램까지이고 품목마다 한도가 있다. 라면 같은 면류와 양념장은 각각 5킬로그램까지다. 석 달 안에 이미 들여온 적이 있으면 안 된다는 조건도 있다.</p>
+<p>태국 식품의약청 표에는 고기 가공품이 5킬로그램까지로 적혀 있다. 그러나 가축 전염병을 막는 검역 규정은 따로일 수 있고, 그 내용은 확인하지 못했다. 육포와 소시지는 빼는 편이 안전하다. 대마나 삼 성분이 든 식품과 화장품은 가져갈 수 없다.</p>
+<p>한국 음식이 걱정돼 잔뜩 싸 가는 사람도 있을 것이다. 지낼 곳 가까이에 한국 식품을 파는 가게가 있다면 처음 며칠 치만 챙겨도 된다. 고추장과 된장 같은 것은 새지 않게 이중으로 싼다. 액체와 반고체 음식은 손가방이 아니라 부치는 짐에 넣어야 공항 검색대에서 버리지 않는다.</p>
+<h2 id="s4">보조배터리와 전기</h2>
+<p>한국 국토교통부는 2026년 4월 20일부터 보조배터리를 1인당 2개까지만 비행기에 갖고 타게 했다. 하나가 160와트시(Wh) 이하여야 한다. 와트시는 배터리에 담긴 전기의 양으로, 겉면에 적혀 있다. 기내에서 보조배터리를 충전하는 것도, 이것으로 휴대전화를 충전하는 것도 안 된다.</p>
+<p>태국의 전기는 220~230볼트, 50헤르츠다. 콘센트는 납작한 핀과 둥근 핀을 모두 받는 것이 많지만 곳에 따라 다르다. 여행용 변환 플러그 하나를 챙긴다. 전기면도기나 드라이어는 겉면에 100~240볼트라고 적혀 있는지 본다.</p>
+<p>보조배터리는 오래돼 부풀었거나 용량 표시가 지워진 것은 두고 간다. 금속 단자에 테이프를 붙이거나 비닐봉투에 하나씩 담으면 눌리거나 합선되는 것을 막을 수 있다. 여러 사람이 함께 가면 각자 자기 것을 들고 탄다.</p>
+<h2 id="s5">옷은 얇게, 사원용 한 벌</h2>
+<p>더운 나라지만 냉방이 센 버스와 가게가 있어 얇은 긴소매가 필요하다. 긴소매와 긴바지는 모기를 막는 데도 좋다. 사원에 갈 때는 어깨와 무릎을 가리는 것이 예의라고 현지 영어 매체는 안내한다.</p>
+<p>신발은 새 것보다 이미 길든 것이 낫다. 비가 잦은 철에 가면 빨리 마르는 옷과 접는 우산이 쓸모 있다. 햇볕을 가릴 챙 넓은 모자와 자외선 차단제도 넣는다.</p>
+<h2 id="s6">돌아올 때 가져오면 안 되는 것</h2>
+<p>한국으로 올 때는 망고, 망고스틴 같은 생과일과 열매채소를 가져올 수 없다. 육포, 햄, 소시지 같은 육가공품은 태국 정부의 검역증명서가 없으면 반입할 수 없으니 여행객은 사 오지 않는 것이 맞다. 식물은 모두 신고하고 검역을 받아야 한다. 씨앗과 묘목처럼 심는 것은 수출국이 발행한 식물검역증까지 있어야 한다. 농림축산검역본부는 불법 반입에 최고 1,000만 원의 과태료가 부과될 수 있다고 알렸다.</p>
+<p>헷갈리면 신고하는 것이 원칙이다. 신고한 물건은 검역을 거쳐 가져올 수 있는지 판정받는다. 말린 과일이나 견과류, 씨앗이 든 선물은 사기 전에 검역본부에 확인하면 버리는 일을 줄일 수 있다. 김치나 떡처럼 열을 가하거나 식품으로 만든 식물 가공품은 식물 검역 대상이 아니라고 공항 안내는 밝히고 있다.</p>
+<h2 id="s7">짐 싸기 점검 목록</h2>
+<ul><li>약, 처방전, 안경은 손가방에 넣기</li><li>전자담배와 액상은 집에 두기</li><li>보조배터리 2개 이하, 용량 표시 확인</li><li>육포, 소시지, 대마 성분 식품 빼기</li><li>변환 플러그, 긴소매 옷, 모기 기피제 챙기기</li><li>돌아올 가방에 생과일과 고기 제품 넣지 않기</li></ul>
+<h2 id="s8">확인한 정보</h2><ul><li>식품 10킬로그램과 품목별 한도, 화장품 수량, 대마 금지 <a href="https://en.fda.moph.go.th/import-inspection-service/bringing-of-health-products-02" rel="nofollow">태국 식품의약청</a></li><li>전자담배 소지·사용 금지와 벌금 <a href="https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security" rel="nofollow">영국 정부</a></li><li>전자담배 반입 금지 안내 <a href="https://www.tatnews.org/?p=47400" rel="nofollow">태국 관광청 뉴스룸</a></li><li>담배, 술, 개인 물품 면세 한도 <a href="https://donmueang.airportthai.co.th/service/airport-guide/detail/Guidelines_for_Airport_Passengers_DMK" rel="nofollow">태국 공항공사 돈므앙공항</a></li><li>보조배터리 2개, 160와트시, 기내 충전 금지 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148962298" rel="nofollow">국토교통부(정책브리핑)</a></li><li>전압과 플러그 모양 <a href="https://www.airasia.com/blog/thailand/thailand-travel-plug-adapter-guide/" rel="nofollow">에어아시아</a></li><li>사원 옷차림 <a href="https://thethaiger.com/thai-life/a-guide-to-being-respectful-when-visiting-a-buddhist-temple-in-thailand" rel="nofollow">The Thaiger</a></li><li>귀국 때 검역 대상과 반입 금지 <a href="https://airport.kr/ap_ko/916/subview.do" rel="nofollow">인천국제공항</a></li><li>불법 반입 과태료 <a href="https://www.mafra.go.kr/bbs/home/792/578526/artclView.do" rel="nofollow">농림축산식품부</a></li></ul>
+<p class="src">자료 확인 2026년 12월 29일. 제도와 요금은 바뀔 수 있으니 떠나기 전에 다시 확인해야 한다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않는다.</p><p class="byline">글 JamesGold</p><p class="tags">#태국한달살기 #태국여행 #장년여행 #해외한달살기</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd&amp;text=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd&amp;title=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C&amp;body=%E2%91%A5%20%ED%83%9C%EA%B5%AD%20%EC%A7%90%20%EC%8B%B8%EA%B8%B0%2C%20%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0%EB%8A%94%20%EB%91%90%EA%B3%A0%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8A%94%202%EA%B0%9C%EB%A7%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-fbbdfbcd">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261228-3ab20ae9" rel="prev">← ⑤ 태국 가는 약 가방, 30일 넘으면 따져 볼 것이 있다</a><span></span></div><aside class="series-box"><strong><a href="/series/태국-한달살기/">태국 한달살기</a></strong> 전체 20편 중 6편<ol class="eps" start="4"><li><a href="/posts/2026/20261227-1b181c9a">4편 · ④ 태국 한 달 생활비, 치앙마이에서 혼자라면 90만~150만 원부터</a></li><li><a href="/posts/2026/20261228-3ab20ae9">5편 · ⑤ 태국 가는 약 가방, 30일 넘으면 따져 볼 것이 있다</a></li><li><strong><a href="/posts/2026/20261229-fbbdfbcd">6편 · ⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/태국-한달살기/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261226-400ad79d"><img src="/img/400ad79d/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 태국 90일 무비자 유지, 입국 카드는 따로 내야 한다<span class="rc">여행과 미식 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261223-756279e1"><img src="/img/756279e1/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳<span class="rc">여행과 미식 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261225-7d6cb66e"><img src="/img/7d6cb66e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">태국 은퇴비자 1년 더, 보험 없이 가려면 90일 비자 받아 현지 연장<span class="rc">여행과 미식 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261208-2aa0a0cc"><img src="/img/2aa0a0cc/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝<span class="rc">여행과 미식 · 2026-12-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
