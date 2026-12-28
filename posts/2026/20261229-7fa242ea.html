@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>2027년부터 부부 농부도 정착지원금 각각 받아… 창업 준비는 최장 2년 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261229-7fa242ea">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261229-7fa242ea">
+<meta property="og:title" content="2027년부터 부부 농부도 정착지원금 각각 받아… 창업 준비는 최장 2년">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2027년부터 부부가 따로 농사를 경영하면 청년농 생활자금과 저리 대출을 각각 받을 수 있다. 부모 땅을 빌려 짓는 청년도 생활자금 대상이 된다. 다만 자격을 먼저 심사받아야 하고, 대출은 이자가 싸도 갚아야 할 빚이다. 이 글의 핵심 생활자금은 월 최대 110만 원이">
+<meta property="og:description" content="2027년부터 부부가 따로 농사를 경영하면 청년농 생활자금과 저리 대출을 각각 받을 수 있다. 부모 땅을 빌려 짓는 청년도 생활자금 대상이 된다. 다만 자격을 먼저 심사받아야 하고, 대출은 이자가 싸도 갚아야 할 빚이다. 이 글의 핵심 생활자금은 월 최대 110만 원이">
+<meta property="og:image" content="https://thevivatimes.com/img/7fa242ea/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/7fa242ea/photo.jpg">
+<meta name="twitter:title" content="2027년부터 부부 농부도 정착지원금 각각 받아… 창업 준비는 최장 2년">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="시사와 공부">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부 RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2027년부터 부부 농부도 정착지원금 각각 받아… 창업 준비는 최장 2년", "description": "2027년부터 부부가 따로 농사를 경영하면 청년농 생활자금과 저리 대출을 각각 받을 수 있다. 부모 땅을 빌려 짓는 청년도 생활자금 대상이 된다. 다만 자격을 먼저 심사받아야 하고, 대출은 이자가 싸도 갚아야 할 빚이다. 이 글의 핵심 생활자금은 월 최대 110만 원이", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261229-7fa242ea"}, "url": "https://thevivatimes.com/posts/2026/20261229-7fa242ea", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부", "wordCount": 3154, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/7fa242ea/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "2027년부터 부부 농부도 정착지원금 각각 받아… 창업 준비는 최장 2년", "item": "https://thevivatimes.com/posts/2026/20261229-7fa242ea"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부</a> › 2027년부터 부부 농부도 정착지원금 각각 받아… 창업 준비는 최장 2년</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261229-7fa242ea</p><h1>2027년부터 부부 농부도 정착지원금 각각 받아… 창업 준비는 최장 2년</h1><p class="meta"><a href="/news/">시사와 공부</a> · 2026년 12월 29일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea&amp;text=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea&amp;title=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84&amp;body=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2020년 5월 어린 토마토를 옮겨 심은 국내 비닐하우스 안." height="900" src="/img/7fa242ea/photo.jpg" width="1200"/><figcaption>2020년 5월 어린 토마토를 옮겨 심은 국내 비닐하우스 안.<br/>사진: Choi Kwang-mo · <a href="https://commons.wikimedia.org/wiki/File:2020-05-09_13.17.37_tomato_greenhouse.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener" target="_blank">CC0 1.0</a></figcaption></figure>
+<p class="lead">2027년부터 부부가 따로 농사를 경영하면 청년농 생활자금과 저리 대출을 각각 받을 수 있다. 부모 땅을 빌려 짓는 청년도 생활자금 대상이 된다. 다만 자격을 먼저 심사받아야 하고, 대출은 이자가 싸도 갚아야 할 빚이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">무엇이 달라지고, 누가 해당하나</a></li><li><a href="#s2">생활자금과 대출은 어떻게 다른가</a></li><li><a href="#s3">왜 서둘러 농사를 시작해야 했나</a></li><li><a href="#s4">빚보다 소득이 문제라는 연구가 있다</a></li><li><a href="#s5">신청 전에 무엇을 확인할까</a></li><li><a href="#s6">아직 정해지지 않은 것은 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>생활자금은 월 최대 110만 원이며, 새 제도에서는 신청한 때부터 3년간 나온다.</li><li>선정된 뒤 농업경영체 등록까지 주는 시간이 1년 3개월에서 2년으로 늘어난다.</li><li>농업경영체에 등록하지 않은 만 40세 미만 1,150명을 뽑아 최대 8개월 현장실습까지 가르친다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>후계농업경영인</b>: 정부가 영농계획 등을 평가해 앞으로 농업을 이끌 사람으로 뽑은 농업인이다. 만 50세 미만, 영농경력 10년 미만이 대상이다.</li><li><b>영농정착지원금</b>: 농사 초기에 소득이 불안정한 청년농에게 최장 3년간 다달이 주는 생활자금이다.</li><li><b>농업경영체 등록</b>: 누가 어디에서 무슨 농사를 짓는지 정부에 등록하는 절차다. 농업 지원을 받는 바탕이 된다.</li></ul></div>
+<h2 id="s1">무엇이 달라지고, 누가 해당하나</h2><p>농림축산식품부는 2026년 12월 28일 「2027년 청년농 지원정책 개편방안」을 확정했다고 밝혔다. 농사를 시작하려는 만 40세 미만 청년, 영농경력이 3년 이하인 청년이 가장 크게 영향을 받는다.</p><p>가장 큰 변화는 순서다. 2026년까지는 지원사업에 뽑혀야 후계농업경영인 자격이 생겼다. 2027년부터는 영농계획서로 자격을 먼저 심사한다. 뽑히면 만 49세까지 자격이 이어지고, 생활자금·대출·농지는 필요할 때 요건을 갖춰 신청하면 별도 평가 없이 받는다. 단, 생활자금은 뽑힌 뒤 2년 안에 신청해야 한다.</p>
+<h2 id="s2">생활자금과 대출은 어떻게 다른가</h2><p>영농정착지원금은 갚지 않는 생활자금이고, 후계농육성자금은 갚아야 하는 대출이다. 대출은 최대 5억 원까지 연 1.5% 이자로 빌려 5년 동안 이자만 내고 20년에 걸쳐 갚는다.</p><p>5억 원을 모두 빌리면 이자는 처음 5년 동안 해마다 750만 원이다. 원금을 20년간 똑같이 나눠 갚는다고 보면 그 뒤에는 원금만 해마다 2,500만 원이다. 부부가 각각 한도까지 빌리면 10억 원이 되므로 갚을 돈도 두 배가 된다.</p>
+<h2 id="s3">왜 서둘러 농사를 시작해야 했나</h2><p>정부가 젊은 농업인을 뽑아 돕기 시작한 것은 1981년이다. 2018년에는 40세 미만에게 생활자금을 주는 영농정착지원사업이 더해졌다. 한국민족문화대백과사전에 따르면 선정 인원은 첫해 1,600명에서 2024년 5,000명으로 늘었다.</p><p>그런데 지금까지는 등록한 뒤 지난 기간만큼 지원 기간이 줄었다. 등록 1년이 지나 뽑히면 2년만 받는 식이다. 그래서 등록 전에 먼저 신청하고, 뽑힌 뒤 1년 3개월 안에 급히 창업하는 일이 생겼다.</p>
+<h2 id="s4">빚보다 소득이 문제라는 연구가 있다</h2><p>한국농촌경제연구원은 2026년 6월 15일 낸 자료에서 나이가 어린 경영체일수록 빚을 감당하기 어려운 비율이 높고, 거기서 벗어날 확률은 낮다고 분석했다. 40대 이하 경영체의 빚이 가장 빠르게 늘었다.</p><p>헤럴드경제가 전한 같은 연구를 보면 농사를 그만둘 가능성은 빚의 크기보다 가구소득에 따라 갈렸다. 싼 대출을 넓히는 것만으로는 부족하고, 무엇을 길러 얼마를 벌지가 먼저라는 뜻으로 읽힌다. 개편안에도 청년농 전용 금융 상담이 새로 들어갔다.</p>
+<h3>청년농 지원, 2026년과 2027년 비교</h3><table><tr><th>항목</th><th>2026년까지</th><th>2027년부터</th></tr><tr><td>등록 준비 기간</td><td>1년 3개월</td><td>2년</td></tr><tr><td>생활자금 기간</td><td>등록 뒤 지난 기간을 뺌</td><td>신청한 때부터 3년</td></tr><tr><td>부부 생활자금</td><td>한 사람만</td><td>독립 경영이면 각각</td></tr><tr><td>대출 한도</td><td>가구당 5억 원</td><td>부부 각각 5억 원</td></tr><tr><td>학업 병행</td><td>단기·야간·원격만</td><td>월 60시간 미만 모두</td></tr></table>
+<h2 id="s5">신청 전에 무엇을 확인할까</h2><p>농식품부는 브리핑에서 2027년 3월 말까지 신청을 받아 후계농을 최종 선정할 계획이라고 설명했다. 접수 시작일과 서류는 공고로 확인해야 한다.</p>
+<ul><li>아직 등록 전이라면: 1,150명을 뽑는 예비농업인 교육부터 살피기. 마치면 후계농 심사에서 가점</li><li>부부라면: 경영이 실제로 나뉘는지 따지기. 같은 시설을 함께 경영하면 각각 받지 못함</li><li>부모 농지를 빌린다면: 농지·시설을 빌린 사실을 보여 줄 계약 서류 챙기기</li><li>대출을 쓴다면: 보증금은 되지만 다달이 내는 임차료는 안 됨</li><li>부업을 한다면: 농업외소득 연 4,700만 원 미만, 농업소득 연 1,081만 원 이상인지 보고 시·군 사전승인 받기</li><li>문의: 청년농업인 안내 콜센터 1670-0255</li></ul>
+<h2 id="s6">아직 정해지지 않은 것은 무엇인가</h2><p>농식품부는 2027년에 청년농 3,000명가량과 그 밖의 후계농 1,000명가량을 뽑을 계획이다. 문턱을 낮춰 대상이 얼마나 늘지는 첫해 신청을 받아 봐야 안다고 답했다. 신청이 몰리면 자격 심사가 더 치열해질 수 있다.</p><p>2026년 모집 때는 건강보험료로 따진 소득이 기준중위소득 140%를 넘으면 생활자금을 신청할 수 없었다. 이 기준이 그대로인지는 이번 자료에 없다. ‘군 복무 불이익을 없앤다’는 내용도 제목에만 있고 본문에 설명이 없어 시행지침을 봐야 한다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>5억 원을 빌렸을 때 한 해 이자: 5억 원 × 1.5 ÷ 100 = 750만 원 (원금을 갚기 전 5년 동안)</li><li>한 해에 갚을 원금: 5억 원 ÷ 20 = 2,500만 원 (20년간 똑같이 나눠 갚는다고 가정)</li></ul></div>
+<h2 id="s7">자주 묻는 질문</h2><h3>40대도 후계농업경영인이 될 수 있나요?</h3><p>만 50세 미만이고 영농경력이 10년 미만이면 대상이다. 다만 생활자금은 만 40세 미만, 영농경력 3년 이하인 청년창업형에게 준다.</p><h3>직장에 다니면서 생활자금을 받을 수 있나요?</h3><p>농사 밖의 일은 시·군의 사전승인을 받아야 한다. 소득 기준도 있어서 본업이 따로 있는 사람을 위한 제도로 보기는 어렵다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>농사로 한 해 얼마를 벌어야 생활비와 대출 원금을 함께 감당할 수 있을까?</li><li>땅을 사기 전에 빌려서 시험해 볼 수 있는 작목은 무엇일까?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://ebrief.korea.kr/fe/bbs/4/view/348502" rel="nofollow">농림축산식품부, 「준비는 꼼꼼하게, 문턱은 낮게, 부담은 가볍게... 내년 청년농 지원 확 바뀐다」, 2026-12-28</a></li><li><a href="https://www.mafra.go.kr/bbs/home/792/575810/artclView.do" rel="nofollow">농림축산식품부, 「2026년 청년농업인 영농정착지원사업 모집 개시」, 2025-11-04</a></li><li><a href="https://www.krei.re.kr/yonwoo/page/379?cmd=view&amp;pst=505286" rel="nofollow">한국농촌경제연구원, 「농가부채 증가 속도 빠르게 증가…연령별·맞춤형 금융지원 필요」, 2026-06-15</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0013152" rel="nofollow">한국민족문화대백과사전(한국학중앙연구원), 「농어민후계자육성사업」, 2025-12-11</a></li><li><a href="https://www.heraldk.com/article/2026061817284977452" rel="nofollow">헤럴드경제(한국농촌경제연구원 보고서 인용), 「청년농업인, 빚 부담 커도 버텼다…결정적 변수는 소득」, 2026-06-20</a></li></ul>
+<p class="src">최종 확인 2026-12-28. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#청년농 #영농정착지원금 #후계농업경영인 #후계농육성자금 #귀농 #예비농업인</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea&amp;text=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea&amp;title=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84&amp;body=2027%EB%85%84%EB%B6%80%ED%84%B0%20%EB%B6%80%EB%B6%80%20%EB%86%8D%EB%B6%80%EB%8F%84%20%EC%A0%95%EC%B0%A9%EC%A7%80%EC%9B%90%EA%B8%88%20%EA%B0%81%EA%B0%81%20%EB%B0%9B%EC%95%84%E2%80%A6%20%EC%B0%BD%EC%97%85%20%EC%A4%80%EB%B9%84%EB%8A%94%20%EC%B5%9C%EC%9E%A5%202%EB%85%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-7fa242ea">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-33f241f2"><img src="/img/33f241f2/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">온누리상품권 올해 6.1조 원 최대 판매, 2027년 전통시장 소비혜택 최대 15%로 <span class="rc">시사와 공부 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261216-7b13f749"><img src="/img/7b13f749/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">18세 첫 국민연금 보험료 국가 부담, 2009년생부터 적용<span class="rc">시사와 공부 · 2026-12-16</span></span></a></li><li><a href="/posts/2026/20261228-c1ea6362"><img src="/img/c1ea6362/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1월부터 아파트 종이팩 따로 버려야… 말리지 않고 헹궈 납작하게 배출<span class="rc">시사와 공부 · 2026-12-28</span></span></a></li><li><a href="/posts/2026/20261224-a14cf165"><img src="/img/a14cf165/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">직장 경력, 대학 졸업학점 절반까지 인정… 프랑스·미국 방식과 비교<span class="rc">시사와 공부 · 2026-12-24</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
