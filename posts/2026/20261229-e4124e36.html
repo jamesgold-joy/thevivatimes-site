@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>새해 1분기 검역관리지역 변경… 연말연시 많이 가는 여행지 감염병 확인법 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261229-e4124e36">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261229-e4124e36">
+<meta property="og:title" content="새해 1분기 검역관리지역 변경… 연말연시 많이 가는 여행지 감염병 확인법">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="질병관리청은 2027년 1분기 중점검역관리지역을 에볼라바이러스병 16곳과 중동호흡기증후군(메르스) 4곳, 모두 20개 국가·지역으로 정했다. 2027년 1월 1일 기준으로 이곳을 방문하거나 거친 입국자는 증상이 없어도 건강상태를 신고해야 한다. 그 밖의 검역관리지역에서">
+<meta property="og:description" content="질병관리청은 2027년 1분기 중점검역관리지역을 에볼라바이러스병 16곳과 중동호흡기증후군(메르스) 4곳, 모두 20개 국가·지역으로 정했다. 2027년 1월 1일 기준으로 이곳을 방문하거나 거친 입국자는 증상이 없어도 건강상태를 신고해야 한다. 그 밖의 검역관리지역에서">
+<meta property="og:image" content="https://thevivatimes.com/img/e4124e36/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/e4124e36/photo.jpg">
+<meta name="twitter:title" content="새해 1분기 검역관리지역 변경… 연말연시 많이 가는 여행지 감염병 확인법">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "새해 1분기 검역관리지역 변경… 연말연시 많이 가는 여행지 감염병 확인법", "description": "질병관리청은 2027년 1분기 중점검역관리지역을 에볼라바이러스병 16곳과 중동호흡기증후군(메르스) 4곳, 모두 20개 국가·지역으로 정했다. 2027년 1월 1일 기준으로 이곳을 방문하거나 거친 입국자는 증상이 없어도 건강상태를 신고해야 한다. 그 밖의 검역관리지역에서", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261229-e4124e36"}, "url": "https://thevivatimes.com/posts/2026/20261229-e4124e36", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 3516, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/e4124e36/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "새해 1분기 검역관리지역 변경… 연말연시 많이 가는 여행지 감염병 확인법", "item": "https://thevivatimes.com/posts/2026/20261229-e4124e36"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 새해 1분기 검역관리지역 변경… 연말연시 많이 가는 여행지 감염병 확인법</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261229-e4124e36</p><h1>새해 1분기 검역관리지역 변경… 연말연시 많이 가는 여행지 감염병 확인법</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 29일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36&amp;text=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36&amp;title=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95&amp;body=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2020년 3월 인천국제공항 입국장의 검역대" height="900" src="/img/e4124e36/photo.jpg" width="1200"/><figcaption>2020년 3월 인천국제공항 입국장의 검역대<br/>사진: Youngjin · <a href="https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_COVID-19_Quarantine_station_20200324_161254.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">질병관리청은 2027년 1분기 중점검역관리지역을 에볼라바이러스병 16곳과 중동호흡기증후군(메르스) 4곳, 모두 20개 국가·지역으로 정했다. 2027년 1월 1일 기준으로 이곳을 방문하거나 거친 입국자는 증상이 없어도 건강상태를 신고해야 한다. 그 밖의 검역관리지역에서 들어올 때는 의심 증상이 있으면 신고한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새해 1분기에는 무엇이 달라지나</a></li><li><a href="#s2">증상이 없어도 신고해야 하는 곳은 어디인가</a></li><li><a href="#s3">검역 대상 지정은 어떻게 바뀌어 왔나</a></li><li><a href="#s4">다른 나라는 에볼라 발생지 여행자를 어떻게 안내하나</a></li><li><a href="#s5">연말연시 여행지에서는 무엇을 확인하나</a></li><li><a href="#s6">다음 분기에도 쓸 수 있는 확인 순서는 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>중점검역관리지역은 2026년 10월 1일 시행 때 32개국이었고, 2027년 1분기에는 20개 국가·지역이다.</li><li>중점검역관리지역에 머물거나 거친 사람이 신고하지 않으면 1천만 원 이하의 과태료가 부과될 수 있다.</li><li>일본·베트남·태국·중국처럼 많이 찾는 여행지도 감염병에 따라 검역관리지역에 들어 있다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>검역관리지역</b>: 검역감염병이 유행하거나 유행할 우려가 있어 국내로 들어올 가능성이 있다고 지정한 곳이다.</li><li><b>중점검역관리지역</b>: 검역관리지역 가운데 감염병이 치명적이고 감염력이 높아 집중 검역이 필요한 곳이다.</li><li><b>Q-CODE</b>: 휴대전화나 컴퓨터에 건강상태를 미리 입력하고 QR코드를 받아 검역을 받는 전자검역 방식이다.</li></ul></div>
+<h2 id="s1">새해 1분기에는 무엇이 달라지나</h2><p>감염병 검역 대상은 2016년 '오염지역' 방문 신고 의무화, 2021년 지금의 두 단계 지정을 거쳐 왔다. 질병관리청은 2026년 12월 28일 새해 1~3월에 적용할 지정 내용을 발표했다.</p><p>중점검역관리지역의 메르스 대상은 사우디아라비아, 아랍에미리트, 카타르, 중국 신장위구르자치구다. 에볼라 대상은 콩고민주공화국, 케냐, 나이지리아, 탄자니아를 비롯한 아프리카 16개국이다.</p>
+<h2 id="s2">증상이 없어도 신고해야 하는 곳은 어디인가</h2><p>검역은 방문한 지역의 위험도에 따라 강도를 달리한다. 중점검역관리지역을 방문하거나 거쳤다면 증상이 있든 없든 Q-CODE나 건강상태신고서를 검역관에게 내야 한다. 검역관리지역만 다녀왔다면 의심 증상이 있는 사람이 낸다.</p><p>여행 목적지가 아니라 환승하며 거친 곳도 따진다. 지정은 감염병마다 따로 하며, 중국과 미국은 일부 감염병을 성·자치구나 주 단위로 나눈다. 나라 이름만 보지 말고 지역까지 확인해야 하는 이유다.</p>
+<h2 id="s3">검역 대상 지정은 어떻게 바뀌어 왔나</h2><p>2016년 8월 시행된 검역법은 메르스를 검역감염병에 넣고, 오염지역을 방문한 입국자에게 신고 의무를 지웠다. 메르스가 해외 여행객을 통해 들어온 일이 계기였다.</p><p>2021년 3월에는 코로나19 확산을 배경으로 개정한 법이 시행돼 '오염지역'이 검역관리지역과 중점검역관리지역으로 바뀌었고, 지정할 때 전문위원회 심의를 거치게 됐다. 2024년 9월부터는 중점 지역을 제1급감염병 중심으로 지정했다.</p><p>2026년 10월 1일 시행 때 중점 지역은 페스트, 동물인플루엔자, 메르스, 에볼라, 니파바이러스감염증 등 5종에 32개국이었다. 새해에는 에볼라와 메르스 2종으로 좁혀진다. 질병청은 위험도를 기준으로 지정 체계를 정비했다고 설명했다.</p>
+<h2 id="s4">다른 나라는 에볼라 발생지 여행자를 어떻게 안내하나</h2><p>국내 질병청은 에볼라의 국내 종합위험도를 '낮음'으로 평가하면서도, 콩고민주공화국의 발생 규모가 커 대비를 유지한다고 밝혔다. 콩고민주공화국에서 온 입국자에게는 다른 중점 지역에 없는 타겟검역과 무증상 능동감시를 더한다.</p><p>에볼라는 여러 나라가 함께 살피는 감염병이지만 안내 방식은 다르다. 아래 표는 2026년 12월 29일에 읽은 각국 공식 자료를 견준 것이다. 한국과 일본은 입국할 때의 신고를, 영국은 귀국 뒤 진료 때 여행력 알리기를, 미국은 출국 전 경보 단계를 내세운 자료다. 각 나라 제도 전체를 비교한 것은 아니다.</p>
+<h3>에볼라 관련 여행자 안내 비교(2026년 12월 29일 확인한 공식 자료)</h3><table><tr><th>나라(기준 자료)</th><th>앞세운 시점</th><th>여행자에게 안내하는 내용</th></tr><tr><td>한국(질병청, 12월 28일)</td><td>입국 때</td><td>중점 16개국 방문·경유자는 증상과 관계없이 신고</td></tr><tr><td>일본(후생노동성 검역소, 10월 23일)</td><td>입국 때</td><td>콩고민주공화국 체류자는 신고, 유행 지역 체류자는 최장 21일 건강 감시</td></tr><tr><td>영국(NaTHNaC 여행 건강 안내)</td><td>귀국 뒤</td><td>몸이 아프면 진료기관에 연락해 최근 여행력 알리기</td></tr><tr><td>미국(CDC 여행 경보)</td><td>출국 전</td><td>콩고민주공화국 이투리·북키부는 가장 높은 4단계(모든 여행 피하기)</td></tr></table>
+<h2 id="s5">연말연시 여행지에서는 무엇을 확인하나</h2><p>2026년 1~2월 출국자 604만 명 가운데 491만 명(81.3%)이 상위 10개 여행지를 찾았다. 1위 일본(치쿤구니야열)을 비롯해 여행지마다 조심할 감염병이 다르다. 중점 지역이 아니어도 확인이 필요하다.</p>
+<ul><li>베트남·태국: 모기 매개 감염병과 홍역 확인</li><li>필리핀: 모기 매개 감염병, 홍역, 콜레라 확인</li><li>중국: 신장의 메르스, 일부 성의 동물인플루엔자 확인</li><li>미국: 일부 주의 동물인플루엔자, 뉴멕시코주의 페스트 확인</li><li>홍역 예방접종 2회 기록이 없거나 불확실하면 출국 전 의료진과 상의</li><li>귀국 때 모기에 물렸거나 발진이 있으면 검역소에서 뎅기열 신속검사 문의</li><li>귀국 뒤 진료를 받을 때는 방문한 나라와 지역 알리기</li></ul>
+<h2 id="s6">다음 분기에도 쓸 수 있는 확인 순서는 무엇인가</h2><p>지정은 분기마다 조정되고 분기 중에도 바뀔 수 있다. 2026년에도 11월 9일 에볼라, 12월 23일 메르스 지정이 변경됐다. 지난번 여행 때의 기억이나 저장해 둔 목록을 믿기 어렵다.</p><p>확인은 세 단계면 된다. 먼저 출국 전 질병청 '여행건강알림e'에서 목적지와 경유지를 지역까지 찾는다. 다음으로 그곳이 중점 지역인지 검역관리지역인지 본다. 마지막으로 귀국 직전에 적용일이 새로 붙은 공지가 있는지 살피고 Q-CODE를 입력한다. 중점 지역에서 빠진 감염병도 검역관리지역에 남을 수 있어, 해제라는 말만 보고 안심해서는 안 된다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>일본 여행을 다녀오면 모두 Q-CODE를 내야 하나요?</h3><p>일본은 새해 1분기 중점검역관리지역이 아니라 검역관리지역이다. 일본만 다녀왔다면 의심 증상이 있을 때 건강상태를 신고해야 한다.</p><h3>중점검역관리지역에서 환승만 해도 신고 대상인가요?</h3><p>질병청 안내는 체류뿐 아니라 경유한 사람도 대상으로 적고 있다. 환승지까지 확인하고 해당하면 증상이 없어도 신고해야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>이번 여행의 목적지와 경유지를 지역 이름까지 확인했는가?</li><li>가족의 홍역 예방접종 기록을 찾아볼 수 있는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.korea.kr/common/download.do?fileId=198619292&amp;tblKey=GMN" rel="nofollow">질병관리청 보도자료(정책브리핑), 「새해 달라지는 중점·검역관리지역, 연말연시 해외감염병 지도 공개」, 2026-12-28</a></li><li><a href="https://www.korea.kr/common/download.do?fileId=198619291&amp;tblKey=GMN" rel="nofollow">질병관리청, 「2027년 1분기 중점검역관리지역 및 검역관리지역 안내」, 2026-12-28</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/312677/artclView.do" rel="nofollow">질병관리청 보도자료, 「2026년 4분기 중점·검역관리지역 지정 발표」, 2026-09-21</a></li><li><a href="https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=001790&amp;chrClsCd=010102&amp;lsRvsGubun=all" rel="nofollow">국가법령정보센터, 「검역법 제정·개정이유」, 2026-12-29</a></li><li><a href="https://travelhealth.kdca.go.kr/travel/bbs/BD_selectBbsList.do?q_bbsSn=1026" rel="nofollow">질병관리청 여행건강알림e, 「중점 및 검역관리지역 안내(변경 공지 목록)」, 2026-12-29</a></li><li><a href="https://www.forth.go.jp/topics/newpage_00582.html" rel="nofollow">일본 후생노동성 검역소(FORTH), 「エボラ出血熱に係る検疫について」, 2026-10-23</a></li><li><a href="https://travelhealthpro.org.uk/disease/49/ebola-disease" rel="nofollow">영국 NaTHNaC(TravelHealthPro), 「Ebola disease」, 2026-12-29</a></li><li><a href="https://wwwnc.cdc.gov/travel/notices" rel="nofollow">미국 질병통제예방센터(CDC), 「Travel Health Notices」, 2026-12-29</a></li></ul>
+<p class="src">최종 확인 2026-12-29. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#검역관리지역 #QCODE #해외감염병 #연말연시여행 #에볼라 #메르스 #홍역</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36&amp;text=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36&amp;title=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95&amp;body=%EC%83%88%ED%95%B4%201%EB%B6%84%EA%B8%B0%20%EA%B2%80%EC%97%AD%EA%B4%80%EB%A6%AC%EC%A7%80%EC%97%AD%20%EB%B3%80%EA%B2%BD%E2%80%A6%20%EC%97%B0%EB%A7%90%EC%97%B0%EC%8B%9C%20%EB%A7%8E%EC%9D%B4%20%EA%B0%80%EB%8A%94%20%EC%97%AC%ED%96%89%EC%A7%80%20%EA%B0%90%EC%97%BC%EB%B3%91%20%ED%99%95%EC%9D%B8%EB%B2%95%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-e4124e36">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-131695d5"><img src="/img/131695d5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">페루 뎅기열 등 비상사태 선포, 연말연시 동남아·중남미 여행 전 확인할 모기 예방수칙<span class="rc">건강과 의학 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261210-c29d481f"><img src="/img/c29d481f/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">코로나·독감 동시접종, 근거와 나라별 권고 차이<span class="rc">건강과 의학 · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261213-304d65e5"><img src="/img/304d65e5/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">인도 니파바이러스 환자 6명…치명률 높은 감염병이 퍼지는 경로<span class="rc">건강과 의학 · 2026-12-13</span></span></a></li><li><a href="/posts/2026/20261224-cd27da1a"><img src="/img/cd27da1a/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">독감 7주 증가 뒤 주춤, 입원은 65세 이상이 다수… 일본·미국과 견주고 지금 할 일<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
