@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261230-e013474d">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261230-e013474d">
+<meta property="og:title" content="⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="100세 넘는 사람이 유난히 많다는 &#x27;블루존&#x27;의 나이 기록을 두고 학계에서 논쟁이 벌어졌다. 한 연구자는 출생 기록 오류와 연금 부정을 의심했고, 블루존을 찾아낸 쪽 연구자는 여러 문서를 대조해 확인했다고 반박했다. 다만 오키나와처럼 장수 우위가 사라진 곳은 반박하는 ">
+<meta property="og:description" content="100세 넘는 사람이 유난히 많다는 &#x27;블루존&#x27;의 나이 기록을 두고 학계에서 논쟁이 벌어졌다. 한 연구자는 출생 기록 오류와 연금 부정을 의심했고, 블루존을 찾아낸 쪽 연구자는 여러 문서를 대조해 확인했다고 반박했다. 다만 오키나와처럼 장수 우위가 사라진 곳은 반박하는 ">
+<meta property="og:image" content="https://thevivatimes.com/img/e013474d/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/e013474d/01.jpg">
+<meta name="twitter:title" content="⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위", "description": "100세 넘는 사람이 유난히 많다는 '블루존'의 나이 기록을 두고 학계에서 논쟁이 벌어졌다. 한 연구자는 출생 기록 오류와 연금 부정을 의심했고, 블루존을 찾아낸 쪽 연구자는 여러 문서를 대조해 확인했다고 반박했다. 다만 오키나와처럼 장수 우위가 사라진 곳은 반박하는 ", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261230-e013474d"}, "url": "https://thevivatimes.com/posts/2026/20261230-e013474d", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6208, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/e013474d/01.jpg", "width": 1200, "height": 800}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 19}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위", "item": "https://thevivatimes.com/posts/2026/20261230-e013474d"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261230-e013474d</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 19편 / 전체 20편</p><h1>⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 30일 · 약 12분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d&amp;text=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d&amp;title=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84&amp;body=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">100세 넘는 사람이 유난히 많다는 '블루존'의 나이 기록을 두고 학계에서 논쟁이 벌어졌다. 한 연구자는 출생 기록 오류와 연금 부정을 의심했고, 블루존을 찾아낸 쪽 연구자는 여러 문서를 대조해 확인했다고 반박했다. 다만 오키나와처럼 장수 우위가 사라진 곳은 반박하는 쪽도 인정한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">블루존의 나이 기록은 왜 논란이 됐나</a></li><li><a href="#s2">블루존은 어떤 방법으로 정했나</a></li><li><a href="#s3">장수 기록은 왜 자주 틀렸나</a></li><li><a href="#s4">비판하는 쪽은 무엇을 의심하나</a></li><li><a href="#s5">블루존 연구자는 어떻게 반박했나</a></li><li><a href="#s6">장수 우위는 지금도 남아 있나</a></li><li><a href="#s7">한국의 100세 이상은 나이를 어떻게 확인했나</a></li><li><a href="#s8">'장수 마을 비법'을 들으면 무엇을 확인하나</a></li><li><a href="#s9">남은 질문은 무엇인가</a></li><li><a href="#s10">자주 묻는 질문</a></li><li><a href="#s11">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>블루존은 90세나 100세에 이르는 사람의 비율이 유난히 높은 지역을 가리키는 인구학 용어다.</li><li>나이 기록이 엉터리라는 주장은 동료 심사를 거치지 않은 사전 공개 논문에서 나왔다.</li><li>블루존을 연구한 학자들은 출생·교회·선거인 기록 등을 대조해 나이를 확인했다고 반박했다.</li><li>2020년 일본 도도부현 생명표에서 오키나와 남성 평균수명은 80.73세로 47곳 중 43위였다.</li><li>블루존의 생활 방식을 따라 하면 오래 산다는 것은 무작위 시험으로 확인되지 않았다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>블루존</b>: 아주 오래 사는 사람의 비율이 주변보다 뚜렷이 높은 것으로 조사된 지역이다.</li><li><b>초백세인</b>: 110세를 넘긴 사람을 가리키는 말이다.</li><li><b>나이 검증</b>: 출생 신고, 교회 기록, 가족 관계 같은 여러 자료를 맞춰 실제 나이를 확인하는 작업이다.</li><li><b>사전 공개 논문</b>: 다른 학자의 심사를 거치기 전에 인터넷에 먼저 올린 연구 원고다.</li><li><b>코호트</b>: 같은 시기에 태어난 사람처럼 공통점을 지닌 사람들의 묶음이다.</li></ul></div>
+<figure><img alt="⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위" height="800" loading="lazy" src="/img/e013474d/01.jpg" width="1200"/><figcaption>오키나와 오기미촌 기조카 마을 (Kugel~commonswiki, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">블루존의 나이 기록은 왜 논란이 됐나</h2><p>2025년 12월, 미국 노년학회 학술지 「노년학자(The Gerontologist)」에 장수 마을 '블루존'의 나이 기록을 옹호하는 글이 실렸다. 저자는 미국 앨라배마대의 노화 연구자 스티븐 오스태드(Steven Austad)와, 사르데냐 블루존을 처음 알린 이탈리아 의사 조반니 페스(Giovanni Pes)다. 장수자의 나이가 부풀려졌을 수 있다는 비판에 답한 것이다.</p><p>블루존은 이탈리아 사르데냐섬 산간, 일본 오키나와, 그리스 이카리아섬, 코스타리카 니코야반도처럼 고령자가 유난히 많다고 알려진 곳이다.</p><p>「오래, 건강하게」 19편의 근거 등급은 이렇다. 일부 지역에 고령자가 많았다는 것은 문서 대조에 바탕을 둔 관찰 자료다. 연구자끼리 다툼이 남아 있다. 블루존처럼 먹고 살면 수명이 늘어난다는 주장은 '미확인'이다. 이를 확인한 무작위 시험은 이번에 살핀 자료에 없었다.</p>
+<h2 id="s2">블루존은 어떤 방법으로 정했나</h2><p>출발점은 사르데냐였다. 2004년 「실험 노년학(Experimental Gerontology)」에 실린 연구는 1880~1900년에 사르데냐에서 태어난 사람 가운데 100세를 넘긴 비율을 지역별로 계산했다. 섬 중동부 산악 지대가 두드러졌고, 연구진은 지도에 파란색으로 표시한 이 곳을 '블루존'이라 불렀다.</p><p>특히 남성이 눈에 띄었다. 블루존에서 태어난 100세인은 남성 1명에 여성이 1.35명꼴로 남녀 차가 작았고, 사르데냐 나머지 지역은 2.43명이었다. 연구진은 근친혼이 많고 외부 이주가 적은 점을 하나의 가설로 들었지만, 원인은 모른다고 적었다.</p><p>블루존으로 인정하려면 지역의 범위가 분명하고, 90세 이상에 이른 사람의 비율이 높아야 한다. 무엇보다 출생과 사망 날짜를 확인할 기록이 있어야 한다. 기준은 110세를 넘긴 기록 보유자의 수가 아니라 고령에 이른 사람의 비율이다.</p>
+<figure><img alt="⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위" height="1178" loading="lazy" src="/img/e013474d/02.jpg" width="1200"/><figcaption>1897년 이탈리아 베톨라의 출생 증서 (Comune di Bettola, 퍼블릭 도메인)</figcaption></figure>
+<h2 id="s3">장수 기록은 왜 자주 틀렸나</h2><p>스스로 밝힌 초고령 나이는 대부분 사실이 아니라는 것이 인구학의 오랜 경험이다. 1973년 「내셔널 지오그래픽」은 에콰도르·파키스탄·아제르바이잔의 산간 마을에 놀라운 장수자가 산다고 소개했다. 이후 연구에서 이 주장은 무너졌다. 돈벌이나 징병 회피를 위해 나이를 부풀린 사례도 있었다.</p><p>2010년 일본에서는 '사라진 100세' 사건이 일어났다. 살아 있다면 111세였을 남성이 실제로는 오래전에 숨졌는데, 가족이 신고하지 않고 연금을 받아 온 것이 드러났다. 해외 언론은 일본의 100세 이상 23만 명이 사라졌다고 보도했다.</p><p>이 숫자는 두 행정 등록부의 사망 기록이 서로 맞지 않아 생긴 것이었다. 지방자치단체가 직접 확인하니 실제로 행방을 알 수 없는 100세 이상은 47개 지역을 합쳐 약 600명이었고, 오키나와에서는 한 명도 없었다.</p>
+<h2 id="s4">비판하는 쪽은 무엇을 의심하나</h2><p>영국 옥스퍼드대에 소속을 둔 사울 뉴먼(Saul Newman)은 2019년 처음 올린 사전 공개 논문에서 초고령 기록에 오류와 부정이 많다고 주장했다. 미국에서는 주(州)마다 출생증명서를 도입한 뒤 110세 이상 기록이 69~82% 줄었다는 분석이 대표적이다. '철저히 검증됐다'는 초백세인 가운데 출생증명서가 있는 사람은 18%뿐이라고도 했다.</p><p>이탈리아·영국·프랑스에서는 장수 기록이 가난하고 기대수명이 짧은 지역에 많았다고 했다. 사르데냐·오키나와·이카리아의 블루존도 소득이 낮고 문맹률과 범죄율이 높으며 나라 평균보다 기대수명이 짧은 곳과 겹친다는 것이다. 뉴먼은 이를 근거로 부정과 오류가 큰 몫을 했다고 봤다.</p><p>이 논문은 동료 심사를 거치지 않았다. 지역 통계의 상관관계에서 개별 마을의 기록이 틀렸다고 곧바로 말할 수는 없다. 110세 이상 기록과 90세 이상 비율은 나눠 볼 필요도 있다.</p>
+<h3>장수 지역 네 곳, 무엇으로 주목받았고 지금은 어떤가</h3><table><tr><th>지역</th><th>주목받은 근거</th><th>최근 평가(연구자)</th></tr><tr><td>사르데냐 산간</td><td>1880~1900년생의 100세 도달 비율</td><td>유지된다는 평가</td></tr><tr><td>일본 오키나와</td><td>1940년 이전 출생 세대의 장수</td><td>블루존 기준에 못 미쳐</td></tr><tr><td>코스타리카 니코야</td><td>1930년 이전 출생 남성의 장수</td><td>지역이 줄고 젊은 세대는 우위 사라져</td></tr><tr><td>그리스 이카리아</td><td>90세 이상 비율이 전국의 약 3배(2009년)</td><td>기록 검증을 거쳤다는 평가</td></tr></table>
+<h2 id="s5">블루존 연구자는 어떻게 반박했나</h2><p>오스태드와 페스는 한 가지 서류가 아니라 서로 다른 자료를 맞춰 봤다고 답했다. 사르데냐에서는 1866년부터의 호적 전산 자료와 17세기부터 남은 교회 기록을 대조하고, 마을 사람들의 족보를 다시 짰다. 그 과정에서 먼저 죽은 형제의 이름을 물려받아 110세로 둔갑한 사례를 찾아 뺐다.</p><p>니코야에서는 1883년부터 이어진 출생 등록부, 선거인 명부, 사망 기록을 대조했다. 2007년에는 100세라고 알려진 35명을 찾아가 확인했고, 107세를 주장한 1명은 아직 100세가 안 된 것으로 드러나 제외했다. 오키나와에서는 2005년 100세인 52명의 기록을 살펴 49명(94.2%)이 본인이 말한 나이와 일치했다고 한다.</p><p>반론을 쓴 두 사람 가운데 페스는 블루존을 발견한 당사자라는 점도 감안해야 한다. 블루존 개념을 함께 만든 인구학자 미셸 풀랭(Michel Poulain) 등이 오키나와를 분석한 2024년 논문도 일부 최고령자의 나이가 틀렸을 가능성까지 거론하며 더 깊은 검증을 요청했다.</p>
+<figure><img alt="⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 43위" height="793" loading="lazy" src="/img/e013474d/03.jpg" width="1200"/><figcaption>사르데냐 오글리아스트라의 산간 지대 (trolvag, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s6">장수 우위는 지금도 남아 있나</h2><p>나이 기록이 맞더라도 장수 우위가 계속되는 것은 아니다. 일본 후생노동성의 2020년 도도부현 생명표를 보면 오키나와 남성의 평균수명은 80.73세로 47개 지역 중 43위였다. 일본 남성 전체는 81.49세다. 여성은 87.88세로 16위였다.</p><p>다만 같은 생명표에서 75세 남성의 남은 수명은 12.93년으로 전국 2위였다(전국 12.47년). 2024년 「내과학 저널(Journal of Internal Medicine)」 논문은 오키나와 주민이 제2차 세계대전 전에 태어난 세대와 뒤에 태어난 세대로 갈린다고 분석했다. 앞 세대는 사망률이 낮고, 뒤 세대는 일본 본토보다 높았다.</p><p>니코야도 비슷하다. 2023년 「인구 연구」 논문에 따르면 1905년에 태어난 니코야 남성의 성인 사망률은 다른 코스타리카인보다 33% 낮았지만, 1945년생은 10% 높았다. 블루존 지역도 작은 남부 일대로 줄었다. 저자는 장수 '명소'는 일시적일 수 있다고 썼다. 1930년 이전에 태어나 살아 있는 사람들은 여전히 유난히 오래 살고 있다.</p>
+<h2 id="s7">한국의 100세 이상은 나이를 어떻게 확인했나</h2><p>국가데이터처가 2026년 8월 20일 발표한 '2025 인구주택총조사 100세 이상 고령자조사'에 따르면 2025년 11월 1일 기준 100세 이상은 8604명이다. 2015년 3159명보다 172.4% 늘었고, 인구 10만 명당 17.3명이다. 시군구에서는 전남 고흥군이 10만 명당 91.8명으로 가장 많았다.</p><p>조사원은 만 98세 이상 고령자가 있는 가구를 방문했다. 생년월일과 띠, 첫째·막내 자녀의 나이, 해방·6·25전쟁·88올림픽 때의 나이를 물어 실제 나이를 판단했다. 그래서 주민등록에 오른 나이와 다를 수 있다고 밝혔다. 숫자를 볼 때 이 방식도 함께 읽어야 한다.</p>
+<h2 id="s8">'장수 마을 비법'을 들으면 무엇을 확인하나</h2><p>어느 마을 사람이 오래 산다는 사실과, 그 마을의 음식이나 습관 때문에 오래 산다는 설명은 다르다. 유전, 환경, 젊은 시절의 생활, 기록의 정확성이 얽혀 있다.</p><p>그렇다고 채소를 챙기고 몸을 움직이고 이웃과 어울리는 일이 헛되다는 뜻은 아니다. 이런 습관의 근거는 블루존 이야기가 아니라 따로 이뤄진 연구에서 찾아야 한다. 앞 회차의 금연, 체력, 식사 연구가 그런 예다. 지병이 있거나 식단을 크게 바꾸려면 의사와 상의해야 한다.</p>
+<ul><li>나이를 어떤 문서로 확인했는지 살피기</li><li>언제 태어난 세대의 이야기인지 확인하기</li><li>마을 전체의 관찰과 개인에게 적용할 효과 구분하기</li><li>비법을 앞세워 제품이나 식단을 파는지 확인하기</li></ul>
+<h2 id="s9">남은 질문은 무엇인가</h2><p>논쟁은 끝나지 않았다. 2026년에는 오스태드 등 연구자 11명이 오키나와·사르데냐·니코야의 인구 자료를 다시 분석한 사전 공개 논문을 냈다. 세 곳 모두 처음 지목된 해에는 장수 지역이었지만 이후 다른 곳과의 차이가 좁아졌고, 오키나와와 니코야는 2010년 무렵부터 개선 속도가 둔해졌다고 보고했다. 이 역시 심사 전 결과다.</p><p>마지막 20편에서는 지금까지의 내용을 근거 등급 순서로 모아, 오늘부터 할 수 있는 일을 정리한다.</p>
+<h2 id="s10">자주 묻는 질문</h2><h3>블루존은 다 거짓인가요?</h3><p>그렇게 확인된 것은 아니다. 기록 오류를 의심하는 사전 공개 논문이 있고, 여러 문서를 대조했다는 반론도 있다. 일부 지역은 장수 우위가 약해졌다.</p><h3>블루존 식단을 따르면 오래 사나요?</h3><p>블루존 식단 자체가 수명을 늘리는지는 확인되지 않았다. 식사의 효과는 따로 한 시험과 추적 연구로 판단해야 한다.</p><h3>한국에는 100세 이상이 몇 명인가요?</h3><p>2025 인구주택총조사 고령자조사 기준으로 2025년 11월 1일 8604명이며, 인구 10만 명당 17.3명이다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>장수 비결을 말하는 방송이나 책은 나이 기록을 어떻게 확인했다고 밝히고 있을까</li><li>우리 동네에서 오래 사는 어른들의 생활 가운데 내가 이어 갈 만한 것은 무엇일까</li></ol></div>
+<h2 id="s11">참고한 자료</h2><ul><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12709677/fullTextXML" rel="nofollow">The Gerontologist(Europe PMC 전문), 「The validity of Blue Zones demography: a response to critiques」, 2025-12-17</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15489066+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Experimental Gerontology(Europe PMC 초록), 「Identification of a geographic area characterized by extreme longevity in the Sardinia island: the AKEA study」, 2004-09-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1101%2F704080%22&amp;resultType=core&amp;format=json" rel="nofollow">bioRxiv 사전 공개 논문(Europe PMC 초록), 「Supercentenarian and remarkable age records exhibit patterns indicative of clerical errors and pension fraud」, 2019-07-16</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38221516+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of Internal Medicine(Europe PMC 초록), 「Exceptional longevity in Okinawa: Demographic trends since 1975」, 2024-01-14</a></li><li><a href="https://www.demographic-research.org/volumes/vol49/27/default.htm" rel="nofollow">Demographic Research, 「The vanishing advantage of longevity in Nicoya, Costa Rica: A cohort shift」, 2023-10-18</a></li><li><a href="https://www.mhlw.go.jp/toukei/saikin/hw/life/tdfk20/dl/tdfk20-02.pdf" rel="nofollow">일본 후생노동성, 「令和2年都道府県別生命表 都道府県別にみた平均余命」, 2022-12-23</a></li><li><a href="https://mods.go.kr/boardDownload.es?bid=203&amp;list_no=446542&amp;seq=7" rel="nofollow">국가데이터처 보도자료, 「2025 인구주택총조사 100세 이상 고령자조사 집계 결과」, 2026-08-20</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.21203%2Frs.3.rs-8497718%2Fv1%22&amp;resultType=core&amp;format=json" rel="nofollow">Research Square 사전 공개 논문(Europe PMC 초록), 「Are blue zones Disappearing?」, 2026-01-01</a></li></ul>
+<p class="src">최종 확인 2026-12-30. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#블루존 #장수마을 #100세 #오키나와 #사르데냐 #나이검증 #수명 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d&amp;text=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d&amp;title=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84&amp;body=%E2%91%B2%20%EC%9E%A5%EC%88%98%EB%A7%88%EC%9D%84%20%E2%80%98%EB%B8%94%EB%A3%A8%EC%A1%B4%E2%80%99%20%EB%82%98%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%20%EB%85%BC%EB%9E%80%E2%80%A6%20%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80%20%EB%82%A8%EC%84%B1%20%EC%88%98%EB%AA%85%2047%EA%B3%B3%20%EC%A4%91%2043%EC%9C%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-e013474d">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261230-b27ae57c" rel="prev">← ⑱ NMN 식품 20개 중 16개 부당광고… 혈당·근육 개선 </a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 20편 중 19편<ol class="eps" start="17"><li><a href="/posts/2026/20261229-705d863c">17편 · ⑰ 세포 젊게 되돌리는 ‘야마나카 인자’, 사람 눈에 첫 시험… 수명 효</a></li><li><a href="/posts/2026/20261230-b27ae57c">18편 · ⑱ NMN 식품 20개 중 16개 부당광고… 혈당·근육 개선 근거도 약해</a></li><li><strong><a href="/posts/2026/20261230-e013474d">19편 · ⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 </a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261228-6bcef3c9"><img src="/img/6bcef3c9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑭ 늙은 생쥐 수명 늘린 라파마이신… 사람 수명 늘린다는 증거는 아직<span class="rc">건강과 의학 · 2026-12-28</span></span></a></li><li><a href="/posts/2026/20261229-9e081921"><img src="/img/9e081921/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑯ 비만약 세마글루티드, 심장병 있는 과체중·비만인 전체 사망 19% 적어<span class="rc">건강과 의학 · 2026-12-29</span></span></a></li><li><a href="/posts/2025/20250904-66f370e9"><img src="/img/66f370e9/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">일본 100세 인구 10만 명 돌파, 검증된 인간 수명 기록은 여전히 122세<span class="rc">건강과 의학 · 2025-09-04</span></span></a></li><li><a href="/posts/2025/20251105-1376b750"><img src="/img/1376b750/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">하라하치부 배 80% 식사법, 직접 검증은 드물고 원리만 뒷받침<span class="rc">건강과 의학 · 2025-11-05</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
