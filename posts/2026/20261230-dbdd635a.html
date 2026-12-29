@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261230-dbdd635a">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261230-dbdd635a">
+<meta property="og:title" content="⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="태국 지방에서 한 달을 지낼 사람이 먼저 챙길 것은 방콕(Bangkok)에서 갈아타는 길이다. 방콕에는 수완나품(Suvarnabhumi)과 돈므앙(Don Mueang), 두 공항이 있다. 표를 살 때 도착 공항과 출발 공항의 이름을 꼭 확인해야 한다. 두 공항을 오가는">
+<meta property="og:description" content="태국 지방에서 한 달을 지낼 사람이 먼저 챙길 것은 방콕(Bangkok)에서 갈아타는 길이다. 방콕에는 수완나품(Suvarnabhumi)과 돈므앙(Don Mueang), 두 공항이 있다. 표를 살 때 도착 공항과 출발 공항의 이름을 꼭 확인해야 한다. 두 공항을 오가는">
+<meta property="og:image" content="https://thevivatimes.com/img/dbdd635a/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/dbdd635a/01.jpg">
+<meta name="twitter:title" content="⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인", "description": "태국 지방에서 한 달을 지낼 사람이 먼저 챙길 것은 방콕(Bangkok)에서 갈아타는 길이다. 방콕에는 수완나품(Suvarnabhumi)과 돈므앙(Don Mueang), 두 공항이 있다. 표를 살 때 도착 공항과 출발 공항의 이름을 꼭 확인해야 한다. 두 공항을 오가는", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261230-dbdd635a"}, "url": "https://thevivatimes.com/posts/2026/20261230-dbdd635a", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 3379, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/dbdd635a/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "태국 한달살기", "url": "https://thevivatimes.com/series/태국-한달살기/"}, "position": 7}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "태국 한달살기", "item": "https://thevivatimes.com/series/태국-한달살기/"}, {"@type": "ListItem", "position": 4, "name": "⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인", "item": "https://thevivatimes.com/posts/2026/20261230-dbdd635a"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › <a href="/series/태국-한달살기/">태국 한달살기</a> › ⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261230-dbdd635a</p><p class="series"><a href="/series/태국-한달살기/">태국 한달살기</a> · 7편 / 전체 20편</p><h1>⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 30일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a&amp;text=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a&amp;title=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8&amp;body=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">태국 지방에서 한 달을 지낼 사람이 먼저 챙길 것은 방콕(Bangkok)에서 갈아타는 길이다. 방콕에는 수완나품(Suvarnabhumi)과 돈므앙(Don Mueang), 두 공항이 있다. 표를 살 때 도착 공항과 출발 공항의 이름을 꼭 확인해야 한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">두 공항을 오가는 법</a></li><li><a href="#s2">공항에서 시내로</a></li><li><a href="#s3">지방으로 가는 세 가지 길</a></li><li><a href="#s4">국내선은 짐값을 따로 본다</a></li><li><a href="#s5">밤에 도착하면 하루 쉰다</a></li><li><a href="#s6">장년에게 맞는 동선 예</a></li><li><a href="#s7">출발 전 점검 목록</a></li><li><a href="#s8">확인한 정보</a></li></ol></nav>
+<h2 id="s1">두 공항을 오가는 법</h2>
+<p>한국에서 가는 비행기는 항공사에 따라 내리는 공항이 다를 수 있다. 국내선도 마찬가지다. 공항 표시는 영문 세 글자로도 적힌다. 수완나품은 BKK, 돈므앙은 DMK다.</p>
+<p>두 공항 사이에는 무료 셔틀버스가 다닌다. 태국 공항공사 안내로는 오전 5시부터 밤 12시까지 30분 간격이다. 갈아타는 항공권과 여권을 보여야 탈 수 있다. 이동에는 1~2시간이 걸린다고 태국 정부 안내는 적고 있다. 짐을 찾고 다시 부치는 시간까지 넉넉히 잡아야 한다.</p>
+<p>항공권 두 장을 따로 샀다면 더 조심해야 한다. 첫 비행기가 늦어져 다음 비행기를 놓쳐도 뒤 항공사가 책임지지 않을 수 있다. 두 항공편 사이를 넉넉히 벌리고, 같은 공항에서 갈아타는 표를 먼저 찾는다. 셔틀은 갈아타는 승객만 태우므로 항공권은 화면을 저장해 바로 보여 줄 수 있게 한다.</p>
+<h2 id="s2">공항에서 시내로</h2>
+<p>수완나품에서 택시는 1층 4~7번 문 사이에서 번호표를 뽑고 탄다. 미터 요금에 공항 추가금 50밧(baht), 약 2,000원이 붙고 고속도로 통행료는 손님이 낸다. 말을 걸어 차로 데려가려는 사람은 따라가지 않는다.</p>
+<figure><img alt="⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인" height="900" loading="lazy" src="/img/dbdd635a/01.jpg" width="1200"/><figcaption>2009년 수완나품공항 터미널 앞에 줄지어 선 택시 (Mattes 촬영, 퍼블릭 도메인)</figcaption></figure>
+<p>지하 1층에서는 공항철도(Airport Rail Link)를 탄다. 오전 5시 30분부터 밤 12시까지 운행한다. 시내 전철로 갈아탈 수 있지만 큰 가방을 들고 출퇴근 시간에 타면 힘들다.</p>
+<p>돈므앙에서는 A1 버스가 장거리 버스터미널인 모칫(Mo Chit) 쪽으로 간다. 요금은 30밧, 약 1,200원이다. 공항 근처를 지나는 전철 레드라인(Red Line)은 중앙 기차역과 이어진다.</p>
+<p>짐이 많거나 무릎이 불편하면 택시가 편하다. 타기 전에 목적지를 태국어나 영문으로 보여 주고, 기사가 미터를 켜는지 본다. 잔돈을 미리 마련해 두면 실랑이가 줄어든다. 두세 사람이 함께 가면 요금을 나눠 낼 수 있다.</p>
+<h2 id="s3">지방으로 가는 세 가지 길</h2>
+<table><tr><th>수단</th><th>좋은 점</th><th>살필 점</th></tr><tr><td>국내선 비행기</td><td>시간이 가장 짧다</td><td>출발 공항, 짐값</td></tr><tr><td>기차</td><td>누워 갈 수 있는 침대칸</td><td>예매, 도착 지연 여유</td></tr><tr><td>장거리 버스</td><td>작은 도시까지 간다</td><td>터미널 위치, 긴 시간 앉기</td></tr></table>
+<p>기차는 태국 국영철도(SRT)가 운행한다. 북부, 동북부, 남부로 가는 장거리 열차는 방콕의 끄룽텝 아피왓(Krung Thep Aphiwat) 중앙역을 이용한다. 그 열차 노선의 60%가 넘는 긴 구간을 타면 180일 전부터 예매할 수 있다고 현지 신문이 전했다. 전화 1690으로도 안내받는다. 침대칸은 연휴에 일찍 찬다. 위 칸은 사다리를 타야 하므로 아래 칸을 고른다.</p>
+<figure><img alt="⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인" height="900" loading="lazy" src="/img/dbdd635a/02.jpg" width="1200"/><figcaption>끄룽텝 아피왓 중앙역 승강장과 선로, 왼쪽 너머로 열차가 서 있다. 2024년 2월 (MNXANL 촬영, CC BY-SA 4.0)</figcaption></figure>
+<p>버스는 방향에 따라 터미널이 다르다. 북부와 동북부는 모칫, 남부는 사이따이마이(Sai Tai Mai), 동부 해안 쪽은 에까마이(Ekkamai)다. 수완나품에서는 파타야(Pattaya)와 후아힌(Hua Hin)으로 바로 가는 버스도 있다.</p>
+<p>연말연시처럼 붐비는 때에는 타는 곳이 바뀌기도 한다. 2026년 12월 28~30일에는 북부와 동북부로 가는 국영 버스 가운데 미리 예매한 오후 6시 이후 출발편의 타는 곳이 모칫에서 중앙역으로 바뀌었다. 표에 적힌 타는 곳을 다시 확인한다.</p>
+<p>어느 것을 고를지는 목적지까지의 마지막 구간을 보고 정한다. 비행기가 빨라도 내린 공항에서 숙소까지 멀면 다시 차를 타야 한다. 기차역과 버스터미널도 마찬가지다. 예약하기 전에 내리는 곳에서 숙소까지 걸리는 시간을 숙소에 묻는다.</p>
+<p>긴 버스를 타면 물을 챙기고, 혈압약처럼 시간 맞춰 먹는 약은 손가방에 둔다. 자는 동안 소지품이 없어질 수 있으니 여권과 돈은 몸에 지닌다. 영국 정부도 버스와 기차에서 자다가 가방 속 물건을 잃은 사례가 있다고 알린다.</p>
+<h2 id="s4">국내선은 짐값을 따로 본다</h2>
+<p>싼 국내선 표에는 부치는 짐이 빠진 경우가 있다. 타이 에어아시아는 부치는 짐을 무게별로 따로 판다. 에어아시아 안내로 들고 타는 짐은 가방 하나와 작은 소지품을 합쳐 7킬로그램까지다. 넘으면 돈을 더 낸다. 항공사마다 다르니 표를 살 때 부치는 짐을 함께 신청한다. 항공권 값은 날마다 바뀐다.</p>
+<p>가방 무게는 집에서 미리 재 본다. 갈 때는 가벼워도 돌아올 때는 늘기 마련이다. 부치는 짐은 공항 창구에서 늘리는 것보다 표를 살 때 신청하는 편이 값을 비교하기 쉽다. 국제선에서 허용한 무게가 국내선에도 그대로 적용된다고 여기면 안 된다.</p>
+<h2 id="s5">밤에 도착하면 하루 쉰다</h2>
+<p>한국에서 저녁에 출발하면 태국에 밤늦게 닿는 일이 있다. 그 길로 야간 버스를 타면 몸에 무리가 간다. 공항 가까운 곳에서 하루 자고 이튿날 낮에 움직이는 편이 낫다. 약과 여권은 잠들 때도 몸 가까이 둔다.</p>
+<h2 id="s6">장년에게 맞는 동선 예</h2>
+<table><tr><th>목적지</th><th>첫날</th><th>둘째 날</th></tr><tr><td>콘캔(Khon Kaen)</td><td>방콕 공항 근처 숙박</td><td>낮 국내선이나 기차</td></tr><tr><td>후아힌</td><td>일찍 닿으면 공항에서 버스</td><td>밤 도착이면 자고 버스</td></tr><tr><td>치앙마이(Chiang Mai)</td><td>한국발 직항이 있는지 확인</td><td>방콕 경유면 낮 국내선</td></tr></table>
+<p>숙소에는 도착 시간을 미리 알리고 마중이 되는지 묻는다. 주소는 태국어로도 받아 둔다.</p>
+<p>항공권의 도착과 출발 시각은 그 공항이 있는 나라의 시각으로 적힌다. 태국은 한국보다 2시간 늦다. 도착해서 시계를 맞추고, 갈아타는 시간을 다시 계산한다.</p>
+<h2 id="s7">출발 전 점검 목록</h2>
+<ul><li>도착 공항과 갈아탈 공항 코드 확인</li><li>공항이 다르면 갈아타는 시간 넉넉히 잡기</li><li>국내선 부치는 짐 신청</li><li>밤 도착이면 첫날 숙소 예약</li><li>숙소 주소를 태국어로 저장</li><li>기차는 아래 칸으로 예매</li></ul>
+<h2 id="s8">확인한 정보</h2><ul><li>택시 위치와 추가금, 공항철도 시간, 셔틀 간격, 공항 출발 버스 <a href="https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK" rel="nofollow">태국 공항공사 수완나품공항</a></li><li>공항 택시 추가금 50밧과 통행료 <a href="https://suvarnabhumi.airportthai.co.th/service/transportation/detail/304" rel="nofollow">태국 공항공사 수완나품공항</a></li><li>셔틀버스 소요 시간 <a href="https://thailand.go.th/issue-focus-detail/001_01_090?hl=en" rel="nofollow">태국 정부 포털</a></li><li>버스와 기차에서의 분실 주의 <a href="https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security" rel="nofollow">영국 정부</a></li><li>돈므앙 A1 버스와 요금 <a href="https://donmueang.airportthai.co.th/service/way-to-airport/detail/95" rel="nofollow">태국 공항공사 돈므앙공항</a></li><li>레드라인이 돈므앙역과 중앙역을 잇는 구간 <a href="https://thailand.go.th/issue-focus-detail/001_01_098" rel="nofollow">태국 정부 포털</a></li><li>중앙역 노선, 180일 전 예매, 전화 1690 <a href="https://en.thairath.co.th/lifestyle/life/2929115" rel="nofollow">Thairath</a></li><li>모칫 2 터미널의 북부·동북부행, 연말 타는 곳 변경 <a href="https://www.bangkokpost.com/thailand/general/3369259/state-bus-operator-prepares-7000-trips-for-new-year" rel="nofollow">Bangkok Post</a></li><li>방콕 버스터미널 이름(모칫 2, 에까마이, 남부) <a href="https://www.nationthailand.com/news/general/40071524" rel="nofollow">Nation Thailand</a></li><li>에까마이에서 떠나는 동부 노선 <a href="https://www.nationthailand.com/news/tourism/40073148" rel="nofollow">Nation Thailand</a></li><li>남부 터미널(사이따이마이) 연말 점검 <a href="https://transport.co.th/home/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%B2%E0%B8%A3-%E0%B8%9A%E0%B8%82%E0%B8%AA/2026/12/25/bks-%E0%B8%A5%E0%B8%87%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%95%E0%B9%89%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88/" rel="nofollow">태국 운송공사</a></li><li>들고 타는 짐 7킬로그램 <a href="https://newsroom.airasia.com/news/travel-advisory-airasia-cabin-baggage-guidelines" rel="nofollow">에어아시아 뉴스룸</a></li><li>타이 에어아시아 부치는 짐 요금 <a href="https://www.airasia.com/aa/pdf/about-us/fee-charges-fd.pdf" rel="nofollow">에어아시아</a></li></ul>
+<p class="src">자료 확인 2026년 12월 30일. 제도와 요금은 바뀔 수 있으니 떠나기 전에 다시 확인해야 한다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않는다.</p><p class="byline">글 JamesGold</p><p class="tags">#태국한달살기 #태국여행 #장년여행 #해외한달살기</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a&amp;text=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a&amp;title=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8&amp;body=%E2%91%A6%20%EB%B0%A9%EC%BD%95%20%EA%B3%B5%ED%95%AD%EC%9D%80%20%EB%91%90%20%EA%B3%B3%2C%20%EA%B0%88%EC%95%84%ED%83%88%20%EB%95%8C%20%EC%9D%B4%EB%A6%84%EB%B6%80%ED%84%B0%20%ED%99%95%EC%9D%B8%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-dbdd635a">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261229-fbbdfbcd" rel="prev">← ⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만</a><span></span></div><aside class="series-box"><strong><a href="/series/태국-한달살기/">태국 한달살기</a></strong> 전체 20편 중 7편<ol class="eps" start="5"><li><a href="/posts/2026/20261228-3ab20ae9">5편 · ⑤ 태국 가는 약 가방, 30일 넘으면 따져 볼 것이 있다</a></li><li><a href="/posts/2026/20261229-fbbdfbcd">6편 · ⑥ 태국 짐 싸기, 전자담배는 두고 보조배터리는 2개만</a></li><li><strong><a href="/posts/2026/20261230-dbdd635a">7편 · ⑦ 방콕 공항은 두 곳, 갈아탈 때 이름부터 확인</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/태국-한달살기/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261226-400ad79d"><img src="/img/400ad79d/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 태국 90일 무비자 유지, 입국 카드는 따로 내야 한다<span class="rc">여행과 미식 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261227-1b181c9a"><img src="/img/1b181c9a/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">④ 태국 한 달 생활비, 치앙마이에서 혼자라면 90만~150만 원부터<span class="rc">여행과 미식 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261208-cad67df9"><img src="/img/cad67df9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">13일 유럽 열차 새 시간표…환승 놓치면 통합승차권만 EU 보호<span class="rc">여행과 미식 · 2026-12-08</span></span></a></li><li><a href="/posts/2026/20261208-2aa0a0cc"><img src="/img/2aa0a0cc/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">일본 쇼핑 면세, 이제 공항에서 환급… 출국 날 4단계만 기억하면 끝<span class="rc">여행과 미식 · 2026-12-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
