@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261229-c9227702">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261229-c9227702">
+<meta property="og:title" content="창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="볼리비아 라파스(La Paz) 동남쪽 끝에는 뾰족한 흙기둥이 숲처럼 솟은 ‘영혼의 계곡’(발레 데 라스 아니마스, Valle de las Ánimas)이 있다. 시내에서 버스로 한 시간이면 닿지만 해발 3,700m가 넘어 숨이 차다. 외교부가 라파스주에 출국권고를 내려">
+<meta property="og:description" content="볼리비아 라파스(La Paz) 동남쪽 끝에는 뾰족한 흙기둥이 숲처럼 솟은 ‘영혼의 계곡’(발레 데 라스 아니마스, Valle de las Ánimas)이 있다. 시내에서 버스로 한 시간이면 닿지만 해발 3,700m가 넘어 숨이 차다. 외교부가 라파스주에 출국권고를 내려">
+<meta property="og:image" content="https://thevivatimes.com/img/c9227702/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/c9227702/01.jpg">
+<meta name="twitter:title" content="창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T13:14:16+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m", "description": "볼리비아 라파스(La Paz) 동남쪽 끝에는 뾰족한 흙기둥이 숲처럼 솟은 ‘영혼의 계곡’(발레 데 라스 아니마스, Valle de las Ánimas)이 있다. 시내에서 버스로 한 시간이면 닿지만 해발 3,700m가 넘어 숨이 차다. 외교부가 라파스주에 출국권고를 내려", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T13:14:16+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261229-c9227702"}, "url": "https://thevivatimes.com/posts/2026/20261229-c9227702", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 4400, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/c9227702/01.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m", "item": "https://thevivatimes.com/posts/2026/20261229-c9227702"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261229-c9227702</p><h1>창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 29일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702&amp;text=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702&amp;title=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m&amp;body=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">볼리비아 라파스(La Paz) 동남쪽 끝에는 뾰족한 흙기둥이 숲처럼 솟은 ‘영혼의 계곡’(발레 데 라스 아니마스, Valle de las Ánimas)이 있다. 시내에서 버스로 한 시간이면 닿지만 해발 3,700m가 넘어 숨이 차다. 외교부가 라파스주에 출국권고를 내려 둔 지금은 미루고, 경보가 풀린 뒤 5~9월에 가는 것이 좋다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">버스로 닿는 흙기둥 숲, 지금은 왜 미뤄야 하나</a></li><li><a href="#s2">흙이 어떻게 창끝처럼 섰나</a></li><li><a href="#s3">왜 ‘영혼의 계곡’인가</a></li><li><a href="#s4">“뛰지 마세요” 라파스가 건넨 첫마디</a></li><li><a href="#s5">첫날은 쉬고, 골짜기는 며칠 뒤에</a></li><li><a href="#s6">가는 길과 준비물</a></li><li><a href="#s7">언제 가면 가장 좋을까</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>외교부는 라파스주에 여행경보 3단계(출국권고)를 내려 여행 취소나 연기를 권한다.</li><li>시내에서 차스키팜파행 버스를 타고 약 한 시간, 내려서 10분쯤 걸으면 입구다.</li><li>입장료는 외국인 10볼리비아노로 약 1,150원이다.</li><li>라파스 시내 기압은 해수면의 3분의 2쯤이라 도착한 날에는 뛰지 않는다.</li><li>걷기 좋은 때는 비가 적은 5~9월이다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>건기</b>: 비가 거의 오지 않는 철로, 라파스에서는 5월부터 9월까지다.</li><li><b>고산병</b>: 높은 곳에 갑자기 올라 산소가 모자랄 때 두통과 메스꺼움이 나는 증상이다.</li></ul></div>
+<figure><img alt="창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m" height="900" loading="lazy" src="/img/c9227702/01.jpg" width="1200"/><figcaption>라파스 영혼의 계곡에 늘어선 흙기둥 (사진 Raysa Ramirez, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">버스로 닿는 흙기둥 숲, 지금은 왜 미뤄야 하나</h2><p>영혼의 계곡은 도시와 맞닿아 있다. 주택가 언덕을 10분쯤 오르면 갑자기 창끝 같은 기둥이 양옆으로 늘어선다. 사진에 자주 나오는 풍경은 입구에서 1㎞도 안 되는 곳에 있다.</p><p>다만 지금은 때가 아니다. 외교부는 반정부 시위와 도로 봉쇄로 치안이 나빠지자 5월 라파스주에 3단계 출국권고를 내렸고, 12월 29일에도 그대로다. 12월에는 라파스주 북부에 큰비가 내려 22일까지 7명이 숨졌다. 영국 외무부도 볼리비아에 비상사태가 선포돼 있다고 알린다.</p>
+<h2 id="s2">흙이 어떻게 창끝처럼 섰나</h2><p>멀리서는 바위처럼 보이지만 기둥은 진흙과 모래, 자갈이 굳은 것이다. 빗물이 무른 곳을 먼저 파내면 물길 사이에 남은 부분이 점점 가늘고 뾰족해진다. 위에 단단한 돌이 얹힌 자리는 돌이 우산처럼 비를 막아 더 오래 버틴다.</p><p>그래서 이 풍경은 지금도 조금씩 무너지고 있다. 기둥에 올라가거나 가장자리에 바짝 서서 사진을 찍으면 위험하다.</p>
+<h2 id="s3">왜 ‘영혼의 계곡’인가</h2><p>스페인어 아니마스(ánimas)는 영혼들이라는 뜻이다. 빽빽하게 선 기둥이 사람의 영혼처럼 보여서, 또는 기둥 사이를 지나는 바람이 울음소리처럼 들려서 붙은 이름이라고 전한다.</p><p>이런 땅은 라파스 골짜기 곳곳에 있다. 미국 지질조사국은 1955년 보고서에서 무른 퇴적암이 첨탑 모양으로 깎인 시내 근처 지형을 소개하며, 볼리비아 문헌이 이를 ‘배드랜드’로 부른다고 적었다.</p>
+<figure><img alt="창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m" height="900" loading="lazy" src="/img/c9227702/02.jpg" width="1200"/><figcaption>엘알토 국제공항 터미널 (사진 Russland345, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s4">“뛰지 마세요” 라파스가 건넨 첫마디</h2><p>필자는 라파스에 가 본 적이 있다. 이 골짜기까지는 가지 못했지만, 높은 도시에서 몸이 겪은 일은 전할 수 있다. 비행기에서 내리자마자 담배 피우는 곳을 물었더니 뛰지 말라는 말이 돌아왔다.</p><p>왜 그런지는 몸으로 알았다. 샤워를 하며 숨을 잠깐 참았다가 다시 들이쉬는데 숨이 들어오지 않는 것 같아 깜짝 놀랐다. 밤에는 자다가 머리가 아파 깨기도 했다.</p><p>숫자로 보면 당연한 일이다. 해발 3,650m인 라파스에서 잰 기압은 500mmHg로, 해수면 760mmHg의 3분의 2쯤이다. 공기 속 산소 비율은 같아도 한 번 들이쉴 때 들어오는 산소가 그만큼 적다. 공항은 시내보다 더 높다.</p><p>영국 국민보건서비스는 고산병이 보통 높은 곳에 온 지 6~10시간 뒤에 시작된다고 설명한다. 두통과 메스꺼움, 어지럼, 잠을 설치는 것이 흔한 증상이다. 필자가 겪은 밤 두통도 여기에 들어맞는다.</p>
+<h3>한눈에 보는 영혼의 계곡(2026년 12월 29일 확인)</h3><table><tr><th>항목</th><th>내용</th></tr><tr><td>지금 갈 수 있나</td><td>외교부 3단계(출국권고), 취소나 연기 권고</td></tr><tr><td>알맞은 때</td><td>5~9월 건기</td></tr><tr><td>입장료</td><td>외국인 10볼리비아노(약 1,150원)</td></tr><tr><td>화장실</td><td>입구에서 3볼리비아노</td></tr><tr><td>높이</td><td>입구 근처 3,754m, 가장 높은 곳 4,331m</td></tr></table>
+<h2 id="s5">첫날은 쉬고, 골짜기는 며칠 뒤에</h2><p>골짜기는 시내보다 더 높다. 입구 근처가 3,754m, 긴 길의 꼭대기는 4,331m다. 도착한 날 바로 가지 말고 시내에서 며칠 지내며 몸을 익힌 뒤에 나선다.</p><p>가만히 있어도 숨이 차거나, 정신이 흐려지거나, 걸음이 비틀거리면 곧바로 낮은 곳으로 내려가 의사를 만나야 한다.</p>
+<ul><li>도착한 날: 짐은 천천히, 뛰지 않기, 물 자주 마시기</li><li>둘째 날과 셋째 날: 시내의 평평한 길만 걷기</li><li>그다음: 두통이 없을 때 골짜기로, 아침 일찍 출발</li></ul>
+<h2 id="s6">가는 길과 준비물</h2><p>시내 아베니다 16 데 훌리오 거리에서 앞 유리에 차스키팜파(Chasquipampa)라고 적힌 미니버스를 타고 ‘카예 63’에서 내린다. 약 40분에 3볼리비아노다. 카마초 광장에서 떠나는 큰 버스 푸마 카타리는 약 한 시간, 3.5볼리비아노다. 내린 뒤 주택가 오르막을 10분쯤 걷는다.</p><p>길에는 표지가 없다. 지도를 미리 휴대전화에 내려받고, 길 찾기가 서툴면 안내인이 있는 여행 상품이 낫다. 골짜기 안에는 가게가 없으니 물과 간식을 챙긴다. 햇빛을 가릴 모자와 바닥이 미끄럽지 않은 신발도 필요하다.</p><p>한국인은 관광 목적이면 비자 없이 90일까지 머물 수 있다. 여권은 6개월 넘게 남아 있어야 한다. 황열병 예방접종증명서는 라파스와 우유니만 들르면 없어도 되지만, 다른 지역까지 가면 필요하다.</p>
+<h3>걷는 길 세 가지(현지를 걸은 여행자의 2026년 11월 확인 기록)</h3><table><tr><th>길</th><th>거리와 시간</th><th>알맞은 사람</th></tr><tr><td>입구 둘레</td><td>왕복 1~3㎞</td><td>무릎이 걱정되거나 시간이 적은 사람</td></tr><tr><td>자갈길 따라 오르기</td><td>원하는 데서 되돌아오기</td><td>길 잃을 걱정을 줄이고 싶은 사람</td></tr><tr><td>크게 돌아 나오기</td><td>9.3㎞, 쉬는 시간 포함 약 5시간</td><td>산길에 익숙한 사람</td></tr></table>
+<figure><img alt="창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m" height="800" loading="lazy" src="/img/c9227702/03.jpg" width="1200"/><figcaption>영혼의 계곡에서 내려다본 골짜기와 밭 (사진 Lila azulacea, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s7">언제 가면 가장 좋을까</h2><p>비가 적은 5월부터 9월이 알맞다. 12월부터는 우기라 골짜기의 물이 갑자기 불고 흙기둥이 무너질 수 있다. 비가 오는 날과 그친 직후에는 들어가지 않는다.</p><p>떠나기 전에는 외교부 해외안전여행에서 라파스주의 경보 단계를 먼저 확인한다. 경보가 내려가고, 비가 그치고, 몸이 높이에 익은 뒤라야 이 풍경을 제대로 만날 수 있다.</p>
+<div class="update"><strong>최근 소식</strong><br/>입장료는 안내하는 곳마다 다르다. 2025년 9월에는 돈을 받는 사람이 없었는데, 2026년 11월에는 외국인 10볼리비아노라고 적힌 요금판과 매표소가 생겼다. 현지에서 달라질 수 있으니 잔돈을 넉넉히 가져간다.</div>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>입장료 10볼리비아노 원화(볼리비아 중앙은행 12월 29일 환율 1원=0.00873볼리비아노): 10 ÷ 0.00873 = 1,150원</li><li>라파스 기압은 해수면의 몇 %: 500 ÷ 760 × 100 = 66%</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>산을 못 타는 사람도 볼 수 있나요?</h3><p>볼 수 있다. 사진에 자주 나오는 풍경은 입구에서 1㎞ 안쪽이라 크게 돌지 않아도 된다. 다만 버스에서 내려 오르막을 10분쯤 걸어야 하고 바닥이 고르지 않다. 무릎이 불편하면 택시로 입구까지 가고, 돌아올 차편도 미리 정해 둔다.</p><h3>라파스에 있는 ‘달의 계곡’과 같은 곳인가요?</h3><p>다른 곳이다. 달의 계곡(Valle de la Luna)은 더 작고 산책로가 잘 놓여 있다. 영혼의 계곡은 훨씬 넓고 표지 없는 산길이다. 편하게 짧게 보려면 달의 계곡, 기둥 사이를 걷고 싶으면 영혼의 계곡이 맞다.</p><h3>고산병은 젊고 건강하면 안 걸리나요?</h3><p>그렇지 않다. 체력이 좋다고 피해 가지 않으며, 높은 곳에 빨리 오를수록 잘 생긴다. 심장이나 폐에 병이 있거나 임신 중이면 떠나기 전에 의사와 상의한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>나는 도착한 뒤 이틀을 쉬어도 되는 일정을 짤 수 있는가?</li><li>지금 가고 싶은 곳의 여행경보 단계를 확인했는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.0404.go.kr/ntnSafetyInfo/92/detail" rel="nofollow">외교부 해외안전여행, 「볼리비아 국가·지역별 정보(여행경보·출입국)」, 2026-12-29</a></li><li><a href="https://www.0404.go.kr/bbs/safetyNtc/1347227/detail2?ntnCd=92" rel="nofollow">외교부 해외안전여행, 「라파스주 북부 지역 집중호우 및 홍수·산사태 관련 안전 유의 안내」, 2026-12-24</a></li><li><a href="https://www.newspim.com/news/view/20260528001287" rel="nofollow">뉴스핌, 「외교부, 볼리비아 여행경보 상향」, 2026-05-28</a></li><li><a href="https://www.bcb.gob.bo/librerias/indicadores/otras/ultimo.php" rel="nofollow">볼리비아 중앙은행, 「Tabla de Cotizaciones(12월 29일 환율표)」, 2026-12-29</a></li><li><a href="https://www.gov.uk/foreign-travel-advice/bolivia" rel="nofollow">영국 외무부, 「Foreign travel advice: Bolivia」, 2026-12-29</a></li><li><a href="https://natgoeshiking.com/valle-de-las-animas-hike/" rel="nofollow">Nat Goes Hiking, 「Valle de las Ánimas Hike: How to Visit Independently」, 2026-11-30</a></li><li><a href="https://www.nhs.uk/conditions/altitude-sickness/" rel="nofollow">영국 국민보건서비스(NHS), 「Altitude sickness」, 2026-12-29</a></li><li><a href="https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes" rel="nofollow">미국 질병통제예방센터(CDC), 「Travel to High Altitudes」, 2026-12-29</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS:(%22La%20Paz%22%20AND%20%22mmHg%22%20AND%20altitude%20AND%20barometric)&amp;format=json&amp;resultType=core&amp;pageSize=6" rel="nofollow">응용생리학저널(Europe PMC), 「Pulmonary gas exchange in Andean natives with excessive polycythemia」, 1988-11-01</a></li><li><a href="https://pubs.usgs.gov/of/1955/0042/report.pdf" rel="nofollow">미국 지질조사국(USGS), 「Geology of the La Paz Valley, Bolivia」, 1955-02-01</a></li></ul>
+<p class="src">최종 확인 2026-12-29. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#볼리비아여행 #라파스 #영혼의계곡 #남미여행 #고산병 #안데스 #비경 #우유니</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702&amp;text=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702&amp;title=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m&amp;body=%EC%B0%BD%EB%81%9D%20%EA%B0%99%EC%9D%80%20%ED%9D%99%EA%B8%B0%EB%91%A5%20%EC%88%B2%2C%20%EB%9D%BC%ED%8C%8C%EC%8A%A4%20%E2%80%98%EC%98%81%ED%98%BC%EC%9D%98%20%EA%B3%84%EA%B3%A1%E2%80%99%E2%80%A6%EB%B2%84%EC%8A%A4%EB%A1%9C%20%ED%95%9C%20%EC%8B%9C%EA%B0%84%2C%20%EC%88%A8%20%EB%A7%89%ED%9E%88%EB%8A%94%204%2C000m%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-c9227702">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2025/20251126-57d52667"><img src="/img/57d52667/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">볼리비아 와이나포토시 6,088m, 1박 2일 등반보다 고소 적응이 먼저인 이유<span class="rc">여행과 미식 · 2025-11-26</span></span></a></li><li><a href="/posts/2025/20251230-95749d51"><img src="/img/95749d51/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">볼리비아 코파카바나 티티카카 호수 여행, 출국권고 3단계라 미뤄야<span class="rc">여행과 미식 · 2025-12-30</span></span></a></li><li><a href="/posts/2026/20261224-50f9ba41"><img src="/img/50f9ba41/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">괴테가 길 돌려 찾아간 가르다 호수, 알프스 산자락서 하늘 나는 30분…4월 하순~10<span class="rc">여행과 미식 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20260803-7a68dbc8"><img src="/img/7a68dbc8/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">타지키스탄 쿨리칼론 호수, 판 산맥 빙하호 트레킹 안전 가이드<span class="rc">여행과 미식 · 2026-08-03</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
