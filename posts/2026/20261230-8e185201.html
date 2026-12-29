@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261230-8e185201">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261230-8e185201">
+<meta property="og:title" content="⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="매운맛은 혀의 맛이 아니라 통증과 열의 신호다. 매운 음료를 마신 72명 실험에서 화끈함을 많이 줄인 것은 일반 우유와 지방을 뺀 우유, 단 음료였다. 지방은 향과 매운 성분을 붙들고, 쓴맛은 소금과 단맛이 누른다. 이 글의 핵심 한 줄 공식: 지방으로 향과 매운 성분">
+<meta property="og:description" content="매운맛은 혀의 맛이 아니라 통증과 열의 신호다. 매운 음료를 마신 72명 실험에서 화끈함을 많이 줄인 것은 일반 우유와 지방을 뺀 우유, 단 음료였다. 지방은 향과 매운 성분을 붙들고, 쓴맛은 소금과 단맛이 누른다. 이 글의 핵심 한 줄 공식: 지방으로 향과 매운 성분">
+<meta property="og:image" content="https://thevivatimes.com/img/8e185201/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/8e185201/01.jpg">
+<meta name="twitter:title" content="⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과", "description": "매운맛은 혀의 맛이 아니라 통증과 열의 신호다. 매운 음료를 마신 72명 실험에서 화끈함을 많이 줄인 것은 일반 우유와 지방을 뺀 우유, 단 음료였다. 지방은 향과 매운 성분을 붙들고, 쓴맛은 소금과 단맛이 누른다. 이 글의 핵심 한 줄 공식: 지방으로 향과 매운 성분", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261230-8e185201"}, "url": "https://thevivatimes.com/posts/2026/20261230-8e185201", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 7172, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/8e185201/01.jpg", "width": 1200, "height": 678}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "맛의 원리: 섞으면 이렇게 바뀐다", "url": "https://thevivatimes.com/series/맛의-원리/"}, "position": 6}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "맛의 원리: 섞으면 이렇게 바뀐다", "item": "https://thevivatimes.com/series/맛의-원리/"}, {"@type": "ListItem", "position": 4, "name": "⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과", "item": "https://thevivatimes.com/posts/2026/20261230-8e185201"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> › ⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261230-8e185201</p><p class="series"><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> · 6편 / 전체 30편</p><h1>⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 30일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201&amp;text=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201&amp;title=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC&amp;body=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">매운맛은 혀의 맛이 아니라 통증과 열의 신호다. 매운 음료를 마신 72명 실험에서 화끈함을 많이 줄인 것은 일반 우유와 지방을 뺀 우유, 단 음료였다. 지방은 향과 매운 성분을 붙들고, 쓴맛은 소금과 단맛이 누른다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">고기쌈 한 입에 손잡이 셋이 들어 있다</a></li><li><a href="#s2">매운맛은 왜 물에 잘 씻기지 않나</a></li><li><a href="#s3">고추와 고추냉이로 찾아낸 통증의 문</a></li><li><a href="#s4">매울 때 무엇을 마실까, 속설 셋의 판정</a></li><li><a href="#s5">쓴맛은 언제 덜고 언제 살리나</a></li><li><a href="#s6">세 손잡이를 돌리는 순서</a></li><li><a href="#s7">다른 요리에 옮기는 법과 한계</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 지방으로 향과 매운 성분을 붙들고, 매운맛은 조금씩 더하며, 지나친 쓴맛은 소금과 단맛으로 누른다.</li><li>음식에 지방을 섞으면 덜 맵다는 실험이 있다. 먹은 뒤의 우유는 지방보다 단백질의 몫이 클 수 있다.</li><li>물도 아무 효과가 없지는 않다. 다만 우유보다 약했고, 미지근한 물보다 찬물이 나았다.</li><li>고추와 겨자·와사비는 서로 다른 수용체를 켠다. 같은 '맵다'가 다르게 느껴지는 까닭의 하나다.</li><li>고추를 썬 손으로 눈을 만지지 않고, 짙은 갈색으로 탄 부분은 쓴맛 재료로 쓰지 않는다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>캡사이신</b>: 고추를 맵게 하는 대표 성분으로, 기름과 알코올에는 잘 녹고 물에는 녹지 않는다.</li><li><b>수용체</b>: 세포 겉에서 물질이나 자극을 알아채 신호로 바꾸는 단백질이다.</li><li><b>카세인</b>: 우유에 든 단백질의 하나로, 캡사이신과 결합한다.</li><li><b>아크릴아마이드</b>: 탄수화물이 많은 식품을 높은 온도로 굽거나 튀길 때 생기는 유해 물질이다.</li></ul></div>
+<figure><img alt="⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과" height="678" loading="lazy" src="/img/8e185201/01.jpg" width="1200"/><figcaption>상추에 구운 쇠고기와 마늘, 고추, 파채를 얹은 쌈 (KOREA.NET, CC BY-SA 2.0)</figcaption></figure>
+<h2 id="s1">고기쌈 한 입에 손잡이 셋이 들어 있다</h2><p>상추에 구운 고기와 고추, 쌈장을 얹은 한 입에는 고기의 지방, 고추의 매운맛, 상추의 쓴맛이 함께 있다. 셋은 1편 손잡이 열 개 가운데 서로의 세기를 가장 자주 바꾸는 무리다. 이 회의 공식은 지방으로 향과 매운 성분을 붙들고, 매운맛은 조금씩 더하며, 지나친 쓴맛은 소금과 단맛으로 누른다는 것이다.</p><p>셋은 간 맞추는 여섯 단계의 다섯째 '지방과 향으로 여운 주기'와 여섯째 '매운맛과 쓴맛으로 힘 주기'에 쓰인다. 2편의 소금과 3편의 단맛은 여기서 쓴맛과 매운맛을 누르는 일을 맡는다.</p><p>안전이 먼저다. 매운 고추를 썰 때는 비닐이나 고무 장갑을 끼고 얼굴을 만지지 않는다. 맨손으로 만졌다면 비누와 물로 꼼꼼히 씻은 뒤에 얼굴과 눈을 만진다. 미국 조지아대의 국립가정식품보존센터가 안내하는 수칙이다.</p>
+<h2 id="s2">매운맛은 왜 물에 잘 씻기지 않나</h2><p>고추의 캡사이신은 입안 통증 신경의 수용체(TRPV1)를 켠다. 1997년 『네이처』 논문은 이 수용체가 아플 만큼 뜨거운 온도에도 켜진다고 보고했다. 매운 음식이 뜨겁게 느껴지고, 뜨거운 국물이 더 맵게 느껴지는 것과 맞아떨어진다.</p><p>캡사이신은 기름과 알코올에는 잘 녹고 물에는 녹지 않는다고 미국 콜로라도주립대 식품안전 자료는 적었다. 그래서 음식 속 지방은 캡사이신을 끌어안아 수용체에 닿는 양을 줄인다고 설명된다. 우유의 단백질 카세인도 캡사이신과 결합한다.</p><p>지방은 향도 붙든다. 2018년 『농업·식품화학 저널』 종설(여러 연구를 모아 정리한 논문)은 향 성분 대부분이 기름과 친해서, 음료에 작은 방울로 섞인 지방이 향을 가장 세게 붙잡는다고 정리했다. 1999년 같은 학술지의 요구르트 실험에서는 지방 0.2% 제품의 향이 더 빨리 세게 나왔다가 먼저 사라졌고, 3.5%와 10% 제품의 향은 더 오래 이어졌다. '향을 실어 나른다'는 말은 향을 천천히 내준다는 뜻에 가깝다.</p>
+<h2 id="s3">고추와 고추냉이로 찾아낸 통증의 문</h2><p>미국 캘리포니아대 샌프란시스코의 데이비드 줄리어스 연구진은 감각 신경에서 쓰이는 유전자를 뒤져 캡사이신에 반응하는 하나를 찾았다. 1997년 발표한 TRPV1이다. 뒤이어 박하의 멘톨로 찬 온도에 켜지는 수용체도 찾았다. 노벨위원회는 2021년 온도와 촉각 수용체를 발견한 공로로 줄리어스와 아뎀 파타푸티언에게 생리의학상을 주었다.</p><p>겨자와 와사비는 다른 문을 두드린다. 2004년 『네이처』 논문은 이들의 매운 성분인 이소티오시아네이트류가 ANKTM1이라는 수용체를 켠다고 밝혔다. 지금은 TRPA1이라 부른다. 코가 찡한 것은 이 성분이 쉽게 날아 코로 올라가기 때문이라고 흔히 설명하지만, 이를 직접 잰 실험은 이번에 찾지 못했다.</p>
+<figure><img alt="⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과" height="800" loading="lazy" src="/img/8e185201/02.jpg" width="1200"/><figcaption>비닐에 담아 파는 고추장 양념 떡볶이 (최광모 촬영, CC0)</figcaption></figure>
+<h2 id="s4">매울 때 무엇을 마실까, 속설 셋의 판정</h2><p>'매울 때는 우유가 낫다'는 맞다. 미국 펜실베이니아주립대 연구진이 2019년 『생리학과 행동』에 낸 실험에서 72명이 매운 토마토 주스를 마신 뒤 음료 일곱 가지를 번갈아 마셨다. 화끈함을 가장 많이 줄인 것은 일반 우유, 지방을 뺀 우유, 단 과일맛 음료였다.</p><p>'우유의 지방 덕분이다'는 조건부로 맞다. 지방을 뺀 우유도 잘 들었고, 2023년 『식품과학 저널』의 89명 실험에서는 카세인을 많이 섞을수록 덜 매웠다. 다만 같은 실험에서 단백질 용액을 헹굼용으로 썼을 때는 카세인 5% 용액만 물보다 뚜렷이 나았다. 반면 음식에 섞은 지방은 효과가 있었다. 2019년 논문이 정리한 앞선 연구를 보면 치즈소스와 전분 풀에 지방을 많이 넣을수록 덜 매웠다. 1편에서 근거가 약하다고 본 규칙은 '지방을 음식에 섞으면 매운맛이 준다'로 좁혀 쓰면 된다.</p><p>'물은 소용없다'는 틀리다. 2019년 실험에서 물을 포함한 모든 음료가 화끈함을 줄였다. 2024년 『식품과학 저널』 실험에서는 4도 찬물이 37도 미지근한 물보다 나았고, 아이스크림과 라시(인도식 요구르트 음료)가 가장 좋은 성적을 냈다. 연구진은 지방·단백질·온도가 함께 작용한다고 결론지었다.</p>
+<h3>이 회의 요소, 하는 일과 주의</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>지방: 기름·버터·고기 기름</td><td>향과 매운 성분을 붙듦</td><td>넘치면 느끼함</td></tr><tr><td>매운맛: 고추</td><td>통증·열 신호로 자극</td><td>눈·피부에 닿지 않게</td></tr><tr><td>매운맛: 겨자·와사비</td><td>코까지 찡한 자극</td><td>고추와 다른 수용체</td></tr><tr><td>쓴맛: 쌈채소·커피</td><td>기름지고 단 맛에 대비</td><td>느끼함 끊는 근거 약함</td></tr><tr><td>짠맛: 소금·쌈장</td><td>쓴맛 누름</td><td>나트륨 늘어남</td></tr><tr><td>단맛: 설탕·꿀</td><td>쓴맛·매운맛 누름</td><td>당류 늘어남</td></tr></table>
+<figure><img alt="⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과" height="801" loading="lazy" src="/img/8e185201/03.jpg" width="1200"/><figcaption>경주의 한 식당에서 접시에 담아 낸 쌈채소 (Junho Jung 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s5">쓴맛은 언제 덜고 언제 살리나</h2><p>쓴맛은 종류가 많다. 2010년 『케미컬 센시스』 논문은 사람이 쓰다고 느끼는 물질이 수천 가지인데 이를 받는 수용체는 25가지쯤이라고 적었다. 상추의 쓴맛을 내는 성분으로는 락투신과 락투코피크린이 꼽힌다. 전남농업기술원이 내놓은 토종 상추 품종은 락투신이 많아 쓴맛이 강한 것이 특징이다.</p><p>쓴맛을 누르는 재료는 소금과 단맛이다. 소금 쪽 근거는 1편에서 본 1995년 『케미컬 센시스』 실험으로, 쓴 물질 대부분이 소금 같은 염류를 만나 덜 쓰게 느껴졌다. 단맛 쪽은 2013년 『케모센서리 퍼셉션』 실험이 있다. 37명에게 아스파라거스·방울양배추·케일을 맛보게 했더니, 단맛 물질(감미료)이 쓴맛을 가장 잘 눌렀고 소금은 케일에서만 쓴맛을 줄였다. 짠맛과 단맛이 함께 든 쌈장이 쓴 잎과 어울리는 까닭을 짐작하게 한다.</p><p>쌈채소가 고기의 느끼함을 끊는다는 말은 근거가 약하다. 2012년 『커런트 바이올로지』 실험에서 기름진 느낌을 줄인 것은 쓴맛이 아니라 차나 와인처럼 약하게 떫은 액체를 번갈아 마시는 일이었다. 상추로 시험한 연구는 찾지 못했다.</p>
+<h3>매운 입을 달래는 것과 근거의 세기</h3><table><tr><th>쓰는 것</th><th>실험 결과</th><th>근거</th></tr><tr><td>우유(지방 있든 없든)</td><td>물보다 많이 줄임</td><td>사람 실험 여러 건</td></tr><tr><td>아이스크림·라시</td><td>찬물보다 나은 때 있음</td><td>사람 실험(2024년)</td></tr><tr><td>단 음료·설탕물</td><td>줄임</td><td>사람 실험(2019·2022년)</td></tr><tr><td>찬물</td><td>조금 줄임</td><td>사람 실험(2024년)</td></tr><tr><td>미지근한 물</td><td>시험한 것 중 가장 약함</td><td>사람 실험(2024년)</td></tr></table>
+<h2 id="s6">세 손잡이를 돌리는 순서</h2><p>탄 맛은 쓴맛 손잡이로 쓰지 않는다. 식품의약품안전처는 탄수화물이 많은 식품을 120도 이상에서 굽거나 튀기면 아크릴아마이드가 생기기 시작한다며, 감자·빵 등에서 갈색으로 변한 부분은 떼고 먹는 것이 좋다고 안내한다. 우유와 치즈는 법이 정한 알레르기 표시 대상이니 먹는 사람에게 먼저 확인한다.</p><p>아래 차례는 앞의 실험에서 끌어낸 작업 순서이고 시험으로 정한 법칙은 아니다. 매운맛을 나중에 조금씩 더하는 까닭은 넣은 뒤에 뺄 수 없어서다. 덜 맵게 하려면 고추 속 흰 부분을 먼저 떼어 낸다. 농촌진흥청은 2011년 브리핑에서 양은 적어도 이 부분(태좌)이 매운맛에서 큰 몫을 차지한다고 설명했다.</p>
+<ul><li>장갑 끼고 고추 속 흰 부분 떼어 내기</li><li>짠맛과 감칠맛으로 간의 바탕 잡기</li><li>기름이나 고기 지방에 고춧가루·마늘의 매운 성분과 향 옮기기(약한 불, 태우지 않기)</li><li>매운맛을 조금씩 더하며 맛보기</li><li>너무 쓰면 소금 조금, 그다음 단맛 조금 더하기</li><li>너무 매우면 치즈·우유·단맛을 더하거나 재료를 늘려 묽히기</li></ul>
+<h2 id="s7">다른 요리에 옮기는 법과 한계</h2><p>응용 첫째, 떡볶이가 매우면 물을 더 마시기보다 치즈를 섞거나 우유를 곁들인다. 둘째, 케일이나 치커리 샐러드가 쓰면 기름만 붓지 말고 소금과 꿀을 조금 넣은 소스로 버무린다. 셋째, 고추기름은 캡사이신이 기름에 녹는 성질을 쓴 양념이라 국물 전체에 매운맛과 향을 퍼뜨리기 좋다. 셋 다 원리에서 끌어낸 것이며 요리마다 시험한 결과는 아니다.</p><p>처음 보는 요리 앞에서는 이렇게 묻는다. 매운 재료가 고추 쪽인가 겨자 쪽인가, 매운 성분이 녹아들 지방이 있는가, 쓴맛은 재료 본래의 것인가 탄 것인가. 이 원리로 안 되는 경우는 탄 냄비다. 소금과 설탕을 더해도 탄 냄새와 탄 부분은 남으니, 타지 않은 윗부분만 옮기거나 다시 만든다. 다음 회는 굽고 볶는 갈색 맛, 타기 직전까지의 구운 향을 얻는 원리다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>두유도 매운맛을 가라앉히나?</h3><p>그렇다. 펜실베이니아주립대가 소개한 연구진의 다른 실험에서 두유도 물보다 나았고, 단백질이 많은 두유가 더 잘 들었다. 콩 알레르기가 있으면 피한다.</p><h3>고추씨를 빼면 안 매워지나?</h3><p>씨보다 흰 속(태좌)이 더 중요하다. 콜로라도주립대 자료는 캡사이신이 태좌 쪽에서 만들어지고 씨는 일부를 흡수한다고 설명한다. 씨를 뺄 때 흰 속을 함께 긁어내야 한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>즐겨 먹는 매운 음식에는 매운 성분을 붙들 지방이나 단맛이 얼마나 들어 있는가.</li><li>쌈을 쌀 때 쓴 잎과 순한 잎을 바꾸면 쌈장의 양은 어떻게 달라지는가.</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=6620146" rel="nofollow">Nolden·Lenart·Hayes, 『생리학과 행동』(미국 국립의학도서관 PMC 전문), 「Putting out the fire - Efficacy of common beverages in reducing oral burn from capsaicin」, 2019-05-21</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36510373+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Farah·Hayes·Coupland, 『식품과학 저널』(Europe PMC 초록), 「The effect of dairy proteins on the oral burn of capsaicin」, 2022-12-12</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A38955775+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Gaiser·Hayes, 『식품과학 저널』(Europe PMC 초록), 「Fat, protein, and temperature each contribute to reductions in capsaicin oral burn」, 2024-07-02</a></li><li><a href="https://www.psu.edu/news/research/story/proteins-milk-not-just-fat-may-help-reduce-oral-burn-spicy-food" rel="nofollow">펜실베이니아주립대, 「Proteins in milk — not just fat — may help reduce oral burn from spicy food」, 2024-01-31</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A35912025+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Puengsurin 외, 『임상·실험 치의학 저널』(Europe PMC 초록), 「Sucrose alleviates capsaicin-induced tongue burning: An in vivo study」, 2022-07</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A9349813+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Caterina 외, 『네이처』(Europe PMC 초록), 「The capsaicin receptor: a heat-activated ion channel in the pain pathway」, 1997-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A14712238+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Jordt 외, 『네이처』(Europe PMC 초록), 「Mustard oils and cannabinoids excite sensory nerve fibres through the TRP channel ANKTM1」, 2004-01</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/2021/press-release/" rel="nofollow">노벨위원회, 「Press release: The Nobel Prize in Physiology or Medicine 2021」, 2021-10-04</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30187752+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Ammari·Schroen, 『농업·식품화학 저널』(Europe PMC 초록), 「Flavor Retention and Release from Beverages: A Kinetic and Thermodynamic Perspective」, 2018-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A10552495+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Brauss 외, 『농업·식품화학 저널』(Europe PMC 초록), 「Altering the fat content affects flavor release in a model yogurt system」, 1999-05</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A20022913+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Meyerhof 외, 『케미컬 센시스』(Europe PMC 초록), 「The molecular receptive ranges of human TAS2R bitter taste receptors」, 2010-02</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A8788095+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Breslin·Beauchamp, 『케미컬 센시스』(Europe PMC 초록), 「Suppression of bitterness by sodium: variation among bitter taste stimuli」, 1995-12</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23682306+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Sharafi·Hayes·Duffy, 『케모센서리 퍼셉션』(Europe PMC 초록), 「Masking Vegetable Bitterness to Improve Palatability Depends on Vegetable Type and Taste Phenotype」, 2013-03</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23058798+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Peyrot des Gachons 외, 『커런트 바이올로지』(Europe PMC 초록), 「Opponency of astringent and fat sensations」, 2012-10</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A43235082+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Moon 외, 『BMC 식물생물학』(Europe PMC 초록), 「Meta-analysis of year-wise GWAS and genomic prediction provide insights into bitterness-related metabolite variation in lettuce」, 2026-08-26</a></li><li><a href="https://rda.go.kr/board/board.do?mode=view&amp;prgId=day_farmlcltinfoEntry&amp;dataNo=100000757624" rel="nofollow">농촌진흥청(전남농업기술원 소식), 「전남농기원, 토종상추 '흑하랑' 통상실시」, 2019-08-12</a></li><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=148718009" rel="nofollow">정책브리핑(농촌진흥청 브리핑), 「골라 먹는 매운맛, 한 번 보실래요?」, 2011-09-07</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148895625" rel="nofollow">정책브리핑(식품의약품안전처), 「튀김을 건강하게 먹을 수 있는 방법은?」, 2021-11-19</a></li><li><a href="https://nchfp.uga.edu/how/can/how-do-i-can-vegetables/peppers/" rel="nofollow">미국 국립가정식품보존센터(조지아대), 「Peppers」, 2026-12-30</a></li><li><a href="https://www.chhs.colostate.edu/fsi/food-articles/produce/jalapeno-peppers/" rel="nofollow">콜로라도주립대 식품안전 정보, 「Jalapeño Peppers」, 2026-12-30</a></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=156389449&amp;bylClsCd=110201" rel="nofollow">국가법령정보센터, 「식품 등의 표시·광고에 관한 법률 시행규칙 [별표 2] 소비자 안전을 위한 표시사항」, 2024-12-30</a></li></ul>
+<p class="src">최종 확인 2026-12-30. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#맛의원리 #매운맛 #캡사이신 #우유 #쓴맛 #쌈채소 #지방 #요리기초</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201&amp;text=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201&amp;title=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC&amp;body=%E2%91%A5%20%EB%A7%A4%EC%9A%B4%EB%A7%9B%EC%9D%80%20%ED%86%B5%EC%A6%9D%20%EC%8B%A0%ED%98%B8%2C%20%EC%9A%B0%EC%9C%A0%EA%B0%80%20%EB%AC%BC%EB%B3%B4%EB%8B%A4%20%EC%9E%98%20%EC%8B%9D%ED%98%80%E2%80%A6%EC%A7%80%EB%B0%A9%20%EC%97%86%EC%96%B4%EB%8F%84%20%ED%9A%A8%EA%B3%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-8e185201">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261229-2d4703c1" rel="prev">← ⑤ 다시마에 말린 생선 만나면 감칠맛 훌쩍…MSG 글루탐산은 </a><span></span></div><aside class="series-box"><strong><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a></strong> 전체 30편 중 6편<ol class="eps" start="4"><li><a href="/posts/2026/20261228-eee5e50c">4편 · ④ 옅은 신맛, 짠맛 감지 도와…회에 뿌린 레몬·식초는 살균 아냐</a></li><li><a href="/posts/2026/20261229-2d4703c1">5편 · ⑤ 다시마에 말린 생선 만나면 감칠맛 훌쩍…MSG 글루탐산은 천연과 같아</a></li><li><strong><a href="/posts/2026/20261230-8e185201">6편 · ⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/맛의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261226-735345d9"><img src="/img/735345d9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 혀 지도는 오해, 맛은 혀·코·입안의 합…간 맞추는 손잡이 열 개<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261227-bfe3ed53"><img src="/img/bfe3ed53/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 설탕, 신맛·매운맛 누그러뜨려…&#x27;설탕 먼저&#x27;는 근거 부족<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-3c2f81bb"><img src="/img/3c2f81bb/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 얼룩은 여섯 갈래, 지우는 힘은 넷…기름 먼저 풀고 색은 나중에<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261229-f8c4977c"><img src="/img/f8c4977c/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑤ 핏자국은 뜨거운 물에 굳어…찬물 헹군 뒤 미지근한 효소 담금<span class="rc">생활정보·비교순위 · 2026-12-29</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
