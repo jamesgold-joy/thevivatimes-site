@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>만성질환 진료비 97조 원… 질병청 새 통계로 본 혈압·혈당·콜레스테롤 관리 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261230-d74cd712">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261230-d74cd712">
+<meta property="og:title" content="만성질환 진료비 97조 원… 질병청 새 통계로 본 혈압·혈당·콜레스테롤 관리">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="질병관리청이 2026년 12월 29일 낸 「2026 만성질환 현황과 이슈」를 보면 2025년 만성질환 건강보험 진료비는 97조 3천억 원이다. 고혈압과 당뇨병의 관리 지표는 10년 전쯤보다 나아졌지만, 고콜레스테롤혈증과 비만은 늘었고 당뇨병 환자의 혈당 조절률은 39.">
+<meta property="og:description" content="질병관리청이 2026년 12월 29일 낸 「2026 만성질환 현황과 이슈」를 보면 2025년 만성질환 건강보험 진료비는 97조 3천억 원이다. 고혈압과 당뇨병의 관리 지표는 10년 전쯤보다 나아졌지만, 고콜레스테롤혈증과 비만은 늘었고 당뇨병 환자의 혈당 조절률은 39.">
+<meta property="og:image" content="https://thevivatimes.com/img/d74cd712/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/d74cd712/photo.jpg">
+<meta name="twitter:title" content="만성질환 진료비 97조 원… 질병청 새 통계로 본 혈압·혈당·콜레스테롤 관리">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "만성질환 진료비 97조 원… 질병청 새 통계로 본 혈압·혈당·콜레스테롤 관리", "description": "질병관리청이 2026년 12월 29일 낸 「2026 만성질환 현황과 이슈」를 보면 2025년 만성질환 건강보험 진료비는 97조 3천억 원이다. 고혈압과 당뇨병의 관리 지표는 10년 전쯤보다 나아졌지만, 고콜레스테롤혈증과 비만은 늘었고 당뇨병 환자의 혈당 조절률은 39.", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261230-d74cd712"}, "url": "https://thevivatimes.com/posts/2026/20261230-d74cd712", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 3645, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/d74cd712/photo.jpg", "width": 1200, "height": 758}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "만성질환 진료비 97조 원… 질병청 새 통계로 본 혈압·혈당·콜레스테롤 관리", "item": "https://thevivatimes.com/posts/2026/20261230-d74cd712"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › 만성질환 진료비 97조 원… 질병청 새 통계로 본 혈압·혈당·콜레스테롤 관리</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261230-d74cd712</p><h1>만성질환 진료비 97조 원… 질병청 새 통계로 본 혈압·혈당·콜레스테롤 관리</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 30일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712&amp;text=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712&amp;title=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC&amp;body=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="집에서 쓰는 위팔 자동 혈압계" height="758" src="/img/d74cd712/photo.jpg" width="1200"/><figcaption>집에서 쓰는 위팔 자동 혈압계<br/>사진: Jacek Halicki · <a href="https://commons.wikimedia.org/wiki/File:2020_Sfigmomanometr_elektroniczny.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">질병관리청이 2026년 12월 29일 낸 「2026 만성질환 현황과 이슈」를 보면 2025년 만성질환 건강보험 진료비는 97조 3천억 원이다. 고혈압과 당뇨병의 관리 지표는 10년 전쯤보다 나아졌지만, 고콜레스테롤혈증과 비만은 늘었고 당뇨병 환자의 혈당 조절률은 39.6%에 그친다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새 통계는 무엇을 보여 주나</a></li><li><a href="#s2">유병률과 조절률은 어떻게 다른가</a></li><li><a href="#s3">지난 10년 사이 무엇이 달라졌나</a></li><li><a href="#s4">다른 나라와 견주면 어디쯤인가</a></li><li><a href="#s5">내 검진 결과는 어떻게 읽어야 하나</a></li><li><a href="#s6">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2025년 만성질환 진료비는 97조 3천억 원으로 전체 건강보험 진료비(한방 제외)의 81.1%다.</li><li>고혈압 유병자의 조절률은 2013~2015년 45.1%에서 2022~2024년 58.8%로 올랐다.</li><li>당뇨병 유병자의 혈당 조절률은 2022~2024년 39.6%다.</li><li>고콜레스테롤혈증 유병률은 2016년 16.7%에서 2025년 24.5%로 늘었다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>유병률</b>: 정해진 시점에 조사 대상 가운데 그 병을 가진 사람이 차지하는 비율이다.</li><li><b>조절률</b>: 병이 있는 사람 가운데 검사 수치가 정해진 기준 안에 든 사람의 비율이다.</li><li><b>당화혈색소</b>: 적혈구 속 혈색소에 포도당이 붙은 비율로, 지난 몇 달의 평균 혈당을 보여 주는 값이다.</li></ul></div>
+<h2 id="s1">새 통계는 무엇을 보여 주나</h2><p>만성질환은 고혈압·당뇨병·암처럼 오래 이어지는 병이다. 질병청은 2015년부터 국내외 기관의 통계를 모은 이 자료를 내 왔다. 이번 자료의 만성질환 진료비는 비감염성 질환(사람 사이에 옮지 않고 오래가는 병)을 기준으로 센 값이다.</p><p>2025년 이런 병으로 숨진 사람은 286,867명으로 전체 사망의 79.0%였다. 진료비 가운데 순환계통 질환이 15조 3천억 원으로 암(12조 1천억 원)보다 많았다. 65세 이상의 1인당 진료비는 576만 원으로 전체 평균 242만 원의 2.4배였다(한방 포함).</p>
+<h2 id="s2">유병률과 조절률은 어떻게 다른가</h2><p>유병률은 병을 가진 사람이 얼마나 많은지를, 인지율·치료율·조절률은 그 사람들이 얼마나 관리받는지를 말한다. 인지율은 의사 진단을 받은 비율, 치료율은 약을 쓰는 비율, 조절률은 수치가 기준 아래인 비율이다.</p><p>통계의 기준도 알아야 한다. 고혈압은 혈압 140/90mmHg 이상이거나 혈압약을 먹는 경우다. 당뇨병은 공복혈당 126mg/dL 이상, 당화혈색소 6.5% 이상, 의사 진단, 약·인슐린 사용 가운데 하나라도 해당하면 들어간다. 고콜레스테롤혈증은 총콜레스테롤 240mg/dL 이상이거나 콜레스테롤약을 먹는 경우다.</p>
+<h2 id="s3">지난 10년 사이 무엇이 달라졌나</h2><p>진료비는 2023년 86조 원, 2024년 90.1조 원, 2025년 97.3조 원으로 늘었다. 관리 지표는 2013~2015년과 2022~2024년을 견준다. 고혈압 인지율은 66.0%에서 76.9%, 치료율은 62.1%에서 74.0%, 조절률은 45.1%에서 58.8%로 올랐다. 당뇨병도 인지율 60.5%에서 77.3%, 치료율 54.1%에서 73.3%, 조절률 23.1%에서 39.6%로 나아졌다.</p><p>병을 가진 비율은 흐름이 갈린다. 2016년과 2025년을 견주면 고혈압은 23.3%에서 23.2%로 거의 같고, 당뇨병은 9.7%에서 10.3%로 조금 늘었다. 고콜레스테롤혈증은 16.7%에서 24.5%, 비만은 34.8%에서 39.5%로 뚜렷하게 늘었다.</p>
+<h2 id="s4">다른 나라와 견주면 어디쯤인가</h2><p>세계 고혈압 연구 협력체(NCD-RisC)는 1,201개 인구 조사, 1억 400만 명의 자료를 묶어 2021년 학술지 랜싯에 발표했다. 30~79세를 분석한 이 대규모 연구에서 2019년 한국·캐나다·아이슬란드는 치료율 70% 이상, 조절률 50% 이상으로 가장 높은 편이었다.</p><p>세계보건기구(WHO)의 나라별 자료도 같은 그림이다. 아래 표에서 한국의 조절률은 일본·미국보다 높고 캐나다보다 낮다. 나이 구성을 맞춘 2019년 30~79세 값이어서, 19세 이상을 조사한 질병청의 58.8%와 바로 견줄 수는 없다.</p>
+<h3>고혈압 관리 국제 비교(WHO, 2019년, 30~79세, 연령표준화)</h3><table><tr><th>나라</th><th>유병률</th><th>진단율</th><th>치료율</th><th>조절률</th></tr><tr><td>한국</td><td>27%</td><td>71%</td><td>71%</td><td>53%</td></tr><tr><td>일본</td><td>31%</td><td>67%</td><td>48%</td><td>26%</td></tr><tr><td>미국</td><td>32%</td><td>80%</td><td>70%</td><td>48%</td></tr><tr><td>캐나다</td><td>22%</td><td>78%</td><td>73%</td><td>61%</td></tr></table>
+<h2 id="s5">내 검진 결과는 어떻게 읽어야 하나</h2><p>통계의 진단 기준과 개인의 치료 목표는 다를 수 있다. 질병청 국가건강정보포털은 대부분의 고혈압 환자가 140/90mmHg 미만을 기본 목표로 하며, 당뇨병 같은 고위험 환자는 더 낮게 잡을 수 있다고 설명한다. 한국지질·동맥경화학회 진료지침은 LDL 콜레스테롤(이른바 '나쁜 콜레스테롤') 목표치를 심혈관질환 위험도에 따라 다르게 둔다. 총콜레스테롤 240 아래라고 누구에게나 충분한 것은 아니다. 다음을 적어 두고 의료진에게 물어볼 수 있다.</p>
+<ul><li>최근 잰 혈압과 잰 곳(집·병원)</li><li>공복혈당과 당화혈색소, 검사 날짜</li><li>LDL 콜레스테롤 값과 내 위험군의 목표치</li><li>먹는 약과 빠뜨린 날</li><li>흡연·음주·운동·식사에서 먼저 바꿀 한 가지</li></ul>
+<h2 id="s6">앞으로 무엇을 지켜봐야 하나</h2><p>위험 요인은 엇갈린다. 고위험음주율은 2024년 13.6%에서 2025년 12.6%로 내렸지만 담배제품 사용률은 21.8%에서 22.8%로 올랐다. 유산소 신체활동 실천율은 2022년 53.1%에서 2025년 49.5%로 줄었고, 과일·채소를 하루 500g 이상 먹는 비율은 2016년 33.1%에서 2025년 20.6%로 떨어졌다. 65세 이상 인구는 2025년 20.3%에서 2036년 30%를 넘을 전망이다.</p><p>다음 해 자료가 나오면 세 가지를 차례로 보면 된다. 병이 있는 사람이 늘었는가, 그중 진단과 치료를 받는 비율이 올랐는가, 치료 뒤 수치가 잡혔는가다. 콜레스테롤은 치료받는 사람의 조절률이 89.9%인데 유병자 전체는 58.9%다. 검사로 알고 치료를 이어 가는지가 갈림길이다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>진료비 97조 원은 모든 병원비를 합한 것인가?</h3><p>아니다. 비감염성 질환의 건강보험 진료비이며 한방 진료비를 뺀 값이다. 감염병이나 손상 진료비도 들어 있지 않다.</p><h3>혈압약을 먹어 수치가 정상이면 고혈압 통계에서 빠지나?</h3><p>빠지지 않는다. 혈압이 140/90mmHg 아래여도 혈압약을 먹으면 유병자로 세고, 그 가운데 조절된 사람으로 잡는다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 혈압·혈당·LDL 콜레스테롤 값과 목표치를 알고 있는가?</li><li>치료를 시작한 뒤 수치를 다시 확인한 것은 언제인가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.korea.kr/common/download.do?fileId=198619824&amp;tblKey=GMN" rel="nofollow">질병관리청 보도자료, 「「2026 만성질환 현황과 이슈」 발간」, 2026-12-29</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=34450083&amp;rettype=abstract&amp;retmode=text" rel="nofollow">랜싯(PubMed 초록), 「Worldwide trends in hypertension prevalence and progress in treatment and control from 1990 to 2019 (NCD-RisC)」, 2021-09-11</a></li><li><a href="https://cdn.who.int/media/docs/default-source/country-profiles/hypertension/hypertension-2023/hypertension_kor_2023.pdf" rel="nofollow">세계보건기구(WHO), 「Hypertension profile 2023: Republic of Korea」, 2023-10-02</a></li><li><a href="https://cdn.who.int/media/docs/default-source/country-profiles/hypertension/hypertension-2023/hypertension_jpn_2023.pdf" rel="nofollow">세계보건기구(WHO), 「Hypertension profile 2023: Japan」, 2023-10-02</a></li><li><a href="https://cdn.who.int/media/docs/default-source/country-profiles/hypertension/hypertension-2023/hypertension_usa_2023.pdf" rel="nofollow">세계보건기구(WHO), 「Hypertension profile 2023: United States of America」, 2023-10-02</a></li><li><a href="https://cdn.who.int/media/docs/default-source/country-profiles/hypertension/hypertension-2023/hypertension_can_2023.pdf" rel="nofollow">세계보건기구(WHO), 「Hypertension profile 2023: Canada」, 2023-10-02</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" rel="nofollow">질병관리청 국가건강정보포털, 「고혈압」, 2026-12-30</a></li><li><a href="https://www.lipid.or.kr/uploaded/board/guideline/_50e8f3527d0798a82a29b8ef6c363cce2.pdf" rel="nofollow">한국지질·동맥경화학회, 「이상지질혈증 진료지침 5판 요약」, 2022-10-26</a></li></ul>
+<p class="src">최종 확인 2026-12-30. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#만성질환 #고혈압 #당뇨병 #콜레스테롤 #질병관리청 #건강검진</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712&amp;text=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712&amp;title=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC&amp;body=%EB%A7%8C%EC%84%B1%EC%A7%88%ED%99%98%20%EC%A7%84%EB%A3%8C%EB%B9%84%2097%EC%A1%B0%20%EC%9B%90%E2%80%A6%20%EC%A7%88%EB%B3%91%EC%B2%AD%20%EC%83%88%20%ED%86%B5%EA%B3%84%EB%A1%9C%20%EB%B3%B8%20%ED%98%88%EC%95%95%C2%B7%ED%98%88%EB%8B%B9%C2%B7%EC%BD%9C%EB%A0%88%EC%8A%A4%ED%85%8C%EB%A1%A4%20%EA%B4%80%EB%A6%AC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261230-d74cd712">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261225-98ac3d84"><img src="/img/98ac3d84/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 혈압약 시험 34만 명 분석… 5mmHg 낮추면 심혈관 사건 약 10% 감소<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261228-7e4c5a65"><img src="/img/7e4c5a65/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">2024년 신규 암환자 28만 명, 5년 생존율 74%… 우리 동네·내 나이에 많은 암<span class="rc">건강과 의학 · 2026-12-28</span></span></a></li><li><a href="/posts/2026/20261218-675382ac"><img src="/img/675382ac/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 콜레스테롤, 달걀보다 LDL 숫자…낮출수록 좋다는 증거와 2026년 새 지침<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20261221-4e05522f"><img src="/img/4e05522f/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 고혈압, 증상 없어도 혈관은 상해…수축기 5mmHg 낮추면 심혈관 사건 약 10% <span class="rc">건강과 의학 · 2026-12-21</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
