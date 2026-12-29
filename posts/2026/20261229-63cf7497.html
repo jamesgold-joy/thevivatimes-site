@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261229-63cf7497">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261229-63cf7497">
+<meta property="og:title" content="⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="문 경첩의 삐걱 소리는 두 면이 붙었다 미끄러지기를 되풀이하며 떠는 데서 난다. 먼저 때와 녹을 닦고, 자리에 맞는 윤활제를 마찰하는 틈에만 조금 넣는다. 스프레이는 불 가까이에서 뿌리지 않고, 전기 부품·가스 밸브·브레이크와 바닥에는 묻히지 않는다. 이 글의 핵심 한">
+<meta property="og:description" content="문 경첩의 삐걱 소리는 두 면이 붙었다 미끄러지기를 되풀이하며 떠는 데서 난다. 먼저 때와 녹을 닦고, 자리에 맞는 윤활제를 마찰하는 틈에만 조금 넣는다. 스프레이는 불 가까이에서 뿌리지 않고, 전기 부품·가스 밸브·브레이크와 바닥에는 묻히지 않는다. 이 글의 핵심 한">
+<meta property="og:image" content="https://thevivatimes.com/img/63cf7497/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/63cf7497/01.jpg">
+<meta name="twitter:title" content="⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T10:40:10+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈", "description": "문 경첩의 삐걱 소리는 두 면이 붙었다 미끄러지기를 되풀이하며 떠는 데서 난다. 먼저 때와 녹을 닦고, 자리에 맞는 윤활제를 마찰하는 틈에만 조금 넣는다. 스프레이는 불 가까이에서 뿌리지 않고, 전기 부품·가스 밸브·브레이크와 바닥에는 묻히지 않는다. 이 글의 핵심 한", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T10:40:10+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261229-63cf7497"}, "url": "https://thevivatimes.com/posts/2026/20261229-63cf7497", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 6869, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/63cf7497/01.jpg", "width": 1200, "height": 901}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "집수리의 원리: 내 손으로 고치는 집", "url": "https://thevivatimes.com/series/집수리의-원리/"}, "position": 5}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "집수리의 원리: 내 손으로 고치는 집", "item": "https://thevivatimes.com/series/집수리의-원리/"}, {"@type": "ListItem", "position": 4, "name": "⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈", "item": "https://thevivatimes.com/posts/2026/20261229-63cf7497"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> › ⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261229-63cf7497</p><p class="series"><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> · 5편 / 전체 30편</p><h1>⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 29일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497&amp;text=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497&amp;title=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88&amp;body=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">문 경첩의 삐걱 소리는 두 면이 붙었다 미끄러지기를 되풀이하며 떠는 데서 난다. 먼저 때와 녹을 닦고, 자리에 맞는 윤활제를 마찰하는 틈에만 조금 넣는다. 스프레이는 불 가까이에서 뿌리지 않고, 전기 부품·가스 밸브·브레이크와 바닥에는 묻히지 않는다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">문은 왜 삐걱거리고, 기름만 치면 될까</a></li><li><a href="#s2">삐걱 소리와 녹은 어떻게 생기나</a></li><li><a href="#s3">윤활제 다섯 가지와 침투·방청제, 어디에 쓰나</a></li><li><a href="#s4">마찰을 과학으로 읽기까지</a></li><li><a href="#s5">속설 둘과, 기름걸레가 위험한 까닭</a></li><li><a href="#s6">닦고, 조금 넣고, 움직여 보기</a></li><li><a href="#s7">처음 보는 뻑뻑함에는 무엇을 물을까</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 때와 녹을 먼저 걷고, 마찰하는 틈에만 자리에 맞는 윤활제를 조금 넣고, 금속에는 물기를 남기지 않는다.</li><li>분사형 윤활제는 가스가 불에 탈 수 있어 환기하고 화기를 멀리한다.</li><li>기름 묻은 걸레는 뚜껑 있는 불연성 용기에 담는다.</li><li>흑연은 습기가 있어야 매끄럽고, 젖은 금속에서는 부식을 부를 수 있다.</li><li>녹 제거용 산과 락스는 섞지 않는다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>붙었다 미끄러지기</b>: 맞닿은 두 면이 잠깐 걸렸다가 툭 풀려 미끄러지는 일이 되풀이되는 현상이다.</li><li><b>그리스</b>: 기름에 되직하게 만드는 재료(증주제)를 섞어 흘러내리지 않게 한 윤활제다.</li><li><b>건성유</b>: 아마씨 기름처럼 공기 속에서 산화하며 굳는 기름이다.</li><li><b>갈바닉 부식</b>: 서로 다른 두 재료가 습기 속에서 맞닿을 때 한쪽이 빨리 삭는 현상이다.</li></ul></div>
+<figure><img alt="⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈" height="901" loading="lazy" src="/img/63cf7497/01.jpg" width="1200"/><figcaption>흰 문과 나무 틀을 잇는 금속 경첩 (Santeri Viinamäki 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">문은 왜 삐걱거리고, 기름만 치면 될까</h2><p>밤에 여닫는 방문이 끼익 운다. 1편의 지도에서 이 회는 ‘닳음’과 ‘굳음과 녹’을 다루는 자리이고, 쓰는 손은 ‘청소’와 ‘윤활’이다. 결론은 닦고, 맞는 것을 조금 넣고, 물기를 막는 것이다.</p><p>마찰은 소리에서 끝나지 않는다. 이스라엘 바이츠만연구소 연구진은 2015년 학술지 ‘미국국립과학원회보(PNAS)’ 논문에서 선진국이 마찰과 마모로 치르는 비용을 국민총생산의 4~6%로 소개했다.</p><p>뿌리기 전에 지킬 것이 있다. 미국 뉴욕 할렘병원 의료진의 2017년 보고에 따르면 분사 용기 대부분은 내용물을 밀어내는 가스로 부탄·프로판 따위를 써 뿜은 것에 불이 붙을 수 있다. 창문을 열고, 가스레인지와 난로를 끄고 쓴다.</p><p>뿌리지 않을 곳도 정해 둔다. 콘센트·스위치·전동기 속 같은 전기 부품, 가스 밸브와 배관, 자전거 브레이크가 닿는 면이다. 전기 부품에서는 불꽃이 튈 수 있고, 가스는 손대지 않는 선이며, 브레이크는 마찰로 서기 때문이다. 원리에서 끌어낸 판단이다. 바닥에 떨어진 기름은 미끄러우니 바로 닦는다. 캐나다 산업보건안전센터(CCOHS)도 흘린 것은 즉시 치우라고 안내한다. 녹 제거용 산은 락스와 섞지 않고, 기름 밴 걸레는 뭉쳐 두지 않는다.</p>
+<h2 id="s2">삐걱 소리와 녹은 어떻게 생기나</h2><p>맞닿은 두 면이 움직일 때 잠깐 걸렸다가 툭 풀려 미끄러지고, 다시 걸린다. 이 떨림이 소리가 된다. 앞의 바이츠만연구소 논문은 경첩의 삐걱거림을 그 보기로 들며, 윤활제를 넣어도 이 현상이 이어질 수 있고 원인이 다 밝혀지지 않았다고 적었다.</p><p>윤활제는 두 면 사이에 막을 만들어 긁힘을 줄인다. 기름은 틈에 잘 흘러들지만 흘러내리기도 쉽다. 그리스는 되직해서 자리에 머문다.</p><p>녹은 금속이 산소, 물기와 반응해 삭는 일이다. 미국 항공우주국(NASA) 케네디우주센터는 부식 반응의 90% 넘게 산소가 관여한다고 설명한다. NASA의 1990년 볼트 설계 편람은 나사산에 바르는 기름과 그리스가 윤활과 부식 방지에 모두 좋다고 적었다.</p>
+<h2 id="s3">윤활제 다섯 가지와 침투·방청제, 어디에 쓰나</h2><p>원리로 보면 기름은 경첩 핀처럼 좁은 틈에 쓰고, 넘친 것은 닦는다. 그리스는 서랍 레일의 구슬이나 톱니처럼 오래 머물러야 하는 곳에 맞다. 2020년 학술지 ‘머티리얼스’의 밀봉용 그리스 연구도 그리스를 바탕 기름과 증주제 따위를 섞은 재료로 설명한다.</p><p>실리콘 스프레이의 바탕인 실리콘은 2023년 학술지 ‘폴리머스’ 종설에 따르면 물을 밀어내고 열과 날씨에 강한 고분자다. 고무와 플라스틱에 흔히 권해지지만, 제품마다 섞인 용제가 달라 표시에 그 재질이 있는지 본다. 천연고무는 기름에 견디는 쓰임에 한계가 있다고 태국 연구진이 2022년 논문에 적었으니, 고무 패킹에는 일반 기름을 바르지 않는 편이 낫다.</p><p>흑연 가루와 건식 윤활제는 축축한 기름막을 남기지 않으려 할 때 고른다. 다만 NASA 편람은 ‘마른’ 흑연도 실은 물이나 기름기가 있어야 윤활제 구실을 하는 고운 탄소 가루라고 설명한다. 건식 제품은 성분이 저마다 달라 표시를 본다.</p><p>침투·방청제는 좁은 틈에 스며 녹 낀 나사를 풀거나 얇은 막으로 녹을 늦추는 용도로 팔린다. 제품 성능을 견준 공공 시험 자료는 이번에 확인하지 못했다. 묽은 막은 오래 버티기 어렵다고 보고, 푼 뒤에는 자리에 맞는 윤활제를 다시 넣는 편이 낫다.</p>
+<h3>자리별로 먼저 볼 것(원리에서 끌어낸 안내)</h3><table><tr><th>자리</th><th>먼저 할 손</th><th>그다음</th></tr><tr><td>문 경첩</td><td>먼지·녹 닦기</td><td>기름 조금</td></tr><tr><td>서랍·창 레일</td><td>가루 빨아내기</td><td>표시 맞는 마른 윤활제·그리스</td></tr><tr><td>고무 패킹</td><td>물걸레</td><td>고무용 표시 제품</td></tr><tr><td>자물쇠</td><td>먼지 빼기</td><td>제조사가 정한 것</td></tr><tr><td>녹 낀 나사</td><td>녹 털기</td><td>침투제, 안 돌면 멈춤</td></tr></table>
+<h2 id="s4">마찰을 과학으로 읽기까지</h2><p>호리와 가토의 2008년 종설에 따르면 고체의 마찰 법칙은 레오나르도 다빈치에 이어 아몽통과 쿨롱이 연구해 1800년 무렵 경험 법칙으로 자리 잡았다. 1886년에는 레이놀즈가 액체 막이 마찰을 줄이는 원리를 수식으로 세웠다. 마찰·마모·윤활을 묶은 ‘트라이볼로지’라는 말은 1966년 영국 정부 보고서에서 처음 쓰였다.</p><p>흑연은 1928년 브래그가 층으로 쌓인 구조를 밝힌 뒤 카드 뭉치처럼 밀려 미끄럽다고 설명됐다. 그런데 1930년대부터 메마른 곳에서 마찰과 마모가 크게 는다는 보고가 나왔고, 1948년 새비지는 흑연이 본래부터 좋은 윤활제는 아니라는 점을 논문으로 보였다.</p>
+<figure><img alt="⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈" height="1200" loading="lazy" src="/img/63cf7497/02.jpg" width="1200"/><figcaption>돌기둥에 박힌 녹슨 경첩 축 (Édouard Hue 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s5">속설 둘과, 기름걸레가 위험한 까닭</h2><p>속설 하나, ‘삐걱 소리는 기름만 치면 없어진다’는 ‘조건부로 맞다’. 마찰을 줄이면 소리가 잦아들 수 있지만 윤활해도 걸림이 남을 수 있다. 녹 가루나 처진 문이 원인이면 청소와 조정이 먼저다.</p><p>속설 둘, ‘흑연 가루는 어디에 써도 탈 없는 윤활제다’는 ‘틀리다’. 독일 카를스루에공대 연구진의 2022년 ‘네이처 커뮤니케이션스’ 논문은 가벼운 하중에서 흑연의 매끄러움이 습도에 달렸다고 정리했다. 미국 연방항공청(FAA) 정비 지침은 흑연을 항공기 어느 부품에도 윤활제로 쓰지 말라고 했다. 흑연이 구조용 금속과 만나면 습기 속에서 갈바닉 부식을 일으키며, 마른 가루로 바를 때 더 그렇다고 했다. 항공기 기준이지만, 젖기 쉬운 금속에는 조심할 근거가 된다.</p><p>아마씨 기름처럼 공기 속에서 굳는 건성유가 밴 걸레는 저절로 뜨거워질 수 있다. 2023년 인터폴 화재 조사 종설이 소개한 실험에서 아마씨유·들기름·홍화씨유는 200℃ 아래에서도 스스로 산화하기 쉬웠고, 65~90℃에서 열을 내기 시작했다. 국내 산업안전 규칙은 사업장에서 기름 묻은 천이나 휴지를 뚜껑 있는 불연성 용기에 담으라고 정한다. 집에서도 뭉쳐 던져두지 않고 뚜껑 있는 금속통에 담는다.</p>
+<h3>윤활·녹 요소 표</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>기름</td><td>좁은 틈에 흘러들어 막을 만듦</td><td>흘러내림, 바닥 미끄럼</td></tr><tr><td>그리스</td><td>자리에 머물며 윤활·녹 늦춤</td><td>좁은 틈에 넣기 어려움</td></tr><tr><td>실리콘 스프레이</td><td>물을 밀어내는 막</td><td>마감·접착면에 묻히지 않기</td></tr><tr><td>흑연 가루</td><td>습기가 있을 때 미끄러움</td><td>젖는 금속·알루미늄 주의</td></tr><tr><td>건식 윤활제</td><td>마른 막을 남기려 할 때</td><td>성분·재질 표시 확인</td></tr><tr><td>침투·방청제</td><td>녹 낀 틈에 스미라고 파는 것</td><td>부러진 것·깊은 녹은 못 고침</td></tr><tr><td>청소</td><td>때와 녹 가루를 걷음</td><td>삭아 없어진 금속은 못 되살림</td></tr></table>
+<figure><img alt="⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈" height="730" loading="lazy" src="/img/63cf7497/03.jpg" width="1200"/><figcaption>머리와 나사산 쪽에 녹이 낀 나사 (Frank C. Müller 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s6">닦고, 조금 넣고, 움직여 보기</h2><p>가벼운 녹은 캐나다 문화재보존연구소(CCI)의 1982년 목제 유물 관리 자료가 방법을 적었다. 아주 고운 강철솜(0000번)에 묽은 윤활유를 적셔 금속만 문지르는 것이다. 같은 자료는 닦거나 마감할 때 아마씨 기름을 섞지 말라고 했다. 끈적하게 남아 먼지를 끌어모아서다. 식용유를 윤활제로 삼지 않는 것은 이 원리에서 끌어낸 판단이다.</p><p>녹 제거제에는 산이 든 것이 있다. 미국 조지아대 안내는 녹 얼룩에 쓰는 옥살산이 독성이 있으니 장갑을 끼라고 한다. 산은 락스와 섞지 않는다. 워싱턴주 보건부는 락스를 산과 섞으면 심하게 다칠 수 있다고 경고한다.</p><p>녹슬어 굳은 나사는 2편에서 미룬 문제다. 흔히 침투제를 묻혀 두었다가 돌린다. CCI는 적당한 힘에 돌지 않는 옛 나사는 머리가 잘 부러지니 그대로 두라고 했다. FAA 지침은 부식으로 굳은 나사를 드릴과 나사 제거기로 빼게 한다.</p><p>자물쇠 구멍에 기름을 넣지 말라는 말은 흔히 전해지지만 이를 시험한 공공 자료는 확인하지 못했다. 좁은 속의 기름이 먼지를 붙들 수 있다는 것은 추론이다. 흑연에도 부식 문제가 있으니 제조사 설명서를 따른다.</p><p>원목 가구 겉면에는 실리콘을 뿌리지 않는다. CCI는 실리콘이 든 광택제가 마감과 섞여 지우지 못하게 될 수 있다고 했다. 4편에서 본 대로 기름이 묻은 면은 접착도 잘 안 된다. 셋집에서 경첩 기름칠 같은 손질은 대개 세입자 몫으로 볼 만하지만, 녹의 원인이 누수라면 대법원 안내처럼 집주인에게 알린다.</p>
+<ul><li>잠그기와 끄기: 전기 근처는 차단기 내리기, 주변의 불 끄기</li><li>가르기: 닳음·녹·때·처짐 가운데 원인 확인</li><li>받침 깔기: 바닥과 둘레에 천이나 신문지</li><li>청소: 먼지·헌 기름·녹 걷고 물기 말리기</li><li>윤활: 재질 표시 확인 뒤 틈에만 조금</li><li>움직이기: 여러 번 여닫아 퍼뜨리고 넘친 것 닦기</li><li>치우기: 기름걸레는 뚜껑 있는 금속통으로</li></ul>
+<h2 id="s7">처음 보는 뻑뻑함에는 무엇을 물을까</h2><p>네 가지를 차례로 묻는다. 무엇이 서로 문지르는가. 그 재료는 금속·고무·플라스틱 가운데 무엇인가. 물이나 먼지가 닿는가. 마찰이 있어야 하는 곳은 아닌가.</p><p>같은 원리로 볼 수 있는 경우가 셋이다. 미닫이창은 레일 청소 뒤 바퀴와 윤활을 본다(10편). 방문 경첩은 소리와 함께 처짐을 살핀다(7편). 베란다의 녹 난 선반 받침은 녹을 걷고 말려 칠로 덮는 것을 먼저 생각한다.</p><p>이 원리로 안 되는 경우는 녹이 깊어 구멍이 났거나 무게를 받치는 금속이 삭은 때다. 난간·걸이 같은 것은 기름칠로 덮지 말고 바꾸거나 전문가를 부른다. 다음 6편은 시작 전에 잠그는 법과 기본 공구다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>삐걱거리는 곳에 일단 침투·방청제를 뿌리면 되나?</h3><p>소리가 잠시 줄 수는 있어도 먼저 원인을 본다. 때와 녹을 닦고, 오래 머물러야 하는 자리에는 그에 맞는 윤활제를 넣는다.</p><h3>가스 밸브가 뻑뻑한데 기름을 쳐도 되나?</h3><p>안 된다. 가스 배관과 밸브는 손대지 않는 선이다. 힘으로 돌리지 말고 도시가스 회사 같은 공급자에게 점검을 맡긴다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집에서 소리 나는 곳은 때, 녹, 처짐 가운데 무엇이 원인일까?</li><li>기름 묻은 걸레와 분사 용기는 지금 불에서 떨어진 곳에 있는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=4466713" rel="nofollow">PNAS (바이츠만연구소), 「On the question of whether lubricants fluidize in stick-slip friction」, 2015-05-26</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=3722018" rel="nofollow">Proc. Japan Academy B (호리·가토 종설), 「Studies on tribology」, 2008-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9550797" rel="nofollow">Nature Communications (카를스루에공대), 「Humidity-dependent lubrication of highly loaded contacts by graphite and a structural transition to turbostratic carbon」, 2022-10-10</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=7040663" rel="nofollow">Materials (중국지질대), 「Comparative Study on Mechanical Properties of Sealing Grease Composed of Different Base Oils for Shield Tunnel」, 2020-02-04</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9959665" rel="nofollow">Polymers (탄성체 종설), 「Research Progress of Elastomer Materials and Application of Elastomers in Drilling Fluid」, 2023-02-12</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9583332" rel="nofollow">ACS Omega (태국 연구진), 「Mechanical and Aging Properties of Hydrogenated Epoxidized Natural Rubber and Its Lifetime Prediction」, 2022-10-05</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9791831" rel="nofollow">Forensic Science International: Synergy, 「Interpol review of fire debris analysis and fire investigation 2019-2022」, 2022-12-16</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=5965334" rel="nofollow">Scars, Burns &amp; Healing (할렘병원), 「Burns from ignited household aerosols in the kitchen: a case series」, 2017-01-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=12195023" rel="nofollow">Materials (영국 브루넬대 종설), 「Towards Reliable Adhesive Bonding」, 2025-06-10</a></li><li><a href="https://ntrs.nasa.gov/api/citations/19900009424/downloads/19900009424.pdf" rel="nofollow">미국 항공우주국(NASA), 「Fastener Design Manual (RP-1228)」, 1990-03-01</a></li><li><a href="https://public.ksc.nasa.gov/corrosion/corrosion-fundamentals/" rel="nofollow">미국 NASA 케네디우주센터, 「Corrosion Fundamentals」, 2026-12-29</a></li><li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.13-1B_Full.pdf" rel="nofollow">미국 연방항공청(FAA), 「AC 43.13-1B 항공기 검사·수리 지침」, 1998-09-08</a></li><li><a href="https://epe.lac-bac.gc.ca/100/200/301/cci-icc/tb-bt/CH57-3-1-8-1982-eng.pdf?nodisclaimer=1" rel="nofollow">캐나다 문화재보존연구소(CCI), 「Technical Bulletin 8 (목제 유물 관리)」, 1982-01</a></li><li><a href="https://www.ccohs.ca/oshanswers/hsprograms/house.html" rel="nofollow">캐나다 산업보건안전센터(CCOHS), 「Workplace Housekeeping - Basic Guide」, 2018-06-04</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EA%B8%B0%EC%A4%80%EC%97%90+%EA%B4%80%ED%95%9C+%EA%B7%9C%EC%B9%99&amp;mode=2" rel="nofollow">국가법령정보센터, 「산업안전보건기준에 관한 규칙 제238조」, 2025-09-01</a></li><li><a href="https://site.extension.uga.edu/textiles/care/stain-removal/remove-stains-from-iron-rust/" rel="nofollow">미국 조지아대 확장센터, 「Remove Stains from Iron Rust」, 2026-12-29</a></li><li><a href="https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers" rel="nofollow">미국 워싱턴주 보건부, 「Bleach Mixing Dangers」, 2026-12-29</a></li><li><a href="https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=23&amp;seqNum=1737" rel="nofollow">대법원, 「임대차 목적물의 하자, 누가 수선해야 할까?」, 2017-04-13</a></li></ul>
+<p class="src">최종 확인 2026-12-29. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#집수리 #윤활제 #녹제거 #경첩 #그리스 #흑연 #실리콘스프레이 #생활정보</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497&amp;text=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497&amp;title=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88&amp;body=%E2%91%A4%20%EC%82%90%EA%B1%B1%20%EC%86%8C%EB%A6%AC%EB%8A%94%20%EB%B6%99%EC%97%88%EB%8B%A4%20%EB%AF%B8%EB%81%84%EB%9F%AC%EC%A7%80%EB%8A%94%20%EB%96%A8%EB%A6%BC%E2%80%A6%ED%9D%91%EC%97%B0%EB%8F%84%20%EC%8A%B5%EA%B8%B0%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EB%A7%A4%EB%81%88%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261229-63cf7497">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261228-1a514cdd" rel="prev">← ④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 </a><span></span></div><aside class="series-box"><strong><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a></strong> 전체 30편 중 5편<ol class="eps" start="3"><li><a href="/posts/2026/20261227-a0b445e5">3편 · ③ 석고보드 선반은 판보다 뒤 뼈대에…콘크리트는 벌어지는 앵커로</a></li><li><a href="/posts/2026/20261228-1a514cdd">4편 · ④ 접착제는 재료·틈·물·힘 따져 골라…기름때 남으면 잘 안 붙어</a></li><li><strong><a href="/posts/2026/20261229-63cf7497">5편 · ⑤ 삐걱 소리는 붙었다 미끄러지는 떨림…흑연도 습기 있어야 매끈</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/집수리의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-a0b445e5"><img src="/img/a0b445e5/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 석고보드 선반은 판보다 뒤 뼈대에…콘크리트는 벌어지는 앵커로<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261226-625967a0"><img src="/img/625967a0/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 집 고장 여덟 갈래·고치는 손 열 가지…물·전기·가스 잠그고 쉬운 것부터<span class="rc">생활정보·비교순위 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261227-111d6218"><img src="/img/111d6218/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261228-13eb7a72"><img src="/img/13eb7a72/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">④ 남은 색 빼는 표백, 락스는 양모·실크 금지…산 섞이면 염소 가스<span class="rc">생활정보·비교순위 · 2026-12-28</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
