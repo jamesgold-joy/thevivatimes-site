@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261231-66424e81">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261231-66424e81">
+<meta property="og:title" content="바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="호주 퀸즐랜드의 화이트헤븐 비치(Whitehaven Beach)는 흰 모래가 7㎞ 이어지는 국립공원 해변이다. 사진에 나오는 소용돌이 무늬는 북쪽 끝 힐 인렛(Hill Inlet) 전망대에서 보인다. 반나절 유람선은 전망대에 가지 않는 것이 있으니 일정표부터 확인하고,">
+<meta property="og:description" content="호주 퀸즐랜드의 화이트헤븐 비치(Whitehaven Beach)는 흰 모래가 7㎞ 이어지는 국립공원 해변이다. 사진에 나오는 소용돌이 무늬는 북쪽 끝 힐 인렛(Hill Inlet) 전망대에서 보인다. 반나절 유람선은 전망대에 가지 않는 것이 있으니 일정표부터 확인하고,">
+<meta property="og:image" content="https://thevivatimes.com/img/66424e81/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/66424e81/01.jpg">
+<meta name="twitter:title" content="바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경">
+<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T11:58:00+09:00">
+<meta property="article:section" content="여행과 미식">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="여행과 미식 RSS" href="https://thevivatimes.com/travel/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경", "description": "호주 퀸즐랜드의 화이트헤븐 비치(Whitehaven Beach)는 흰 모래가 7㎞ 이어지는 국립공원 해변이다. 사진에 나오는 소용돌이 무늬는 북쪽 끝 힐 인렛(Hill Inlet) 전망대에서 보인다. 반나절 유람선은 전망대에 가지 않는 것이 있으니 일정표부터 확인하고,", "datePublished": "2026-12-31T09:00:00+09:00", "dateModified": "2026-12-31T11:58:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261231-66424e81"}, "url": "https://thevivatimes.com/posts/2026/20261231-66424e81", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "여행과 미식", "wordCount": 4657, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/66424e81/01.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "여행과 미식", "item": "https://thevivatimes.com/travel/"}, {"@type": "ListItem", "position": 3, "name": "바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경", "item": "https://thevivatimes.com/posts/2026/20261231-66424e81"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/" class="on" aria-current="page">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/travel/">여행과 미식</a> › 바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261231-66424e81</p><h1>바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경</h1><p class="meta"><a href="/travel/">여행과 미식</a> · 2026년 12월 31일 · 약 9분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81&amp;text=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81&amp;title=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD&amp;body=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">호주 퀸즐랜드의 화이트헤븐 비치(Whitehaven Beach)는 흰 모래가 7㎞ 이어지는 국립공원 해변이다. 사진에 나오는 소용돌이 무늬는 북쪽 끝 힐 인렛(Hill Inlet) 전망대에서 보인다. 반나절 유람선은 전망대에 가지 않는 것이 있으니 일정표부터 확인하고, 날씨는 비가 적은 8~10월이 좋다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">물감을 푼 듯한 바다, 어디서 보나</a></li><li><a href="#s2">흰 모래와 옥빛 물은 왜 소용돌이로 보일까</a></li><li><a href="#s3">하루를 잘못 센 선장이 붙인 이름</a></li><li><a href="#s4">전망대로 가는 길, 무릎이 불편하다면</a></li><li><a href="#s5">배를 고를 때 물어볼 세 가지</a></li><li><a href="#s6">한국에서 가는 길과 입국 준비</a></li><li><a href="#s7">언제 가고, 무엇을 조심할까</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>소용돌이 무늬를 보려면 해변 북쪽 끝의 힐 인렛 전망대로 가야 한다.</li><li>유람선 회사에 따라 반나절 배는 전망대에 들르지 않는다.</li><li>전망대까지 가는 하루짜리 배는 2027년 1월 1일부터 어른 259호주달러, 약 22만 3,600원부터다.</li><li>한국인은 떠나기 전에 호주 전자여행허가(ETA)를 앱으로 받아야 한다.</li><li>11월부터 5월까지는 독성 해파리 위험이 커서 전신 수영복을 입는다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>힐 인렛</b>: 화이트헤븐 비치 북쪽 끝에서 바닷물이 육지 쪽으로 파고든 물길이다.</li><li><b>전자여행허가(ETA)</b>: 호주에 가기 전에 휴대전화 앱으로 받는 전자 입국 허가다.</li><li><b>이루칸지해파리</b>: 열대 바다에 사는 아주 작은 독성 해파리로, 쏘인 뒤 한참 지나 증상이 나타나기도 한다.</li></ul></div>
+<figure><img alt="바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경" height="800" loading="lazy" src="/img/66424e81/01.jpg" width="1200"/><figcaption>전망대에서 내려다본 힐 인렛의 모래와 바다 (사진 Damien Dempsey, CC BY 2.0)</figcaption></figure>
+<h2 id="s1">물감을 푼 듯한 바다, 어디서 보나</h2><p>화이트헤븐 비치는 호주 동북부 휘트선데이섬(Whitsunday Island)에 있다. 미국 항공우주국(NASA)은 위성사진을 소개하며, 짙은 숲이 덮은 이 섬을 눈부신 흰 모래 해변이 두르고 있고 그 가운데 가장 크고 극적인 곳이 화이트헤븐이라고 적었다.</p><p>사진에 자주 나오는 소용돌이 무늬는 7㎞ 해변의 북쪽 끝, 힐 인렛에서 볼 수 있다. 해변에서 쉬는 유람선 손님은 주로 남쪽 끝에 머문다. 해변에 간다고 무늬까지 저절로 보게 되는 것은 아니다. 두 곳은 해변 길이만큼 떨어져 있다.</p>
+<h2 id="s2">흰 모래와 옥빛 물은 왜 소용돌이로 보일까</h2><p>물이 얕으면 바닥의 흰 모래가 그대로 비쳐 바다가 밝은 옥색으로 보인다. 깊어질수록 모래 빛이 약해지고 파란색이 짙어진다. 나사도 휘트선데이 제도 둘레의 옅은 파란 소용돌이를 모래 바닥이 비치는 물과 얕은 산호초가 섞인 모습이라고 설명한다.</p><p>힐 인렛에서는 드나드는 바닷물이 모래를 밀어 옮긴다. 높게 쌓인 곳은 희게, 파인 곳은 푸르게 보이고 그 경계가 구불구불 이어져 물감을 풀어 놓은 듯한 무늬가 된다. 물 높이가 바뀌면 색도 달라진다. 그래서 아침에 본 풍경과 오후에 본 풍경이 같지 않다.</p>
+<h2 id="s3">하루를 잘못 센 선장이 붙인 이름</h2><p>휘트선데이(Whitsunday)는 부활절 뒤 일곱째 일요일인 성령강림절을 가리킨다. 영국의 제임스 쿡 선장은 1770년 6월 초 이 바다를 지나며, 도착한 날의 이름을 따서 가장 큰 섬을 그렇게 불렀다.</p><p>그런데 날짜 계산이 틀렸다. 쿡의 배 인데버호가 도착한 날은 실제로는 월요일이었다. 잘못이 밝혀진 뒤에도 이름은 바뀌지 않았다.</p><p>쿡보다 훨씬 먼저 이곳에 산 사람들이 있다. 휘트선데이의 원주민 응가로(Ngaro) 사람들이다. 지금 여행자가 힐 인렛 전망대로 오르는 길도 응가로 사람들이 걷던 길을 따라간다.</p>
+<figure><img alt="바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경" height="901" loading="lazy" src="/img/66424e81/02.jpg" width="1200"/><figcaption>힐 인렛 전망대로 이어지는 산길 (사진 Neil Parley, CC BY 3.0)</figcaption></figure>
+<h2 id="s4">전망대로 가는 길, 무릎이 불편하다면</h2><p>하루짜리 유람선을 타면 작은 배로 갈아타고 해변 북쪽으로 간 뒤, 안내인과 함께 짧은 산길을 걸어 전망대에 오른다. 전망대를 본 다음에는 남쪽 끝으로 돌아와 쉬거나 헤엄친다.</p><p>무릎이 불편한 사람은 걷는 거리만 볼 일이 아니다. 큰 배와 작은 배 사이를 오르내려야 하고 산길도 있다. 유람선 회사는 보통 수준의 체력과 민첩함이 필요하다고 안내한다. 여름에는 덥고 습하다는 말도 덧붙인다. 예약하기 전에 자신의 몸 상태를 알리고 탈 수 있는지 물어보는 편이 안전하다.</p>
+<h3>한눈에 보는 화이트헤븐 비치(2026년 12월 31일 확인)</h3><table><tr><th>항목</th><th>내용</th></tr><tr><td>위치</td><td>호주 퀸즐랜드주 휘트선데이섬</td></tr><tr><td>무늬를 보는 곳</td><td>해변 북쪽 끝 힐 인렛 전망대</td></tr><tr><td>배가 떠나는 곳</td><td>에얼리 비치, 데이드림섬, 해밀턴섬</td></tr><tr><td>비가 적은 때</td><td>8~10월</td></tr><tr><td>해파리 조심할 때</td><td>11월~5월</td></tr><tr><td>입국 준비</td><td>전자여행허가(ETA), 앱으로 신청</td></tr></table>
+<h2 id="s5">배를 고를 때 물어볼 세 가지</h2><p>같은 화이트헤븐 유람선이라도 가는 곳이 다르다. 크루즈 휘트선데이스는 자기 회사의 오전 배와 오후 배가 남쪽 끝에만 들르고 힐 인렛 전망대에는 가지 않는다고 밝힌다. 이 회사에서 무늬를 보려면 하루짜리를 골라야 한다. 다른 회사는 일정이 다를 수 있으므로 상품 이름보다 일정표를 본다.</p><p>하루짜리 배는 에얼리 비치(Airlie Beach) 항구에서 아침 7시 15분에 떠나 저녁 6시에 돌아온다. 해밀턴섬에서는 아침 8시 30분에 타고 오후 5시에 내린다. 바비큐 점심과 해파리를 막는 전신 수영복이 값에 들어 있다.</p>
+<ul><li>힐 인렛 전망대에 실제로 올라가는가</li><li>전망대에 닿는 시각에 물 높이는 어떤가</li><li>전신 수영복과 점심이 값에 들어 있는가</li></ul>
+<h3>하루짜리 유람선 요금(크루즈 휘트선데이스, 2026년 12월 31일 확인)</h3><table><tr><th>구분</th><th>지금</th><th>2027년 1월 1일부터</th></tr><tr><td>어른</td><td>255호주달러부터</td><td>259호주달러부터</td></tr><tr><td>경로</td><td>225호주달러부터</td><td>229호주달러부터</td></tr><tr><td>어린이</td><td>129호주달러부터</td><td>135호주달러부터</td></tr></table>
+<h2 id="s6">한국에서 가는 길과 입국 준비</h2><p>가까운 공항은 해밀턴섬에 있다. 제트기가 내리는 활주로가 있어 호주 대도시에서 국내선이 바로 들어간다. 한국에서는 호주 대도시를 거쳐 국내선으로 갈아타고, 섬에서 유람선을 타는 순서로 잡으면 된다. 육지에 묵으려면 에얼리 비치가 출발지다.</p><p>호주는 관광객도 떠나기 전에 입국 허가를 받아야 한다. 주한 호주대사관에 따르면 한국 국민은 관광이나 친지 방문으로 최대 3개월 머물 때 전자여행허가를 신청할 수 있다. 신청은 휴대전화의 호주 ETA 앱으로만 받는다. 이름이나 생년월일을 잘못 적으면 고칠 수 없어 새로 신청해야 하니 여권을 옆에 두고 적는다.</p><p>외교부 여행경보 목록에서 호주에는 12월 31일 현재 경보 단계가 표시돼 있지 않다.</p>
+<figure><img alt="바다에 흰 물감을 푼 듯, 호주 화이트헤븐 비치…배 잘못 고르면 못 보는 비경" height="924" loading="lazy" src="/img/66424e81/03.jpg" width="1200"/><figcaption>화이트헤븐 비치 앞바다에 뜬 배 (사진 Travel &amp; Shit, CC BY-SA 2.0)</figcaption></figure>
+<h2 id="s7">언제 가고, 무엇을 조심할까</h2><p>비를 피하려면 8월부터 10월까지가 좋다. 해밀턴섬 공항의 한 달 비는 이 석 달 동안 평균 24.6~27.6㎜에 그치지만 1월에는 297.6㎜에 이른다. 9월은 낮 최고기온이 평균 25.2도라 걷기에도 알맞다. 한국의 겨울방학에 가면 가장 덥고 비가 많은 때를 만난다.</p><p>물이 맑고 잔잔해 보여도 바다는 바다다. 꼭 1년 전인 2025년 12월 31일 이 해변에서 35세 아일랜드 남성이 물에 빠져 숨진 채 발견됐다고 호주 SBS가 전했다. 혼자 헤엄치지 말고, 일행이 보이는 얕은 곳에 머문다.</p><p>퀸즐랜드주 정부는 11월부터 5월까지 독성 해파리의 위험이 커진다고 알린다. 쏘이면 000번으로 구급차를 부르고, 기다리는 동안 쏘인 곳에 식초를 붓는다. 이루칸지해파리는 20~40분이 지나서야 증상이 나타나기도 하므로 괜찮아 보여도 지켜본다.</p>
+<div class="update"><strong>최근 소식</strong><br/>하루짜리 유람선의 어른 요금은 2027년 1월 1일부터 255호주달러에서 259호주달러로 오른다. 요금은 날짜와 손님 수에 따라 달라지므로 결제 화면의 마지막 금액을 확인한다. 바람이 세거나 물결이 높으면 선장이 다른 해변으로 바꿀 수 있다.</div>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>하루짜리 유람선 어른 요금 원화(유럽중앙은행 12월 30일 환율 1유로=1.6370호주달러=1413.00원): 259 × 1413.00 ÷ 1.6370 = 22만 3,600원</li></ul></div>
+<h2 id="s8">자주 묻는 질문</h2><h3>비가 오면 배가 뜨지 않나요?</h3><p>크루즈 휘트선데이스는 비가 와도 위험하지 않으면 그대로 떠난다고 안내한다. 가벼운 비는 일정에 거의 영향을 주지 않는다. 떠나기 72시간 전에 날씨를 보고, 필요하면 날짜를 바꿀 수 있는지 묻는다.</p><h3>해파리 때문에 여름에는 바다에 못 들어가나요?</h3><p>들어갈 수 있다. 다만 몸을 덮는 얇은 전신 수영복을 입는다. 크루즈 휘트선데이스는 한 해 내내 무료로 빌려준다. 해변에 밀려온 해파리도 쏠 수 있으니 손대지 않는다.</p><h3>어린아이도 함께 갈 수 있나요?</h3><p>어린이 요금이 따로 있다. 그러나 크루즈 휘트선데이스는 이 하루짜리 상품이 길고 활동이 많아 아기에게는 맞지 않는다고 밝힌다. 아기와 함께라면 시간이 짧은 배를 따로 알아본다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 고른 배는 힐 인렛 전망대까지 올라가는가?</li><li>내 여행 날짜는 비가 적은 때인가, 해파리를 조심할 때인가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.0404.go.kr/ntnSafetyInfo/list" rel="nofollow">외교부 해외안전여행, 「국가·지역별 여행경보 목록」, 2026-12-31</a></li><li><a href="https://southkorea.embassy.gov.au/seol/ETA601.html" rel="nofollow">주한 호주대사관, 「Electronic Travel Authority (subclass 601)」, 2026-12-31</a></li><li><a href="https://science.nasa.gov/earth/earth-observatory/whitsunday-islands-queensland-australia-42131/" rel="nofollow">미국 항공우주국(NASA), 「Whitsunday Islands, Queensland, Australia」, 2010-01-02</a></li><li><a href="https://www.bom.gov.au/climate/averages/tables/cw_033106.shtml" rel="nofollow">호주 기상청, 「Climate statistics: Hamilton Island Airport」, 2026-12-26</a></li><li><a href="https://www.qld.gov.au/emergency/safety/recreation/dangerous-marine" rel="nofollow">퀸즐랜드주 정부, 「Dangerous marine life」, 2026-12-31</a></li><li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="nofollow">유럽중앙은행, 「Euro foreign exchange reference rates(12월 30일)」, 2026-12-30</a></li><li><a href="https://www.sbs.com.au/news/article/multiple-drowning-deaths-in-horrendous-start-to-2026/tekt5s0ki" rel="nofollow">호주 SBS, 「Searches called off for missing swimmers after 'absolutely horrendous' start to 2026」, 2026-01-03</a></li><li><a href="https://www.cruisewhitsundays.com/experiences/whitehaven-beach-chill-grill/" rel="nofollow">크루즈 휘트선데이스(유람선 회사), 「Whitehaven Beach &amp; Hill Inlet Chill &amp; Grill」, 2026-12-31</a></li></ul>
+<p class="src">최종 확인 2026-12-31. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#호주여행 #화이트헤븐비치 #힐인렛 #휘트선데이 #퀸즐랜드 #해밀턴섬 #에얼리비치 #비경</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81&amp;text=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81&amp;title=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD&amp;body=%EB%B0%94%EB%8B%A4%EC%97%90%20%ED%9D%B0%20%EB%AC%BC%EA%B0%90%EC%9D%84%20%ED%91%BC%20%EB%93%AF%2C%20%ED%98%B8%EC%A3%BC%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%B8%90%20%EB%B9%84%EC%B9%98%E2%80%A6%EB%B0%B0%20%EC%9E%98%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%A9%B4%20%EB%AA%BB%20%EB%B3%B4%EB%8A%94%20%EB%B9%84%EA%B2%BD%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-66424e81">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261224-50f9ba41"><img src="/img/50f9ba41/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">괴테가 길 돌려 찾아간 가르다 호수, 알프스 산자락서 하늘 나는 30분…4월 하순~10<span class="rc">여행과 미식 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261229-c9227702"><img src="/img/c9227702/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">창끝 같은 흙기둥 숲, 라파스 ‘영혼의 계곡’…버스로 한 시간, 숨 막히는 4,000m<span class="rc">여행과 미식 · 2026-12-29</span></span></a></li><li><a href="/posts/2026/20261223-756279e1"><img src="/img/756279e1/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 태국 한 달, 어디서 지낼까: 병원·날씨·공기로 고르는 다섯 곳<span class="rc">여행과 미식 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261225-7d6cb66e"><img src="/img/7d6cb66e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">태국 은퇴비자 1년 더, 보험 없이 가려면 90일 비자 받아 현지 연장<span class="rc">여행과 미식 · 2026-12-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
