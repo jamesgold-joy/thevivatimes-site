@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261231-a1ab6445">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261231-a1ab6445">
+<meta property="og:title" content="⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="미국 의료인을 길게 추적한 하버드대 연구진의 분석에서, 건강한 생활습관 5가지를 모두 지닌 50세는 하나도 없는 사람보다 남은 수명이 여성 14.0년, 남성 12.2년 길게 추산됐다. 관찰 연구에서 나온 추산이어서 누구에게나 그만큼을 약속하지는 않는다. 「오래, 건강하">
+<meta property="og:description" content="미국 의료인을 길게 추적한 하버드대 연구진의 분석에서, 건강한 생활습관 5가지를 모두 지닌 50세는 하나도 없는 사람보다 남은 수명이 여성 14.0년, 남성 12.2년 길게 추산됐다. 관찰 연구에서 나온 추산이어서 누구에게나 그만큼을 약속하지는 않는다. 「오래, 건강하">
+<meta property="og:image" content="https://thevivatimes.com/img/a1ab6445/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/a1ab6445/01.jpg">
+<meta name="twitter:title" content="⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산">
+<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T11:53:46+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산", "description": "미국 의료인을 길게 추적한 하버드대 연구진의 분석에서, 건강한 생활습관 5가지를 모두 지닌 50세는 하나도 없는 사람보다 남은 수명이 여성 14.0년, 남성 12.2년 길게 추산됐다. 관찰 연구에서 나온 추산이어서 누구에게나 그만큼을 약속하지는 않는다. 「오래, 건강하", "datePublished": "2026-12-31T09:00:00+09:00", "dateModified": "2026-12-31T11:53:46+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261231-a1ab6445"}, "url": "https://thevivatimes.com/posts/2026/20261231-a1ab6445", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 6821, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/a1ab6445/01.jpg", "width": 1200, "height": 904}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "오래 건강하게", "url": "https://thevivatimes.com/series/오래-건강하게/"}, "position": 20}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "오래 건강하게", "item": "https://thevivatimes.com/series/오래-건강하게/"}, {"@type": "ListItem", "position": 4, "name": "⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산", "item": "https://thevivatimes.com/posts/2026/20261231-a1ab6445"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/오래-건강하게/">오래 건강하게</a> › ⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261231-a1ab6445</p><p class="series"><a href="/series/오래-건강하게/">오래 건강하게</a> · 20편 / 전체 20편</p><h1>⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2026년 12월 31일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445&amp;text=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445&amp;title=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0&amp;body=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">미국 의료인을 길게 추적한 하버드대 연구진의 분석에서, 건강한 생활습관 5가지를 모두 지닌 50세는 하나도 없는 사람보다 남은 수명이 여성 14.0년, 남성 12.2년 길게 추산됐다. 관찰 연구에서 나온 추산이어서 누구에게나 그만큼을 약속하지는 않는다. 「오래, 건강하게」 마지막 회는 지금까지 살핀 일을 근거가 단단한 순서로 정리한다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">마지막 회, 무엇부터 해야 하나</a></li><li><a href="#s2">생활습관을 모아 보면 얼마나 차이가 나나</a></li><li><a href="#s3">근거는 어떻게 쌓이고 고쳐졌나</a></li><li><a href="#s4">근거가 가장 단단한 일은 무엇인가</a></li><li><a href="#s5">식사·잠·관계는 어느 자리에 두나</a></li><li><a href="#s6">아직 확인되지 않은 것은 무엇인가</a></li><li><a href="#s7">오늘 무엇을 어떤 순서로 할까</a></li><li><a href="#s8">한국인은 어디가 비어 있나</a></li><li><a href="#s9">앞으로 근거는 어떻게 바뀔까</a></li><li><a href="#s10">자주 묻는 질문</a></li><li><a href="#s11">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>담배를 끊는 일과 높은 혈압을 낮추는 일은 이 연재에서 근거가 가장 단단한 항목이다.</li><li>세계보건기구(WHO) 지침은 성인에게 주 150~300분의 중강도 신체활동과 규칙적인 근력 운동을 권한다.</li><li>잠과 사람 사이의 관계는 사망 위험과 뚜렷이 이어지지만 주로 관찰 연구에서 확인됐다.</li><li>라파마이신처럼 동물 수명을 늘린 방법은 사람의 수명을 늘린다는 것이 확인되지 않았다.</li><li>젊어진다고 파는 영양제는 근거 등급의 맨 아래에 둔다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>기대여명</b>: 어떤 나이의 사람이 앞으로 더 살 것으로 기대되는 평균 햇수다.</li><li><b>건강수명</b>: 기대수명에서 질병이나 부상으로 고통받는 기간을 뺀 햇수다.</li><li><b>무작위 시험</b>: 참가자를 제비뽑기로 나눠 방법의 효과를 비교하는 연구다.</li><li><b>메타분석</b>: 여러 연구의 결과를 한데 모아 다시 계산하는 분석이다.</li><li><b>관찰 연구</b>: 생활에 끼어들지 않고 지켜보며 어떤 습관과 결과가 함께 나타나는지 살피는 연구다.</li></ul></div>
+<figure><img alt="⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산" height="904" loading="lazy" src="/img/a1ab6445/01.jpg" width="1200"/><figcaption>핀란드 헬싱키 발릴라의 산책길에서 지팡이를 짚고 걷는 사람 (Anneli Salo, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s1">마지막 회, 무엇부터 해야 하나</h2><p>국가데이터처의 2025년 생명표에서 한국인의 기대수명은 84.0년으로 전년보다 0.3년 늘었다. 그러나 가장 최근 집계인 2024년 출생아의 건강수명은 65.5년이다. 오래 사는 것과 아프지 않고 사는 것 사이의 간격이 이 연재의 출발점이었다.</p><p>「오래, 건강하게」 마지막 회는 앞에서 다룬 근거를 중심으로 할 일의 순서를 세운다. 이번 회의 근거 등급은 섞여 있다. 금연·혈압·신체활동은 '확립', 관찰 연구에서 확인한 잠·관계와 동물 실험에서 나온 수명 연장법은 '유망', 젊어지는 영양제 같은 것은 '미확인·과장'이다.</p><p>순서를 정하는 잣대는 세 가지다. 사람에게서 확인했는가, 제비뽑기 시험이나 여러 연구를 합친 분석이 있는가, 그리고 결과가 수치 몇 개의 변화가 아니라 병과 죽음까지 이어졌는가이다.</p>
+<h2 id="s2">생활습관을 모아 보면 얼마나 차이가 나나</h2><p>2018년 미국심장협회 학술지 「순환(Circulation)」에 실린 연구는 여성 간호사 7만여 명과 남성 의료 전문직 4만여 명을 최대 34년 추적했다. 연구진은 담배를 피운 적이 없는 것, 체질량지수 18.5~24.9, 하루 30분 이상의 중강도·고강도 활동, 적당한 음주, 식사 질 상위 40%를 다섯 가지 요소로 잡았다.</p><p>다섯 가지를 모두 지닌 사람의 전체 사망 위험은 하나도 없는 사람의 0.26배였다. 2020년 「영국의학저널(BMJ)」의 후속 분석에서는 암·심혈관병·제2형 당뇨병 없이 살 것으로 추산된 기간도 달랐다. 50세 여성은 네다섯 가지를 지닌 쪽이 34.4년, 하나도 없는 쪽이 23.7년이었고, 남성은 31.1년과 23.5년이었다.</p><p>이 다섯 가지에 든 '적당한 음주'는 술을 마시라는 뜻이 아니다. 세계보건기구는 위험이 없는 음주 방식은 없다고 밝힌다. 마시지 않는 사람이 건강을 위해 술을 시작할 이유는 없다. 참가자가 의료인이라는 점과, 건강한 습관을 지닌 사람은 다른 조건도 좋을 수 있다는 점도 감안해야 한다.</p>
+<h2 id="s3">근거는 어떻게 쌓이고 고쳐졌나</h2><p>가장 긴 기록은 담배다. 영국 남자 의사 3만여 명을 1951년부터 2001년까지 추적한 연구에서, 1900~1930년에 태어나 계속 피운 사람은 평생 피우지 않은 사람보다 평균 10년쯤 일찍 숨졌다. 60세에 끊으면 약 3년, 50세에 끊으면 약 6년, 40세에 끊으면 약 9년의 기대여명을 되찾았다.</p><p>담배는 사람에게 제비뽑기로 피우게 할 수 없다. 그래도 긴 추적에서 끊은 나이가 이를수록 되찾는 기간이 길었다.</p><p>거꾸로 근거가 고쳐진 일도 있다. 지중해식 식사를 시험한 스페인의 PREDIMED 연구는 참가자 배정에 문제가 드러나 2013년 논문을 거둬들이고 2018년 다시 분석해 발표했다. 7447명의 결과에서 올리브유나 견과류를 곁들인 쪽의 주요 심혈관 사건 위험은 저지방 식사 쪽의 0.69배, 0.72배였다. 유명한 연구도 다시 검토된다는 점을 보여 준다.</p>
+<h2 id="s4">근거가 가장 단단한 일은 무엇인가</h2><p>첫째는 담배를 피우지 않고, 피운다면 끊는 것이다. 둘째는 혈압·콜레스테롤·혈당을 알고 관리하는 것이다. 2021년 「랜싯」에 실린 분석은 무작위 시험 48개, 34만여 명의 자료를 모았다. 약으로 수축기 혈압을 5mmHg 낮추면 주요 심혈관 사건 위험이 약 10% 줄었다. 이는 심장과 뇌혈관 사건의 결과이며 수명이 몇 년 는다는 뜻은 아니다. 약의 시작과 중단은 의사가 정할 일이다.</p><p>셋째는 움직이는 것이다. 세계보건기구의 2020년 지침은 성인에게 주 150~300분의 중강도 활동, 또는 75~150분의 고강도 활동을 권하고 근력 운동도 규칙적으로 하라고 한다. 조금이라도 움직이는 것이 아예 안 하는 것보다 낫다.</p><p>2009년 「미국의사협회지(JAMA)」의 33개 연구 분석에서는 심폐 체력이 낮은 사람의 사망 위험이 높은 사람의 1.70배였다. 다만 관찰 연구여서 체력을 올린 만큼 수명이 는다고 바로 말할 수는 없다.</p>
+<h3>근거 등급 순서로 본 오늘의 할 일</h3><table><tr><th>할 일</th><th>등급</th><th>바탕이 된 근거</th></tr><tr><td>금연</td><td>확립</td><td>영국 의사 50년 추적</td></tr><tr><td>높은 혈압 낮추기</td><td>확립(심혈관 사건)</td><td>무작위 시험 48개 분석</td></tr><tr><td>유산소·근력 운동</td><td>확립</td><td>WHO 2020 지침</td></tr><tr><td>식사 방식 바꾸기</td><td>확립에 가까움(한계 있음)</td><td>PREDIMED 시험과 관찰 연구</td></tr><tr><td>잠·사람 관계</td><td>유망(관찰 연구)</td><td>전향 연구 메타분석</td></tr><tr><td>라파마이신 등</td><td>유망, 사람은 미확인</td><td>생쥐 시험</td></tr><tr><td>젊어지는 영양제</td><td>미확인·과장</td><td>작고 짧은 사람 시험</td></tr></table>
+<figure><img alt="⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산" height="675" loading="lazy" src="/img/a1ab6445/02.jpg" width="1200"/><figcaption>한국의 시장에 놓인 토마토와 과일 (Akinori Takemoto, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s5">식사·잠·관계는 어느 자리에 두나</h2><p>식사는 음식 하나의 효능보다 전체 식사 방식을 보는 편이 낫다. PREDIMED의 결과는 심혈관 위험이 높은 55~80세에게서 나온 것이어서 모든 사람의 수명 결과로 넓혀 읽지 않는다.</p><p>잠은 2017년 「미국심장협회지」의 전향 연구 메타분석에서 하루 약 7시간일 때 사망 위험이 가장 낮았다. 더 적게 자도, 더 많이 자도 위험이 높았다. 오래 자는 것이 몸을 해쳤는지, 아픈 사람이 오래 누워 있었는지는 이런 연구만으로 가리기 어렵다.</p><p>2023년 「네이처 인간행동」의 분석은 전향 연구 90편, 220만5199명을 모았다. 사회적으로 고립된 사람의 사망 위험은 1.32배, 외로움을 느끼는 사람은 1.14배였다. 사람을 다시 이어 주면 더 오래 사는지는 아직 확인되지 않았다.</p>
+<h2 id="s6">아직 확인되지 않은 것은 무엇인가</h2><p>동물에서 눈에 띄는 결과는 있다. 2009년 「네이처」에 실린 시험에서 라파마이신이라는 약을 늦은 나이인 생후 600일부터 먹인 생쥐는, 무리의 90%가 죽은 시점의 나이로 따졌을 때 암컷이 14%, 수컷이 9% 늘었다. 생쥐의 결과이며, 사람이 노화를 늦추려고 먹을 근거는 아니다.</p><p>젊어지는 영양제로 팔리는 NMN은 더 약하다. 2024년 무작위 시험 8개, 342명을 합친 분석에서 혈당과 지질 지표의 뚜렷한 개선이 없었다. 시험이 작고 짧아 수명에 관해서는 말할 수 있는 것이 없다.</p><p>몸의 나이를 재는 검사, 유전자 검사, 장수 마을의 비법도 마찬가지다. 앞 회차에서 살폈듯 집단의 경향을 보여 줄 수는 있어도 개인이 몇 살까지 살지 알려 주거나 수명을 늘려 준다는 것은 확인되지 않았다.</p>
+<h2 id="s7">오늘 무엇을 어떤 순서로 할까</h2><p>한꺼번에 바꾸려 하기보다 근거가 단단하고 지금 내게 빠진 것부터 고른다. 담배를 피우는 사람에게는 금연이 먼저이고, 혈압을 모르는 사람에게는 재 보는 일이 먼저다. 지병이 있거나 약을 먹는 사람, 가슴 통증이나 어지럼이 있는 사람은 운동 강도나 식사를 크게 바꾸기 전에 의사와 상의해야 한다.</p>
+<ul><li>담배를 피운다면 끊을 날짜 정하기</li><li>혈압·콜레스테롤·혈당 수치 확인하기</li><li>빠르게 걷는 시간을 일주일 단위로 적기</li><li>근력 운동 요일 정하기</li><li>가공육과 짠 음식을 줄이고 채소·통곡물 늘리기</li><li>잠자는 시간을 기록하고 심한 코골이는 진료받기</li><li>이번 주에 안부 전할 사람 정하기</li></ul>
+<h2 id="s8">한국인은 어디가 비어 있나</h2><p>질병관리청의 2025년 국민건강영양조사 결과(잠정치)를 보면 19세 이상의 담배(궐련) 현재흡연율은 17.0%로 2016년 23.9%에서 낮아졌다. 유산소 신체활동 실천율은 49.5%로 절반에 못 미쳤다.</p><p>고혈압 유병률은 남자 28.2%, 여자 17.8%였고, 하루 나트륨 섭취량은 3043mg이었다. 흡연은 줄었지만 움직임과 혈압, 짠 음식에는 손댈 곳이 남아 있다. 국가건강검진 결과표를 받으면 혈압·혈당·콜레스테롤부터 확인하고, 이상 소견은 진료로 이어 가는 것이 좋다.</p>
+<figure><img alt="⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산" height="900" loading="lazy" src="/img/a1ab6445/03.jpg" width="1200"/><figcaption>눈 내린 서울숲의 저녁 산책길 (CartoonChess, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s9">앞으로 근거는 어떻게 바뀔까</h2><p>노화를 늦추는 약과 세포를 되돌리는 기술은 연구가 빠르게 늘고 있다. 사람 시험에서 병과 사망을 줄였다는 결과가 나오면 등급은 올라간다. 반대로 관찰 연구에서 좋아 보였던 습관이 무작위 시험에서 확인되지 않으면 내려간다. 새 소식을 볼 때는 대상이 생쥐인지 사람인지, 몇 명을 얼마 동안 봤는지, 바뀐 것이 수치인지 병과 죽음인지를 먼저 확인하면 된다.</p><p>스무 번의 연재가 내린 결론은 화려하지 않다. 담배를 피하고, 혈압 같은 위험 수치를 챙기고, 자주 움직이고, 잘 먹고 자고, 사람과 이어지는 일이 먼저다. 그것이 장수를 보장하지는 않지만 지금까지 확인된 근거가 가장 많이 모인 곳이다.</p>
+<h2 id="s10">자주 묻는 질문</h2><h3>다섯 가지를 다 지키면 14년 더 사나요?</h3><p>그렇게 약속할 수는 없다. 미국 의료인을 추적해 다섯 가지를 모두 지닌 집단과 하나도 없는 집단을 비교한 추산이며, 개인의 결과는 다를 수 있다.</p><h3>나이가 많아도 늦지 않았나요?</h3><p>담배는 60세에 끊어도 영국 의사 연구에서 기대여명이 약 3년 늘었다. 운동과 식사는 몸 상태에 맞춰 시작하고 지병이 있으면 의사와 상의한다.</p><h3>영양제는 필요 없나요?</h3><p>이 연재에서 살핀 젊어지는 영양제는 수명을 늘린다는 근거가 없었다. 결핍이나 질환 때문에 처방받은 것은 다른 문제이므로 의사의 안내를 따른다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내 생활에서 근거가 단단한데도 아직 비어 있는 항목은 무엇일까</li><li>새로운 장수 비법을 들었을 때 가장 먼저 확인할 것은 무엇일까</li></ol></div>
+<h2 id="s11">참고한 자료</h2><ul><li><a href="https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2758" rel="nofollow">국가데이터처(국가지표체계), 「기대수명 및 유병기간 제외 기대수명」, 2026-12-17</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29712712+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Circulation(Europe PMC 초록), 「Impact of Healthy Lifestyle Factors on Life Expectancies in the US Population」, 2018-04-30</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31915124+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMJ(Europe PMC 초록), 「Healthy lifestyle and life expectancy free of cancer, cardiovascular disease, and type 2 diabetes」, 2020-01-08</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/alcohol" rel="nofollow">세계보건기구(WHO), 「Alcohol」, 2026-12-31</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15213107+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">BMJ(Europe PMC 초록), 「Mortality in relation to smoking: 50 years' observations on male British doctors」, 2004-06-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33933205+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">The Lancet(Europe PMC 초록), 「Pharmacological blood pressure lowering for primary and secondary prevention of cardiovascular disease」, 2021-05-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33239350+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">British Journal of Sports Medicine(Europe PMC 초록), 「World Health Organization 2020 guidelines on physical activity and sedentary behaviour」, 2020-11-25</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A19454641+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(Europe PMC 초록), 「Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events」, 2009-05-20</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29897866+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">New England Journal of Medicine(Europe PMC 초록), 「Primary Prevention of Cardiovascular Disease with a Mediterranean Diet」, 2018-06-13</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A28889101+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Journal of the American Heart Association(Europe PMC 초록), 「Relationship of Sleep Duration With All-Cause Mortality and Cardiovascular Events」, 2017-09-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37337095+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature Human Behaviour(Europe PMC 초록), 「A systematic review and meta-analysis of 90 cohort studies of social isolation, loneliness and mortality」, 2023-06-19</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A19587680+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Nature(Europe PMC 초록), 「Rapamycin fed late in life extends lifespan in genetically heterogeneous mice」, 2009-07-08</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39531138+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Current Diabetes Reports(Europe PMC 초록), 「Effects of Nicotinamide Mononucleotide on Glucose and Lipid Metabolism in Adults」, 2024-11-12</a></li><li><a href="https://www.kdca.go.kr/bbs/kdca/42/310041/download.do" rel="nofollow">질병관리청 보도자료, 「2025년 국민건강영양조사 결과」, 2026-09-30</a></li></ul>
+<p class="src">최종 확인 2026-12-31. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#장수 #건강수명 #금연 #혈압 #신체활동 #근거등급 #생활습관 #오래건강하게</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445&amp;text=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445&amp;title=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0&amp;body=%E2%91%B3%20%EA%B1%B4%EA%B0%95%EC%8A%B5%EA%B4%80%205%EA%B0%9C%20%EC%A7%80%EB%8B%8C%2050%EC%84%B8%2C%20%EB%82%A8%EC%9D%80%20%EC%88%98%EB%AA%85%2012~14%EB%85%84%20%EA%B8%B8%EA%B2%8C%20%EC%B6%94%EC%82%B0%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a1ab6445">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261230-e013474d" rel="prev">← ⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 </a><span></span></div><aside class="series-box"><strong><a href="/series/오래-건강하게/">오래 건강하게</a></strong> 전체 20편 중 20편<ol class="eps" start="18"><li><a href="/posts/2026/20261230-b27ae57c">18편 · ⑱ NMN 식품 20개 중 16개 부당광고… 혈당·근육 개선 근거도 약해</a></li><li><a href="/posts/2026/20261230-e013474d">19편 · ⑲ 장수마을 ‘블루존’ 나이 기록 논란… 오키나와 남성 수명 47곳 중 </a></li><li><strong><a href="/posts/2026/20261231-a1ab6445">20편 · ⑳ 건강습관 5개 지닌 50세, 남은 수명 12~14년 길게 추산</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/오래-건강하게/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261224-8098856c"><img src="/img/8098856c/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑥ 60세에 담배 끊어도 기대여명 약 3년 늘어… 영국 의사 50년 추적<span class="rc">건강과 의학 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261226-a33b223b"><img src="/img/a33b223b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결 고쳐 재발표<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261227-a4cf91e2"><img src="/img/a4cf91e2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑬ 통풍, 통증 사라져도 병은 그대로…요산 6 아래 꾸준히 지켜야<span class="rc">건강과 의학 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261229-91152512"><img src="/img/91152512/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑰ 비만 치료제, 끊으면 체중 다시 늘어…식사·운동 함께해야<span class="rc">건강과 의학 · 2026-12-29</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

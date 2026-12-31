@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261231-3e5233d6">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261231-3e5233d6">
+<meta property="og:title" content="⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="갈색 맛은 단백질에서 나온 아미노산과 당이 물기 마른 뜨거운 표면에서 만날 때 빠르게 생긴다. 서울대 연구진의 스테이크 실험에서 겉을 센 불에 지진 고기는 구운 향이 뚜렷이 강해졌지만 육즙은 늘지 않았다. 물기를 닦고 팬을 달구고 나눠 구운 뒤, 검게 타기 전에 멈추면">
+<meta property="og:description" content="갈색 맛은 단백질에서 나온 아미노산과 당이 물기 마른 뜨거운 표면에서 만날 때 빠르게 생긴다. 서울대 연구진의 스테이크 실험에서 겉을 센 불에 지진 고기는 구운 향이 뚜렷이 강해졌지만 육즙은 늘지 않았다. 물기를 닦고 팬을 달구고 나눠 구운 뒤, 검게 타기 전에 멈추면">
+<meta property="og:image" content="https://thevivatimes.com/img/3e5233d6/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/3e5233d6/01.jpg">
+<meta name="twitter:title" content="⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색">
+<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T11:47:22+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색", "description": "갈색 맛은 단백질에서 나온 아미노산과 당이 물기 마른 뜨거운 표면에서 만날 때 빠르게 생긴다. 서울대 연구진의 스테이크 실험에서 겉을 센 불에 지진 고기는 구운 향이 뚜렷이 강해졌지만 육즙은 늘지 않았다. 물기를 닦고 팬을 달구고 나눠 구운 뒤, 검게 타기 전에 멈추면", "datePublished": "2026-12-31T09:00:00+09:00", "dateModified": "2026-12-31T11:47:22+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261231-3e5233d6"}, "url": "https://thevivatimes.com/posts/2026/20261231-3e5233d6", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 6615, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/3e5233d6/01.jpg", "width": 1024, "height": 658}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "맛의 원리: 섞으면 이렇게 바뀐다", "url": "https://thevivatimes.com/series/맛의-원리/"}, "position": 7}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "맛의 원리: 섞으면 이렇게 바뀐다", "item": "https://thevivatimes.com/series/맛의-원리/"}, {"@type": "ListItem", "position": 4, "name": "⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색", "item": "https://thevivatimes.com/posts/2026/20261231-3e5233d6"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> › ⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261231-3e5233d6</p><p class="series"><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> · 7편 / 전체 30편</p><h1>⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 31일 · 약 13분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6&amp;text=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6&amp;title=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89&amp;body=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">갈색 맛은 단백질에서 나온 아미노산과 당이 물기 마른 뜨거운 표면에서 만날 때 빠르게 생긴다. 서울대 연구진의 스테이크 실험에서 겉을 센 불에 지진 고기는 구운 향이 뚜렷이 강해졌지만 육즙은 늘지 않았다. 물기를 닦고 팬을 달구고 나눠 구운 뒤, 검게 타기 전에 멈추면 된다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">같은 고기인데 왜 어떤 날은 회색이 되나</a></li><li><a href="#s2">갈색 맛은 왜 물기가 마른 뒤에야 나나</a></li><li><a href="#s3">1912년의 발견과 오래된 믿음</a></li><li><a href="#s4">흔히 전해지는 말 셋의 판정</a></li><li><a href="#s5">맛있는 갈색과 탄 것은 어디서 갈리나</a></li><li><a href="#s6">갈색을 얻는 순서와 하지 말 것</a></li><li><a href="#s7">다른 요리에 옮기는 법과 한계</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 아미노산과 당이 든 재료의 물기를 날리고, 뜨거운 팬에 닿게 두었다가, 검어지기 전에 멈추면 갈색 맛이 난다.</li><li>물기가 남은 표면은 온도가 오르지 못한다. 지글거리는 소리는 겉의 물이 날아가는 소리다.</li><li>겉을 지지면 육즙이 갇힌다는 말은 근거가 부족하다. 늘어난 것은 구운 고기 향이다.</li><li>양파의 갈색에는 두 반응이 겹칠 수 있다. 말린 양파 가루를 120도 넘게 가열하자 당이 줄었다.</li><li>고기는 속까지 익히고, 검게 탄 부분은 떼어 낸다. 감자와 빵은 짙은 갈색이 되기 전에 멈춘다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>마이야르 반응</b>: 아미노산과 당의 한 종류가 만나 갈색과 구운 향을 만드는 반응이다.</li><li><b>캐러멜화</b>: 아미노산 없이 당만 뜨겁게 가열될 때 갈색과 향이 생기는 반응이다.</li><li><b>아미노산</b>: 단백질을 이루는 작은 조각으로, 고기와 콩, 양파에도 들어 있다.</li><li><b>이환방향족아민</b>: 고기나 생선을 높은 온도로 익힐 때 생기며, 동물 실험에서 암을 일으킨 물질이다.</li></ul></div>
+<figure><img alt="⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색" height="658" loading="lazy" src="/img/3e5233d6/01.jpg" width="1024"/><figcaption>무쇠 팬에서 겉이 갈색으로 구워진 스테이크 (sousvideguy 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s1">같은 고기인데 왜 어떤 날은 회색이 되나</h2><p>같은 고기를 같은 팬에 구워도 어떤 날은 겉이 노릇하고 어떤 날은 국물이 고인 채 회색으로 익는다. 가르는 것은 대개 양념이 아니라 물기다. 이 회의 공식은 아미노산과 당이 든 재료의 물기를 날리고, 뜨거운 팬에 닿게 두었다가, 검어지기 전에 멈춘다는 것이다.</p><p>1편의 손잡이 열 개 가운데 아홉째인 '갈색 반응'이 이번 자리다. 간 맞추는 여섯 단계로는 다섯째 '지방과 향으로 여운 주기'에 쓸 향을 미리 만드는 일이다. 3편에서 본 설탕의 갈색이 여기서 고기와 양파로 넓어진다.</p><p>안전이 먼저다. 식품의약품안전처는 육류를 중심온도 75도에서 1분 이상 익히라고 안내한다. 겉의 갈색은 속이 익었다는 표시가 아니다. 달군 기름에 젖은 재료나 물을 넣으면 뜨거운 기름과 김이 튀므로, 물기를 닦고 팬에서 몸을 떨어뜨린다.</p>
+<h2 id="s2">갈색 맛은 왜 물기가 마른 뒤에야 나나</h2><p>갈색 맛의 중심은 마이야르 반응이다. 단백질에서 나온 아미노산이 포도당 같은 당과 만나 갈색 색소와 수많은 향 성분을 만든다. 고기에는 둘 다 들어 있다. 미국 노스캐롤라이나주립대의 식품과학자 키스 해리스(Gabriel Keith Harris)는 근육에 저장된 당(글리코겐)이 열에 잘게 쪼개져 이 반응에 쓰인다고 설명한다.</p><p>물은 이 반응의 걸림돌이다. 냄비 속 물이 끓는 100도 언저리에 머무르듯, 젖은 고기 표면도 물이 남아 있는 동안은 온도가 잘 오르지 않는다. 해리스는 고기를 불에 올릴 때 나는 지글거리는 소리를 겉이 마르는 신호로 풀이했다. 물이 빠져나가면 표면은 화씨 350도, 섭씨로는 180도에 조금 못 미치는 온도까지 오르고, 그 무렵 반응이 빠르게 일어난다.</p><p>낮은 온도에서 반응이 아예 없는 것은 아니다. 2025년 『푸즈』 종설(여러 연구를 모아 정리한 논문)은 냉장·냉동 온도에서도 아주 느리게 일어난다며, 높은 온도에서만 된다는 생각을 흔한 오해로 꼽았다. 저녁 식탁에 맞출 만큼 빨라지려면 뜨겁고 마른 표면이 있어야 한다는 뜻이다.</p>
+<h2 id="s3">1912년의 발견과 오래된 믿음</h2><p>이 반응은 프랑스의 의사이자 화학자 루이카미유 마이야르(Louis-Camille Maillard)가 1912년 처음 보고했다. 당과 아미노산을 섞은 용액을 데우자 갈색으로 변하는 것을 보았다. 2014년 『앙게반테 케미』 종설은 익힌 음식의 향과 맛, 겉모습이 이 반응에서 나온다고 정리했다.</p><p>부엌에는 더 오래된 믿음이 있었다. 고기 겉을 센 불에 지지면 껍질이 생겨 육즙을 가둔다는 말이다. 이 말은 1974년 로커(Locker)와 데인스(Daines)의 실험에서 이미 흔들렸다. 80도에서 40분 익힌 쇠고기는 무게가 27.5% 줄었고, 193도에서 1분 더 지진 고기는 30.8% 줄었다. 지진 쪽이 오히려 조금 더 줄었다. 서울대 연구진이 2020년 논문에서 소개한 내용이다.</p>
+<h2 id="s4">흔히 전해지는 말 셋의 판정</h2><p>'겉을 지지면 육즙이 갇힌다'는 근거가 부족하다. 서울대 연구진은 2020년 『한국축산식품학회지』(영문)에 두 가지로 익힌 스테이크를 견준 실험을 냈다. 한쪽은 180도 오븐에서만, 다른 쪽은 오븐에서 꺼내 250도 팬에 지져 마무리했고, 둘 다 속이 60도가 될 때 멈췄다. 줄어든 무게는 23.68%와 23.82%로 차이가 없었고, 훈련받은 평가자 10명이 매긴 촉촉함도 같았다. 달라진 것은 구운 고기 향으로, 9점 척도에서 4.87점이 7.00점으로 올랐다. 다만 연구진은 지진 고기가 물기를 더 지켰다는 다른 실험도 있다고 밝혔다.</p><p>'고기는 한 번만 뒤집어야 한다'는 조건부로 맞다. 1996년 『식품과학 저널』의 패티 굽기 계산 모형에서는 여러 번 뒤집으면 익는 시간이 조금 줄지만 겉이 바삭해지지 않을 수 있었다. 반면 미국 국립암연구소는 센 불에서 자주 뒤집으면 이환방향족아민이 크게 준다고 안내한다. 갈색이 필요하면 덜, 탈 듯하면 자주 뒤집는다.</p><p>'양파는 오래 볶을수록 달아진다'도 조건부로 맞다. 2014년 『산업식품공학』 논문 초록을 보면 데치거나 찐 양파는 당이 빠져나갔고 볶은 양파는 유지되거나 늘었다. 그러나 건국대 연구진이 말린 양파 가루를 30분씩 가열한 2014년 실험에서는 100도까지 당이 거의 줄지 않다가 120도에서 150도로 올리자 품종에 따라 포도당이 10%에서 74%까지 줄었다. 연구진은 당이 마이야르 반응에 쓰였을 수 있다고 보았다. 지나치게 볶으면 단맛을 내던 당이 오히려 준다는 뜻이다. 다만 가루 실험이라 팬의 온도와 시간으로 그대로 옮길 수는 없다.</p>
+<h3>이 회의 요소, 하는 일과 주의</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>갈색 반응: 굽기·볶기</td><td>구운 향과 색을 만듦</td><td>육즙을 가두지는 못함</td></tr><tr><td>감칠맛 재료: 고기·콩</td><td>아미노산을 댐</td><td>당이 없으면 반응 약함</td></tr><tr><td>단맛: 양파·설탕</td><td>당을 댐, 캐러멜화</td><td>많으면 먼저 탐</td></tr><tr><td>지방: 기름</td><td>팬의 열을 고루 전함</td><td>젖은 재료에 튐</td></tr><tr><td>신맛: 식초·레몬</td><td>완성 뒤 맛을 또렷하게</td><td>먼저 넣으면 갈색 늦춤</td></tr><tr><td>질감과 온도: 센 불·마른 겉</td><td>반응을 빠르게 함</td><td>지나치면 검게 탐</td></tr></table>
+<figure><img alt="⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색" height="900" loading="lazy" src="/img/3e5233d6/02.jpg" width="1200"/><figcaption>팬에서 투명해졌지만 물기가 남아 아직 갈색이 나지 않은 양파 (baka_san 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s5">맛있는 갈색과 탄 것은 어디서 갈리나</h2><p>갈색 반응에는 끝점이 있다. 해리스는 석쇠 자국이 갈색에서 숯 같은 검은색으로 넘어가면 마이야르 반응을 지나 음식이 완전히 분해된 것이라고 말한다. 그때부터는 구운 향이 아니라 쓴맛과 탄 냄새가 앞선다.</p><p>파를 볶을 때도 온도가 맛의 방향을 바꾼다. 이화여대 연구진은 2022년 『푸즈』에 대파를 식용유와 함께 140도, 165도, 190도에서 90분씩 가열한 실험을 냈다. 온도가 높을수록 파 특유의 황 성분 비중은 줄고 캐러멜 향을 내는 성분(퓨란류)의 비중이 늘었다. 연기 냄새를 내는 성분은 190도에서만 나왔다.</p><p>몸에 해로운 물질도 이 길목에서 생긴다. 식약처는 탄수화물이 많은 식품을 120도 이상에서 굽거나 튀기면 아크릴아마이드가 생기기 시작한다며 갈색으로 변한 부분을 떼고 먹으라고 권한다. 대파 실험에서도 140도에서는 나오지 않던 아크릴아마이드가 190도에서는 모든 기름에서 나왔다. 미국 국립암연구소는 고기의 이환방향족아민이 동물 실험에서 암을 일으켰지만, 사람에게서는 뚜렷한 연관이 확정되지 않았다고 설명한다.</p>
+<h3>갈색을 앞당기고 늦추는 것과 근거의 세기</h3><table><tr><th>하는 일</th><th>갈색에 미치는 영향</th><th>근거</th></tr><tr><td>물기 닦기</td><td>빨라짐</td><td>식품과학자 설명·종설</td></tr><tr><td>팬 미리 달구기</td><td>빨라짐</td><td>온도 원리에서 추론</td></tr><tr><td>나눠 굽기</td><td>김이 덜 차서 빨라짐</td><td>조리 경험</td></tr><tr><td>식초·레몬 먼저 넣기</td><td>느려짐</td><td>종설(2025년)</td></tr><tr><td>설탕 든 양념 먼저 넣기</td><td>빨라지고 쉽게 탐</td><td>당의 반응에서 추론</td></tr></table>
+<h2 id="s6">갈색을 얻는 순서와 하지 말 것</h2><p>한꺼번에 많이 넣지 말라는 까닭도 물이다. 찬 재료가 팬의 온도를 낮추고, 재료에서 나온 물이 날아갈 틈이 없어 볶음이 찜이 된다. 양을 달리해 직접 견준 실험은 찾지 못했으니 원리에서 끌어낸 요령으로 본다. 4편의 신맛은 뒤로 미룬다. 산성이 강할수록 마이야르 반응이 느려진다고 2025년 종설은 정리했다.</p><p>팬 바닥에 눌어붙은 갈색은 물이나 육수를 조금 부어 긁어 소스로 쓴다. 서양 요리에서 디글레이징이라 부르는 방법이다. 갈색까지만 쓰고 검게 탔으면 버린다. 미국 국립암연구소는 이환방향족아민을 덜 먹으려면 고기에서 나온 국물로 만든 소스도 피하라고 하니, 매일 쓰는 방법으로 삼지는 않는다. 코팅 팬은 빈 채로 세게 달구지 않고 제조사 안내를 따른다.</p>
+<ul><li>키친타월로 겉의 물기 닦기</li><li>팬을 먼저 달구고 기름 두르기</li><li>재료 사이를 띄워 한 겹으로 놓고, 많으면 나눠 굽기</li><li>지글거리는 소리가 이어지는지 듣고, 갈색이 들 때까지 두기</li><li>설탕 든 양념과 식초는 갈색이 난 뒤에 넣기</li><li>바닥이 갈색일 때 물을 조금 부어 긁어내기</li><li>검은 부분은 떼고, 두꺼운 고기는 불을 낮춰 속까지 익히기</li></ul>
+<h2 id="s7">다른 요리에 옮기는 법과 한계</h2><p>응용 첫째, 된장찌개나 카레의 바탕 맛이 약하면 고기와 양파를 먼저 볶아 갈색을 낸 뒤 물을 붓는다. 둘째, 버섯은 물이 많으니 넓은 팬에 펴서 물이 날아간 다음 간을 한다. 2편에서 보았듯 소금은 물을 끌어낸다. 셋째, 양념 불고기는 국물을 덜어 내고 나눠 구워 겉을 말린다. 셋 다 원리에서 끌어낸 것이며 요리마다 시험한 결과는 아니다.</p><p>처음 보는 요리 앞에서는 이렇게 묻는다. 이 재료에 아미노산과 당이 있는가, 겉의 물기는 어디로 빠지는가, 먼저 타 버릴 당이 양념에 있는가, 어느 색에서 멈출 것인가.</p><p>이 원리로 안 되는 경우는 물속에서 익히는 요리다. 맑은 국이나 수육은 오래 끓여도 구운 향이 나지 않으니, 갈색 맛을 원하면 끓이기 전에 따로 굽거나 볶는다. 다음 회는 향과 질감, 온도와 시간이다. 마늘과 파를 기름에 먼저 볶고 참기름을 마지막에 넣는 까닭을 다룬다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>고기를 굽기 전에 물로 씻어도 되나?</h3><p>갈색을 내는 데는 손해다. 겉의 물이 다 날아간 뒤에야 표면 온도가 오르기 때문이다. 핏물이 신경 쓰이면 키친타월로 눌러 닦는 편이 낫다.</p><h3>양파의 갈색은 캐러멜화인가, 마이야르 반응인가?</h3><p>둘이 겹칠 수 있다. 양파에는 당이 많고 아미노산도 있기 때문이다. 대파를 다룬 2022년 논문도 높은 온도에서 두 반응이 함께 일어난다고 설명한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>집에서 구운 고기가 회색으로 익었던 날, 물기와 팬 온도와 양 가운데 무엇이 문제였을까.</li><li>즐겨 끓이는 국이나 찌개에서 물을 붓기 전에 갈색을 낼 수 있는 재료는 무엇인가.</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=6957442" rel="nofollow">Yoo 외(서울대), 『한국축산식품학회지』(미국 국립의학도서관 PMC 전문), 「Effects of Searing Cooking on Sensory and Physicochemical Properties of Beef Steak」, 2020-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=12154226" rel="nofollow">El Hosry 외, 『푸즈』(미국 국립의학도서관 PMC 전문), 「Maillard Reaction: Mechanism, Influencing Parameters, Advantages, Disadvantages, and Food Industrial Applications: A Review」, 2025-05-26</a></li><li><a href="https://news.ncsu.edu/?p=926890" rel="nofollow">노스캐롤라이나주립대, 「Maillard reaction and grilling steak(키스 해리스 교수 설명)」, 2026-12-31</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25044982+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Hellwig·Henle, 『앙게반테 케미』(Europe PMC 초록), 「Baking, ageing, diabetes: a short history of the Maillard reaction」, 2014-07-09</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1111%2Fj.1365-2621.1996.tb12205.x%22&amp;resultType=core&amp;format=json" rel="nofollow">Ikediala 외, 『식품과학 저널』(Europe PMC 초록), 「Finite element modeling of heat transfer in meat patties during single-sided pan-frying」, 1996-01</a></li><li><a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/cooked-meats-fact-sheet" rel="nofollow">미국 국립암연구소(NCI), 「Chemicals in Meat Cooked at High Temperatures and Cancer Risk」, 2026-12-31</a></li><li><a href="https://db.koreascholar.com/Article/Detail/281214" rel="nofollow">김광일 외, 『산업식품공학』(초록), 「다양한 전처리 방법에 따른 양파의 이화학 및 영양학적 특성 분석」, 2014-11</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9351770" rel="nofollow">Sharma 외(건국대), 『식품약물분석 저널』(미국 국립의학도서관 PMC 전문), 「Temperature-dependent studies on the total phenolics, flavonoids, antioxidant activities, and sugar content in six onion varieties」, 2014-12-27</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=9100245" rel="nofollow">Kim 외(이화여대), 『푸즈』(미국 국립의학도서관 PMC 전문), 「Study on Volatile Profiles, Polycyclic Aromatic Hydrocarbons, and Acrylamide Formed in Welsh Onion Fried in Vegetable Oils at Different Temperatures」, 2022-05-04</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148895625" rel="nofollow">정책브리핑(식품의약품안전처), 「튀김을 건강하게 먹을 수 있는 방법은?」, 2021-11-19</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148932938" rel="nofollow">정책브리핑(식품의약품안전처), 「‘9월 식중독 주의’…식품 상온 보관 등 부주의로 다수 발생」, 2024-08-22</a></li></ul>
+<p class="src">최종 확인 2026-12-31. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#맛의원리 #마이야르반응 #캐러멜화 #스테이크 #양파볶기 #육즙 #굽기 #요리기초</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6&amp;text=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6&amp;title=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89&amp;body=%E2%91%A6%20%EA%B3%A0%EA%B8%B0%20%EA%B2%89%20%EC%A7%80%EC%A0%B8%EB%8F%84%20%EC%9C%A1%EC%A6%99%EC%9D%80%20%EA%B7%B8%EB%8C%80%EB%A1%9C%2C%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EA%B1%B4%20%EA%B5%AC%EC%9A%B4%20%ED%96%A5%E2%80%A6%EB%AC%BC%EA%B8%B0%20%EB%82%A0%EB%A0%A4%EC%95%BC%20%EA%B0%88%EC%83%89%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-3e5233d6">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261230-8e185201" rel="prev">← ⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 </a><span></span></div><aside class="series-box"><strong><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a></strong> 전체 30편 중 7편<ol class="eps" start="5"><li><a href="/posts/2026/20261229-2d4703c1">5편 · ⑤ 다시마에 말린 생선 만나면 감칠맛 훌쩍…MSG 글루탐산은 천연과 같아</a></li><li><a href="/posts/2026/20261230-8e185201">6편 · ⑥ 매운맛은 통증 신호, 우유가 물보다 잘 식혀…지방 없어도 효과</a></li><li><strong><a href="/posts/2026/20261231-3e5233d6">7편 · ⑦ 고기 겉 지져도 육즙은 그대로, 늘어난 건 구운 향…물기 날려야 갈색</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/맛의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-bfe3ed53"><img src="/img/bfe3ed53/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">③ 설탕, 신맛·매운맛 누그러뜨려…&#x27;설탕 먼저&#x27;는 근거 부족<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261227-3a3c43f9"><img src="/img/3a3c43f9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 소금, 쓴맛 눌러 단맛 살려…액젓·간장·된장은 짠맛 세기 달라<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261227-111d6218"><img src="/img/111d6218/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">② 기름때 떼는 건 계면활성제…세제, 넘쳐도 모자라도 때 남을 수 있어<span class="rc">생활정보·비교순위 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261231-1484ebf2"><img src="/img/1484ebf2/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑦ 튄 식용유는 가루로 흡수, 세제로 풀어야…기름 밴 채 건조기 넣으면 발화 위험<span class="rc">생활정보·비교순위 · 2026-12-31</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
