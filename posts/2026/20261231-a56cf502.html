@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>2026년 물가 2.7% 올라 3년 만에 최고… 기름값 12.6% 뛰고 채소·과일은 내려 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261231-a56cf502">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261231-a56cf502">
+<meta property="og:title" content="2026년 물가 2.7% 올라 3년 만에 최고… 기름값 12.6% 뛰고 채소·과일은 내려">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2026년 소비자물가는 1년 전보다 평균 2.7% 올랐다. 2023년 3.6% 이후 3년 만에 가장 큰 폭으로, 기름값과 서비스 요금이 끌어올렸고 채소와 과일은 내렸다. 국민연금은 해마다 1월 전년도 물가상승률을 반영해 올리므로, 연금을 받는 사람에게도 중요한 숫자다.">
+<meta property="og:description" content="2026년 소비자물가는 1년 전보다 평균 2.7% 올랐다. 2023년 3.6% 이후 3년 만에 가장 큰 폭으로, 기름값과 서비스 요금이 끌어올렸고 채소와 과일은 내렸다. 국민연금은 해마다 1월 전년도 물가상승률을 반영해 올리므로, 연금을 받는 사람에게도 중요한 숫자다.">
+<meta property="og:image" content="https://thevivatimes.com/img/a56cf502/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/a56cf502/photo.jpg">
+<meta name="twitter:title" content="2026년 물가 2.7% 올라 3년 만에 최고… 기름값 12.6% 뛰고 채소·과일은 내려">
+<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T10:58:30+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2026년 물가 2.7% 올라 3년 만에 최고… 기름값 12.6% 뛰고 채소·과일은 내려", "description": "2026년 소비자물가는 1년 전보다 평균 2.7% 올랐다. 2023년 3.6% 이후 3년 만에 가장 큰 폭으로, 기름값과 서비스 요금이 끌어올렸고 채소와 과일은 내렸다. 국민연금은 해마다 1월 전년도 물가상승률을 반영해 올리므로, 연금을 받는 사람에게도 중요한 숫자다.", "datePublished": "2026-12-31T09:00:00+09:00", "dateModified": "2026-12-31T10:58:30+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261231-a56cf502"}, "url": "https://thevivatimes.com/posts/2026/20261231-a56cf502", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 3183, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/a56cf502/photo.jpg", "width": 1200, "height": 675}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "2026년 물가 2.7% 올라 3년 만에 최고… 기름값 12.6% 뛰고 채소·과일은 내려", "item": "https://thevivatimes.com/posts/2026/20261231-a56cf502"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › 2026년 물가 2.7% 올라 3년 만에 최고… 기름값 12.6% 뛰고 채소·과일은 내려</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261231-a56cf502</p><h1>2026년 물가 2.7% 올라 3년 만에 최고… 기름값 12.6% 뛰고 채소·과일은 내려</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2026년 12월 31일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502&amp;text=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502&amp;title=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4&amp;body=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="해 질 무렵의 서울 가락시장(2017년 10월 촬영)" height="675" src="/img/a56cf502/photo.jpg" width="1200"/><figcaption>해 질 무렵의 서울 가락시장(2017년 10월 촬영)<br/>사진: CYAN · <a href="https://commons.wikimedia.org/wiki/File:Garak_Market_a0.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">2026년 소비자물가는 1년 전보다 평균 2.7% 올랐다. 2023년 3.6% 이후 3년 만에 가장 큰 폭으로, 기름값과 서비스 요금이 끌어올렸고 채소와 과일은 내렸다. 국민연금은 해마다 1월 전년도 물가상승률을 반영해 올리므로, 연금을 받는 사람에게도 중요한 숫자다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">2026년에는 무엇이 오르고 무엇이 내렸나</a></li><li><a href="#s2">연간 2.7%와 12월 2.9%는 왜 다른가</a></li><li><a href="#s3">상승률이 낮아지면 값도 내려갈까</a></li><li><a href="#s4">내 체감 물가는 왜 더 높을까</a></li><li><a href="#s5">이 숫자를 살림에 어떻게 쓰나</a></li><li><a href="#s6">국민연금은 얼마나 오르나</a></li><li><a href="#s7">2027년에는 덜 오를까</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>석유류는 12.6% 올랐고, 경유가 18.2%로 휘발유 10.9%보다 더 뛰었다.</li><li>신선채소는 8.1%, 신선과일은 5.2% 내렸지만 쌀은 8.8%, 국산 쇠고기는 6.6% 올랐다.</li><li>12월만 보면 1년 전보다 2.9% 올라 연간 평균보다 높다.</li><li>이번 발표부터 물가를 재는 기준이 2020년에서 2025년으로 바뀌었다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>소비자물가지수</b>: 가정이 사는 상품과 서비스 455개의 값을 지출 비중에 맞춰 평균 낸 지수로, 2025년 평균이 100이다.</li><li><b>생활물가지수</b>: 자주 사고 지출 비중이 높은 149개 품목만 모아 장바구니 체감에 가깝게 만든 지수다.</li></ul></div>
+<h2 id="s1">2026년에는 무엇이 오르고 무엇이 내렸나</h2><p>국가데이터처가 2026년 12월 31일 내놓은 연간 소비자물가동향을 보면 기름, 전자제품, 여행 관련 요금이 크게 올랐다. 컴퓨터는 24.8%, 국제항공료는 17.7% 뛰었다. 데이터처는 중동 전쟁으로 석유류가 오르고 반도체 값이 전자제품 가격을 밀어 올렸다고 설명했다.</p><p>밥상은 품목마다 갈렸다. 날씨가 좋아 출하가 늘면서 무는 22.0%, 배추는 20.4%, 귤은 21.1% 내렸다. 반면 고등어는 8.9%, 달걀은 5.0%, 국산 돼지고기는 3.8% 올랐다.</p>
+<h2 id="s2">연간 2.7%와 12월 2.9%는 왜 다른가</h2><p>견주는 기간이 다르다. 연간 상승률은 2026년 열두 달의 평균을 2025년 평균과 견준 값이다. 12월 상승률은 2026년 12월 한 달을 2025년 12월과 견준 값이다. 한 해 살림을 돌아볼 때는 앞의 값, 최근 흐름을 볼 때는 뒤의 값이 맞다.</p><p>품목마다 영향력도 다르다. 많이 쓰는 품목일수록 전체 숫자를 크게 움직인다. 2026년 상승분 2.74%포인트 가운데 서비스가 1.66%포인트로 상품의 1.08%포인트보다 컸다. 기름값이 눈에 띄었지만 보험료, 관리비, 외식비 같은 서비스 요금이 넓게 오른 몫이 더 컸다는 뜻이다.</p>
+<h2 id="s3">상승률이 낮아지면 값도 내려갈까</h2><p>그렇지 않다. 상승률이 낮아졌다는 말은 오르는 속도가 느려졌다는 뜻이다. 물가는 2022년 5.1% 오른 뒤 2025년 2.1%까지 상승률이 낮아졌지만, 지수는 한 해도 내려가지 않았다. 2020년 85.760이던 지수는 2026년 102.74가 됐다. 6년 사이 20% 가까이 오른 셈이다.</p><p>전쟁이 기름값을 거쳐 물가로 번진 점은 2022년과 닮았다. 러시아와 우크라이나의 전쟁이 시작된 그해 석유류는 22.2% 올랐다. 2026년 석유류 상승 폭은 그 뒤 4년 만에 가장 크다.</p>
+<h2 id="s4">내 체감 물가는 왜 더 높을까</h2><p>집마다 사는 것이 다르기 때문이다. 데이터처는 체감물가가 가구별로 사는 특정 품목의 값에 영향을 받는다고 설명한다. 경유차를 몰고 고기와 생선을 자주 사는 집은 평균보다 부담이 컸고, 차 없이 채소를 많이 먹는 집은 작았을 수 있다.</p><p>생활물가지수도 평균은 2.6%였지만 속은 달랐다. 식품은 1.8%, 식품이 아닌 품목은 3.1% 올랐다. 정부 대책이 상승률을 낮춘 몫도 있다. 데이터처 담당자는 관계 기관 분석을 바탕으로 연간 효과를 0.5%포인트 안팎으로 추정했다. 정식 통계가 아니라 질의응답에서 나온 어림값이다.</p>
+<h3>연도별 물가 상승률(전년 대비 %, 국가데이터처)</h3><table><tr><th>연도</th><th>소비자물가</th><th>생활물가</th><th>신선식품</th></tr><tr><td>2021</td><td>2.5</td><td>3.2</td><td>6.1</td></tr><tr><td>2022</td><td>5.1</td><td>6.0</td><td>5.4</td></tr><tr><td>2023</td><td>3.6</td><td>3.9</td><td>6.8</td></tr><tr><td>2024</td><td>2.3</td><td>2.7</td><td>9.8</td></tr><tr><td>2025</td><td>2.1</td><td>2.4</td><td>-0.6</td></tr><tr><td>2026</td><td>2.7</td><td>2.6</td><td>-3.9</td></tr></table>
+<h2 id="s5">이 숫자를 살림에 어떻게 쓰나</h2><p>평균을 외우기보다 우리 집 지출과 맞춰 보는 편이 쓸모 있다.</p>
+<ul><li>카드 명세서에서 기름값, 식비, 보험료, 통신비를 나눠 지난해와 비교하기</li><li>임금이나 월세를 물가에 맞추기로 했다면 연간 2.7%인지 12월 2.9%인지 계약서에 적기</li><li>채소는 한 달 값만 보고 판단하지 않기: 12월 오이는 11월보다 57.5%, 호박은 39.0% 상승</li><li>지역 지수로 어느 도시가 더 비싼지 견주지 않기: 지역마다 출발점이 달라 오른 폭만 비교 가능</li></ul>
+<h2 id="s6">국민연금은 얼마나 오르나</h2><p>보건복지부는 2026년 1월 국민연금 급여액을 2.1% 올리면서 전년도 소비자물가상승률을 반영했다고 밝혔다. 같은 방식이 이어지면 2027년 인상 폭은 2.7%로 예상된다. 다만 이번 자료에는 연금 이야기가 없다. 2026년에는 1월 9일 국민연금심의위원회를 거쳐 정해졌으므로, 확정된 비율은 2027년 1월 복지부 발표에서 확인해야 한다.</p>
+<h2 id="s7">2027년에는 덜 오를까</h2><p>한국개발연구원(KDI)은 11월 18일 전망에서 2027년 물가상승률을 2.4%로 봤다. 국제유가가 내린다는 전제다. 한국은행의 11월 전망치도 2.4%다. 둘 다 한국은행의 목표인 2%보다 높다.</p><p>기름값이 다시 뛰면 전망은 빗나갈 수 있다. 반대로 식료품과 에너지를 뺀 물가의 상승세가 꺾이면 안정 신호로 볼 만하다. 이 지표는 2026년 2.7% 올라 2025년의 1.9%보다 높아졌다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>조사 품목이 바뀌었는데 숫자를 믿어도 되나요?</h3><p>데이터처가 2026년 1~11월을 옛 기준과 새 기준으로 각각 계산해 보니 상승률이 2.7%로 같았다. 새 기준에는 밀키트와 전기차 충전료 등이 들어가고 고사리와 유치원 납입금 등이 빠졌다.</p><h3>채소값이 내렸다는데 왜 비싸게 느껴지나요?</h3><p>연간 평균은 내렸지만 12월에 잦은 비로 출하가 줄어 신선식품이 한 달 만에 7.9% 올랐다. 그래도 1년 전 12월보다는 3.4% 낮다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 지출에서 2026년에 가장 많이 늘어난 항목은 무엇인가?</li><li>내 소득은 2.7%보다 많이 올랐는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://mods.go.kr/boardDownload.es?bid=213&amp;list_no=448762&amp;seq=2" rel="nofollow">국가데이터처, 「2026년 12월 및 연간 소비자물가동향 보도자료 전문」, 2026-12-31</a></li><li><a href="https://ebrief.korea.kr/briefing/68700" rel="nofollow">국가데이터처, 「2026년 12월 및 연간 소비자물가동향 브리핑 속기록」, 2026-12-31</a></li><li><a href="https://www.korea.kr/common/download.do?fileId=198613773&amp;tblKey=GMN" rel="nofollow">국가데이터처, 「2025년 기준 소비자물가지수 개편 결과」, 2026-12-18</a></li><li><a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309186_1114.html" rel="nofollow">보건복지부, 「국민연금·기초연금 급여 2.1% 인상 확정(복지로)」, 2026-01-10</a></li><li><a href="https://www.kdi.re.kr/research/economy" rel="nofollow">한국개발연구원(KDI), 「KDI 경제전망, 2026 하반기」, 2026-11-18</a></li><li><a href="https://www.mt.co.kr/economy/2026/12/28/2026122719041946034" rel="nofollow">머니투데이, 「韓銀 “물가 오름세”… 내년 상반기도 긴축」, 2026-12-28</a></li></ul>
+<p class="src">최종 확인 2026-12-31. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#소비자물가 #생활물가 #기름값 #장바구니물가 #국민연금 #국가데이터처</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502&amp;text=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502&amp;title=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4&amp;body=2026%EB%85%84%20%EB%AC%BC%EA%B0%80%202.7%25%20%EC%98%AC%EB%9D%BC%203%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%B5%9C%EA%B3%A0%E2%80%A6%20%EA%B8%B0%EB%A6%84%EA%B0%92%2012.6%25%20%EB%9B%B0%EA%B3%A0%20%EC%B1%84%EC%86%8C%C2%B7%EA%B3%BC%EC%9D%BC%EC%9D%80%20%EB%82%B4%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-a56cf502">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261224-9887b4ff"><img src="/img/9887b4ff/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">은퇴 1년 뒤 생활비 10.5% 감소, 식비는 6% 늘고 교육비는 절반 아래로<span class="rc">생활정보·비교순위 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261230-f09aa0d7"><img src="/img/f09aa0d7/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">소득·자산 안 보는 든든전세 900호 모집… 1월 8일까지 신청, 당첨 발표는 3월 2<span class="rc">생활정보·비교순위 · 2026-12-30</span></span></a></li><li><a href="/posts/2026/20261230-2ee13546"><img src="/img/2ee13546/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">교차로 횡단보도 3m 뒤로 옮겨… 1월 4일부터 어린이·노인 보호구역 등 우선<span class="rc">생활정보·비교순위 · 2026-12-30</span></span></a></li><li><a href="/posts/2026/20261229-abcefe4e"><img src="/img/abcefe4e/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">2027년 비수도권 내일배움카드 훈련생 자부담 면제… 시작일은 아직 안 나와<span class="rc">생활정보·비교순위 · 2026-12-29</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
