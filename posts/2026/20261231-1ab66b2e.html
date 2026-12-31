@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>주호영 의원, 국회 최다선이 당 대표에게 &#x27;비대위 길 열라&#x27; 요구하기까지 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2026/20261231-1ab66b2e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2026/20261231-1ab66b2e">
+<meta property="og:title" content="주호영 의원, 국회 최다선이 당 대표에게 &#x27;비대위 길 열라&#x27; 요구하기까지">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="주호영 국민의힘 의원은 2026년 12월 29일 장동혁 대표에게 대표직을 내려놓고 비상대책위원회의 길을 열어 달라고 요구했다. 그는 22대 국회에서 가장 많은 선수인 6선(대구 수성구갑)의 한 사람이며, 2022년에는 비상대책위원장을 직접 맡았다가 법원 결정으로 직무가">
+<meta property="og:description" content="주호영 국민의힘 의원은 2026년 12월 29일 장동혁 대표에게 대표직을 내려놓고 비상대책위원회의 길을 열어 달라고 요구했다. 그는 22대 국회에서 가장 많은 선수인 6선(대구 수성구갑)의 한 사람이며, 2022년에는 비상대책위원장을 직접 맡았다가 법원 결정으로 직무가">
+<meta property="og:image" content="https://thevivatimes.com/img/1ab66b2e/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/1ab66b2e/photo-frame.jpg">
+<meta name="twitter:title" content="주호영 의원, 국회 최다선이 당 대표에게 &#x27;비대위 길 열라&#x27; 요구하기까지">
+<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T18:28:26+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "주호영 의원, 국회 최다선이 당 대표에게 '비대위 길 열라' 요구하기까지", "description": "주호영 국민의힘 의원은 2026년 12월 29일 장동혁 대표에게 대표직을 내려놓고 비상대책위원회의 길을 열어 달라고 요구했다. 그는 22대 국회에서 가장 많은 선수인 6선(대구 수성구갑)의 한 사람이며, 2022년에는 비상대책위원장을 직접 맡았다가 법원 결정으로 직무가", "datePublished": "2026-12-31T09:00:00+09:00", "dateModified": "2026-12-31T18:28:26+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2026/20261231-1ab66b2e"}, "url": "https://thevivatimes.com/posts/2026/20261231-1ab66b2e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3684, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/1ab66b2e/photo.jpg", "width": 595, "height": 793}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "주호영 의원, 국회 최다선이 당 대표에게 '비대위 길 열라' 요구하기까지", "item": "https://thevivatimes.com/posts/2026/20261231-1ab66b2e"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 주호영 의원, 국회 최다선이 당 대표에게 &#x27;비대위 길 열라&#x27; 요구하기까지</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2026/20261231-1ab66b2e</p><h1>주호영 의원, 국회 최다선이 당 대표에게 &#x27;비대위 길 열라&#x27; 요구하기까지</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2026년 12월 31일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e&amp;text=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e&amp;title=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80&amp;body=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2024년 국회가 공개한 주호영 의원" height="793" src="/img/1ab66b2e/photo.jpg" width="595"/><figcaption>2024년 국회가 공개한 주호영 의원<br/>사진: 대한민국 국회 · <a href="https://commons.wikimedia.org/wiki/File:Joo_Ho-young%27s_Portrait_(2024).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="http://www.kogl.or.kr/info/licenseType1.do" rel="nofollow noopener" target="_blank">KOGL Type 1</a></figcaption></figure>
+<p class="lead">주호영 국민의힘 의원은 2026년 12월 29일 장동혁 대표에게 대표직을 내려놓고 비상대책위원회의 길을 열어 달라고 요구했다. 그는 22대 국회에서 가장 많은 선수인 6선(대구 수성구갑)의 한 사람이며, 2022년에는 비상대책위원장을 직접 맡았다가 법원 결정으로 직무가 정지된 적이 있다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">12월 29일 주호영 의원은 무엇을 요구했나</a></li><li><a href="#s2">비상대책위원회는 언제, 어떻게 만들어지나</a></li><li><a href="#s3">판사에서 6선 의원까지 어떻게 왔나</a></li><li><a href="#s4">국회 최다선이라는 말은 정확한가</a></li><li><a href="#s5">강점과 남은 숙제는 무엇인가</a></li><li><a href="#s6">그의 말에서 무엇이 드러나나</a></li><li><a href="#s7">무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>주 의원은 늦어도 2027년 봄까지 총선 준비 체제를 갖춰야 한다며 비대위가 필요하다고 주장했다.</li><li>장동혁 대표는 같은 날 2년 임기를 채우겠다며 조기 사퇴 요구를 받아들이지 않았다.</li><li>판사 출신으로 2004년 국회에 들어와 원내대표와 국회부의장을 지냈다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>비상대책위원회</b>: 당 지도부가 제 기능을 하기 어려울 때 대표와 최고위원회를 대신해 당을 운영하는 임시 기구다.</li><li><b>선수</b>: 국회의원에 당선된 횟수다. 6선은 여섯 번 당선됐다는 뜻이다.</li><li><b>가처분</b>: 정식 재판의 결론이 나기 전에 법원이 임시로 어떤 행위를 막거나 허용하는 결정이다.</li></ul></div>
+<h2 id="s1">12월 29일 주호영 의원은 무엇을 요구했나</h2><p>주호영 의원은 12월 29일 페이스북에 '장동혁 대표, 광야에서 행군 말고 비대위에서 대동단결합시다!'라는 글을 올렸다. 면담 요청이 받아들여지지 않아 공개한다고 했다. 핵심 요구는 "당 대표직을 내려놓고 비대위의 길을 열어주십시오"였다(부산일보가 실은 본인 페이스북 글 전문).</p><p>늦어도 2027년 봄까지 총선 준비 체제를 갖춰야 하고, 당내 갈등을 조정해 공정한 공천을 준비할 비대위가 필요하다고 주장했다.</p><p>장 대표는 이날 2년 임기를 채우겠다고 밝혔다(서울경제). 당 안에서는 재선 박수영 의원도 비대위 전환을 요구한 반면, 3선 성일종 의원은 지금 전당대회로 가면 대여 투쟁이 되겠느냐며 반대 뜻을 냈다(SBS).</p>
+<h2 id="s2">비상대책위원회는 언제, 어떻게 만들어지나</h2><p>비대위는 당 지도부를 임시로 대신하는 기구다. 세계일보가 정리한 현행 국민의힘 당헌 98조를 보면, 선출직 최고위원과 청년최고위원 가운데 4명 이상이 사퇴 등으로 자리를 비우면 비대위를 둔다. 전국위원회 의결을 거쳐 위원장과 위원 임명까지 끝나야 설치가 완료되고, 그때 당 대표와 최고위원은 지위를 잃는다.</p><p>따라서 의원 한 사람이 요구한다고 비대위가 생기지는 않는다.</p>
+<h2 id="s3">판사에서 6선 의원까지 어떻게 왔나</h2><p>첫 장면은 전직이다. 1960년 경북 울진에서 태어난 주 의원은 대구 능인고와 영남대 법학과를 졸업하고 1982년 사법시험(24회)에 합격했다. 19년 동안 법관으로 일한 뒤 정계에 들어와(뉴시스) 2004년 17대 총선부터 22대까지 여섯 번 당선됐다. 이명박 정부에서는 초대 특임장관을 지냈다.</p><p>둘째 장면은 공천 배제와 복귀다. 2016년 20대 총선에서 새누리당 공천을 받지 못하자 탈당해 무소속으로 당선된 뒤 당에 돌아갔다. 같은 해 말 다시 탈당해 바른정당 초대 원내대표를 맡았고, 2017년 11월 자유한국당에 복당했다. 2020년 총선에서는 대구 수성갑에서 김부겸 더불어민주당 의원을 꺾었고, 곧 미래통합당 원내대표가 됐다.</p><p>셋째 장면은 비대위다. 2022년 8월 그는 국민의힘 비대위원장에 임명됐다. 그러나 법원은 이준석 당시 전 대표의 가처분 신청을 일부 받아들여 8월 26일 그의 직무를 정지했다. 비대위를 둘 만한 '비상 상황'이 아니었다는 판단이었다(뉴시스). 출범 17일 만이었다. 그는 그해 9월 다시 원내대표로 뽑혔다.</p>
+<h3>주호영 의원 생애 연표</h3><table><tr><th>시점</th><th>일</th></tr><tr><td>1960년</td><td>경북 울진 출생</td></tr><tr><td>1982년</td><td>제24회 사법시험 합격</td></tr><tr><td>2004년</td><td>17대 국회의원 첫 당선</td></tr><tr><td>2016년</td><td>공천 배제 뒤 무소속 당선, 복당</td></tr><tr><td>2022년 8월</td><td>비대위원장 임명, 17일 만에 직무 정지</td></tr><tr><td>2024~2026년</td><td>22대 전반기 국회부의장</td></tr><tr><td>2026년 4월</td><td>대구시장 선거 불출마 선언</td></tr><tr><td>2026년 12월 29일</td><td>장동혁 대표에게 사퇴와 비대위 전환 요구</td></tr></table>
+<h2 id="s4">국회 최다선이라는 말은 정확한가</h2><p>국회 누리집의 의원 소개를 보면 주 의원의 당선 횟수는 6선이다. 22대 국회에서 가장 많은 선수이지만 혼자는 아니다. 국민의힘 조경태 의원과 조정식 국회의장도 6선이다. 국민의힘 안에서는 주 의원과 조 의원이 최다선이다.</p><p>그는 2024년부터 2026년 5월까지 전반기 국회부의장을 지냈고, 지금은 행정안전위원회 위원이다. 국회법상 총선 뒤 처음 뽑힌 부의장의 임기는 의원 임기 시작 2년이 되는 날까지다.</p>
+<h2 id="s5">강점과 남은 숙제는 무엇인가</h2><p>2022년 원내대표 선출 때 뉴시스는 그를 '경륜 있는 협상가', 계파색이 옅은 관리형 인물이라는 평가와 함께 소개했다. 반면 그해 비대위는 법원 판단으로 멈췄고, 2020년 원내대표 때는 상임위원장 배분 문제 속에 사퇴했다가 복귀하기도 했다.</p><p>2026년에는 대구시장에 도전했다가 당 공천관리위원회의 컷오프(후보 배제) 결정을 받았다. 법원에 낸 가처분은 1심과 항고심에서 모두 받아들여지지 않았다. 그는 4월 23일 불출마를 선언하며 무소속 출마를 하지 않겠다고 했고, 지도부의 공천을 강하게 비판했다(파이낸셜뉴스). 이번 요구를 두고도 당 수석대변인은 당내 갈등이 앞서는 것은 자제됐으면 좋겠다고 말했다(SBS).</p>
+<h2 id="s6">그의 말에서 무엇이 드러나나</h2><p>이번 글에서 주 의원은 역사와 비유로 상대를 설득하려 했다. 1985년 총선 뒤 김영삼·김대중 두 사람이 손잡은 일을 들었고, "정당은 생수 공장이 아닙니다"라며 생각이 다른 사람을 끌어안아야 한다고 적었다. 당이 무너진 출발점으로는 2016년 총선의 공천 갈등을 꼽았다.</p>
+<h2 id="s7">무엇을 지켜봐야 하나</h2><p>확인할 것은 세 가지다. 최고위원 가운데 자리를 내놓는 사람이 나오는지, 다른 중진과 원외 인사의 비대위 요구가 늘어나는지, 장 대표가 임기 완수 입장을 유지하는지다. 당헌상 절차가 실제로 시작됐는지를 먼저 보면 흐름을 읽기 쉽다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>주호영 의원의 지역구와 선수는 어떻게 되나요?</h3><p>대구 수성구갑을 지역구로 둔 6선 국회의원이며, 17대부터 22대까지 당선됐다.</p><h3>주호영 의원의 학력과 직업 이력은 무엇인가요?</h3><p>능인고와 영남대 법학과를 졸업하고 법학박사 학위를 받았으며, 정계에 들어오기 전에는 판사였다.</p><h3>주호영 의원이 비대위원장을 맡은 적이 있나요?</h3><p>2022년 8월 국민의힘 비대위원장에 임명됐으나 같은 달 26일 법원 결정으로 직무가 정지됐다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>당 지도부를 바꾸는 문턱은 어느 정도가 적당할까?</li><li>당내 비판은 어떤 방식으로 내야 당에 도움이 될까?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.assembly.go.kr/members/22nd/JOOHOYOUNG" rel="nofollow">국회, 「제22대 국회의원 주호영 의원 소개」, 2026-12-31</a></li><li><a href="https://www.assembly.go.kr/members/22nd/CHOKYOUNGTAE" rel="nofollow">국회, 「제22대 국회의원 조경태 의원 소개」, 2026-12-31</a></li><li><a href="https://www.assembly.go.kr/members/22nd/CHOJEONGSIK" rel="nofollow">국회, 「제22대 국회의원 조정식 의원 소개」, 2026-12-31</a></li><li><a href="https://open.assembly.go.kr/portal/openapi/nwvrqwxyaytdsfvhu?Type=json&amp;MONA_CD=8SV6917G" rel="nofollow">국회 열린국회정보, 「국회의원 인적사항(주호영)」, 2026-12-31</a></li><li><a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=289167&amp;efYd=20261002&amp;chrClsCd=010202&amp;ancYnChk=0" rel="nofollow">국가법령정보센터, 「국회법(제9조 의장·부의장의 임기)」, 2026-10-02</a></li><li><a href="https://mobile.busan.com/view/busan/view.php?code=2026122909380816676" rel="nofollow">부산일보, 「주호영, 장동혁에 공개 사퇴 요구(페이스북 글 전문)」, 2026-12-29</a></li><li><a href="https://m.sedaily.com/article/20132280" rel="nofollow">서울경제, 「6선 주호영 비대위 요구에 '임기 채우겠다'는 장동혁」, 2026-12-29</a></li><li><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008915083" rel="nofollow">SBS, 「국힘 내부서 잇단 '당대표 사퇴·비대위 전환' 요구」, 2026-12-29</a></li><li><a href="https://www.segye.com/newsView/20261225502338" rel="nofollow">세계일보, 「장동혁에 '지도부 일괄 사퇴' 요구한 배현진(당헌 98조)」, 2026-12-26</a></li><li><a href="https://www.newsis.com/view/NISX20220919_0002017277" rel="nofollow">뉴시스, 「[프로필]주호영, TK 최다선 온건 보수」, 2022-09-19</a></li><li><a href="https://www.newsis.com/view/NISX20220826_0001992437" rel="nofollow">뉴시스, 「주호영 비대위 17일만 좌초」, 2022-08-26</a></li><li><a href="https://www.fnnews.com/news/202604231438025372" rel="nofollow">파이낸셜뉴스, 「주호영, 지선 불출마 선언」, 2026-04-23</a></li><li><a href="https://view.asiae.co.kr/article/2026051110212219263" rel="nofollow">아시아경제, 「조배숙·박덕흠 이어 조경태 등판(국회부의장)」, 2026-05-11</a></li></ul>
+<p class="src">최종 확인 2026-12-31. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#주호영 #국민의힘 #비상대책위원회 #장동혁 #대구수성갑 #6선</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e&amp;text=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e&amp;title=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80&amp;body=%EC%A3%BC%ED%98%B8%EC%98%81%20%EC%9D%98%EC%9B%90%2C%20%EA%B5%AD%ED%9A%8C%20%EC%B5%9C%EB%8B%A4%EC%84%A0%EC%9D%B4%20%EB%8B%B9%20%EB%8C%80%ED%91%9C%EC%97%90%EA%B2%8C%20%27%EB%B9%84%EB%8C%80%EC%9C%84%20%EA%B8%B8%20%EC%97%B4%EB%9D%BC%27%20%EC%9A%94%EA%B5%AC%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2026%2F20261231-1ab66b2e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261227-a7fcbbb4"><img src="/img/a7fcbbb4/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">박수영 의원, 관료 출신 부산 재선 의원이 걸어온 길<span class="rc">인물의 스토리 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261222-6e430594"><img style="object-position:0% 30%" src="/img/6e430594/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김태호 의원 &quot;장동혁 지도부 총사퇴하면 국회의원직 내려놓겠다&quot;…4선 이력<span class="rc">인물의 스토리 · 2026-12-22</span></span></a></li><li><a href="/posts/2026/20261229-a17d9dc3"><img src="/img/a17d9dc3/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">윤재옥 의원, 4·7 재보선 공천을 맡은 경찰 출신 4선이 걸어온 길<span class="rc">인물의 스토리 · 2026-12-29</span></span></a></li><li><a href="/posts/2026/20261231-f5d4bcb9"><img src="/img/f5d4bcb9/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한병도 더불어민주당 원내대표, 일몰법안 연말 대치의 한가운데<span class="rc">인물의 스토리 · 2026-12-31</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2026 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
