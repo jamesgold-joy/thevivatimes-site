@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>제동장치 없는 자전거, 1월 8일부터 자전거도로 달리면 과태료 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270101-2ce3ed35">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270101-2ce3ed35">
+<meta property="og:title" content="제동장치 없는 자전거, 1월 8일부터 자전거도로 달리면 과태료">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2027년 1월 8일부터 제동장치가 없거나 안전요건에 맞지 않는 자전거로 자전거도로를 달리면 과태료 4만 원이 부과된다. 행정안전부는 이 기준을 담은 자전거법 시행령 개정안이 2026년 12월 29일 국무회의에서 의결됐다고 밝혔다. 브레이크를 떼어 낸 이른바 픽시자전거">
+<meta property="og:description" content="2027년 1월 8일부터 제동장치가 없거나 안전요건에 맞지 않는 자전거로 자전거도로를 달리면 과태료 4만 원이 부과된다. 행정안전부는 이 기준을 담은 자전거법 시행령 개정안이 2026년 12월 29일 국무회의에서 의결됐다고 밝혔다. 브레이크를 떼어 낸 이른바 픽시자전거">
+<meta property="og:image" content="https://thevivatimes.com/img/2ce3ed35/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/2ce3ed35/photo.jpg">
+<meta name="twitter:title" content="제동장치 없는 자전거, 1월 8일부터 자전거도로 달리면 과태료">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T13:20:58+09:00">
+<meta property="article:section" content="시사와 공부">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부 RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "제동장치 없는 자전거, 1월 8일부터 자전거도로 달리면 과태료", "description": "2027년 1월 8일부터 제동장치가 없거나 안전요건에 맞지 않는 자전거로 자전거도로를 달리면 과태료 4만 원이 부과된다. 행정안전부는 이 기준을 담은 자전거법 시행령 개정안이 2026년 12월 29일 국무회의에서 의결됐다고 밝혔다. 브레이크를 떼어 낸 이른바 픽시자전거", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T13:20:58+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270101-2ce3ed35"}, "url": "https://thevivatimes.com/posts/2027/20270101-2ce3ed35", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부", "wordCount": 3367, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/2ce3ed35/photo.jpg", "width": 1200, "height": 900}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "제동장치 없는 자전거, 1월 8일부터 자전거도로 달리면 과태료", "item": "https://thevivatimes.com/posts/2027/20270101-2ce3ed35"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부</a> › 제동장치 없는 자전거, 1월 8일부터 자전거도로 달리면 과태료</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270101-2ce3ed35</p><h1>제동장치 없는 자전거, 1월 8일부터 자전거도로 달리면 과태료</h1><p class="meta"><a href="/news/">시사와 공부</a> · 2027년 01월 01일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35&amp;text=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35&amp;title=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C&amp;body=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="서울 한강 잠원지구의 자전거도로(2012년 7월)" height="900" src="/img/2ce3ed35/photo.jpg" width="1200"/><figcaption>서울 한강 잠원지구의 자전거도로(2012년 7월)<br/>사진: 고영탁 · <a href="https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%ED%95%9C%EA%B0%95%EC%9E%A0%EC%9B%90%EC%A7%80%EA%B5%AC%EC%9D%98_%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C.JPG" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">2027년 1월 8일부터 제동장치가 없거나 안전요건에 맞지 않는 자전거로 자전거도로를 달리면 과태료 4만 원이 부과된다. 행정안전부는 이 기준을 담은 자전거법 시행령 개정안이 2026년 12월 29일 국무회의에서 의결됐다고 밝혔다. 브레이크를 떼어 낸 이른바 픽시자전거가 대표적인 대상이다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">1월 8일부터 무엇이 달라지나</a></li><li><a href="#s2">브레이크가 없으면 왜 멈추기 어려운가</a></li><li><a href="#s3">픽시자전거 규제는 어떻게 여기까지 왔나</a></li><li><a href="#s4">다른 나라는 자전거 브레이크를 어떻게 정하나</a></li><li><a href="#s5">집에 있는 자전거는 무엇을 확인하나</a></li><li><a href="#s6">앞으로 지켜볼 점은 무엇인가</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>적용 시작일은 2027년 1월 8일이고 과태료는 4만 원이다.</li><li>과태료 대상이 전기자전거에서 자전거 전체로 넓어졌다.</li><li>법은 제동장치가 없는 픽시자전거도 자전거에 해당한다고 분명히 했다.</li><li>일반 도로에서는 경찰이 도로교통법의 안전운전 의무를 근거로 단속해 왔다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>픽시자전거</b>: 페달과 뒷바퀴가 함께 도는 고정기어 방식의 자전거를 말한다.</li><li><b>과태료</b>: 행정 규정을 어겼을 때 형벌이 아닌 방식으로 물리는 돈을 말한다.</li><li><b>제동거리</b>: 제동을 시작한 뒤 자전거가 완전히 멈출 때까지 나아가는 거리를 말한다.</li></ul></div>
+<h2 id="s1">1월 8일부터 무엇이 달라지나</h2><p>지금까지 과태료 규정은 안전요건에 맞지 않는 전기자전거를 겨냥했다. 2026년 7월 7일 공포된 개정 자전거법은 그 대상을 자전거 전체로 넓혔고, 12월 29일 의결된 시행령이 과태료 4만 원을 정했다.</p><p>과태료를 무는 조건은 두 가지가 겹칠 때다. 자전거가 제동장치를 갖추지 않았거나 안전요건에 맞지 않고, 그 상태로 자전거도로를 달린 경우다. 자전거를 갖고 있는 것 자체에 과태료를 매기는 규정으로 발표된 것은 아니다.</p><p>행정안전부는 자전거를 타기 전에 앞바퀴와 뒷바퀴의 제동장치가 제대로 작동하는지 점검해 달라고 당부했다.</p>
+<h2 id="s2">브레이크가 없으면 왜 멈추기 어려운가</h2><p>픽시자전거는 페달과 뒷바퀴가 묶여 있어 타는 사람이 다리 힘으로 페달의 회전을 늦춰 속도를 줄인다. 손잡이를 당기면 바퀴를 붙잡아 주는 제동장치를 떼어 내면 이 다리 힘이 거의 전부가 된다.</p><p>정책브리핑이 전한 전문가 설명에 따르면 제동장치가 없는 픽시자전거의 제동거리는 일반 자전거보다 시속 10km에서 5.5배, 시속 20km에서 13.5배까지 길어진다. 속도가 빠를수록 차이가 벌어진다는 뜻이다.</p><p>갑자기 사람이 나타나거나 내리막이 이어지면 이 거리 차이가 그대로 사고 위험이 된다. 자전거도로는 보행자와 만나는 곳이 많아 타는 사람만의 문제로 끝나지 않는다.</p>
+<h2 id="s3">픽시자전거 규제는 어떻게 여기까지 왔나</h2><p>개정 전 자전거법은 자전거를 제동장치가 있는 차로 정의했다. 그래서 브레이크를 떼어 낸 자전거는 오히려 법이 말하는 자전거에서 빠지는 틈이 생겼다.</p><p>서울의 한 중학생이 내리막길에서 제동하지 못해 숨진 사고 뒤인 2025년 8월, 경찰청은 도로교통법 제48조 제1항의 안전운전 의무를 적용해 계도·단속하겠다고 밝혔다. 18세 미만은 부모에게 통보하고 경고하며, 거듭된 경고에도 부모가 조치하지 않으면 아동학대 방임으로 처벌될 수 있다고 했다. 2026년 6월 18일 개정 법률이 국회 본회의를 통과했고, 7월 7일 공포를 거쳐 2027년 1월 8일 적용을 앞두고 있다.</p>
+<h2 id="s4">다른 나라는 자전거 브레이크를 어떻게 정하나</h2><p>자전거에 제동장치를 갖추게 하는 규칙은 여러 나라에 있다. 표에서 보듯 독일은 서로 따로 작동하는 제동장치 두 개를 요구하고, 영국 도로교통 안내서는 브레이크가 잘 듣도록 하는 것을 의무로 적는다.</p><p>일본 도로교통법 제63조의9는 기준에 맞는 제동장치를 갖추지 않아 위험할 수 있는 자전거를 운전하지 못하게 한다. 일본은 2026년 4월 1일부터 16세 이상의 자전거 위반에도 교통반칙통고제도(이른바 '청색 딱지')를 적용했다. 정해진 기간에 돈을 내면 형사재판 없이 사건이 끝나는 방식이다.</p><p>나라마다 요구하는 장치의 수와 단속 방식은 다르지만, 멈출 수 있는 장치가 있어야 한다는 출발점은 같다.</p>
+<h3>자전거 제동장치 규정 비교(2027년 1월 1일 확인한 각국 공식 자료)</h3><table><tr><th>나라</th><th>제동장치에 관한 규정</th><th>근거</th></tr><tr><td>한국</td><td>제동장치 없이 자전거도로를 달리면 과태료 4만 원(1월 8일부터)</td><td>자전거법·시행령</td></tr><tr><td>독일</td><td>서로 독립된 제동장치 두 개 필요</td><td>도로교통허가규칙 제65조</td></tr><tr><td>영국</td><td>브레이크가 효과적으로 작동해야 함</td><td>도로교통 안내서 부록</td></tr><tr><td>일본</td><td>기준에 맞는 제동장치가 없는 자전거 운전 금지</td><td>도로교통법 제63조의9</td></tr></table>
+<h2 id="s5">집에 있는 자전거는 무엇을 확인하나</h2><p>픽시처럼 보이지 않는 자전거도 브레이크가 고장 났다면 안전하지 않다. 중고 자전거를 들일 때도 값보다 먼저 제동장치를 본다. 특히 청소년이 타는 집이라면 다음을 함께 살펴본다.</p>
+<ul><li>앞바퀴와 뒷바퀴에 제동장치가 달려 있는지 보기</li><li>손잡이를 당긴 채 밀어 바퀴가 멈추는지 확인하기</li><li>제동 패드와 줄이 닳거나 느슨하지 않은지 점검하기</li><li>멋을 내려고 브레이크를 떼지 않았는지 아이와 이야기하기</li><li>경륜장 같은 예외 장소가 아닌 곳에서 브레이크 없는 자전거 타지 않기</li><li>비 오는 날과 내리막에서는 속도 미리 줄이기</li><li>헷갈리면 가까운 자전거 수리점에서 제동장치 점검받기</li></ul>
+<h2 id="s6">앞으로 지켜볼 점은 무엇인가</h2><p>행정안전부는 안전교육 자료와 안전운행 안내서, 옥외광고 시안을 지방정부와 학교에 배포하겠다고 밝혔다. 지난 6월에는 경찰청과 함께 자전거도로에서 홍보와 계도·단속을 강화하겠다는 계획도 내놓았다.</p><p>자전거 규칙이 바뀌었다는 소식을 볼 때는 세 가지를 차례로 보면 된다. 어디를 달릴 때 적용되는지, 어떤 장치를 요구하는지, 언제부터 시행되는지다. 이번 과태료는 자전거도로 주행을 대상으로 하지만, 다른 도로라고 해서 브레이크 없이 달려도 된다는 뜻은 아니다.</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>1월 1일부터 과태료를 내나요?</h3><p>아니다. 과태료는 2027년 1월 8일부터 적용된다. 다만 브레이크 없는 주행은 그 전에도 경찰의 계도·단속 대상이었다.</p><h3>경륜 선수가 타는 브레이크 없는 자전거도 금지인가요?</h3><p>개정법은 경륜장처럼 행정안전부령으로 정하는 장소에서는 제동장치가 없는 자전거 운행을 예외로 허용한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 자전거의 앞바퀴·뒷바퀴 브레이크를 마지막으로 점검한 때는 언제인가?</li><li>아이가 다니는 길에 자전거도로와 일반 도로는 어디서 갈리는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.korea.kr/common/download.do?fileId=198620280&amp;tblKey=GMN" rel="nofollow">행정안전부, 「자전거, 1월 8일부터 제동장치 없이 자전거도로 달리면 과태료 4만원 부과」, 2026-12-29</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148966815" rel="nofollow">행정안전부(정책브리핑), 「픽시자전거 제동장치 설치 의무화…위반시 처벌·통행 제한」, 2026-06-19</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148947710" rel="nofollow">경찰청(정책브리핑), 「브레이크 없는 '픽시자전거' 단속 강화…규정 위반, 사고 위험」, 2025-08-18</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=자전거 이용 활성화에 관한 법률&amp;mode=2" rel="nofollow">국가법령정보센터, 「자전거 이용 활성화에 관한 법률」, 2023-01-03</a></li><li><a href="https://www.gesetze-im-internet.de/stvzo_2012/__65.html" rel="nofollow">독일 연방법령정보(StVZO), 「§ 65 Bremsen」, 2027-01-01</a></li><li><a href="https://www.gov.uk/guidance/the-highway-code/annex-1-you-and-your-bicycle" rel="nofollow">영국 정부, 「The Highway Code, Annex 1. You and your bicycle」, 2027-01-01</a></li><li><a href="https://laws.e-gov.go.jp/api/1/articles;lawNum=昭和三十五年法律第百五号;article=63_9" rel="nofollow">일본 e-Gov 법령검색, 「道路交通法 第63条の9」, 2027-01-01</a></li><li><a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html" rel="nofollow">일본 경찰청, 「自転車の新しい制度(交通反則通告制度)」, 2026-04-01</a></li></ul>
+<p class="src">최종 확인 2027-01-01. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#자전거 #픽시자전거 #제동장치 #과태료 #자전거도로 #교통안전</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35&amp;text=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35&amp;title=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C&amp;body=%EC%A0%9C%EB%8F%99%EC%9E%A5%EC%B9%98%20%EC%97%86%EB%8A%94%20%EC%9E%90%EC%A0%84%EA%B1%B0%2C%201%EC%9B%94%208%EC%9D%BC%EB%B6%80%ED%84%B0%20%EC%9E%90%EC%A0%84%EA%B1%B0%EB%8F%84%EB%A1%9C%20%EB%8B%AC%EB%A6%AC%EB%A9%B4%20%EA%B3%BC%ED%83%9C%EB%A3%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-2ce3ed35">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261228-c1ea6362"><img src="/img/c1ea6362/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1월부터 아파트 종이팩 따로 버려야… 말리지 않고 헹궈 납작하게 배출<span class="rc">시사와 공부 · 2026-12-28</span></span></a></li><li><a href="/posts/2026/20261223-c7636581"><img src="/img/c7636581/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI 학습에 개인정보 원본 쓰는 특례, 내년 3월 시행… EU·일본과 견주기<span class="rc">시사와 공부 · 2026-12-23</span></span></a></li><li><a href="/posts/2026/20261224-a14cf165"><img src="/img/a14cf165/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">직장 경력, 대학 졸업학점 절반까지 인정… 프랑스·미국 방식과 비교<span class="rc">시사와 공부 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261219-96ee93e9"><img src="/img/96ee93e9/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">AI규제 시한, EU는 고위험 2027년 12월로 연기·한국은 유예 연장 내년 초 결정<span class="rc">시사와 공부 · 2026-12-19</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
