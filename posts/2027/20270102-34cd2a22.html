@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+main td,main th,main p,main li,main a,main h1,main h2,main h3{overflow-wrap:anywhere}main table{max-width:100%}@media(max-width:640px){main td,main th{padding:7px 6px;white-space:normal!important}}main img,main svg,main iframe,main video{max-width:100%}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>생산적금융 ISA, 국내 자산 이자·배당 비과세…계좌는 상반기 출시 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270102-34cd2a22">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270102-34cd2a22">
+<meta property="og:title" content="생산적금융 ISA, 국내 자산 이자·배당 비과세…계좌는 상반기 출시">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="2027년 1월 1일부터 생산적금융 개인종합자산관리계좌(ISA)의 이자·배당소득 비과세 법이 시행됐다. 다만 실제 계좌는 2027년 상반기에 출시될 예정이며, 국내 자산만 담을 수 있고 3년을 채워야 혜택이 유지된다. 이 글의 핵심 법은 2027년 1월 1일 이후 가입">
+<meta property="og:description" content="2027년 1월 1일부터 생산적금융 개인종합자산관리계좌(ISA)의 이자·배당소득 비과세 법이 시행됐다. 다만 실제 계좌는 2027년 상반기에 출시될 예정이며, 국내 자산만 담을 수 있고 3년을 채워야 혜택이 유지된다. 이 글의 핵심 법은 2027년 1월 1일 이후 가입">
+<meta property="og:image" content="https://thevivatimes.com/img/34cd2a22/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/34cd2a22/photo.jpg">
+<meta name="twitter:title" content="생산적금융 ISA, 국내 자산 이자·배당 비과세…계좌는 상반기 출시">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:section" content="투자">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="투자 RSS" href="https://thevivatimes.com/invest/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "생산적금융 ISA, 국내 자산 이자·배당 비과세…계좌는 상반기 출시", "description": "2027년 1월 1일부터 생산적금융 개인종합자산관리계좌(ISA)의 이자·배당소득 비과세 법이 시행됐다. 다만 실제 계좌는 2027년 상반기에 출시될 예정이며, 국내 자산만 담을 수 있고 3년을 채워야 혜택이 유지된다. 이 글의 핵심 법은 2027년 1월 1일 이후 가입", "datePublished": "2027-01-02T09:00:00+09:00", "dateModified": "2027-01-02T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270102-34cd2a22"}, "url": "https://thevivatimes.com/posts/2027/20270102-34cd2a22", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "투자", "wordCount": 3799, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/34cd2a22/photo.jpg", "width": 1200, "height": 800}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "투자", "item": "https://thevivatimes.com/invest/"}, {"@type": "ListItem", "position": 3, "name": "생산적금융 ISA, 국내 자산 이자·배당 비과세…계좌는 상반기 출시", "item": "https://thevivatimes.com/posts/2027/20270102-34cd2a22"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/" class="on" aria-current="page">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/invest/">투자</a> › 생산적금융 ISA, 국내 자산 이자·배당 비과세…계좌는 상반기 출시</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270102-34cd2a22</p><h1>생산적금융 ISA, 국내 자산 이자·배당 비과세…계좌는 상반기 출시</h1><p class="meta"><a href="/invest/">투자</a> · 2027년 01월 02일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22&amp;text=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22&amp;title=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C&amp;body=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="금융회사가 모인 서울 여의도 전경" height="800" src="/img/34cd2a22/photo.jpg" width="1200"/><figcaption>금융회사가 모인 서울 여의도 전경<br/>사진: TurnOnTheNight · <a href="https://commons.wikimedia.org/wiki/File:Cityscape_of_Yeouido_skyscrapers_and_Hangang_Railway_Bridge_20240501113854.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+<p class="lead">2027년 1월 1일부터 생산적금융 개인종합자산관리계좌(ISA)의 이자·배당소득 비과세 법이 시행됐다. 다만 실제 계좌는 2027년 상반기에 출시될 예정이며, 국내 자산만 담을 수 있고 3년을 채워야 혜택이 유지된다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새해에 바로 가입할 수 있나</a></li><li><a href="#s2">어떤 돈에 세금이 붙지 않나</a></li><li><a href="#s3">ISA는 어떻게 여기까지 왔나</a></li><li><a href="#s4">다른 나라 절세계좌와 무엇이 다른가</a></li><li><a href="#s5">가입 전에 무엇을 확인해야 하나</a></li><li><a href="#s6">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>법은 2027년 1월 1일 이후 가입하거나 연장한 계좌의 이자·배당소득에 소득세를 매기지 않는다.</li><li>납입 한도는 연 2,000만 원, 총 2억 원이고 계약기간은 3년 이상이다.</li><li>직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었던 사람은 빠진다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>ISA(개인종합자산관리계좌)</b>: 예금·펀드·주식 같은 금융상품을 한 계좌에 담고 세금 혜택을 받는 계좌다.</li><li><b>분리과세</b>: 다른 소득과 합치지 않고 정해진 세율로 따로 세금을 매기는 방식이다.</li><li><b>집합투자기구</b>: 여러 사람의 돈을 모아 운용하는 상품으로, 흔히 말하는 펀드가 여기에 든다.</li></ul></div>
+<h2 id="s1">새해에 바로 가입할 수 있나</h2><p>2016년 출시된 ISA에 국내 투자용 새 계좌가 더해진다. 2026년 12월 2일 국회를 통과한 개정 조세특례제한법은 12월 22일 공포돼 2027년 1월 1일 시행됐다.</p><p>법 시행일과 상품 판매일은 다르다. 재정경제부가 12월 31일 낸 책자를 전한 뉴스1에 따르면 계좌는 2027년 상반기에 출시된다.</p>
+<h2 id="s2">어떤 돈에 세금이 붙지 않나</h2><p>예금 이자나 주식 배당은 보통 14%(지방소득세 별도)를 떼고 받는다. 법이 이 새 계좌에서 소득세를 면제한다고 적은 대상은 이자소득과 배당소득이며, 비과세 금액의 상한은 두지 않았다.</p><p>담을 수 있는 자산은 국내 상장주식, 재산의 60% 이상 범위에서 시행령이 정한 비율 넘게 그 주식에 투자하는 펀드, 국민성장펀드, 기업성장집합투자기구(BDC·벤처기업 등에 투자하는 상장형 펀드), 예탁금 등이다. 국외 상장주식 등에 투자하는 펀드와 외국 펀드는 제외된다.</p>
+<div class="case"><strong>현장 사례: 청년이 2,000만 원을 넣는다면</strong><br/>뉴스1이 전한 재정경제부 책자의 예를 보면, 연봉 5,000만 원인 30대 직장인이 2,000만 원을 넣어 배당수익률 5%를 올리면 배당소득세 15만 4,000원을 내지 않는다. 소득공제 200만 원으로 줄어드는 세금 약 33만 원은 별도다.</div>
+<h2 id="s3">ISA는 어떻게 여기까지 왔나</h2><p>ISA의 법 조문은 2015년 12월 15일에 생겼고 계좌는 2016년 3월 출시됐다. 당시에는 순이익 200만 원(서민·농어민형 400만 원)까지 비과세하고 넘는 금액은 9%로 분리과세했으며, 2021년까지만 가입하게 돼 있었다.</p><p>2020년 말 세법 개정은 가입 기한을 없애고 소득 요건을 폐지했으며, 상장주식 투자를 허용했다. 투자자가 상품을 직접 고르는 투자중개형도 생겼다. 금융위원회 자료에서 2021년 5월 말 계좌는 191만 개, 잔액은 8조 1,000억 원이었다.</p><p>2027년 새 계좌는 기존 ISA를 없애지 않고 옆에 하나를 더 놓는 구조다. 다음 일정은 시행령 세부 기준 확정과 금융회사별 상품 출시다.</p>
+<h2 id="s4">다른 나라 절세계좌와 무엇이 다른가</h2><p>영국은 18세 이상 거주자가 2026~2027 과세연도(4월 6일~이듬해 4월 5일)에 ISA에 2만 파운드까지 넣고 이자·소득·양도차익에 세금을 내지 않는다. 일본의 소액투자비과세제도(NISA)는 영국 ISA를 본떠 2014년 시작했고, 2024년 개편으로 연 360만 엔, 총 1,800만 엔까지 매각 이익과 배당을 기간 제한 없이 비과세한다.</p><p>세 나라를 견주면 한국 새 계좌의 특징은 국내 자산으로 투자 대상을 좁힌 대신 이자·배당 비과세 금액을 제한하지 않는다는 점이다. 영국 안내의 담을 수 있는 자산에는 채권과 예금도 들어 있다. 나라마다 세금 체계가 달라 한도만으로 우열은 못 가린다.</p>
+<h3>네 가지 절세계좌 비교(2027년 1월 2일 확인, 영국은 2026~2027 과세연도)</h3><table><tr><th>계좌</th><th>넣는 한도</th><th>세금 혜택</th><th>담는 자산</th></tr><tr><td>한국 생산적금융 ISA</td><td>연 2,000만 원·총 2억 원</td><td>이자·배당 비과세(3년 이상)</td><td>국내 주식·국내 주식형 펀드 등</td></tr><tr><td>한국 기존 ISA</td><td>총 1억 원</td><td>200만 원(서민형 400만 원) 비과세, 초과 9%</td><td>예금·펀드·상장주식 등</td></tr><tr><td>영국 ISA</td><td>연 2만 파운드</td><td>이자·소득·양도차익 비과세</td><td>예금·주식·펀드·채권 등</td></tr><tr><td>일본 NISA</td><td>연 360만 엔·총 1,800만 엔</td><td>매각 이익·배당 비과세(무기한)</td><td>주식·투자신탁 등</td></tr></table>
+<h2 id="s5">가입 전에 무엇을 확인해야 하나</h2><p>19세 이상 거주자는 가입할 수 있고, 15세 이상은 직전 해에 근로소득이 있어야 한다. 소득 요건을 갖춘 청년은 납입액의 10%를 연 200만 원까지 소득공제받는데, 직전 해 총급여 7,500만 원 이하(종합소득이 있으면 별도 기준)가 대상이다.</p><p>최초 계약일부터 3년 안에 해지하면 감면받은 세금을 추징한다. 같은 기간에 납입 원금을 넘겨 빼도 해지로 본다. 청년 소득공제를 받았다면 만료 전에 원금을 빼는 것만으로도 추징된다. 국내 주식은 원금 손실이 날 수 있고, 비과세가 손실을 메워 주지 않는다.</p>
+<ul><li>내가 직전 3개 과세기간에 금융소득종합과세 대상이었는지 확인하기</li><li>3년 안에 쓸 돈은 따로 두기</li><li>담으려는 펀드가 법과 시행령의 국내 주식 비율을 채우는지 보기</li><li>금융회사별 수수료·보수와 손실 가능성 비교하기</li><li>만료된 기존 ISA 잔액을 옮길 계획이면 기한(해지한 달의 다음 달 말) 적어 두기</li></ul>
+<h2 id="s6">앞으로 무엇을 지켜봐야 하나</h2><p>첫째는 시행령이다. 계약 방식, 펀드의 국내 주식 비율, 청년의 나이 범위처럼 법이 대통령령에 맡긴 부분이 남아 있다. 둘째는 상반기 출시 때의 상품 목록과 수수료다.</p><p>비슷한 절세계좌 소식이 나오면 ‘무슨 소득을 면제하는가, 얼마까지 넣는가, 무엇을 담는가, 언제 빼면 토해 내는가, 누가 빠지는가’의 순서로 보면 된다.</p>
+<div class="keypoints"><strong>이 글의 계산</strong><ul><li>영국 ISA 연 한도의 원화 환산(2026-12-31 유럽중앙은행 환율 교차 계산): 20,000 × 1406.06 ÷ 0.833 = 약 3,376만 원</li><li>일본 NISA 연 한도의 원화 환산(같은 날 환율): 360만 × 1406.06 ÷ 172.11 = 약 2,941만 원</li><li>일본 NISA 총 한도의 원화 환산(같은 날 환율): 1,800만 × 1406.06 ÷ 172.11 = 약 1억 4,705만 원</li></ul></div>
+<h2 id="s7">자주 묻는 질문</h2><h3>기존 ISA에 있는 돈을 새 계좌로 옮길 수 있나요?</h3><p>만기가 된 기존 ISA 잔액은 해지한 달의 다음 달 말까지 연간 한도와 상관없이 새 계좌에 넣을 수 있다. 청년도약계좌와 청년미래적금의 만기 자금도 같다.</p><h3>3년이 지난 뒤에는 어떻게 하나요?</h3><p>계약기간은 만료 전에 연장할 수 있다. 3년이 지난 뒤 잔액을 연금계좌로 옮기면 법은 새 계좌의 계약기간이 끝난 것으로 본다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>3년 동안 묶어 둘 수 있는 돈은 얼마인가?</li><li>국내 주식에 얼마까지 손실을 견딜 수 있는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292831" rel="nofollow">국가법령정보센터, 「조세특례제한법 일부개정(법률 제22152호) 개정이유·개정문」, 2026-12-22</a></li><li><a href="https://news1.kr/economy/trend/6403402" rel="nofollow">뉴스1, 「[새해 달라지는 것] 생산적금융 ISA 내년 상반기 출시(재정경제부 책자 인용)」, 2026-12-31</a></li><li><a href="https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&amp;upperNo=76304&amp;fileTy=ATTACH&amp;fileNo=2" rel="nofollow">금융위원회, 「개인종합자산관리계좌(ISA) 세제개편 및 기대효과」, 2021-07-26</a></li><li><a href="https://www.gov.uk/individual-savings-accounts" rel="nofollow">영국 정부(GOV.UK), 「Individual Savings Accounts (ISAs): Overview」, 2027-01-02</a></li><li><a href="https://www.gov.uk/individual-savings-accounts/how-isas-work" rel="nofollow">영국 정부(GOV.UK), 「Individual Savings Accounts: How ISAs work」, 2027-01-02</a></li><li><a href="https://www.fsa.go.jp/policy/nisa2/know/index.html" rel="nofollow">일본 금융청, 「NISAを知る」, 2027-01-02</a></li><li><a href="https://data-api.ecb.europa.eu/service/data/EXR/D.KRW+GBP+JPY.EUR.SP00.A?startPeriod=2026-12-31&amp;endPeriod=2026-12-31&amp;format=jsondata" rel="nofollow">유럽중앙은행, 「Euro reference exchange rates (KRW, GBP, JPY), 2026-12-31」, 2026-12-31</a></li></ul>
+<p class="src">최종 확인 2027-01-02. 수치와 상황은 이 날짜 기준입니다. 이 글은 투자 판단을 돕기 위한 정보이며 특정 종목의 매수·매도를 권하지 않습니다. 투자의 결정과 책임은 본인에게 있습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#생산적금융ISA #ISA #절세계좌 #배당소득비과세 #조세특례제한법 #NISA #영국ISA</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22&amp;text=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22&amp;title=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C&amp;body=%EC%83%9D%EC%82%B0%EC%A0%81%EA%B8%88%EC%9C%B5%20ISA%2C%20%EA%B5%AD%EB%82%B4%20%EC%9E%90%EC%82%B0%20%EC%9D%B4%EC%9E%90%C2%B7%EB%B0%B0%EB%8B%B9%20%EB%B9%84%EA%B3%BC%EC%84%B8%E2%80%A6%EA%B3%84%EC%A2%8C%EB%8A%94%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EC%B6%9C%EC%8B%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-34cd2a22">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261224-5e30aebe"><img src="/img/5e30aebe/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">국내주식 오래 들면 세금 혜택 추진… 미국·영국·일본의 장기투자 우대와 견주기<span class="rc">투자 · 2026-12-24</span></span></a></li><li><a href="/posts/2026/20261204-66e87c61"><img src="/img/66e87c61/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">퇴직금 연금 수령 시 퇴직소득세 30~50% 감면, 5억 원 사례로 계산<span class="rc">투자 · 2026-12-04</span></span></a></li><li><a href="/posts/2026/20261210-47633666"><img src="/img/47633666/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">금리가 오를 때 채권·예금·배당주는 서로 달라: 2022년과 2026년 비교<span class="rc">투자 · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261230-c69569b1"><img src="/img/c69569b1/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">청와대, 물가 반영한 소득세 과표 개편 과제 발표… 월급 올라도 세금이 더 느는 까닭<span class="rc">투자 · 2026-12-30</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
