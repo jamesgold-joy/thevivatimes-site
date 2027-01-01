@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>추미애 경기도지사, 법사위원장에서 경기 도정 책임자로 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270101-664eb164">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270101-664eb164">
+<meta property="og:title" content="추미애 경기도지사, 법사위원장에서 경기 도정 책임자로">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="추미애 경기도지사는 판사, 6선 국회의원, 법무부 장관, 국회 법제사법위원장을 거쳐 2026년 7월 취임한 광역 행정 책임자다. 새해에는 재정 위기 대응과 교통·주거·반도체 과제를 맡는다. 이 글의 핵심 2026년 12월 30일 서울동부지방공소청은 아들의 군 휴가 의혹">
+<meta property="og:description" content="추미애 경기도지사는 판사, 6선 국회의원, 법무부 장관, 국회 법제사법위원장을 거쳐 2026년 7월 취임한 광역 행정 책임자다. 새해에는 재정 위기 대응과 교통·주거·반도체 과제를 맡는다. 이 글의 핵심 2026년 12월 30일 서울동부지방공소청은 아들의 군 휴가 의혹">
+<meta property="og:image" content="https://thevivatimes.com/img/664eb164/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/664eb164/photo-frame.jpg">
+<meta name="twitter:title" content="추미애 경기도지사, 법사위원장에서 경기 도정 책임자로">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T18:20:44+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "추미애 경기도지사, 법사위원장에서 경기 도정 책임자로", "description": "추미애 경기도지사는 판사, 6선 국회의원, 법무부 장관, 국회 법제사법위원장을 거쳐 2026년 7월 취임한 광역 행정 책임자다. 새해에는 재정 위기 대응과 교통·주거·반도체 과제를 맡는다. 이 글의 핵심 2026년 12월 30일 서울동부지방공소청은 아들의 군 휴가 의혹", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T18:20:44+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270101-664eb164"}, "url": "https://thevivatimes.com/posts/2027/20270101-664eb164", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3759, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/664eb164/photo.jpg", "width": 608, "height": 810}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "추미애 경기도지사, 법사위원장에서 경기 도정 책임자로", "item": "https://thevivatimes.com/posts/2027/20270101-664eb164"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 추미애 경기도지사, 법사위원장에서 경기 도정 책임자로</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270101-664eb164</p><h1>추미애 경기도지사, 법사위원장에서 경기 도정 책임자로</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2027년 01월 01일 · 약 8분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164&amp;text=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164&amp;title=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C&amp;body=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2026년 5월에 공개된 추미애 현 경기도지사의 모습" height="810" src="/img/664eb164/photo.jpg" width="608"/><figcaption>2026년 5월에 공개된 추미애 현 경기도지사의 모습<br/>사진: 델리민주 [더불어민주당] · <a href="https://commons.wikimedia.org/wiki/File:Choo_Mi-ae%27s_Portrait_(2026.5).png" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener" target="_blank">CC BY 4.0</a></figcaption></figure>
+<p class="lead">추미애 경기도지사는 판사, 6선 국회의원, 법무부 장관, 국회 법제사법위원장을 거쳐 2026년 7월 취임한 광역 행정 책임자다. 새해에는 재정 위기 대응과 교통·주거·반도체 과제를 맡는다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새해를 앞두고 무슨 일이 있었나</a></li><li><a href="#s2">경기도지사는 무엇을 하는 자리인가</a></li><li><a href="#s3">판사에서 6선 의원, 장관, 지사까지</a></li><li><a href="#s4">도정 반년, 숫자로 보면</a></li><li><a href="#s5">평가와 숙제, 의혹의 결론</a></li><li><a href="#s6">어떤 방식으로 일하고 무엇을 중시하나</a></li><li><a href="#s7">새해에 지켜볼 지표</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2026년 12월 30일 서울동부지방공소청은 아들의 군 휴가 의혹 재수사에서 추 지사와 아들을 혐의없음 처분했다(세계일보).</li><li>2027년도 경기도 본예산은 42조2562억원으로 확정됐다(경향신문).</li><li>12월 29일 포천~철원 고속도로가 예비타당성조사를 통과했다(헤럴드경제).</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>예비타당성조사(예타)</b>: 큰 나랏돈이 드는 사업을 시작하기 전에 경제성과 필요성을 따져 보는 절차다.</li><li><b>재정분권</b>: 세금을 걷고 쓰는 권한을 중앙정부에서 지방정부로 더 나누는 것이다.</li></ul></div>
+<h2 id="s1">새해를 앞두고 무슨 일이 있었나</h2><p>추미애 경기도지사의 연말에는 세 가지 소식이 이어졌다. 12월 29일에는 경기도가 추진해 온 포천~철원 고속도로가 예비타당성조사를 통과했다(헤럴드경제). 30일에는 아들의 군 복무 시절 휴가 특혜 의혹을 재수사한 서울동부지방공소청이 추 지사와 아들에게 증거불충분으로 혐의없음 처분했다고 밝혔다(세계일보).</p><p>같은 날 공개한 2027년 신년사에서 추 지사는 "첨단산업의 눈부신 발전과 그 땅에서 대를 이어 온 삶이 함께 번영하는 경기도의 미래를 그려 가겠다"고 밝혔다(KBS). 새해에 그가 풀 과제는 교통, 주거, 산업, 그리고 빠듯한 살림살이다.</p>
+<h2 id="s2">경기도지사는 무엇을 하는 자리인가</h2><p>도지사는 주민이 직접 뽑는 광역자치단체장이다. 도의 예산을 짜고 교통·주거·산업·환경 정책을 집행하며, 도의회의 심의와 의결을 거친다. 추 지사는 취임사에서 도민을 1,420만 명으로 불렀고, 아주경제는 신년사 대상을 1425만 도민으로 전했다(경기도·아주경제).</p><p>권한에는 한계가 있다. 세금 제도를 바꾸거나 국가 예산을 정하는 일은 정부와 국회의 몫이어서, 도지사는 설득과 협의로 일해야 한다.</p>
+<h2 id="s3">판사에서 6선 의원, 장관, 지사까지</h2><p>첫 장면은 법원이다. 추 지사는 1958년 대구에서 태어나 한양대 법과대학을 졸업했고, 1982년 사법시험에 합격해 춘천·인천·전주지법과 광주고법에서 판사로 일했다(뉴시스·경기도).</p><p>두 번째 장면은 선거다. 1995년 김대중 총재의 제안으로 새정치국민회의에 입당해 1996년 서울 광진구을에서 당선됐다. 2016년에는 더불어민주당 대표로 선출됐고, 2020년 1월 법무부 장관에 임명됐다(뉴시스).</p><p>세 번째 장면은 국회 복귀다. 경기 하남갑에서 6선에 올라 2025년 8월 법제사법위원장을 맡았고, 2026년 6월 지방선거에서 당선돼 7월 경기도지사가 됐다. 경기도는 그를 헌정사상 첫 여성 광역자치단체장으로 소개한다(경기도).</p>
+<h3>추미애 경기도지사 약력</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1958년</td><td>대구 출생</td></tr><tr><td>1985년</td><td>사법연수원 수료, 판사 부임</td></tr><tr><td>1996년</td><td>서울 광진구을 국회의원 당선</td></tr><tr><td>2016년</td><td>더불어민주당 대표</td></tr><tr><td>2020년 1월</td><td>법무부 장관</td></tr><tr><td>2025년 8월</td><td>국회 법제사법위원장</td></tr><tr><td>2026년 7월</td><td>경기도지사 취임</td></tr></table>
+<h2 id="s4">도정 반년, 숫자로 보면</h2><p>추 지사는 취임사에서 "7조 원이 넘는 채무를 안고 출발합니다"라고 했다(경기도 취임사). 12월 23일 도의회를 통과한 2027년도 본예산은 42조2562억원으로 전년보다 5.5% 늘었다. 다만 경기도는 자체 재원이 줄고 국고보조사업의 지방비 부담이 늘어 도가 자율적으로 쓸 수 있는 돈은 줄었다고 설명했다. 부족분을 메우려고 지방채 2462억원과 기금도 동원했다(경향신문).</p><p>교통에서는 수도권광역급행철도(GTX) D·E·F와 경기남부광역철도 등 29개 철도사업이 제5차 국가철도망 구축계획안에 반영됐다(머니투데이). 포천~철원 고속도로는 24.0㎞ 왕복 4차로에 총사업비 1조3305억원이며 2037년 개통이 목표다(헤럴드경제). 한편 국토교통부가 12월 4일 공청회에 낸 국가철도망 안은 수도권 신규 사업에 35조 9000억 원을 제시했고, 확정 전 계획안이다(정책브리핑).</p>
+<h2 id="s5">평가와 숙제, 의혹의 결론</h2><p>살림을 둘러싼 이견은 남아 있다. 2026년 11월 국민의힘 경기도의원들은 공무원 인건비를 본예산에 9개월분만 담으려는 방침을 돌려막기라고 비판했다(헤럴드경제). 예산안은 법정 시한을 7일 넘겨 처리됐다(뉴시스).</p><p>휴가 의혹은 2020년 9월 서울동부지검이 무혐의 처분했고, 2022년 11월 대검의 재기수사 명령으로 다시 수사됐다. 이번에 공소청은 아들이 휴가를 승인받은 것으로 인식했고 군무이탈의 고의가 있다고 보기 어려우며, 추 지사의 직접 관여도 확인되지 않았다고 설명했다(세계일보).</p><p>장관 시절의 일로는 윤석열 당시 검찰총장 징계가 있다. 1심은 징계가 정당하다고 봤지만, 서울고법은 2023년 12월 19일 절차가 적법절차 원칙에 어긋난다며 징계를 취소했다(뉴시스).</p>
+<h2 id="s6">어떤 방식으로 일하고 무엇을 중시하나</h2><p>추 지사는 2025년 인터뷰에서 "정치는 다양한 목소리를 듣고, 다시 풀어 쉬운 언어로 답하는 일입니다"라고 말했다. 아침에 눈 뜰 무렵 복잡한 일이 정리된다며 즉답보다 숙성을 말하기도 했다(이투데이).</p><p>도지사가 된 뒤에는 반도체 공장 방류수 문제에서 "법적 배출허용기준을 충족하는 것에만 만족하지 않겠다"고 했다(경인일보가 전한 본인 페이스북).</p>
+<ul><li>공식 호칭은 경기도지사다</li><li>대화 주제로는 재정분권, 접경지역 교통, 반도체 용수와 수질이 최근 발언과 맞닿아 있다</li></ul>
+<h2 id="s7">새해에 지켜볼 지표</h2><p>첫째는 재정이다. 추 지사는 2027년을 재정분권의 원년으로 삼고 지방소비세율 인상 등 지방세제 개편을 요구하며, 2027년 3월까지 성과를 내야 한다고 했다(뉴시스). 둘째는 포천~철원 고속도로의 타당성조사와 설계 일정이다. 셋째는 상반기 예산 집행이다.</p><p>다른 광역단체장도 첫 과제를 제각기 내걸었다. 취임일에 오세훈 서울시장은 청년·주거·교통 등 5대 과제를 제시했다(한국경제). 지사의 성과는 말이 아니라 법 개정, 착공, 집행률 같은 확인 가능한 결과로 따져 볼 수 있다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>추미애 지사는 몇 년생이고 학력은?</h3><p>1958년 대구에서 태어났고 1981년 한양대 법과대학을 졸업했으며 1985년 사법연수원을 수료했다.</p><h3>아들 휴가 의혹은 어떻게 끝났나?</h3><p>2026년 12월 30일 공소청이 증거불충분으로 추 지사와 아들 모두 혐의없음 처분했다고 밝혔다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>지방세 배분이 바뀌면 도민 생활에는 무엇이 달라지는가?</li><li>예비타당성조사를 통과한 도로는 착공까지 어떤 단계를 거치는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.segye.com/newsView/20261230515444" rel="nofollow">세계일보, 「추미애·아들 군무이탈 의혹 재수사도 무혐의」, 2026-12-31</a></li><li><a href="https://biz.heraldcorp.com/article/10982931" rel="nofollow">헤럴드경제, 「포천-철원 고속도로 예타 통과」, 2026-12-29</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977224" rel="nofollow">정책브리핑(국토교통부), 「제5차 국가철도망 계획안 공개」, 2026-12-04</a></li><li><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8752842" rel="nofollow">KBS, 「추미애 신년사」, 2026-12-31</a></li><li><a href="https://www.gg.go.kr/governor/user/about/profile.view" rel="nofollow">경기도, 「도지사 약력」, 2027-01-01</a></li><li><a href="https://www.gg.go.kr/governor/user/about/inaugural.view" rel="nofollow">경기도, 「도지사 취임사」, 2026-07-01</a></li><li><a href="https://www.newsis.com/view/NISX20260603_0003654668" rel="nofollow">뉴시스, 「추미애 당선인 프로필」, 2026-06-03</a></li><li><a href="https://www.khan.co.kr/article/202612231047001" rel="nofollow">경향신문, 「2027년도 경기도 본예산 확정」, 2026-12-23</a></li><li><a href="https://www.newsis.com/view/NISX20261222_0003920137" rel="nofollow">뉴시스, 「경기도 새해 예산안 확정」, 2026-12-22</a></li><li><a href="https://www.mt.co.kr/policy/2026/12/30/2026123016014536625" rel="nofollow">머니투데이, 「추미애 지사 2027년 신년사」, 2026-12-30</a></li><li><a href="https://www.ajunews.com/view/20261230200814460" rel="nofollow">아주경제, 「추미애 지사 2027년 신년사」, 2026-12-30</a></li><li><a href="https://biz.heraldcorp.com/article/10935483" rel="nofollow">헤럴드경제, 「경기도의회 국민의힘 비판」, 2026-11-12</a></li><li><a href="https://www.newsis.com/view/NISX20231219_0002563352" rel="nofollow">뉴시스, 「윤석열 전 검찰총장 징계 취소 항소심」, 2023-12-19</a></li><li><a href="https://www.etoday.co.kr/news/view/2511008" rel="nofollow">이투데이, 「추미애 의원 인터뷰」, 2025-10-01</a></li><li><a href="https://www.kyeongin.com/article/1776895" rel="nofollow">경인일보, 「반도체 방류수 관련 본인 페이스북 글」, 2026-12-17</a></li><li><a href="https://www.newsis.com/view/NISX20261229_0003927339" rel="nofollow">뉴시스, 「추미애 지사 신년 인터뷰」, 2026-12-30</a></li><li><a href="https://www.hankyung.com/article/2026070101581" rel="nofollow">한국경제, 「민선 9기 광역단체장 취임」, 2026-07-01</a></li></ul>
+<p class="src">최종 확인 2027-01-01. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#추미애 #경기도지사 #경기도 #재정분권 #포천철원고속도로 #신년사</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164&amp;text=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164&amp;title=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C&amp;body=%EC%B6%94%EB%AF%B8%EC%95%A0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%A7%80%EC%82%AC%2C%20%EB%B2%95%EC%82%AC%EC%9C%84%EC%9B%90%EC%9E%A5%EC%97%90%EC%84%9C%20%EA%B2%BD%EA%B8%B0%20%EB%8F%84%EC%A0%95%20%EC%B1%85%EC%9E%84%EC%9E%90%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-664eb164">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261231-d6a08b01"><img style="object-position:23% 30%" src="/img/d6a08b01/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">류진 한국경제인협회 회장(풍산그룹 회장), &#x27;글로벌 표준국가&#x27;를 말한 재계 단체장<span class="rc">인물의 스토리 · 2026-12-31</span></span></a></li><li><a href="/posts/2027/20270101-50a22c06"><img style="object-position:100% 30%" src="/img/50a22c06/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">윤진식 한국무역협회 회장, 관료와 정치를 거쳐 무역 현장에 선 사람<span class="rc">인물의 스토리 · 2027-01-01</span></span></a></li><li><a href="/posts/2027/20270101-8526ff16"><img src="/img/8526ff16/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">이용철 법무부 장관, 바뀐 형사사법체계를 안착시키는 일<span class="rc">인물의 스토리 · 2027-01-01</span></span></a></li><li><a href="/posts/2026/20261229-50b2b843"><img src="/img/50b2b843/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한준호 행정안전부 장관, 임명장을 받은 방송인 출신 국회의원이 걸어온 길<span class="rc">인물의 스토리 · 2026-12-29</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
