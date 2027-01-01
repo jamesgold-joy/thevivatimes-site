@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270101-345d5256">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270101-345d5256">
+<meta property="og:title" content="양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="그날, 지구에서는 · 1월 1일 오늘의 역사 1896년 1월 1일, 조선이 양력을 나라의 공식 달력으로 쓰기 시작했다. 이날은 원래대로라면 음력 1895년 11월 17일, 아직 동짓달 한가운데였다. 하지만 달력이 바뀌었다고 생활까지 바뀌지는 않았다. 일곱 달 만에 나라">
+<meta property="og:description" content="그날, 지구에서는 · 1월 1일 오늘의 역사 1896년 1월 1일, 조선이 양력을 나라의 공식 달력으로 쓰기 시작했다. 이날은 원래대로라면 음력 1895년 11월 17일, 아직 동짓달 한가운데였다. 하지만 달력이 바뀌었다고 생활까지 바뀌지는 않았다. 일곱 달 만에 나라">
+<meta property="og:image" content="https://thevivatimes.com/img/345d5256/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/345d5256/01.jpg">
+<meta name="twitter:title" content="양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T11:53:07.344554+09:00">
+<meta property="article:section" content="시사와 공부">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부 RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일", "description": "그날, 지구에서는 · 1월 1일 오늘의 역사 1896년 1월 1일, 조선이 양력을 나라의 공식 달력으로 쓰기 시작했다. 이날은 원래대로라면 음력 1895년 11월 17일, 아직 동짓달 한가운데였다. 하지만 달력이 바뀌었다고 생활까지 바뀌지는 않았다. 일곱 달 만에 나라", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T11:53:07.344554+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270101-345d5256"}, "url": "https://thevivatimes.com/posts/2027/20270101-345d5256", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부", "wordCount": 3064, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/345d5256/01.jpg", "width": 1200, "height": 720}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일", "item": "https://thevivatimes.com/posts/2027/20270101-345d5256"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부</a> › 양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270101-345d5256</p><h1>양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일</h1><p class="meta"><a href="/news/">시사와 공부</a> · 2027년 01월 01일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256&amp;text=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256&amp;title=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC&amp;body=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="kick-line"><strong>그날, 지구에서는</strong> · 1월 1일 오늘의 역사</p>
+<p>1896년 1월 1일, 조선이 양력을 나라의 공식 달력으로 쓰기 시작했다. 이날은 원래대로라면 음력 1895년 11월 17일, 아직 동짓달 한가운데였다. 하지만 달력이 바뀌었다고 생활까지 바뀌지는 않았다. 일곱 달 만에 나라의 제사는 다시 음력 날짜를 따르게 됐다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">달력이 건너뛴 새해</a></li><li><a href="#s2">무슨 일이었나</a></li><li><a href="#s3">몰랐던 사실</a></li><li><a href="#s4">오늘의 양력설</a></li><li><a href="#s5">참고한 자료</a></li></ol></nav>
+<figure><img alt="양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일" height="720" loading="lazy" src="/img/345d5256/01.jpg" width="1200"/><figcaption>1884년 미국인 퍼시벌 로웰이 찍은 고종. 전통 옷차림으로 궁궐 건물에 앉아 있다. 새 달력이 시작되기 12년 전 모습이다.<br/><small>사진: Percival Lowell · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s1">달력이 건너뛴 새해</h2>
+<p>새 달력이 시작되기 이틀 전인 음력 11월 15일, 서울의 궁궐에서 고종의 상투가 잘렸다. 성인 남자의 상투를 자르라는 단발령을 내린 날이었다. 태자도 같은 날 머리를 깎았다. 『한국민족문화대백과사전』에 따르면 고종은 내각 대신들의 강요에 못 이겨 탄식하며 머리를 깎게 했고, 일본군은 궁성을 에워싸고 있었다.</p>
+<p>같은 날 새 연호도 정해졌다. 연호는 임금이 해를 셀 때 붙이는 이름이다. 새 이름은 '양을 세운다'는 뜻의 한자 건양(建陽)이었다.</p>
+<p>그리고 음력 11월 16일의 다음 날은 17일이 아니라 1월 1일이 됐다. 음력설까지 한 달 반이 남은 때에 나라의 새해가 먼저 온 것이다. 그해의 음력 11월 17일부터 12월 30일까지 40여 일은 공식 달력에서 제 날짜 이름을 잃었다.</p>
+<h2 id="s2">무슨 일이었나</h2>
+<p>조선은 그때까지 달의 모양에 맞춰 달을 세고, 윤달을 넣어 계절을 맞추는 음력을 썼다. 정확히는 태음태양력이다. 1653년부터는 시헌력이라는 역법을 따랐다.</p>
+<p>사정이 달라진 것은 나라의 문을 열면서다. 1876년 일본과의 강화도조약을 시작으로 여러 나라와 조약을 맺으면서, 상대와 날짜를 맞출 일이 생겼다. 1888년부터는 외교 문서에 양력을 썼다. 1894년 시작된 갑오개혁은 중국 중심의 질서에서 벗어나는 조치를 잇달아 내놨고, 청나라와의 전쟁에서 이긴 일본의 입김도 컸다.</p>
+<p>김홍집 내각은 1895년 음력 9월 9일 태양력을 쓰기로 정했다. 고종의 조칙은 음력 11월 17일을 1896년 1월 1일로 삼으라고 했다. 조칙은 임금의 명령을 적은 문서다.</p>
+<p>때가 나빴다. 일본이 왕비(명성황후)를 살해한 지 석 달 남짓 지난 때라 반일 감정이 끓고 있었다. 당시 사람들에게 머리털은 부모에게 물려받은 것이어서 함부로 손댈 수 없었다. 새 달력과 함께 강요된 단발령은 의병이 일어나는 기폭제가 됐다. 지방에서 올라온 사람 가운데는 잘린 상투를 주머니에 넣고 울며 서울을 떠나는 이도 있었다. 1897년 8월에는 연호도 광무로 바뀌어, 건양은 두 해를 채우지 못했다.</p>
+<h2 id="s3">몰랐던 사실</h2>
+<p>양력은 곧바로 음력을 밀어내지 못했다. 1896년 7월 24일 고종은 종묘와 궁, 왕릉에서 지내는 제사 날짜를 모두 옛 달력대로 하라고 명했다. 8월에는 임금과 왕실의 생일도 음력으로 되돌렸다. 양력을 도입한 바로 그해의 일이다. 도입을 앞두고 임금의 생일까지 양력 날짜로 바꿔 지내기로 했던 것을 거둬들인 것이다.</p>
+<p>달력도 두 가지가 나왔다. 나라의 천문 기관은 양력을 앞세운 달력과, 음력 날짜를 앞세우고 그 아래 양력을 적은 달력을 함께 펴냈다. 관청과 학교는 양력에 맞춰 움직였지만 제사와 명절, 택일은 음력에 남았다.</p>
+<p>1897년 대한제국이 선 뒤에는 음력을 앞세운 달력에 '명시력'이라는 새 이름이 붙었다. 음력 날짜 아래에 양력 날짜와 요일을 적은 이 달력은 1908년까지 나왔다.</p>
+<p>1901년에도 『황성신문』은 공문서와 외교에나 조금 양력을 쓸 뿐, 중요한 날짜와 민간의 날짜는 음력으로 적는 일이 절반이 넘는다고 꼬집었다. 1907년 순종 때에는 음력설과 동지에 하던 궁중 하례를 이제 그만두자는 건의가 올라왔다. 그때까지 그 의식이 이어졌다는 얘기다.</p>
+<p>뜻밖에 빨리 자리 잡은 것은 요일이었다. 정부 관보는 1895년 음력 4월부터 날짜에 요일을 적었고, 그해 관청 근무 규정은 일요일을 쉬고 토요일은 정오까지만 일하게 했다. 양력설보다 '주말'이 먼저 온 셈이다.</p>
+<figure><img alt="양력 새해 첫날, 조선에선 음력 11월 17일이 하루아침에 1월 1일 — 1896년 1월 1일" height="1200" loading="lazy" src="/img/345d5256/02.jpg" width="675"/><figcaption>머리를 짧게 깎고 서양식 제복을 입은 고종 황제. 찍은 때는 알려지지 않았다.<br/><small>사진: 작가 미상 · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s4">오늘의 양력설</h2>
+<p>한 해에 설이 두 번 있는 셈이 된 문제는 오래갔다. 1896년 창간한 『독립신문』은 1898년 말 양력으로 묵은해를 보내고 새해를 맞겠다며 1월 4일까지 신문을 쉰다고 알렸다. 그러나 사람들은 음력설을 놓지 않았다. 설을 두 번 쇤다는 뜻의 '이중과세(二重過歲)'라는 말도 따라붙었다. 양력이 결정적으로 힘을 얻은 것은 일제의 식민지가 된 뒤였다. 일제가 양력설을 강요하자 사람들은 그것을 '왜놈 설'이라 부르며 음력설을 지켰다. 일제강점기에는 음력설에 흰옷 차림으로 세배 다니는 사람에게 검은 물을 쏘아 옷을 얼룩지게 하는 괴롭힘까지 있었다. 광복 뒤에도 정부는 양력 1월 1일을 공식 설로 삼고 음력설을 인정하지 않았다. 1985년에야 음력설은 '민속의 날'이라는 이름으로 하루 쉬는 날이 됐고, '설'이라는 이름을 되찾은 것은 1989년이다. 사흘이던 양력설 연휴는 1991년 이틀로 줄었고, 1999년부터는 하루만 쉰다. 오늘 1월 1일 하루를 쉬고 설을 다시 기다리는 모습에는 130여 년 전에 겹쳐 놓은 두 달력이 남아 있다.</p>
+<h2 id="s5">참고한 자료</h2><ul class="sources"><li>한국민족문화대백과사전 '건양'·'단발령'·'명시력'·'역법'·'을미개혁'</li><li>국가기록원 『기록인』 2016년 여름호 '달력, 근대의 시간 속으로'(고종실록·독립신문 인용)</li><li>국사편찬위원회 교과서 용어해설 '건양'</li><li>실록위키 '양력'</li><li>서울신문 '명성황후 시해 후 을미개혁으로 태양력 사용'</li><li>경향신문 2005년 1월 26일 설 관련 글</li></ul>
+<aside class="otd-appendix" style="margin:40px 0 8px;padding:18px 20px 12px;border:1px solid #d9d4c7;border-left:4px solid #8a7f66;background:#f7f5ef;border-radius:6px;font-size:0.93em;line-height:1.65"><p style="margin:0 0 8px;font-weight:700;letter-spacing:0.02em">부록 · 그해, 세계에서는 · 1896년</p><ul style="margin:0 0 10px;padding-left:1.2em"><li>4월 6일 · 그리스 아테네 · 첫 근대 올림픽 개막</li><li>4월 7일 · 조선 서울 · 첫 민간 신문 『독립신문』 창간</li><li>8월 16일 · 캐나다 유콘 · 클론다이크에서 금이 발견돼 골드러시 시작</li><li>12월 10일 · 이탈리아 산레모 · 노벨상을 만든 알프레드 노벨 사망</li></ul><p style="margin:0;color:#6b6b6b;font-size:0.9em">부록 참고 자료: 미국 오하이오주립대 'Origins' / HISTORY.com / 한국민족문화대백과사전 '독립신문' / 국가기록원 『기록인』 / 캐나다 국립공원청 'Discovery Claim' / 노벨상 누리집 / 노르웨이 대백과사전(SNL)</p></aside>
+<p class="byline">글 JamesGold</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256&amp;text=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256&amp;title=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC&amp;body=%EC%96%91%EB%A0%A5%20%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%2C%20%EC%A1%B0%EC%84%A0%EC%97%90%EC%84%A0%20%EC%9D%8C%EB%A0%A5%2011%EC%9B%94%2017%EC%9D%BC%EC%9D%B4%20%ED%95%98%EB%A3%A8%EC%95%84%EC%B9%A8%EC%97%90%201%EC%9B%94%201%EC%9D%BC%20%E2%80%94%201896%EB%85%84%201%EC%9B%94%201%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-345d5256">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261231-1cfa44ea"><img src="/img/1cfa44ea/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">타임스스퀘어 새해맞이 공, 불꽃놀이 막히자 처음 내려와 — 1907년 12월 31일<span class="rc">시사와 공부 · 2026-12-31</span></span></a></li><li><a href="/posts/2026/20261226-2846995a"><img src="/img/2846995a/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1963년 12월 26일, 비틀스 &#x27;I Want to Hold Your Hand&#x27;가 미<span class="rc">시사와 공부 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261227-0d7625b4"><img src="/img/0d7625b4/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">모스크바 3상회의 &#x27;신탁통치&#x27;, 발표 전에 거꾸로 전해진 미·소 제안 — 1945년 1<span class="rc">시사와 공부 · 2026-12-27</span></span></a></li><li><a href="/posts/2026/20261217-8ad2fdf7"><img src="/img/8ad2fdf7/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1903년 12월 17일, 첫 비행기가 20년 동안 영국에 가 있던 사연 — 라이트 형<span class="rc">시사와 공부 · 2026-12-17</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
