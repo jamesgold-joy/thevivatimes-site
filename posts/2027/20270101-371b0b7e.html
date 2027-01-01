@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270101-371b0b7e">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270101-371b0b7e">
+<meta property="og:title" content="㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="심장 혈관에 칼슘이 얼마나 쌓였는지 CT로 재는 석회화 점수는 앞으로의 심장병 위험을 가리는 데 도움이 되지만, 쌓인 것을 씻어 내는 음식은 확인된 바 없다. 심장병을 앓은 적 없는 사람이 예방 삼아 아스피린을 먹는 일은 출혈 위험이 이득을 상쇄할 수 있어 지침이 크게">
+<meta property="og:description" content="심장 혈관에 칼슘이 얼마나 쌓였는지 CT로 재는 석회화 점수는 앞으로의 심장병 위험을 가리는 데 도움이 되지만, 쌓인 것을 씻어 내는 음식은 확인된 바 없다. 심장병을 앓은 적 없는 사람이 예방 삼아 아스피린을 먹는 일은 출혈 위험이 이득을 상쇄할 수 있어 지침이 크게">
+<meta property="og:image" content="https://thevivatimes.com/img/371b0b7e/01-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/371b0b7e/01-frame.jpg">
+<meta name="twitter:title" content="㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T12:58:14+09:00">
+<meta property="article:section" content="건강과 의학">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="건강과 의학 RSS" href="https://thevivatimes.com/health/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서", "description": "심장 혈관에 칼슘이 얼마나 쌓였는지 CT로 재는 석회화 점수는 앞으로의 심장병 위험을 가리는 데 도움이 되지만, 쌓인 것을 씻어 내는 음식은 확인된 바 없다. 심장병을 앓은 적 없는 사람이 예방 삼아 아스피린을 먹는 일은 출혈 위험이 이득을 상쇄할 수 있어 지침이 크게", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T12:58:14+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270101-371b0b7e"}, "url": "https://thevivatimes.com/posts/2027/20270101-371b0b7e", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "건강과 의학", "wordCount": 7196, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/371b0b7e/01.jpg", "width": 900, "height": 1200}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "url": "https://thevivatimes.com/series/2026-의학-노트/"}, "position": 21}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "건강과 의학", "item": "https://thevivatimes.com/health/"}, {"@type": "ListItem", "position": 3, "name": "2026 의학 노트: 지금 인류가 몸에 대해 아는 것", "item": "https://thevivatimes.com/series/2026-의학-노트/"}, {"@type": "ListItem", "position": 4, "name": "㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서", "item": "https://thevivatimes.com/posts/2027/20270101-371b0b7e"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/" class="on" aria-current="page">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/health/">건강과 의학</a> › <a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> › ㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270101-371b0b7e</p><p class="series"><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a> · 21편 / 전체 40편</p><h1>㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서</h1><p class="meta"><a href="/health/">건강과 의학</a> · 2027년 01월 01일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e&amp;text=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e&amp;title=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C&amp;body=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">심장 혈관에 칼슘이 얼마나 쌓였는지 CT로 재는 석회화 점수는 앞으로의 심장병 위험을 가리는 데 도움이 되지만, 쌓인 것을 씻어 내는 음식은 확인된 바 없다. 심장병을 앓은 적 없는 사람이 예방 삼아 아스피린을 먹는 일은 출혈 위험이 이득을 상쇄할 수 있어 지침이 크게 좁혔다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">석회화 점수를 받아 들면 무엇을 해야 하나</a></li><li><a href="#s2">혈관 벽에서는 무슨 일이 벌어지나</a></li><li><a href="#s3">점수는 어떻게 읽나</a></li><li><a href="#s4">아스피린 지침은 왜 바뀌었나</a></li><li><a href="#s5">지금의 지침은 누구에게 아스피린을 말하나</a></li><li><a href="#s6">흔한 오해와 사실</a></li><li><a href="#s7">치료와 생활, 무엇이 확인됐나</a></li><li><a href="#s8">아직 모르는 것</a></li><li><a href="#s9">자주 묻는 질문</a></li><li><a href="#s10">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>관상동맥 석회화 점수는 증상 없는 사람의 심장병 위험을 더 정확히 가늠하는 검사다.</li><li>2026년 미국 지침은 위험이 경계·중간인 40세 초과 남성과 45세 초과 여성에게 선별해 검사를 권한다.</li><li>미국 예방서비스태스크포스는 60세 이상이 예방 목적의 아스피린을 새로 시작하지 말라고 권고한다.</li><li>영국 국민보건서비스는 동맥경화를 되돌리는 치료는 아직 없다고 설명한다.</li><li>킬레이션 주사는 대규모 무작위 시험에서 심장 사건을 줄이지 못했다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>죽상경화증</b>: 동맥 안쪽 벽에 기름과 염증세포가 쌓여 혈관이 좁아지고 굳어지는 병이다.</li><li><b>관상동맥</b>: 심장 근육에 피를 보내는 혈관이다.</li><li><b>석회화 점수</b>: 조영제 없이 CT를 찍어 관상동맥에 쌓인 칼슘의 양을 숫자로 나타낸 값이다.</li><li><b>1차 예방</b>: 심근경색이나 뇌졸중을 한 번도 겪지 않은 사람의 첫 발생을 막는 일이다.</li></ul></div>
+<figure><img alt="㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서" height="1200" loading="lazy" src="/img/371b0b7e/01.jpg" width="900"/><figcaption>병원 검사실의 CT 장비 (Ptrump16 촬영, CC BY-SA 4.0)</figcaption></figure>
+<h2 id="s1">석회화 점수를 받아 들면 무엇을 해야 하나</h2><p>검진 결과지에 '관상동맥 석회화 점수 120'이라고 적혀 있으면 겁부터 난다. 이 점수는 혈관이 얼마나 막혔는지를 직접 재는 값이 아니라, 동맥 벽에 병이 생긴 흔적을 칼슘으로 가늠하는 값이다. 2026년 3월 미국심장학회(ACC)·미국심장협회(AHA)의 이상지질혈증 지침은 10년 위험이 경계·중간인 40세 초과 남성과 45세 초과 여성에게 이 CT를 선별해 쓰라고 권했다. 칼슘이 조금이라도 있으면 LDL 콜레스테롤(이른바 나쁜 콜레스테롤) 목표를 100mg/dL 미만으로 잡을 근거가 되고, 점수가 높을수록 더 낮춘다.</p><p>「2026 의학 노트」 21회의 결론. 석회화 점수가 위험을 가려낸다는 것은 근거 등급 '확립'이다. 점수를 알고 관리해 사망이 줄어든다는 것은 '미확인'이다. 혈관을 청소하는 음식이나 주사는 '근거 없음 또는 과장'이다. 증상이 없다고 혈관이 깨끗한 것은 아니다. 질병관리청 국가건강정보포털은 죽상경화증이 증상 없이 조용히 진행되다가 심근경색과 뇌졸중 같은 합병증을 일으킬 수 있다고 안내한다.</p>
+<h2 id="s2">혈관 벽에서는 무슨 일이 벌어지나</h2><p>죽상경화증은 혈관 안쪽 벽에 LDL 콜레스테롤이 파고들어 염증이 생기고, 죽처럼 무른 덩어리(죽종)가 자라는 병이다. 덩어리가 터지면 그 자리에 피떡이 생겨 혈관을 갑자기 막는다. 이것이 심근경색이고, 뇌로 가는 혈관에서 벌어지면 뇌졸중이다.</p><p>칼슘은 이 덩어리가 오래 묵는 과정에서 함께 쌓인다. 그래서 석회화 점수는 병의 나이와 양을 비추는 거울에 가깝다. 아직 칼슘이 끼지 않은 무른 덩어리는 이 검사에 잡히지 않는다. 0점이 혈관에 아무 병이 없다는 보증이 아닌 이유다.</p>
+<h2 id="s3">점수는 어떻게 읽나</h2><p>점수의 힘을 보여 준 대표 연구는 미국의 다민족 동맥경화 연구(MESA)다. 심장병이 없던 6722명을 중앙값 3.8년 추적해 2008년 「뉴잉글랜드 저널 오브 메디신(NEJM)」에 실었다. 점수가 101~300점인 사람은 0점인 사람보다 관상동맥 사건 위험이 7.73배, 300점을 넘으면 9.67배였다. 기존 위험 요인에 점수를 더하면 예측이 나아졌다. 다만 '몇 배'는 0점과 견준 상대 값이다. 실제로 겪을 확률은 나이, 흡연, 혈압, 당뇨에 따라 크게 다르다.</p><p>0점도 영원하지 않다. 처음에 0점이던 3116명을 10년 따라간 MESA 분석(2021년)은 성별과 위험 정도에 따라 3~7년 뒤 다시 찍는 것을 고려할 만하다고 했다. 당뇨병이 있으면 그 간격이 더 짧았다. 다시 찍을지는 결과가 치료 결정을 바꿀 수 있는지를 놓고 의사와 정한다.</p><p>스타틴을 먹는 사람이 알아 둘 점도 있다. 관상동맥질환 환자의 혈관 속을 초음파로 본 시험 8건을 다시 분석한 2015년 연구는, 고강도 스타틴이 덩어리 부피는 줄이면서 칼슘은 오히려 늘리는 쪽으로 작용한다고 보고했다. 약을 먹는 동안 점수가 올랐다고 곧바로 병이 나빠졌다고 단정하기 어렵다.</p>
+<figure><img alt="㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서" height="800" loading="lazy" src="/img/371b0b7e/02.jpg" width="1200"/><figcaption>아스피린 결정과 분자 구조식 (Steve Mike Neef 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s4">아스피린 지침은 왜 바뀌었나</h2><p>피떡을 덜 만드는 아스피린은 심근경색이나 뇌졸중을 이미 겪은 사람에게 이득이 분명하다. 2009년 「랜싯」의 개인자료 메타분석도 재발 예방의 이득을 확인했다. 병이 없는 사람에게서는 사정이 달랐다. 같은 분석에서 주요 혈관 사건은 12% 줄었지만 위장 등의 큰 출혈이 늘었고, 혈관 질환 사망은 뚜렷한 차이가 없었다.</p><p>2018년 대규모 시험 결과가 잇따랐다. 호주·미국의 건강한 70세 이상 노인을 중심으로 중앙값 4.7년 지켜본 ASPREE 시험에서 심혈관 질환은 뚜렷이 줄지 않았고 큰 출혈은 늘었다. 당뇨병 환자 1만5480명을 평균 7.4년 따라간 ASCEND 시험은 심각한 혈관 사건이 9.6%에서 8.5%로 줄었으나 큰 출혈은 3.2%에서 4.1%로 늘었다. 이득이 출혈 위험에 거의 상쇄됐다.</p><p>13개 대규모 무작위 시험을 모은 2019년 「미국의사협회지(JAMA)」 분석도 같았다. 시험 기간 동안 265명이 먹으면 1명이 심혈관 사건을 피하고, 210명이 먹으면 1명이 큰 출혈을 겪었다. 참가자의 연령과 위험이 섞인 평균값이어서 개인의 득실은 다를 수 있다.</p>
+<h2 id="s5">지금의 지침은 누구에게 아스피린을 말하나</h2><p>2019년 ACC·AHA 예방 지침은 출혈 위험이 높지 않고 심혈관 위험이 높은 40~70세 일부에게만 아스피린을 고려할 수 있다고 했다(권고 등급 IIb, 약한 권고). 70세를 넘으면 일상적으로 쓰지 말고, 콩팥병이나 출혈 이력처럼 피가 잘 나는 조건이 있으면 예방용으로 쓰지 말라고 했다.</p><p>미국 예방서비스태스크포스(USPSTF)의 2022년 권고는 더 분명하다. 40~59세이면서 10년 심혈관 위험이 10% 이상이면 개인별로 결정하고, 60세 이상은 1차 예방 목적으로 새로 시작하지 않는다. 이미 먹는 사람은 75세 무렵 중단을 고려하라는 의견도 덧붙였다. 석회화 점수를 아스피린 결정에 쓰자는 제안도 있다. 당뇨병이 없는 MESA 참가자 4229명을 계산한 2014년 연구는 100점 이상에서는 이득이, 0점에서는 해가 앞서는 것으로 추정했다. 무작위 시험이 아닌 추정이다.</p><p>스텐트 시술을 받았거나 심근경색·뇌졸중을 겪어 아스피린을 처방받은 사람에게 위의 이야기는 해당하지 않는다. 먹던 약을 스스로 끊으면 위험하다. 계속할지 멈출지는 반드시 의사와 상의한다.</p>
+<h3>관상동맥 석회화 점수별로 알려진 것</h3><table><tr><th>점수</th><th>알려진 것</th><th>근거</th></tr><tr><td>0점</td><td>위험은 낮은 편, 아스피린은 해가 앞선다는 추정</td><td>MESA 추정(2014년)</td></tr><tr><td>조금이라도 있음</td><td>LDL 100mg/dL 미만 목표를 뒷받침</td><td>2026년 ACC·AHA 지침</td></tr><tr><td>101~300점</td><td>0점보다 관상동맥 사건 위험 7.73배</td><td>MESA(2008년, NEJM)</td></tr><tr><td>300점 초과</td><td>0점보다 위험 9.67배</td><td>MESA(2008년, NEJM)</td></tr></table>
+<figure><img alt="㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서" height="801" loading="lazy" src="/img/371b0b7e/03.jpg" width="1200"/><figcaption>바구니에 담긴 고추와 피망 (Shixart1985 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s6">흔한 오해와 사실</h2><p>혈관 건강을 두고 자주 듣는 말을 지금의 근거로 가려 본다.</p>
+<ul><li>특정 음식이 혈관의 때를 씻어 낸다(오해) → 효과가 확인된 것은 식사 전체의 모양이고, 쌓인 것을 씻어 내는 음식은 확인된 바 없다(사실)</li><li>킬레이션 주사로 혈관을 청소한다(오해) → 심근경색을 겪은 당뇨병 환자 959명의 TACT2 시험에서 효과가 없었다(사실)</li><li>석회화 0점이면 평생 안심이다(오해) → 칼슘 없는 덩어리는 잡히지 않고 시간이 지나면 점수가 생길 수 있다(사실)</li><li>아스피린은 건강한 사람의 보약이다(오해) → 출혈이 따르는 약이어서 대상이 좁다(사실)</li><li>증상이 없으면 동맥경화가 아니다(오해) → 아무 증상 없이 진행하는 경우가 많다(사실)</li></ul>
+<h2 id="s7">치료와 생활, 무엇이 확인됐나</h2><p>영국 국민보건서비스(NHS)는 동맥경화를 되돌리는 치료는 아직 없지만 심근경색·뇌졸중 위험을 낮추는 약은 있다고 설명한다. 콜레스테롤을 낮추는 약(대개 스타틴), 혈압약, 혈당약이 기본이고, 필요하면 막힌 혈관을 넓히는 수술이나 시술을 한다. 생활에서는 금연, 포화지방과 당을 줄인 식사, 규칙적인 운동, 적정 체중, 절주를 권한다.</p><p>음식 가운데 근거가 가장 탄탄한 축은 식사 방식이다. 스페인의 PREDIMED 시험은 심혈관 위험이 높은 7447명에게 올리브유나 견과를 더한 지중해식 식사를 안내했더니 중앙값 4.8년 동안 저지방 식사를 권한 쪽보다 주요 심혈관 사건이 적었다고 보고했다(위험비 0.69, 0.72). 이 시험은 배정 절차 문제로 원 논문을 철회하고 2018년 다시 분석해 실었다. 그 사정을 감안해 읽어야 한다. 특정 식품 하나를 많이 먹으라는 뜻이 아니다.</p><p>병원에서는 ① 내 10년 위험은 어느 정도인지 ② 석회화 CT 결과가 치료를 바꾸는지 ③ LDL 목표는 얼마인지 ④ 아스피린을 먹어야 하는지와 출혈 위험은 어떤지를 묻는다. 가슴을 조이거나 짓누르는 통증, 얼굴 한쪽 처짐, 두 팔을 들지 못함, 말이 어눌해짐, 숨이 몹시 찬 증상은 곧바로 119를 부를 신호다. 직접 운전해 가지 않는다.</p>
+<h2 id="s8">아직 모르는 것</h2><p>점수를 알려 주는 것만으로 사람이 덜 죽는지는 분명하지 않다. 덴마크의 DANCAVAS 시험은 65~74세 남성 4만6611명을 검진 초청 여부로 나눠 중앙값 5.6년 지켜봤다. 검진에는 석회화 CT와 혈압·혈당 검사 등이 함께 들어갔는데, 사망은 초청군 12.6%, 대조군 13.1%로 통계적으로 뚜렷한 차이가 없었다. 2137명을 4년 본 EISNER 시험에서는 CT를 본 쪽의 혈압과 LDL 관리가 조금 나아졌지만, 심장병 발생을 따진 시험은 아니었다. 이 연재는 개인 진단·처방을 대신하지 않는다. 다음 회는 목디스크와 거북목이다.</p>
+<h2 id="s9">자주 묻는 질문</h2><h3>석회화 점수가 0점이면 스타틴을 끊어도 되나요?</h3><p>혼자 끊으면 안 된다. 당뇨병, 가족력, 매우 높은 LDL처럼 점수와 상관없이 약이 필요한 경우가 있어 의사와 상의해 정한다.</p><h3>예방 삼아 먹던 아스피린이 있는데 어떻게 해야 하나요?</h3><p>처방받은 이유를 먼저 확인한다. 심근경색·뇌졸중·스텐트 이력이 있다면 계속해야 할 수 있으므로, 끊기 전에 의사와 상의한다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>내가 아스피린을 먹는다면 그 이유가 재발 예방인지 첫 발생 예방인지 알고 있는가</li><li>검사 결과가 나오면 내 생활이나 치료 가운데 무엇이 달라지는가</li></ol></div>
+<h2 id="s10">참고한 자료</h2><ul><li><a href="https://www.acc.org/latest-in-cardiology/journal-scans/2026/03/13/15/20/acc-aha-release-new-clinical-guideline-for-managing-dyslipidemia" rel="nofollow">미국심장학회(ACC), 「ACC, AHA Release New Clinical Guideline For Managing Dyslipidemia」, 2026-03-13</a></li><li><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/aspirin-to-prevent-cardiovascular-disease-preventive-medication" rel="nofollow">미국 예방서비스태스크포스(USPSTF), 「Aspirin Use to Prevent Cardiovascular Disease: Preventive Medication」, 2022-04-26</a></li><li><a href="https://www.acc.org/education-and-meetings/patient-case-quizzes/2019/06/14/08/27/aspirin-therapy-for-primary-prevention-of-cvd" rel="nofollow">미국심장학회(ACC), 「Aspirin Therapy for Primary Prevention of Cardiovascular Disease(2019 지침 해설)」, 2019-06-14</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6774" rel="nofollow">질병관리청 국가건강정보포털, 「죽상경화증」, 2027-01-01</a></li><li><a href="https://www.nhs.uk/conditions/atherosclerosis/" rel="nofollow">영국 국민보건서비스(NHS), 「Atherosclerosis」, 2026-07-29</a></li><li><a href="https://www.nccih.nih.gov/health/chelation-for-coronary-heart-disease-what-you-need-to-know" rel="nofollow">미국 국립보완통합보건센터(NCCIH), 「Chelation for Coronary Heart Disease」, 2024-08-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A18367736+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(MESA, Europe PMC 초록), 「Coronary calcium as a predictor of coronary events in four racial or ethnic groups」, 2008-03-27</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33129734+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JACC Cardiovascular Imaging(MESA, Europe PMC 초록), 「Warranty Period of a Calcium Score of Zero」, 2021-05-01</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25835438+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JACC(Europe PMC 초록), 「Impact of statins on serial coronary calcification during atheroma progression and regression」, 2015-04-07</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A19482214+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">The Lancet(ATT 협력단, Europe PMC 초록), 「Aspirin in the primary and secondary prevention of vascular disease」, 2009-05-30</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30221597+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(ASPREE 시험, Europe PMC 초록), 「Effect of Aspirin on Cardiovascular Events and Bleeding in the Healthy Elderly」, 2018-09-16</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30146931+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(ASCEND 시험, Europe PMC 초록), 「Effects of Aspirin for Primary Prevention in Persons with Diabetes Mellitus」, 2018-08-26</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30667501+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(메타분석, Europe PMC 초록), 「Association of Aspirin Use for Primary Prevention With Cardiovascular Events and Bleeding Events」, 2019-01-22</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A24803472+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">Circulation Cardiovascular Quality and Outcomes(Europe PMC 초록), 「Use of coronary artery calcium testing to guide aspirin utilization for primary prevention」, 2014-05-06</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A39141382+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JAMA(TACT2 시험, Europe PMC 초록), 「Edetate Disodium-Based Chelation for Patients With a Previous Myocardial Infarction and Diabetes」, 2024-08-14</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A29897866+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(PREDIMED 시험, Europe PMC 초록), 「Primary Prevention of Cardiovascular Disease with a Mediterranean Diet」, 2018-06-13</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A36027560+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">NEJM(DANCAVAS 시험, Europe PMC 초록), 「Five-Year Outcomes of the Danish Cardiovascular Screening Trial」, 2022-08-27</a></li><li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A21439754+AND+SRC%3AMED&amp;resultType=core&amp;format=json" rel="nofollow">JACC(EISNER 시험, Europe PMC 초록), 「Impact of coronary artery calcium scanning on coronary risk factors and downstream testing」, 2011-04-12</a></li></ul>
+<p class="src">최종 확인 2027-01-01. 수치와 상황은 이 날짜 기준입니다. 건강 정보는 일반 정보이며 의학적 진단과 치료를 대신하지 않습니다.</p><p class="byline">글 JamesGold</p><p class="tags">#동맥경화 #죽상경화증 #관상동맥석회화 #석회화점수 #아스피린 #심근경색예방 #혈관건강 #2026의학노트</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e&amp;text=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e&amp;title=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C&amp;body=%E3%89%91%20%EB%8F%99%EB%A7%A5%EA%B2%BD%ED%99%94%2C%20%ED%98%88%EA%B4%80%20%EC%B2%AD%EC%86%8C%20%EC%9D%8C%EC%8B%9D%EC%9D%80%20%EC%97%86%EC%96%B4%E2%80%A6%EC%95%84%EC%8A%A4%ED%94%BC%EB%A6%B0%20%EC%98%88%EB%B0%A9%20%EB%B3%B5%EC%9A%A9%EB%8F%84%20%EA%B0%80%EB%A0%A4%EC%84%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270101-371b0b7e">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2026/20261231-1db0f9e6" rel="prev">← ⑳ 뇌졸중 전조, 잠깐 풀려도 안심 못 해…한쪽 마비·어눌한 </a><span></span></div><aside class="series-box"><strong><a href="/series/2026-의학-노트/">2026 의학 노트: 지금 인류가 몸에 대해 아는 것</a></strong> 전체 40편 중 21편<ol class="eps" start="19"><li><a href="/posts/2026/20261230-ed31c6fa">19편 · ⑲ 심방세동, 안 아파도 뇌졸중 위험 5배…위험 높으면 항응고제가 방패</a></li><li><a href="/posts/2026/20261231-1db0f9e6">20편 · ⑳ 뇌졸중 전조, 잠깐 풀려도 안심 못 해…한쪽 마비·어눌한 말엔 바로 </a></li><li><strong><a href="/posts/2027/20270101-371b0b7e">21편 · ㉑ 동맥경화, 혈관 청소 음식은 없어…아스피린 예방 복용도 가려서</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/2026-의학-노트/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261230-ed31c6fa"><img src="/img/ed31c6fa/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑲ 심방세동, 안 아파도 뇌졸중 위험 5배…위험 높으면 항응고제가 방패<span class="rc">건강과 의학 · 2026-12-30</span></span></a></li><li><a href="/posts/2026/20261218-675382ac"><img src="/img/675382ac/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">① 콜레스테롤, 달걀보다 LDL 숫자…낮출수록 좋다는 증거와 2026년 새 지침<span class="rc">건강과 의학 · 2026-12-18</span></span></a></li><li><a href="/posts/2026/20261225-98ac3d84"><img src="/img/98ac3d84/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 혈압약 시험 34만 명 분석… 5mmHg 낮추면 심혈관 사건 약 10% 감소<span class="rc">건강과 의학 · 2026-12-25</span></span></a></li><li><a href="/posts/2026/20261226-a33b223b"><img src="/img/a33b223b/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 지중해식 식단 7447명 비교, 심장병·뇌졸중 약 30% 적어… 흠결 고쳐 재발표<span class="rc">건강과 의학 · 2026-12-26</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
