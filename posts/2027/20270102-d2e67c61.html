@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+main td,main th,main p,main li,main a,main h1,main h2,main h3{overflow-wrap:anywhere}main table{max-width:100%}@media(max-width:640px){main td,main th{padding:7px 6px;white-space:normal!important}}main img,main svg,main iframe,main video{max-width:100%}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>알함브라 열쇠 넘긴 마지막 술탄, &#x27;영원히&#x27; 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270102-d2e67c61">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270102-d2e67c61">
+<meta property="og:title" content="알함브라 열쇠 넘긴 마지막 술탄, &#x27;영원히&#x27; 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="그날, 지구에서는 · 1월 2일 오늘의 역사 1492년 1월 2일, 스페인에 남은 마지막 이슬람 왕국 그라나다의 술탄(이슬람 군주) 보아브딜이 알함브라(표준 표기 알람브라) 궁전의 열쇠를 넘겼다. 상대는 아라곤의 국왕 페르난도 2세와 카스티야의 여왕 이사벨, 두 가톨릭">
+<meta property="og:description" content="그날, 지구에서는 · 1월 2일 오늘의 역사 1492년 1월 2일, 스페인에 남은 마지막 이슬람 왕국 그라나다의 술탄(이슬람 군주) 보아브딜이 알함브라(표준 표기 알람브라) 궁전의 열쇠를 넘겼다. 상대는 아라곤의 국왕 페르난도 2세와 카스티야의 여왕 이사벨, 두 가톨릭">
+<meta property="og:image" content="https://thevivatimes.com/img/d2e67c61/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/d2e67c61/01.jpg">
+<meta name="twitter:title" content="알함브라 열쇠 넘긴 마지막 술탄, &#x27;영원히&#x27; 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:section" content="시사와 공부">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="시사와 공부 RSS" href="https://thevivatimes.com/news/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "알함브라 열쇠 넘긴 마지막 술탄, '영원히' 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일", "description": "그날, 지구에서는 · 1월 2일 오늘의 역사 1492년 1월 2일, 스페인에 남은 마지막 이슬람 왕국 그라나다의 술탄(이슬람 군주) 보아브딜이 알함브라(표준 표기 알람브라) 궁전의 열쇠를 넘겼다. 상대는 아라곤의 국왕 페르난도 2세와 카스티야의 여왕 이사벨, 두 가톨릭", "datePublished": "2027-01-02T09:00:00+09:00", "dateModified": "2027-01-02T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270102-d2e67c61"}, "url": "https://thevivatimes.com/posts/2027/20270102-d2e67c61", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "시사와 공부", "wordCount": 3418, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/d2e67c61/01.jpg", "width": 1200, "height": 769}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "시사와 공부", "item": "https://thevivatimes.com/news/"}, {"@type": "ListItem", "position": 3, "name": "알함브라 열쇠 넘긴 마지막 술탄, '영원히' 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일", "item": "https://thevivatimes.com/posts/2027/20270102-d2e67c61"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/" class="on" aria-current="page">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/news/">시사와 공부</a> › 알함브라 열쇠 넘긴 마지막 술탄, &#x27;영원히&#x27; 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270102-d2e67c61</p><h1>알함브라 열쇠 넘긴 마지막 술탄, &#x27;영원히&#x27; 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일</h1><p class="meta"><a href="/news/">시사와 공부</a> · 2027년 01월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61&amp;text=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61&amp;title=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC&amp;body=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="kick-line"><strong>그날, 지구에서는</strong> · 1월 2일 오늘의 역사</p>
+<p>1492년 1월 2일, 스페인에 남은 마지막 이슬람 왕국 그라나다의 술탄(이슬람 군주) 보아브딜이 알함브라(표준 표기 알람브라) 궁전의 열쇠를 넘겼다. 상대는 아라곤의 국왕 페르난도 2세와 카스티야의 여왕 이사벨, 두 가톨릭 군주였다. 넘겨받은 쪽은 이슬람 신앙을 지켜 주겠다고 이미 글로 약속해 둔 터였다. 그 약속은 10년 남짓 만에 모두 깨졌다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">성문 앞에서 건넨 열쇠</a></li><li><a href="#s2">무슨 일이었나</a></li><li><a href="#s3">몰랐던 사실</a></li><li><a href="#s4">오늘의 알함브라</a></li><li><a href="#s5">참고한 자료</a></li></ol></nav>
+<figure><img alt="알함브라 열쇠 넘긴 마지막 술탄, '영원히' 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일" height="769" loading="lazy" src="/img/d2e67c61/01.jpg" width="1200"/><figcaption>스페인 화가 프란시스코 프라디야가 1882년에 그린 '그라나다의 항복'. 사건이 있고 390년 뒤에 상상해 그린 장면이다.<br/><small>사진: Francisco Pradilla y Ortiz · 퍼블릭 도메인(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s1">성문 앞에서 건넨 열쇠</h2>
+<p>그날 국왕 부부는 긴 행렬을 거느리고 그라나다로 다가갔다. 보아브딜은 남은 신하 몇 사람과 함께 알함브라에서 내려와 이들을 맞았다. 그는 열쇠를 페르난도에게 건네며 '이것은 이 낙원의 열쇠입니다'라는 뜻의 말을 아랍어로 남겼다고 전한다. 열쇠는 페르난도에게서 이사벨에게, 다시 알함브라를 맡게 된 새 총독에게 넘어갔다.</p>
+<p>곧이어 알함브라의 망루에 은 십자가와 왕국의 깃발이 올라갔다. 기독교 병사들 사이에서는 페르난도 왕과 이사벨 여왕의 이름을 붙여 '그라나다!'를 외치는 함성이 터졌다. 이 광경을 지켜본 사람 가운데 항해가 콜럼버스가 있었다. 그는 항해 일지 첫머리에 알함브라의 탑에 왕실 깃발이 꽂히는 것을 보았고, 무어인(이슬람교도)의 왕이 성문 밖으로 나와 두 군주의 손에 입 맞추는 것도 보았다고 적었다. 같은 달에 서쪽 바다를 건너 인도로 가라는 명령을 받았다는 말이 이어진다.</p>
+<figure><img alt="알함브라 열쇠 넘긴 마지막 술탄, '영원히' 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일" height="768" loading="lazy" src="/img/d2e67c61/02.jpg" width="515"/><figcaption>알함브라 안의 '사자의 안뜰'. 2007년 사진이다.<br/><small>사진: Jim Gordon · CC BY 2.0(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s2">무슨 일이었나</h2>
+<p>이슬람 세력은 711년부터 800년 가까이 이베리아반도(지금의 스페인과 포르투갈)에 나라를 세우고 살았다. 북쪽의 기독교 왕국들이 조금씩 영토를 넓히면서 마지막에는 남쪽의 그라나다 왕국만 남았다.</p>
+<p>보아브딜은 1482년 아버지를 밀어내고 왕위에 올랐다. 그러나 왕실은 아버지와 아들, 삼촌이 서로 다투며 갈라졌다. 페르난도와 이사벨은 10년에 걸친 전쟁으로 말라가 같은 주요 도시를 차례로 빼앗았다. 1491년 봄에는 그라나다를 에워쌌다. 성안은 피란민으로 붐볐고 식량이 모자랐다.</p>
+<p>보아브딜은 끝까지 싸우는 대신 협상을 택했다. 1491년 11월에 항복 조약이 맺어졌고, 해가 바뀌자마자 도시가 넘어갔다. 항복을 배신으로 여기는 귀족과 장수들의 반발이 커지자, 보아브딜이 1월 1일 두 군주에게 도시를 곧바로 넘기겠다고 알렸다고 한다. 그날 이미 카스티야 병사들이 궁전을 장악했다는 기록도 있다. 그는 산악 지대인 알푸하라스에 작은 영지를 받았다가 얼마 뒤 모로코의 페스로 건너갔다.</p>
+<h2 id="s3">몰랐던 사실</h2>
+<p>항복 조약은 패한 쪽에 꽤 너그러웠다. 무슬림은 자기 신앙과 법을 지키고, 모스크를 빼앗기지 않으며, 자기네 재판관에게 재판받는다고 적혔다. 기독교인은 허락 없이 모스크에 들어갈 수 없다는 조항까지 있었다. 원하면 북아프리카로 떠날 수도 있었고, 3년 안에 떠나는 사람에게는 뱃삯 없이 배를 내주기로 했다. '어떤 무어인 남녀도 뜻에 반해 기독교인이 되라고 강요받지 않는다'는 조항도 있었다. 신앙 조항에는 '영원히'라는 말이 붙었다.</p>
+<p>약속은 오래가지 않았다. 그라나다의 첫 대주교 탈라베라는 비교적 온건한 편이었다. 그러나 1499년 가톨릭 성직자 시스네로스가 그라나다에 와서 그의 반대에도 개종을 밀어붙였다. 짧은 기간에 많은 사람이 세례를 받았다. 아랍어 책을 불태운 일도 이 무렵으로 전한다. 그해 12월 그라나다의 알바이신 지구에서 봉기가 일어났고 산악 지대로 번졌다. 왕실은 봉기를 진압한 뒤 조약을 깬 쪽은 반란을 일으킨 무슬림이라고 내세웠다.</p>
+<p>1502년 2월에는 카스티야 왕국 전체의 무슬림에게 세례를 받거나 떠나라는 명령이 내려졌다. 떠나는 길은 까다로워 대부분이 원치 않는 세례를 받았다. 1501년 그라나다의 한 사람은 오스만 제국 술탄에게 보낸 시에서, 개종자들이 죽음과 화형이 두려워 그렇게 했다고 하소연했다. 이렇게 개종한 사람들과 그 후손을 '모리스코'라고 부른다. 이들마저 1609년부터 스페인에서 추방됐다.</p>
+<p>보아브딜에게는 따라다니는 이야기가 하나 있다. 떠나던 길의 고개에서 궁전을 돌아보며 한숨짓자, 어머니가 '남자답게 지키지 못한 것을 두고 여자처럼 우는구나'라고 꾸짖었다는 것이다. 영국 케임브리지대의 학자 엘리자베스 드레이슨은 이를 정복이 몰고 온 큰 변화를 설명하고 정당화하려고 만들어진 이야기로 본다. 이 이야기가 오랫동안 보아브딜을 깎아내리는 데 쓰였고, 그가 백성을 굶주림과 학살에서 구하려 한 선택은 가려졌다는 것이다.</p>
+<h2 id="s4">오늘의 알함브라</h2>
+<p>알함브라는 지금 유네스코 세계유산이다. 스페인 작곡가 타레가가 1899년에 쓴 기타곡 '알함브라 궁전의 추억'에도 그 이름이 남았다. 그라나다에서는 해마다 1월 2일 '함락의 날' 행사가 열린다. 2019년 케임브리지대 연구자가 현장에서 본 바로는, 알함브라 요새를 개방해 시민들이 망루의 종을 울렸다. 한편에서는 '축하할 것이 없다'는 반대 집회가 열렸다. 항복 조약의 신앙 자유 약속이 지켜지지 않았다는 점도 반대하는 이유 가운데 하나였다.</p>
+<figure><img alt="알함브라 열쇠 넘긴 마지막 술탄, '영원히' 지킨다던 신앙 약속은 10년 남짓 — 1492년 1월 2일" height="799" loading="lazy" src="/img/d2e67c61/03.jpg" width="1200"/><figcaption>2014년에 찍은 알함브라. 햇빛을 받아 성벽이 붉게 물들었다.<br/><small>사진: Jebulon · CC0(위키미디어 커먼즈)</small></figcaption></figure>
+<h2 id="s5">참고한 자료</h2><ul class="sources"><li>더 컨버세이션 'How 700 years of Muslim rule in Spain came to an end'</li><li>영국 역사 월간지 History Today 'The Last Emirate of Spain'</li><li>그라나다 안내 누리집 Explore Granada의 1499~1501년 봉기 정리</li><li>미국 EBSCO 'Fall of Granada'</li><li>콜럼버스 항해 일지(미국 포덤대 중세 사료집)</li><li>그라나다 항복 조약 스페인어 전문(위키문헌)</li><li>스페인 무르시아대 학술지 '메디에발리스모' 29호 논문</li><li>스페인 코르도바대 법제사 연보 'CODEX' 11호 논문</li><li>캐나다 세인트메리대 석사 논문(S. Curley, 2014)</li><li>영국 케임브리지대 'The last Muslim king in Spain', 'Music and the battle for Granada's past'</li><li>유네스코 세계유산센터</li><li>바르셀로나 음악박물관 'Recuerdos de la Alhambra'</li></ul>
+<aside class="otd-appendix" style="margin:40px 0 8px;padding:18px 20px 12px;border:1px solid #d9d4c7;border-left:4px solid #8a7f66;background:#f7f5ef;border-radius:6px;font-size:0.93em;line-height:1.65"><p style="margin:0 0 8px;font-weight:700;letter-spacing:0.02em">부록 · 그해, 세계에서는 · 1492년</p><ul style="margin:0 0 10px;padding-left:1.2em"><li>8월 11일 · 로마 · 로드리고 보르자가 교황으로 뽑혀 알렉산데르 6세가 돼</li><li>10월 12일 · 바하마 · 그라나다에 있었던 콜럼버스의 배가 대서양을 건너 섬에 닿아</li><li>11월 · 알자스 엔지스하임(지금의 프랑스) · 무게 127kg 운석이 들판에 떨어져</li></ul><p style="margin:0;color:#6b6b6b;font-size:0.9em">부록 참고 자료: 가톨릭 백과사전·미국 캘리포니아주립대 '1492년 교황 선거 자료' / 히스토리채널 'Columbus reaches the New World'·콜럼버스 항해 일지 / 미국 애리조나주립대 운석센터·노르웨이 대백과(SNL)</p></aside>
+<p class="byline">글 JamesGold</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61&amp;text=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61&amp;title=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC&amp;body=%EC%95%8C%ED%95%A8%EB%B8%8C%EB%9D%BC%20%EC%97%B4%EC%87%A0%20%EB%84%98%EA%B8%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%88%A0%ED%83%84%2C%20%27%EC%98%81%EC%9B%90%ED%9E%88%27%20%EC%A7%80%ED%82%A8%EB%8B%A4%EB%8D%98%20%EC%8B%A0%EC%95%99%20%EC%95%BD%EC%86%8D%EC%9D%80%2010%EB%85%84%20%EB%82%A8%EC%A7%93%20%E2%80%94%201492%EB%85%84%201%EC%9B%94%202%EC%9D%BC%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-d2e67c61">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261230-00570611"><img src="/img/00570611/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">라스푸틴, 러시아 귀족들에게 살해돼 — 1916년 12월 30일<span class="rc">시사와 공부 · 2026-12-30</span></span></a></li><li><a href="/posts/2026/20261210-4da922b4"><img src="/img/4da922b4/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">1901년 12월 10일 첫 노벨상 시상식, 스톡홀름<span class="rc">시사와 공부 · 2026-12-10</span></span></a></li><li><a href="/posts/2026/20261209-49ea13b8"><img src="/img/49ea13b8/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">나무 상자에 바퀴 둘, 컴퓨터 마우스 세상에 첫선 — 1968년 12월 9일<span class="rc">시사와 공부 · 2026-12-09</span></span></a></li><li><a href="/posts/2026/20261208-351e0e46"><img src="/img/351e0e46/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">존 레넌, 오후에 사인해 준 팬 총에 그날 밤 숨져 — 1980년 12월 8일<span class="rc">시사와 공부 · 2026-12-08</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
