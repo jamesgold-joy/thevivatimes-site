@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+main td,main th,main p,main li,main a,main h1,main h2,main h3{overflow-wrap:anywhere}main table{max-width:100%}@media(max-width:640px){main td,main th{padding:7px 6px;white-space:normal!important}}main img,main svg,main iframe,main video{max-width:100%}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270103-6bc39d36">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270103-6bc39d36">
+<meta property="og:title" content="⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="경희대 연구진이 재료의 마른 무게를 맞춰 일곱 가지 육수를 견주자 멸치·다시마·마른 표고를 함께 우린 것이 한 가지만 우린 것보다 감칠맛이 강했다. 육수는 서로 다른 감칠맛 성분을 물에 옮겨 겹치는 일이고, 재료마다 알맞은 온도와 시간이 다르다. 이 글의 핵심 한 줄 ">
+<meta property="og:description" content="경희대 연구진이 재료의 마른 무게를 맞춰 일곱 가지 육수를 견주자 멸치·다시마·마른 표고를 함께 우린 것이 한 가지만 우린 것보다 감칠맛이 강했다. 육수는 서로 다른 감칠맛 성분을 물에 옮겨 겹치는 일이고, 재료마다 알맞은 온도와 시간이 다르다. 이 글의 핵심 한 줄 ">
+<meta property="og:image" content="https://thevivatimes.com/img/6bc39d36/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/6bc39d36/01.jpg">
+<meta name="twitter:title" content="⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려">
+<meta property="article:published_time" content="2027-01-03T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-03T09:00:00+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려", "description": "경희대 연구진이 재료의 마른 무게를 맞춰 일곱 가지 육수를 견주자 멸치·다시마·마른 표고를 함께 우린 것이 한 가지만 우린 것보다 감칠맛이 강했다. 육수는 서로 다른 감칠맛 성분을 물에 옮겨 겹치는 일이고, 재료마다 알맞은 온도와 시간이 다르다. 이 글의 핵심 한 줄 ", "datePublished": "2027-01-03T09:00:00+09:00", "dateModified": "2027-01-03T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270103-6bc39d36"}, "url": "https://thevivatimes.com/posts/2027/20270103-6bc39d36", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 6787, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/6bc39d36/01.jpg", "width": 1200, "height": 803}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "맛의 원리: 섞으면 이렇게 바뀐다", "url": "https://thevivatimes.com/series/맛의-원리/"}, "position": 10}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "맛의 원리: 섞으면 이렇게 바뀐다", "item": "https://thevivatimes.com/series/맛의-원리/"}, {"@type": "ListItem", "position": 4, "name": "⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려", "item": "https://thevivatimes.com/posts/2027/20270103-6bc39d36"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> › ⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270103-6bc39d36</p><p class="series"><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a> · 10편 / 전체 30편</p><h1>⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2027년 01월 03일 · 약 14분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36&amp;text=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36&amp;title=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4&amp;body=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">경희대 연구진이 재료의 마른 무게를 맞춰 일곱 가지 육수를 견주자 멸치·다시마·마른 표고를 함께 우린 것이 한 가지만 우린 것보다 감칠맛이 강했다. 육수는 서로 다른 감칠맛 성분을 물에 옮겨 겹치는 일이고, 재료마다 알맞은 온도와 시간이 다르다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">같은 무게라면 한 가지보다 세 가지</a></li><li><a href="#s2">우린다는 것은 무엇을 옮기는 일인가</a></li><li><a href="#s3">고깃국물에서 마른 멸치까지</a></li><li><a href="#s4">흔히 전해지는 말 넷의 판정</a></li><li><a href="#s5">사골·고기·채소는 어떤 맛을 맡나</a></li><li><a href="#s6">집에서 우리는 순서</a></li><li><a href="#s7">다른 국물에 옮기는 법과 한계</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 육수는 글루탐산 재료(다시마)에 이노신산 재료(멸치·고기)와 구아닐산 재료(마른 표고)를 겹쳐 우리고, 소금간은 맨 끝에 하는 국물이다.</li><li>다시마를 오래 끓여도 감칠맛 성분은 쉽게 줄지 않았다. 일찍 건지는 것은 맑고 가벼운 국물을 얻는 방법이다.</li><li>멸치의 이노신산은 살에 몰려 있고 머리와 배 쪽에는 기름이 많다. 큰 멸치는 머리와 내장을 떼는 편이 낫다.</li><li>사골은 감칠맛보다 진한 질감을 내는 재료다. 6시간씩 세 번까지가 알맞았다.</li><li>끓인 육수도 실온에 오래 두면 식중독균이 자란다. 작은 그릇에 나눠 5도 이하에 둔다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>글루탐산</b>: 다시마와 장류에 많은 아미노산으로, 감칠맛의 바탕을 낸다.</li><li><b>이노신산</b>: 멸치와 고기에 많은 감칠맛 성분으로, 글루탐산과 만나면 맛이 훨씬 세진다.</li><li><b>구아닐산</b>: 마른 표고를 불리고 데우는 사이에 생기는 감칠맛 성분이다.</li><li><b>알긴산</b>: 다시마에 든 끈끈한 섬유질로, 녹아 나오면 국물이 미끈해진다.</li></ul></div>
+<figure><img alt="⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려" height="803" loading="lazy" src="/img/6bc39d36/01.jpg" width="1200"/><figcaption>은빛이 도는 마른 멸치 (myllissa 촬영, CC BY 2.0)</figcaption></figure>
+<h2 id="s1">같은 무게라면 한 가지보다 세 가지</h2><p>국물이 밋밋할 때 멸치를 더 넣는 것보다 나은 방법이 있다. 재료의 종류를 늘리는 것이다. 경희대 연구진이 2011년 『한국식생활문화학회지』에 낸 실험에서 멸치만 우린 육수의 감칠맛 세기는 7점 만점에 4.06점, 표고만은 4.22점, 다시마만은 4.67점이었다. 재료의 총량을 맞추고 셋을 함께 우리자 5.67점으로 올랐다. 맛을 본 이들은 미리 훈련받은 대학생과 대학원생이었다.</p><p>이 회의 공식은 이렇다. 육수는 글루탐산 재료에 이노신산 재료와 구아닐산 재료를 겹쳐 우리고, 소금간은 맨 끝에 한다. 1편의 손잡이 열 개 가운데 감칠맛을 짠맛 없이 돌리는 자리다. 9편의 장은 감칠맛과 함께 소금이 따라왔지만, 육수는 소금을 넣기 전까지 짠맛이 옅다.</p><p>안전부터 짚는다. 식품의약품안전처에 따르면 퍼프린젠스라는 식중독균은 열에 강한 '아포'로 바뀌어 살아남았다가 끓인 음식에서도 다시 자란다. 솥째 실온에 두지 말고 여러 그릇에 나눠 5도 이하에 넣고, 먹을 때 75도 이상으로 다시 데운다.</p>
+<h2 id="s2">우린다는 것은 무엇을 옮기는 일인가</h2><p>마른 재료를 물에 담그면 물이 스며들고, 속에 있던 맛 성분이 녹아 물로 나온다. 온도가 높고 시간이 길수록 많이 나온다. 일본 오차노미즈여대 연구진이 1994년 다시마를 5~95도에서 1~90분 우려 확인한 결과다.</p><p>그런데 원하지 않는 것도 같이 나온다. 다시마의 알긴산은 국물을 미끈하게 하고, 멸치의 산화된 기름은 비린내를 낸다. 육수의 기술은 감칠맛 성분을 충분히 꺼내고 나머지가 거슬리기 전에 멈추는 데 있다.</p><p>세 재료를 겹치는 까닭은 5편에서 근거가 센 편이라고 본 상승 작용이다. 글루탐산에 이노신산이나 구아닐산이 더해지면 혀가 느끼는 감칠맛이 커진다. 경희대 실험의 점수도 이 원리와 맞는다. 다만 멸치와 다시마 둘만 넣은 육수는 4.89점으로, 한 가지만 넣은 것과 통계로 뚜렷이 갈리지는 않았다.</p>
+<figure><img alt="⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려" height="386" loading="lazy" src="/img/6bc39d36/02.jpg" width="580"/><figcaption>국물용 멸치와 마른 명태 머리, 다시마 (굿바이 조미료 촬영, CC BY 2.0 KR)</figcaption></figure>
+<h2 id="s3">고깃국물에서 마른 멸치까지</h2><p>경희대 연구진이 옛 조리서를 정리한 바로는 조선 시대 신선로 장국에는 쇠고기·닭고기·돼지고기를 함께 썼다. 같은 연구의 맛 시험에서도 고기 세 가지를 섞은 육수가 쇠고기만 쓴 것보다 감칠맛이 강했다.</p><p>멸치가 많이 잡힌 기록은 조선 후기에 나온다. 『한국민족문화대백과』에 따르면 이규경의 『오주연문장전산고』는 마른 멸치를 날마다 먹는 반찬으로 삼는다고 적었다. 멸치 국물이 언제부터 널리 쓰였는지 밝힌 자료는 찾지 못했다.</p><p>맛의 정체는 뒤에 밝혀졌다. 1908년 일본의 이케다가 다시마 국물에서 글루탐산을 찾았고, 1981년 국내 연구진은 시판 마른 멸치의 맛이 주로 이노신산과 몇 가지 아미노산에서 온다고 보고했다. 5편에서 말린 정어리로 짐작했던 멸치의 이노신산이 국내 멸치에서도 확인된 셈이다.</p>
+<h2 id="s4">흔히 전해지는 말 넷의 판정</h2><p>'다시마는 끓으면 바로 건져야 한다'는 조건부로 맞다. 전남생물산업진흥원이 2015년 『한국식품영양과학회지』에 낸 실험에서 다시마를 100도에서 우리자 글루탐산은 1시간보다 2시간에 더 많았고, 3시간에는 조금 줄었을 뿐이다. 훈련된 평가자 12명도 2시간 우린 것을 가장 좋아했다. 미끈한 정도는 2시간이 지나면 오히려 60도와 80도 쪽이 더했다. 물이 다시마의 15배뿐인 진한 추출이라 집의 국물과는 다르다. 1989년 일본 연구에서는 글루탐산이 지나치게 많은 다시마 국물을 사람들이 좋아하지 않았다. 일찍 건지면 맑고 가벼워지지만, 늦었다고 감칠맛을 잃지는 않는다.</p><p>'멸치는 머리와 내장을 떼야 한다'는 큰 멸치라면 대체로 맞다. 일본 가가와현 수산시험장이 2014년 낸 분석에서 큰 마른 멸치의 이노신산은 같은 무게로 견줘 살이 머리와 배 쪽의 세 배를 넘었다. 기름은 반대로 머리와 배 쪽이 살의 세 배를 넘었다. 2000년 일본조리과학회지 연구는 기름이 산화될수록 국물이 비리고 맛이 떨어진다고 했다. 떼지 않으면 쓰다는 말은 직접 견준 시험을 찾지 못했다.</p><p>'멸치를 오래 끓이면 비려진다'는 근거가 부족하다. 1974년 일본 실험에서는 끓이는 동안 냄새 성분이 대부분 줄고 평가가 좋아졌다. 1997년 연구는 작은 멸치는 물에 30분 담갔다가 3분, 중간 크기와 큰 것은 갈라서 10~30분 끓이라고 권했다. 모두 초록으로 확인했다.</p><p>'사골은 오래 우릴수록 좋다'는 틀리다. 축산기술연구소가 6시간씩 네 번 우린 결과, 색·향·맛 평가가 세 번째까지 비슷하다가 네 번째에 뚝 떨어졌다. 2002년 축산물등급판정소 자료에 실린 내용이다.</p>
+<h3>이 회의 요소, 하는 일과 주의</h3><table><tr><th>요소</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>감칠맛: 다시마</td><td>글루탐산 바탕</td><td>미끈해질 수 있음, 요오드</td></tr><tr><td>감칠맛: 멸치</td><td>이노신산 짝, 생선 향</td><td>머리·내장의 기름이 비린내</td></tr><tr><td>감칠맛: 마른 표고</td><td>구아닐산 짝, 버섯 향</td><td>찬물에 불릴 시간 필요</td></tr><tr><td>감칠맛: 양지머리·닭</td><td>이노신산, 고기 향</td><td>오래 끓여야 나옴</td></tr><tr><td>질감과 온도: 사골</td><td>뽀얀 색, 진한 질감</td><td>감칠맛 적음, 세 번까지</td></tr><tr><td>향: 대파·무</td><td>국물의 향</td><td>무는 시험 자료 못 찾음</td></tr><tr><td>짠맛: 국간장·소금</td><td>끝에 간 정하기</td><td>우리는 중에는 넣지 않기</td></tr></table>
+<figure><img alt="⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려" height="800" loading="lazy" src="/img/6bc39d36/03.jpg" width="1200"/><figcaption>뚝배기에 담긴 뽀얀 설렁탕과 소면 (Shene81 촬영, CC BY 3.0)</figcaption></figure>
+<h2 id="s5">사골·고기·채소는 어떤 맛을 맡나</h2><p>사골은 이름값에 비해 감칠맛 성분이 적다. 1999년 『한국식품조리과학회지』 연구에서 사골 국물에 나온 유리아미노산(혀가 맛으로 느끼는 아미노산)은 매우 적었고, 양지머리 국물은 대체로 끓이는 시간에 따라 늘었다. 사골이 주는 것은 뽀얀 색과 콜라겐의 질감이다. 그래서 사골국에는 양지머리나 파, 소금이 함께 있어야 맛이 찬다고 풀이할 수 있다.</p><p>대파는 쓸모가 확인됐다. 같은 학술지의 다른 실험에서 양지머리 국물에 파를 넣자 유리아미노산과 이노신산이 여러 향미 채소 가운데 가장 많았다. 양파를 넣은 쪽은 아무것도 넣지 않은 것보다 적었다. 다만 맛 평가에서는 뚜렷한 차이가 없었다. 무는 견줄 만한 시험을 찾지 못했다.</p><p>마른 표고는 찬물에 천천히 불리는 쪽이 낫다. 1989년 일본 연구에서 5도에서 5시간 이상, 25도에서 5~15시간 불려 조리한 것이 좋은 평가를 받았다. 40도는 평가가 낮았고, 높은 온도에서 오래 불리면 쓴맛을 내는 아미노산이 늘었다.</p>
+<h2 id="s6">집에서 우리는 순서</h2><p>아래는 경희대 실험의 조리법에 다른 연구의 시간을 보탠 것이다. 실험은 물 6L에 멸치 30g, 표고 20g, 다시마 25g을 썼다. 집에서는 물 2L에 각각 그 3분의 1쯤이 된다.</p><p>하지 말 것도 있다. 다시마 국물에는 요오드가 많으니 갑상선 진료를 받는 사람은 의사에게 먼저 묻는다. 쇠고기·닭고기·새우·조개류는 법이 정한 알레르기 표시 대상이다. 멸치와 다시마는 그 목록에 이름이 없으므로 생선을 못 먹는 사람이 있는지 따로 확인한다. 우리는 중에는 소금간을 하지 않는다. 졸면서 짜진다.</p>
+<ul><li>마른 표고는 전날 냉장고 찬물에 불리기(그 물도 함께 쓰기)</li><li>큰 멸치는 머리와 내장을 떼고 반으로 가르기</li><li>표고와 불린 물에 찬물·멸치·다시마를 더해 30분 담그기: 끓기 전에 성분이 나올 시간 벌기</li><li>불에 올려 끓기 시작하면 다시마 건지기: 맑은 국물을 원할 때</li><li>약하게 끓이며 멸치는 5분, 표고는 10분 뒤 건지기: 큰 멸치는 맛보며 더 두기</li><li>국물을 맛본 뒤 국간장과 소금으로 간하기</li><li>남은 것은 작은 그릇에 나눠 바로 식혀 냉장하기</li></ul>
+<h2 id="s7">다른 국물에 옮기는 법과 한계</h2><p>응용 첫째, 고기 없는 채소 국물은 다시마에 마른 표고를 겹치고 대파를 보탠다. 다만 경희대 실험에서 다시마와 표고만 우린 육수는 4.22점에 그쳤으니, 멸치가 든 국물만큼 기대하지는 않는다. 둘째, 떡국이나 만둣국의 고기 국물에는 다시마를 보탠다. 고기의 이노신산에 글루탐산이 짝을 이룬다. 셋째, 서양식 닭 육수도 같은 틀로 본다. 닭이 이노신산을 내니 토마토처럼 글루탐산이 든 재료를 더한다. 셋 다 원리에서 끌어낸 방법이며 요리마다 시험한 결과는 아니다.</p><p>처음 보는 국물 앞에서는 이렇게 묻는다. 글루탐산 재료가 있는가, 이노신산이나 구아닐산 재료가 있는가, 맑아야 하는가, 이미 소금이 들었는가.</p><p>마지막 질문은 시판 육수에서 중요하다. 대전충남소비자연맹이 2024년 간편 사골육수 10개를 시험하니 100g당 나트륨이 제품에 따라 최대 13.3배 달랐다. 짠 육수를 쓰면 간장과 소금을 그만큼 뺀다.</p><p>이 원리로 안 되는 경우는 신맛이나 매운맛이 비어 밋밋한 국물이다. 감칠맛을 더 겹쳐도 그 자리는 차지 않는다. 다음 회는 이 육수에 신 김치와 된장을 넣는 찌개다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>다시마를 깜빡하고 계속 끓였다면 버려야 하나?</h3><p>버릴 필요는 없다. 2015년 실험에서는 100도에서 2시간 우린 것이 가장 좋은 평가를 받았다. 맛이 진하면 물을 타고, 미끈한 느낌이 싫으면 체에 거른다.</p><h3>불에 올리지 않고 찬물에만 우려도 되나?</h3><p>된다. 다만 온도가 낮을수록 성분이 적게 나오므로 시간을 길게 잡는다. 실온에 오래 두지 말고 냉장고에서 우린다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 육수에는 글루탐산 재료와 이노신산 재료가 둘 다 들어 있는가.</li><li>늘 쓰는 시판 육수의 뒷면에는 나트륨이 얼마로 적혀 있는가.</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://koreascience.kr/article/JAKO201125136122518.pdf" rel="nofollow">신명은·이경희(경희대), 『한국식생활문화학회지』 전문, 「육수 개발을 위한 수조육류 및 부재료의 최적 배합비율에 관한 연구」, 2011-08-30</a></li><li><a href="https://koreascience.kr/article/JAKO201525041031682.pdf" rel="nofollow">김효주·양은주(전남생물산업진흥원), 『한국식품영양과학회지』 전문, 「천연 염미증강제 개발을 위한 완도산 다시마의 열수 추출 조건 최적화 및 염미증강 효능 평가」, 2015-05-31</a></li><li><a href="https://www.jstage.jst.go.jp/article/nskkk1962/41/11/41_11_755/_article/-char/en" rel="nofollow">Hatae 외(오차노미즈여대), 『일본식품공업학회지』 초록, 「Relationships between the Amount, Time and Temperature for Extracting Kombu Components to Produce Soup Stock」, 1994-11-15</a></li><li><a href="https://www.jstage.jst.go.jp/article/jhej1987/40/10/40_10_883/_article/-char/en" rel="nofollow">Matsumoto 외(가가와영양대), 『일본가정학회지』 초록, 「Relation of Preference with Contents of Extraction of Rishiri-Konbu」, 1989-10-15</a></li><li><a href="https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/012/580/620yamamoto20niboshi.pdf" rel="nofollow">야마모토 마사유키(가가와현 수산시험장) 연구보고 전문, 「カタクチイワシ煮干しの部位の違いによる脂質含有量とうま味成分の比較」, 2014-03-01</a></li><li><a href="https://www.jstage.jst.go.jp/article/cookeryscience1995/33/2/33_192/_article/-char/ja" rel="nofollow">구보 가오리 외, 『일본조리과학회지』 초록, 「煮干しの脂質の性状とその酸化がだし汁の風味に及ぼす影響」, 2000-05-20</a></li><li><a href="https://www.jstage.jst.go.jp/article/jhej1951/25/5/25_5_355/_article/-char/ja" rel="nofollow">혼마 노부오 외(니가타여자단기대), 『가정학잡지』(일본) 초록, 「加熱による煮干しだし汁低沸点香気成分の変化」, 1974-08-20</a></li><li><a href="https://www.jstage.jst.go.jp/article/cookeryscience1995/30/1/30_2/_article/-char/ja" rel="nofollow">아다치 마치코·시오타 교코, 『일본조리과학회지』 초록, 「煮干しの大きさと煮出し法の関係」, 1997-02-20</a></li><li><a href="https://www.jstage.jst.go.jp/article/nskkk1962/36/4/36_4_293/_article/-char/en" rel="nofollow">Sasaki 외(가가와영양대), 『일본식품공업학회지』 초록, 「Rehydration Conditions of Dried Shiitake Mushrooms」, 1989-04-15</a></li><li><a href="https://koreascience.kr/article/JAKO198122105694358.page?lang=ko" rel="nofollow">이응호 외(부산수산대), 『한국수산과학회지』 초록, 「시판 마른 멸치의 정미성분」, 1981-12-01</a></li><li><a href="https://koreascience.kr/article/JAKO200272540185491.pdf" rel="nofollow">이장성(축산물등급판정소), 기술정보 전문, 「사골의 영양적 가치와 효율적 이용」, 2002-01-01</a></li><li><a href="https://koreascience.kr/article/JAKO199911921858337.do" rel="nofollow">조은자(성신여대) 외, 『한국식품조리과학회지』 초록, 「조리조건에 따른 양지머리와 사골곰국의 맛성분 변화에 대한 연구」, 1999-12-01</a></li><li><a href="https://koreascience.kr/article/JAKO199911921858327.page?lang=ko" rel="nofollow">조은자(성신여대) 외, 『한국식품조리과학회지』 초록, 「곰국의 맛성분에 대한 가열 시간 및 향미채소의 영향」, 1999-12-01</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=4515277" rel="nofollow">Kurihara, 『바이오메드 리서치 인터내셔널』(미국 국립의학도서관 PMC 전문), 「Umami the Fifth Basic Taste: History of Studies on Receptor Mechanisms and Role as a Food Flavor」, 2015-07-12</a></li><li><a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=11156764" rel="nofollow">Kwon 외, 『영양 연구와 실제』(미국 국립의학도서관 PMC 전문), 「Iodine intake from brown seaweed and the related nutritional risk assessment in Koreans」, 2024-05-27</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0018191" rel="nofollow">한국학중앙연구원 『한국민족문화대백과』, 「멸치」, 2027-01-03</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148934964" rel="nofollow">정책브리핑(식품의약품안전처), 「가을철 식중독 주의…끓인 음식도 실온에 오래두면 위험」, 2024-10-11</a></li><li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156620749" rel="nofollow">정책브리핑(대전충남소비자연맹 브리핑), 「'간편 사골육수' 10개 제품 비교정보 제공」, 2024-03-19</a></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=156389449&amp;bylClsCd=110201" rel="nofollow">식품 등의 표시·광고에 관한 법률 시행규칙 [별표 2], 「소비자 안전을 위한 표시사항(알레르기 유발물질)」, 2024-12-30</a></li></ul>
+<p class="src">최종 확인 2027-01-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#맛의원리 #육수 #멸치육수 #다시마 #마른표고 #사골국 #감칠맛 #국물요리 #요리기초</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36&amp;text=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36&amp;title=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4&amp;body=%E2%91%A9%20%EB%A9%B8%EC%B9%98%C2%B7%EB%8B%A4%EC%8B%9C%EB%A7%88%C2%B7%ED%91%9C%EA%B3%A0%20%ED%95%A8%EA%BB%98%20%EC%9A%B0%EB%A6%B0%20%EC%9C%A1%EC%88%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%20%EC%9C%BC%EB%9C%B8%E2%80%A6%EB%A9%B8%EC%B9%98%20%EA%B0%90%EC%B9%A0%EB%A7%9B%EC%9D%80%20%EC%82%B4%EC%97%90%20%EB%AA%B0%EB%A0%A4%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-6bc39d36">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2027/20270102-3b2f80a0" rel="prev">← ⑨ 국간장은 더 짜고 양조간장은 단맛·감칠맛 앞서…고추장은 네</a><span></span></div><aside class="series-box"><strong><a href="/series/맛의-원리/">맛의 원리: 섞으면 이렇게 바뀐다</a></strong> 전체 30편 중 10편<ol class="eps" start="8"><li><a href="/posts/2027/20270101-73645dc9">8편 · ⑧ 조림 간은 식을 때보다 뜨거울 때 잘 배어…마늘은 처음, 참기름은 끝</a></li><li><a href="/posts/2027/20270102-3b2f80a0">9편 · ⑨ 국간장은 더 짜고 양조간장은 단맛·감칠맛 앞서…고추장은 네 맛을 한 </a></li><li><strong><a href="/posts/2027/20270103-6bc39d36">10편 · ⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/맛의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2026/20261229-2d4703c1"><img src="/img/2d4703c1/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑤ 다시마에 말린 생선 만나면 감칠맛 훌쩍…MSG 글루탐산은 천연과 같아<span class="rc">생활정보·비교순위 · 2026-12-29</span></span></a></li><li><a href="/posts/2027/20270101-73645dc9"><img src="/img/73645dc9/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑧ 조림 간은 식을 때보다 뜨거울 때 잘 배어…마늘은 처음, 참기름은 끝에<span class="rc">생활정보·비교순위 · 2027-01-01</span></span></a></li><li><a href="/posts/2027/20270102-8049317d"><img src="/img/8049317d/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑨ 쏟은 커피·포도주, 비누칠 말고 헹굼부터…소금·백포도주는 면에서 헛일<span class="rc">생활정보·비교순위 · 2027-01-02</span></span></a></li><li><a href="/posts/2026/20261212-1ac43e52"><img src="/img/1ac43e52/01-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">무 먼저·동태는 끓을 때, 맑은 동태국은 순서가 맛 갈라<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
