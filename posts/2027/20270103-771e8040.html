@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+main td,main th,main p,main li,main a,main h1,main h2,main h3{overflow-wrap:anywhere}main table{max-width:100%}@media(max-width:640px){main td,main th{padding:7px 6px;white-space:normal!important}}main img,main svg,main iframe,main video{max-width:100%}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270103-771e8040">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270103-771e8040">
+<meta property="og:title" content="⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="뻑뻑한 미닫이창은 레일의 모래와 먼지부터 걷어 낸다. 그래도 창이 기울어 틀에 닿으면 창짝 아래 바퀴의 높이 조절 나사로 바로 세우고, 윤활은 청소한 뒤 바퀴 축에만 조금 한다. 고층의 바깥 창은 떼지 않고 전문가에게 맡긴다. 이 글의 핵심 한 줄 공식: 길(레일)을 ">
+<meta property="og:description" content="뻑뻑한 미닫이창은 레일의 모래와 먼지부터 걷어 낸다. 그래도 창이 기울어 틀에 닿으면 창짝 아래 바퀴의 높이 조절 나사로 바로 세우고, 윤활은 청소한 뒤 바퀴 축에만 조금 한다. 고층의 바깥 창은 떼지 않고 전문가에게 맡긴다. 이 글의 핵심 한 줄 공식: 길(레일)을 ">
+<meta property="og:image" content="https://thevivatimes.com/img/771e8040/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/771e8040/01.jpg">
+<meta name="twitter:title" content="⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워">
+<meta property="article:published_time" content="2027-01-03T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-03T09:00:00+09:00">
+<meta property="article:section" content="생활정보·비교순위">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="생활정보·비교순위 RSS" href="https://thevivatimes.com/life/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워", "description": "뻑뻑한 미닫이창은 레일의 모래와 먼지부터 걷어 낸다. 그래도 창이 기울어 틀에 닿으면 창짝 아래 바퀴의 높이 조절 나사로 바로 세우고, 윤활은 청소한 뒤 바퀴 축에만 조금 한다. 고층의 바깥 창은 떼지 않고 전문가에게 맡긴다. 이 글의 핵심 한 줄 공식: 길(레일)을 ", "datePublished": "2027-01-03T09:00:00+09:00", "dateModified": "2027-01-03T09:00:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270103-771e8040"}, "url": "https://thevivatimes.com/posts/2027/20270103-771e8040", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "생활정보·비교순위", "wordCount": 5585, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/771e8040/01.jpg", "width": 1200, "height": 900}], "isPartOf": {"@type": "CreativeWorkSeries", "name": "집수리의 원리: 내 손으로 고치는 집", "url": "https://thevivatimes.com/series/집수리의-원리/"}, "position": 10}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보·비교순위", "item": "https://thevivatimes.com/life/"}, {"@type": "ListItem", "position": 3, "name": "집수리의 원리: 내 손으로 고치는 집", "item": "https://thevivatimes.com/series/집수리의-원리/"}, {"@type": "ListItem", "position": 4, "name": "⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워", "item": "https://thevivatimes.com/posts/2027/20270103-771e8040"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/" class="on" aria-current="page">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/life/">생활정보·비교순위</a> › <a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> › ⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270103-771e8040</p><p class="series"><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a> · 10편 / 전체 30편</p><h1>⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워</h1><p class="meta"><a href="/life/">생활정보·비교순위</a> · 2027년 01월 03일 · 약 11분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040&amp;text=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040&amp;title=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C&amp;body=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040">메일</a><button type="button" class="js" data-a="print">인쇄</button></div>
+<p class="lead">뻑뻑한 미닫이창은 레일의 모래와 먼지부터 걷어 낸다. 그래도 창이 기울어 틀에 닿으면 창짝 아래 바퀴의 높이 조절 나사로 바로 세우고, 윤활은 청소한 뒤 바퀴 축에만 조금 한다. 고층의 바깥 창은 떼지 않고 전문가에게 맡긴다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">창이 잘 안 움직일 때 어디부터 봐야 하나</a></li><li><a href="#s2">창은 두 바퀴로 길 위에 서 있다</a></li><li><a href="#s3">바퀴를 만나기 전에 알아 둘 손</a></li><li><a href="#s4">가벼운 창에서 무거운 창으로</a></li><li><a href="#s5">기름부터 친다는 말은 맞나</a></li><li><a href="#s6">레일에서 잠금쇠까지, 고치는 순서</a></li><li><a href="#s7">바퀴 달린 다른 문에는 어떻게 쓰나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>한 줄 공식: 길(레일)을 닦고, 바퀴 높이로 창을 바로 세우고, 그다음에 잠금쇠를 맞춘다.</li><li>고층 바깥 창은 혼자 떼거나 몸을 내밀어 고치지 않는다. 떨어진 창은 아래 사람까지 다치게 한다.</li><li>국내 아파트 6개 단지를 살핀 연구에서 창호 하자 1위는 잘 여닫히지 않는 것으로 25.96%였다.</li><li>높이 나사는 조금씩 돌리고 창의 움직임을 보며 멈춘다. 도는 방향은 제품마다 다를 수 있다.</li><li>창틀 자체가 휘었으면 바퀴로 고칠 수 없다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>창짝</b>: 창틀 안에서 옆으로 움직이는, 유리가 끼워진 창 한 짝이다.</li><li><b>호차</b>: 창짝이나 미닫이문 아래에 들어가 레일 위를 구르는 바퀴 뭉치다.</li><li><b>높이 조절 나사</b>: 호차의 바퀴를 내리거나 올려 창짝의 높이와 기울기를 바꾸는 나사다.</li><li><b>크리센트</b>: 두 창짝이 겹치는 곳에서 돌려 잠그는 반달 모양의 잠금쇠다.</li></ul></div>
+<figure><img alt="⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워" height="900" loading="lazy" src="/img/771e8040/01.jpg" width="1200"/><figcaption>테라스로 나가는 두 짝짜리 미닫이 유리문 (Tucker T 촬영, CC0)</figcaption></figure>
+<h2 id="s1">창이 잘 안 움직일 때 어디부터 봐야 하나</h2><p>창이 중간에서 걸리고, 밀 때마다 삐걱거리고, 바람이 불면 덜컹거린다. 1편의 지도에서 ‘굳음과 녹’, ‘처짐과 뒤틀림’, ‘닳음’이 한 창에 겹친 경우다. 쓰는 손은 청소, 조정, 윤활, 교체의 차례다.</p><p>새 아파트에서도 드물지 않은 고장이다. 2021년 한국건축시공학회지에 실린 연구가 지은 지 얼마 안 된 아파트 6개 단지의 창호 하자를 분석했더니, 잘 여닫히지 않는 ‘개폐불량’이 25.96%로 가장 많았다. 그 가운데 58.46%는 준공하고 150일이 지난 뒤에 나타났다. 연구진은 이때의 하자에는 쓰고 관리하는 과정의 영향도 섞였다고 보았다.</p><p>이번 회에는 잠글 수도나 가스가 없다. 대신 떨어짐을 막는다. 고층의 바깥 창은 떼지 않고, 창밖으로 몸을 내밀지 않는다. 안쪽 창도 유리가 무거우니 혼자 들지 않는다. 일하는 동안 아이를 다른 방에 두고, 창가에 놓은 발판은 바로 치운다.</p>
+<h2 id="s2">창은 두 바퀴로 길 위에 서 있다</h2><p>미닫이창은 바퀴 달린 수레와 닮았다. 창짝의 무게는 아래쪽 양 끝에 있는 호차(바퀴 뭉치)가 나눠 받는다. 위쪽은 매달린 것이 아니라 창틀의 홈에 끼워져 넘어지지 않게 안내를 받을 뿐이다. 그래서 창의 움직임은 거의 아래에서 정해진다.</p><p>바퀴는 굴러야 가볍다. 레일에 모래가 쌓이면 바퀴가 작은 턱을 계속 넘고, 축에 먼지가 엉기면 구르지 못한 채 끌린다. 끌리는 면에서는 5편에서 본 ‘붙었다 미끄러지는’ 떨림이 생겨 삐걱 소리가 난다.</p><p>한쪽 바퀴만 낮아지면 창짝이 기운다. 기운 창은 위아래 모서리가 틀에 닿고, 세로 틈이 한쪽만 벌어진다. 창짝끼리 높이가 어긋나 반달 모양 잠금쇠(크리센트)도 걸리지 않는다. 증상은 셋이지만 원인은 바퀴 높이 하나일 수 있다.</p><p>높이 나사의 원리는 비탈길이다. 호차 안에는 비스듬한 구멍이 있고 바퀴 축이 거기에 끼워져 있다. 나사를 돌려 속 부품을 옆으로 움직이면, 축이 비탈을 타고 위나 아래로 간다.</p>
+<figure><img alt="⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워" height="799" loading="lazy" src="/img/771e8040/02.jpg" width="1200"/><figcaption>위 레일에 바퀴로 매달린 파란 미닫이문 (Dmitri Popov 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s3">바퀴를 만나기 전에 알아 둘 손</h2><p>나사는 대개 창짝 옆면의 아래쪽 구멍이나 아래 모서리에 숨어 있다. 덮개가 끼워진 것도 있다. 옆면의 모든 나사가 높이 나사는 아니다. 창짝의 뼈대를 붙드는 나사도 있으니 설명서로 확인하고, 모르는 나사는 풀지 않는다.</p><p>붙박이장 문은 먼저 무게가 어디에 걸리는지 본다. 바닥 레일을 구르는 것도 있고, 사진의 문처럼 위 레일에 매달린 것도 있다. 매달린 문은 아래를 아무리 닦아도 가벼워지지 않는다. 표에는 이 회에 쓰는 손을 모았다.</p>
+<figure><img alt="⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세워" height="900" loading="lazy" src="/img/771e8040/03.jpg" width="1200"/><figcaption>폼페이 유적의 상점 앞에 남은 미닫이문 홈 (Wknight94 촬영, CC BY-SA 3.0)</figcaption></figure>
+<h2 id="s4">가벼운 창에서 무거운 창으로</h2><p>옛 한옥에도 옆으로 미는 창이 있었다. 한국민족문화대백과사전은 두 줄 홈에 두 짝이나 네 짝을 달아 여닫는 것을 ‘미세기’라고 설명한다. 위아래에 홈을 파서 수평이 되게 달고, 창이 무거우면 아래 홈이 고장 나기 쉬워 되도록 가볍게 만들었다. 살대를 가늘게 하고 두께도 줄였다.</p><p>유리를 끼운 큰 창은 가볍게 만들기 어렵다. 오늘날의 창은 바퀴에 무게를 맡기고, 그 높이를 맞추는 장치를 단다. 1998년 국내에 출원된 한 높이 조절 호차의 문서는 이전 제품이 조절 범위가 짧고 무게에 변형돼 나사가 빠지는 일이 있었다고 적었다. 수평과 무게라는 숙제는 한옥의 창과 같다.</p>
+<h2 id="s5">기름부터 친다는 말은 맞나</h2><p>‘창이 뻑뻑하면 기름부터 친다’는 ‘조건부로 맞다’. 미국 국립표준국(지금의 국립표준기술연구소)이 1976년 낸 소음 안내서는 움직이는 부분의 마찰과 소리를 줄이는 방법으로 윤활과 함께 줄 맞추기, 면을 매끄럽게 하기를 든다. 기름 하나로 끝나는 일이 아니다. 같은 책은 둥글지 않은 바퀴가 고르지 않게 닳아 납작한 자리가 생기고, 거기서 떨림과 소음이 난다고 했다. 일정한 간격으로 덜컹거리면 바퀴를 의심할 근거다.</p><p>먼지가 남은 레일에 기름을 바르면 어떻게 되나. 창 레일을 놓고 시험한 공공 자료는 찾지 못했다. 다만 5편에서 본 캐나다 문화재보존연구소 자료는 끈적하게 남은 아마씨 기름이 먼지를 끌어모은다고 했다. 닦은 뒤 바르고, 넘친 것을 걷는 순서가 안전하다.</p><p>‘강풍에는 유리에 X자로 테이프를 붙인다’는 ‘근거가 부족하다’. 국립재난안전연구원은 2013년 풍속 50m/s의 강풍기로 유리창을 시험했다. X자 테이프는 큰 효과가 없었고, 창틀과 유리 사이가 벌어져 깨진다는 결과가 나왔다. 연구원은 낡은 창호를 바꾸거나 창문을 창틀에 단단히 고정해 틈이 벌어지지 않게 하라고 했다. 덜컹거림은 소리 문제로만 볼 일이 아니다.</p>
+<h3>미닫이와 창문에 쓰는 손</h3><table><tr><th>손</th><th>하는 일</th><th>못 하는 일·주의</th></tr><tr><td>청소</td><td>레일의 모래와 먼지를 걷는다</td><td>눌린 레일은 못 폄</td></tr><tr><td>조정</td><td>바퀴 높이로 창을 바로 세운다</td><td>휜 창틀은 못 바로잡음</td></tr><tr><td>윤활</td><td>바퀴 축의 마찰을 줄인다</td><td>청소 전에 바르지 않기</td></tr><tr><td>조이기</td><td>헐거운 잠금쇠를 붙든다</td><td>모르는 나사는 풀지 않기</td></tr><tr><td>교체</td><td>닳거나 깨진 바퀴를 바꾼다</td><td>고층 바깥 창은 전문가</td></tr><tr><td>재기</td><td>틈과 수평, 바퀴 크기를 잰다</td><td>눈대중으로 사지 않기</td></tr></table>
+<h2 id="s6">레일에서 잠금쇠까지, 고치는 순서</h2><p>창 수리의 차례를 통째로 적은 국내 공공 안내는 찾지 못했다. 아래는 창의 구조와 위 자료에서 끌어낸 순서다. 먼저 창을 끝까지 천천히 밀어 본다. 늘 같은 자리에서 걸리면 레일의 이물이나 찍힘을, 어디서나 무거우면 바퀴나 기울기를 먼저 의심한다. 일정한 간격으로 덜컹거리면 바퀴가 닳았을 수 있다.</p><p>레일은 마른 먼지부터 솔과 청소기로 걷는다. 물을 먼저 부으면 흙이 진흙이 된다. 남은 때는 젖은 천으로 닦고 말린다. 레일의 눌린 자리는 칼이나 쇠줄로 깎아 내지 않는다. 겉을 상하게 하고 바퀴가 지나는 길만 더 거칠게 한다.</p><p>청소로 안 되면 창을 거의 닫고 세로 틈을 위아래로 견준다. 위가 벌어졌는지 아래가 벌어졌는지 보고, 한쪽 나사만 조금 돌린 뒤 틈을 다시 본다. 바퀴에 무게가 실려 나사가 빡빡하면 억지로 돌리지 않는다. 2편에서 본 대로 머리가 뭉개진다. 다른 사람이 창짝을 살짝 들어 짐을 덜어 주면 쉽다.</p><p>높이에는 한계가 있다. 너무 낮추면 위쪽 홈에 물린 깊이가 얕아져 창이 빠질 수 있다. 너무 높이면 위가 틀에 쓸린다. 레일의 돌이나 먼지에 바퀴가 튀어도 창이 벗어날 수 있다고 2010년 출원된 호차 특허는 설명한다. 창 위쪽에 빠짐을 막는 부품이 있으면 풀었던 자리에 반드시 되돌린다.</p><p>잠금쇠는 맨 나중이다. 창이 바로 선 뒤에도 안 걸리면 받는 쪽 고리의 나사를 늦춰 높이를 맞추고 다시 조인다. 안 맞는 잠금쇠를 힘으로 돌리지 않는다.</p><p>윤활제는 5편의 기준대로 고른다. 플라스틱 바퀴에는 그 재질에 쓸 수 있다고 적힌 것을 축에만 조금 쓴다. 레일 전체에 뿌리지 않고, 바닥에 떨어진 것은 미끄럽지 않게 바로 닦는다.</p><p>셋집에서 레일 청소는 세입자가 하고, 창틀이 휘었거나 오래된 바퀴를 바꿔야 하면 민법 제623조의 수선 의무를 바탕으로 집주인과 먼저 의논한다.</p>
+<ul><li>막기: 아이와 발판 치우고, 고층 바깥 창은 떼지 않기</li><li>가르기: 걸리는 자리와 세로 틈 살피기, 사진 찍기</li><li>청소: 마른 먼지 걷고 닦은 뒤 말리기</li><li>조정: 높이 나사를 조금씩 돌려 틈 고르게 하기</li><li>윤활: 바퀴 축에만 조금, 넘친 것 닦기</li><li>잠금쇠 맞추기: 창이 바로 선 뒤 받는 고리 옮기기</li><li>교체: 닳은 호차를 들고 가 같은 규격 사기</li><li>시험하기: 끝까지 여닫고 잠가 보고, 위쪽 홈에 물렸는지 눈으로 보기</li></ul>
+<h2 id="s7">바퀴 달린 다른 문에는 어떻게 쓰나</h2><p>처음 보는 미닫이 앞에서는 네 가지를 묻는다. 무게는 위에 걸리나, 아래에 걸리나. 길은 깨끗한가. 틈은 위아래가 같은가. 바퀴는 둥근가.</p><p>같은 원리가 통하는 경우가 셋이다. 방과 거실 사이의 미닫이 중문은 레일을 닦고 바퀴 높이를 맞춘다. 욕실의 미닫이 유리문은 위쪽 바퀴의 기울기를 보되, 유리를 떼는 일은 맡긴다. 뻑뻑한 서랍은 레일의 먼지를 걷고 양쪽 높이가 같은지 잰다.</p><p>이 원리로 안 되는 경우는 길 자체가 틀어진 때다. 창틀에 수평계를 대어 기울었거나, 창틀 가운데가 내려앉아 창짝을 누르면 바퀴를 돌려도 곧 다시 걸린다. 벽에 금이 함께 생겼다면 관리사무소나 전문가에게 알린다.</p><p>9편의 손잡이가 걸쇠와 구멍을 맞추는 일이었다면, 이 회는 바퀴와 길을 맞추는 일이었다. 다음 11편은 창을 닫아도 남는 틈이다. 방충망과 틈막이로 벌레와 바람을 막는다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>호차는 직접 바꿀 수 있나?</h3><p>안쪽 창이고 두 사람이 창짝을 안전하게 들 수 있으면 해 볼 만하다. 헌 바퀴를 들고 가 같은 것을 산다. 고층 바깥 창이나 큰 유리창은 떼는 일이 더 위험하니 전문가에게 맡긴다.</p><h3>창이 바람에 덜컹거리면 종이를 끼워도 되나?</h3><p>잠시 소리를 줄일 수는 있지만 원인은 그대로다. 잠금쇠가 제대로 걸리는지, 창이 기울지 않았는지부터 본다. 창틀 아래의 빗물 빠지는 구멍은 막지 않는다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>우리 집 창을 거의 닫았을 때 세로 틈은 위아래가 같은가?</li><li>아이가 딛고 올라설 만한 물건이 창가에 놓여 있지 않은가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://koreascience.kr/article/JAKO202104961951305.pdf" rel="nofollow">한국건축시공학회지, 「유지관리단계의 하자 재발생을 고려한 창호공사 시공단계의 중점관리요소 분석」, 2021-12</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook119.pdf" rel="nofollow">미국 국립표준국(NBS, 지금의 NIST), 「Quieting: A Practical Guide to Noise Control (Handbook 119)」, 1976-07</a></li><li><a href="https://www.korea.kr/news/issueQAView.do?newsId=148763907" rel="nofollow">국립재난안전연구원(정책브리핑), 「태풍 불 때 창문 말고 창틀에 테이프 붙여야 안전」, 2013-07-08</a></li><li><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchPatent.do?cn=KOR2019980015597" rel="nofollow">한국과학기술정보연구원(특허 정보), 「높이조절 호차(등록실용신안 20-0201691)」, 1998-08-18</a></li><li><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchPatent.do?cn=KOR2020110006465" rel="nofollow">한국과학기술정보연구원(특허 정보), 「미닫이창문용 호차(공개실용신안 20-2013-0000586)」, 2013-01-23</a></li><li><a href="https://patents.google.com/patent/KR101206600B1/ko" rel="nofollow">특허 10-1206600 명세서(구글 특허), 「가이드 레일에 대한 이탈방지 구조를 갖는 호차」, 2012-11-23</a></li><li><a href="https://encykorea.aks.ac.kr/Article/E0019960" rel="nofollow">한국민족문화대백과사전(한국학중앙연구원), 「미세기」, 2023-02-07</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=민법&amp;mode=2" rel="nofollow">국가법령정보센터(민법), 「제623조 임대인의 의무」, 2026-03-17</a></li><li><a href="https://epe.lac-bac.gc.ca/100/200/301/cci-icc/tb-bt/CH57-3-1-8-1982-eng.pdf?nodisclaimer=1" rel="nofollow">캐나다 문화재보존연구소(CCI), 「Technical Bulletin 8 (목제 유물 관리)」, 1982-01</a></li></ul>
+<p class="src">최종 확인 2027-01-03. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#집수리 #미닫이창 #호차 #창문레일 #크리센트 #붙박이장 #셀프수리 #생활정보</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040&amp;text=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040&amp;title=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C&amp;body=%E2%91%A9%20%EB%BB%91%EB%BB%91%ED%95%9C%20%EB%AF%B8%EB%8B%AB%EC%9D%B4%EC%B0%BD%EC%9D%80%20%EB%A0%88%EC%9D%BC%20%EC%B2%AD%EC%86%8C%20%EB%A8%BC%EC%A0%80%E2%80%A6%EA%B8%B0%EC%9A%B4%20%EC%B0%BD%EC%A7%9D%EC%9D%80%20%ED%98%B8%EC%B0%A8%20%EB%86%92%EB%82%AE%EC%9D%B4%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%84%B8%EC%9B%8C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270103-771e8040">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><div class="pn"><a href="/posts/2027/20270102-eaf4b1b2" rel="prev">← ⑨ 흔들리는 손잡이는 목의 고정나사부터…안 걸리는 문은 받이쇠</a><span></span></div><aside class="series-box"><strong><a href="/series/집수리의-원리/">집수리의 원리: 내 손으로 고치는 집</a></strong> 전체 30편 중 10편<ol class="eps" start="8"><li><a href="/posts/2027/20270101-d333dc6d">8편 · ⑧ 바닥 긁는 철제 현관문, 지렛대는 받치는 데까지만…방화문엔 종이 심·</a></li><li><a href="/posts/2027/20270102-eaf4b1b2">9편 · ⑨ 흔들리는 손잡이는 목의 고정나사부터…안 걸리는 문은 받이쇠 높이 맞춰</a></li><li><strong><a href="/posts/2027/20270103-771e8040">10편 · ⑩ 뻑뻑한 미닫이창은 레일 청소 먼저…기운 창짝은 호차 높낮이로 바로 세</a></strong></li></ol><p class="src" style="margin:8px 0 0"><a href="/series/집수리의-원리/">전체 목차 보기</a></p></aside><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2027/20270101-d333dc6d"><img src="/img/d333dc6d/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑧ 바닥 긁는 철제 현관문, 지렛대는 받치는 데까지만…방화문엔 종이 심·새 구멍 안 돼<span class="rc">생활정보·비교순위 · 2027-01-01</span></span></a></li><li><a href="/posts/2026/20261231-f6948207"><img src="/img/f6948207/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑦ 처진 방문, 위 경첩 나사부터…손잡이 쪽 위가 걸리면 심은 아래 경첩에<span class="rc">생활정보·비교순위 · 2026-12-31</span></span></a></li><li><a href="/posts/2026/20261212-3e871e25"><img src="/img/3e871e25/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">창문에 뽁뽁이를 붙이면 난방비가 준다는 말, 검증해 보니<span class="rc">생활정보·비교순위 · 2026-12-12</span></span></a></li><li><a href="/posts/2027/20270103-6bc39d36"><img src="/img/6bc39d36/01.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">⑩ 멸치·다시마·표고 함께 우린 육수 감칠맛 으뜸…멸치 감칠맛은 살에 몰려<span class="rc">생활정보·비교순위 · 2027-01-03</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
