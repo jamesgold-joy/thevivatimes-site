@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+main td,main th,main p,main li,main a,main h1,main h2,main h3{overflow-wrap:anywhere}main table{max-width:100%}@media(max-width:640px){main td,main th{padding:7px 6px;white-space:normal!important}}main img,main svg,main iframe,main video{max-width:100%}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>신장식 조국혁신당 대표, 새 이름 내걸고 3월 제2 창당 추진 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270102-8c5aa618">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270102-8c5aa618">
+<meta property="og:title" content="신장식 조국혁신당 대표, 새 이름 내걸고 3월 제2 창당 추진">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="신장식 조국혁신당 대표는 변호사와 방송 진행자를 거쳐 2026년 7월 당 대표가 된 초선 비례대표 의원이다. 새해 첫날 그는 3월 3일 창당 3주년까지 당명과 강령을 바꾸는 제2 창당을 이루겠다고 밝혔다. 이 글의 핵심 신 대표는 2027년 1월 1일 국립5·18민주묘">
+<meta property="og:description" content="신장식 조국혁신당 대표는 변호사와 방송 진행자를 거쳐 2026년 7월 당 대표가 된 초선 비례대표 의원이다. 새해 첫날 그는 3월 3일 창당 3주년까지 당명과 강령을 바꾸는 제2 창당을 이루겠다고 밝혔다. 이 글의 핵심 신 대표는 2027년 1월 1일 국립5·18민주묘">
+<meta property="og:image" content="https://thevivatimes.com/img/8c5aa618/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/8c5aa618/photo-frame.jpg">
+<meta name="twitter:title" content="신장식 조국혁신당 대표, 새 이름 내걸고 3월 제2 창당 추진">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T18:19:42+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "신장식 조국혁신당 대표, 새 이름 내걸고 3월 제2 창당 추진", "description": "신장식 조국혁신당 대표는 변호사와 방송 진행자를 거쳐 2026년 7월 당 대표가 된 초선 비례대표 의원이다. 새해 첫날 그는 3월 3일 창당 3주년까지 당명과 강령을 바꾸는 제2 창당을 이루겠다고 밝혔다. 이 글의 핵심 신 대표는 2027년 1월 1일 국립5·18민주묘", "datePublished": "2027-01-02T09:00:00+09:00", "dateModified": "2027-01-02T18:19:42+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270102-8c5aa618"}, "url": "https://thevivatimes.com/posts/2027/20270102-8c5aa618", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3212, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/8c5aa618/photo.jpg", "width": 740, "height": 926}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "신장식 조국혁신당 대표, 새 이름 내걸고 3월 제2 창당 추진", "item": "https://thevivatimes.com/posts/2027/20270102-8c5aa618"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 신장식 조국혁신당 대표, 새 이름 내걸고 3월 제2 창당 추진</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270102-8c5aa618</p><h1>신장식 조국혁신당 대표, 새 이름 내걸고 3월 제2 창당 추진</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2027년 01월 02일 · 약 6분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618&amp;text=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618&amp;title=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84&amp;body=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2024년 3월 방송에서 발언하는 신장식 현 대표" height="926" src="/img/8c5aa618/photo.jpg" width="740"/><figcaption>2024년 3월 방송에서 발언하는 신장식 현 대표<br/>사진: 유용화의 생활정치 · <a href="https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EC%9E%A5%EC%8B%9D.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="nofollow noopener" target="_blank">CC BY 3.0</a></figcaption></figure>
+<p class="lead">신장식 조국혁신당 대표는 변호사와 방송 진행자를 거쳐 2026년 7월 당 대표가 된 초선 비례대표 의원이다. 새해 첫날 그는 3월 3일 창당 3주년까지 당명과 강령을 바꾸는 제2 창당을 이루겠다고 밝혔다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새해 첫날 무엇을 선언했나</a></li><li><a href="#s2">정당은 이름과 강령을 어떻게 바꾸나</a></li><li><a href="#s3">변호사에서 당 대표까지 세 장면</a></li><li><a href="#s4">평가가 갈리는 지점과 숙제</a></li><li><a href="#s5">어떤 방식으로 일하고 말하나</a></li><li><a href="#s6">3월까지 무엇을 지켜볼까</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>신 대표는 2027년 1월 1일 국립5·18민주묘지를 참배한 뒤 제2 창당 계획을 밝혔다.</li><li>당은 2026년 12월 18일 당원·시민 제안을 받는 온라인 창구를 열고 강령·당명 개정에 착수했다.</li><li>정당이 명칭이나 강령, 당헌을 바꾸면 14일 이내에 선거관리위원회에 변경등록을 신청해야 한다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>강령</b>: 정당이 이루려는 목표와 기본 정책의 방향을 적어 둔 문서다.</li><li><b>당헌</b>: 당의 조직, 대표 선출, 당원의 권리 같은 운영 원칙을 정한 당의 기본 규칙이다.</li></ul></div>
+<h2 id="s1">새해 첫날 무엇을 선언했나</h2><p>조국혁신당은 2024년 총선을 앞두고 조국 전 법무부 장관 주도로 만든 정당이다. 이 당의 신장식 대표는 1월 1일 광주의 국립5·18민주묘지를 참배한 뒤 "새로운 강령과 당명에 달라진 당의 정체성을 담아 오는 3월 3일 창당 3주년까지 반드시 제2 창당을 이루겠다"고 밝혔다(KBS).</p><p>지금까지의 흐름은 이렇다. 2026년 11월 22일 조국 전 대표가 당명 개정을 제안했고, 이튿날 신 대표가 추진을 공식화했다(프레시안). 12월 18일에는 의견 수렴 창구를 열었다. 당은 3월 1일 새 강령과 당명을 내놓는 것을 목표로 잡았다(아시아경제).</p>
+<h2 id="s2">정당은 이름과 강령을 어떻게 바꾸나</h2><p>정당법에 따라 정당은 강령과 당헌을 공개해야 하며, 당헌에는 당의 명칭과 당헌·당규를 고치는 방법을 적어야 한다(28조). 이름을 바꾸는 결정은 각 당이 정한 이 절차를 따른다.</p><p>결정한 뒤에는 신고가 남는다. 명칭, 강령, 당헌에 변경이 생기면 14일 이내에 관할 선거관리위원회에 변경등록을 신청해야 한다(14조). 새 이름은 이미 등록된 정당이나 창당준비위원회의 이름과 뚜렷이 구별돼야 한다(41조). 당은 시·도당 타운홀 미팅과 강령 초안 공개를 거쳐 당의 공식 절차로 확정하겠다고 밝혔다.</p>
+<h2 id="s3">변호사에서 당 대표까지 세 장면</h2><p>첫 장면은 고등학교 때다. 1987년 청주고 1학년이던 그는 6월 항쟁과 대통령 선거 유세장을 지켜보며 정치에 뜻을 두게 됐다고 2015년 인터뷰에서 말했다(민변). 이후 민주노동당 기획위원장과 진보신당 대변인, 정의당 사무총장 등을 지냈고 법무법인 민본 대표변호사로도 일했다(열린국회정보).</p><p>두 번째 장면은 좌절이다. 2020년 총선에서 정의당 비례대표 후보가 됐으나 2006~2007년 음주·무면허 운전 등으로 벌금 600만원을 받은 사실이 알려졌고, 당의 사퇴 권고를 받아들여 물러났다. 그는 당시 "심려를 끼쳐드려 죄송하다"고 밝혔다(뉴시스).</p><p>세 번째 장면은 복귀다. 2024년 2월 조국혁신당의 첫 영입 인사로 합류해(뉴데일리) 비례대표로 국회에 들어갔고, 2026년 7월 25일 단독 출마한 당 대표 선거에서 96.7%의 찬성으로 당선됐다(경향신문).</p>
+<h3>신장식 대표의 걸어온 길</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1971년</td><td>출생</td></tr><tr><td>1987년</td><td>청주고 1학년, 정치에 뜻을 둠</td></tr><tr><td>2020년 3월</td><td>정의당 비례대표 후보 사퇴</td></tr><tr><td>2024년</td><td>조국혁신당 영입 1호, 비례대표 당선</td></tr><tr><td>2026년 7월</td><td>조국혁신당 대표 선출</td></tr><tr><td>2026년 12월</td><td>당명·강령 개정 착수</td></tr><tr><td>2027년 1월</td><td>3월 3일까지 제2 창당 선언</td></tr></table>
+<h2 id="s4">평가가 갈리는 지점과 숙제</h2><p>당원 투표에서 찬성 1만2955표, 반대 294표를 받아 당내 기반은 확인됐다(경향신문). 반면 2020년 후보 사퇴로 이어진 음주·무면허 운전 전력은 공직자로서 남은 흠이다.</p><p>당명 개정에도 위험이 있다. 조 전 대표는 과거에 당명 변경을 검토했다가 새 이름의 인지도가 떨어질 우려 등으로 중단했다고 설명했다(프레시안). 2028년 총선까지 새 이름을 알리고, 더불어민주당과 다른 점을 보여 주는 일이 남아 있다.</p>
+<h2 id="s5">어떤 방식으로 일하고 말하나</h2><p>2015년 인터뷰에서 그는 진보신당 대변인 경험을 들어, 글은 핵심을 뽑아 한 쪽을 넘기지 말고 나머지는 참고 자료로 붙이는 편이 좋다고 했다(민변).</p><p>당 대표가 된 뒤에는 민주당을 향해서도 날을 세웠다. 당선 소감에서는 "지금의 민주당, 개혁정당 맞느냐"고 물었고(경향신문), 12월 21일에는 정치는 방문 횟수가 아니라 문제 해결로 평가받아야 한다고 말했다(매일경제). 당선 소감에서는 당의 첫 번째 목표로 검찰개혁 완수를 내걸었다(경향신문).</p>
+<ul><li>공식 호칭은 조국혁신당 대표, 국회에서는 비례대표 의원</li><li>최근 화두는 당명·강령 개정, 호남 민심, 검찰개혁</li><li>1월 1일에 내건 말은 개혁은 경쟁, 민생은 협력, 민주주의는 연대</li></ul>
+<h2 id="s6">3월까지 무엇을 지켜볼까</h2><p>첫째는 새 당명이다. 당원·시민의 의견이 어떤 이름으로 모이는지 봐야 한다. 둘째는 강령이다. 이름과 함께 어떤 정책을 앞세우는지가 드러난다. 셋째는 일정이다. 당이 밝힌 3월 1일 공개, 3월 3일 창당 3주년, 확정 뒤 14일 이내의 변경등록이 확인 지점이다.</p><p>호남도 변수다. 그는 전남광주 제2 당사를 민생 문제 해결의 거점으로 삼고, 호남에서 모은 민심을 제2 창당 과정에 반영하겠다고 밝혔다(KBS).</p>
+<h2 id="s7">자주 묻는 질문</h2><h3>신장식 대표의 나이와 학력은?</h3><p>1971년생이며, 서울대 정치학과를 졸업했고 충북대 법학전문대학원을 다녔다.</p><h3>국회의원은 몇 번째인가?</h3><p>제22대 국회 비례대표로 처음 당선된 초선이며, 소속 상임위원회는 농림축산식품해양수산위원회다.</p><h3>새 당명은 정해졌나?</h3><p>2027년 1월 2일 현재 정해지지 않았으며, 당은 의견 수렴을 거쳐 확정하겠다고 밝혔다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>정당이 이름을 바꿀 때 유권자는 무엇을 함께 확인해야 하는가?</li><li>새 강령에 어떤 정책이 담기는지 어떻게 비교하겠는가?</li></ol></div>
+<h2 id="s8">참고한 자료</h2><ul><li><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8754163&amp;ref=A" rel="nofollow">KBS, 「조국당 5·18묘지 참배…“3월 당명 바꾸고 제2창당”」, 2027-01-01</a></li><li><a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285683&amp;efYd=20260729&amp;chrClsCd=010202&amp;ancYnChk=0" rel="nofollow">국가법령정보센터, 「정당법」, 2026-07-29</a></li><li><a href="https://open.assembly.go.kr/portal/openapi/nwvrqwxyaytdsfvhu?Type=json&amp;MONA_CD=NPD75153" rel="nofollow">국회 열린국회정보, 「국회의원 인적사항(신장식)」, 2027-01-02</a></li><li><a href="https://www.pressian.com/pages/articles/2026112313060442599" rel="nofollow">프레시안, 「조국혁신당, 당명 개정 추진」, 2026-11-23</a></li><li><a href="https://view.asiae.co.kr/article/2026121815044203201" rel="nofollow">아시아경제, 「당명 개정 나선 조국혁신당…'내년 3월에 새 당명'」, 2026-12-18</a></li><li><a href="https://www.minbyun.or.kr/?p=29541" rel="nofollow">민주사회를 위한 변호사모임, 「[회원인터뷰] 신장식 변호사」, 2015-08-12</a></li><li><a href="https://www.newsis.com/view/NISX20200315_0000956244" rel="nofollow">뉴시스, 「신장식·류호정, 도덕성 논란」, 2020-03-15</a></li><li><a href="https://www.khan.co.kr/article/202607251647001" rel="nofollow">경향신문, 「조국혁신당 신임 대표에 신장식」, 2026-07-25</a></li><li><a href="https://www.mk.co.kr/article/12239100" rel="nofollow">매일경제, 「‘호남 민심 잡기’ 나선 與에 날 세워」, 2026-12-21</a></li><li><a href="https://www.newdaily.co.kr/site/data/html/2024/02/25/2024022500044.html" rel="nofollow">뉴데일리, 「조국신당 영입 1호 신장식 변호사」, 2024-02-25</a></li></ul>
+<p class="src">최종 확인 2027-01-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#신장식 #조국혁신당 #제2창당 #당명개정 #정당법 #비례대표</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618&amp;text=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618&amp;title=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84&amp;body=%EC%8B%A0%EC%9E%A5%EC%8B%9D%20%EC%A1%B0%EA%B5%AD%ED%98%81%EC%8B%A0%EB%8B%B9%20%EB%8C%80%ED%91%9C%2C%20%EC%83%88%20%EC%9D%B4%EB%A6%84%20%EB%82%B4%EA%B1%B8%EA%B3%A0%203%EC%9B%94%20%EC%A0%9C2%20%EC%B0%BD%EB%8B%B9%20%EC%B6%94%EC%A7%84%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-8c5aa618">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2027/20270102-d7044f5f"><img src="/img/d7044f5f/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조정식 국회의장, 여야 대치 속 개헌 논의 약속한 6선 의장<span class="rc">인물의 스토리 · 2027-01-02</span></span></a></li><li><a href="/posts/2026/20261226-f728ed68"><img src="/img/f728ed68/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조국 혁신정책연구원장, 탄핵 국면에서 다시 낸 목소리와 걸어온 길<span class="rc">인물의 스토리 · 2026-12-26</span></span></a></li><li><a href="/posts/2026/20261207-e7bdd4b8"><img src="/img/e7bdd4b8/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">김민석 민주당 대표, 18년 야인 딛고 당권…당내 갈등·탄핵 시험대<span class="rc">인물의 스토리 · 2026-12-07</span></span></a></li><li><a href="/posts/2026/20261212-036362e7"><img src="/img/036362e7/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">한동훈 — 검사에서 법무장관·당대표를 거쳐 무소속 의원으로<span class="rc">인물의 스토리 · 2026-12-12</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#121212;--text:#1f2328;--muted:#5b6470;--line:#e2e2e2;--accent:#1f5fbf;--bg:#fff;--soft:#f6f8fb;--serif:Georgia,'Noto Serif KR','Nanum Myeongjo','NanumMyeongjo','AppleMyungjo','Batang','바탕',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1140px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.site{background:#fff}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding-top:8px;font-size:13px;color:var(--ink)}
+header.site .bar .r{display:flex;align-items:center;gap:10px;margin-left:auto}
+header.site .mast{text-align:center;padding:4px 18px 10px}
+header.site .brand{display:inline-block;color:var(--accent)}header.site .brand:hover{text-decoration:none}
+header.site .brand .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:36px;letter-spacing:2px;line-height:1.15;white-space:nowrap}
+header.site.home .brand .en{font-size:62px;letter-spacing:3px}
+header.site .ko{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}header.site .ko b{color:var(--ink)}
+header.site a.sub{border:1px solid var(--accent);border-radius:3px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}header.site a.sub:hover{background:var(--accent);color:#fff;text-decoration:none}
+header.site .sf input{border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:13px;width:130px}
+nav.sections{border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+nav.sections .in{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding-top:7px;padding-bottom:7px;font-size:14px;line-height:1.6}
+nav.sections a{color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}nav.sections a:hover{text-decoration:none;border-bottom-color:var(--line)}
+nav.sections a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}main.wide{max-width:1140px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px}
+main h1{font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink)}
+h2{font-size:21px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:22px 0;text-align:center}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f7}
+main td,main th,main p,main li,main a,main h1,main h2,main h3{overflow-wrap:anywhere}main table{max-width:100%}@media(max-width:640px){main td,main th{padding:7px 6px;white-space:normal!important}}main img,main svg,main iframe,main video{max-width:100%}
+.toc{background:var(--soft);padding:16px 20px;border-radius:8px;margin:18px 0}
+.note,.drill{background:#fff7e8;border-left:4px solid #d99a1c;padding:12px 16px;margin:18px 0}
+.quiz{background:#f4f4fb;border-left:4px solid #6c63d8;padding:12px 16px;margin:18px 0}
+.src,.meta{font-size:14px;color:var(--muted)}
+.series{font-size:14px;color:var(--accent);font-weight:bold}
+.byline{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.case{background:#eef7f1;border-left:4px solid #2e9e6b;padding:12px 16px;margin:18px 0}
+.update{background:#f7f3ff;border-left:4px solid #8a6cd8;padding:12px 16px;margin:18px 0}
+.lead{font-size:17px}
+.keypoints{background:#f3faf6;padding:14px 20px;border-radius:8px;margin:18px 0}
+.meta{margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;font-size:15px}
+.else{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.eps{padding-left:22px}.eps li{margin:6px 0}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 6px}.crumbs a{color:var(--muted)}
+.tags{color:var(--muted);font-size:14px;word-break:keep-all}.toc.auto{font-size:15px}.toc.auto ol{margin:6px 0 0;padding-left:22px}.toc.auto li{margin:3px 0}.toc.auto ol.plain{list-style:none;padding-left:0}.toc.auto .tt{font-weight:700}
+.related{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.related h2{font-size:18px;margin:0 0 10px}
+.related ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related li{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.related li a{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.related img{width:84px;height:64px;object-fit:cover;flex:none;border-radius:0}
+.related .rt{font-size:14px;font-weight:600;line-height:1.4;padding:6px 8px 6px 0}
+.related .rc{display:block;font-size:12px;color:var(--muted);font-weight:normal;margin-top:2px}
+.sbox{display:flex;gap:8px;margin:10px 0 18px}.sbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16px}
+.sbox button{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:0 18px;font-size:15px}
+.series-box{background:var(--soft);border-radius:8px;padding:12px 18px;margin:22px 0}.series-box .eps{margin:6px 0 0}
+.nl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border-top:3px double var(--ink);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 18px;margin:30px 0}
+.nl p{margin:0;font-size:14px;color:var(--muted)}.nl strong{display:block;font-size:17px;color:var(--ink);font-family:var(--serif)}
+.nl a{background:var(--accent);color:#fff;border-radius:4px;padding:8px 18px;font-size:15px;font-weight:700;white-space:nowrap}
+.st .im{display:block}
+.st img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border-radius:0;background:var(--soft)}
+.st .kick{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--accent);line-height:1.5}
+.st .hd{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0;border:0;padding:0;font-size:19px;line-height:1.38;word-break:keep-all}
+.st .hd a{color:var(--ink)}
+.st .sm{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#3a3f45}
+.st .by{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.st.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;font-size:inherit}
+.st.lead .hd{font-size:30px;line-height:1.28}.st.lead .sm{font-size:16px}
+.card .im{margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.top .mc{padding-right:24px;border-right:1px solid var(--line)}.top .rail{padding-left:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pair>.st{padding:0 14px}.pair>.st:first-child{padding-left:0;border-right:1px solid var(--line)}.pair>.st:last-child{padding-right:0}
+.rail .mini{padding:12px 0;border-bottom:1px solid var(--line)}.rail .mini:last-child{border-bottom:0}.rail .mini .hd{font-size:16.5px}
+.rail .lbl{margin-top:0}
+.lbl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:38px 0 16px;padding:8px 0 0;border:0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
+.lbl a{color:var(--ink)}.lbl small{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:14px}
+.dek{margin:-8px 0 16px;color:var(--muted);font-size:14.5px}
+.grid4,.grid3{display:grid;row-gap:26px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4>.st,.grid3>.st{padding:0 14px;border-left:1px solid var(--line)}
+.grid4,.grid3{margin-left:-14px;margin-right:-14px}.grid4>.st:nth-child(4n+1),.grid3>.st:nth-child(3n+1){border-left:0}
+.sec-cards{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sec-head{text-align:center;padding:4px 0 16px;margin-bottom:24px;border-bottom:1px solid var(--ink)}
+.sec-head h1{margin:0;font-size:40px}.sec-head .en{margin:0;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:16px}
+.sec-head .intro{max-width:760px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.75;color:#3a3f45}
+.sec-head .jump{margin:10px 0 0;font-size:14px}
+.stream{list-style:none;margin:0;padding:0}
+.st.row{display:grid;grid-template-columns:96px minmax(0,1fr) 190px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.st.row time{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:3px}.st.row .hd{font-size:19.5px}
+.more-link{margin:22px 0 0;font-size:14px}
+.ticker{display:flex;align-items:center;height:42px;margin:26px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+.tk-l{flex:none;font-weight:700;color:var(--ink);padding-right:14px;margin-right:2px;border-right:1px solid var(--line)}
+.tk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tk-t{display:inline-flex;animation:tk 55s linear infinite;will-change:transform}.ticker:hover .tk-t{animation-play-state:paused}
+.tk-t .g{display:inline-flex;gap:34px;padding-right:34px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-i{color:var(--ink)}.tk-i b{font-weight:700;margin-right:5px}.tk-i i{font-style:normal;margin-left:5px}
+.tk-i.up i{color:#d1242f}.tk-i.dn i{color:#1f5fbf}.tk-i.eq i{color:var(--muted)}
+.tk-i em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px;margin-left:6px}
+.tk-s{flex:none;font-size:11.5px;color:var(--muted);padding-left:12px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 22px}.share.end{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.share .sl{font-size:13px;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--ink);text-decoration:none}.share .js{display:none}.share.on .js{display:inline-flex}.share.on .nat{display:none}.share.nat-ok .nat{display:inline-flex}
+.print-src{display:none}
+@media print{header.site,footer.site,.share,.nl,.related,.else,.pn,.series-box,.crumbs,.ticker,ins.adsbygoogle,iframe{display:none!important}
+body{font-size:11pt;line-height:1.7;color:#000}main{max-width:none;padding:0}a{color:#000;text-decoration:none}
+img{max-width:75%;break-inside:avoid}figure,table,.case,.keypoints,.quiz{break-inside:avoid}h2,h3{break-after:avoid}
+.print-src{display:block;font-size:9.5pt;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+footer.site{border-top:3px double var(--ink);color:var(--muted);font-size:13px;margin-top:10px}
+footer.site .in{padding-top:18px;padding-bottom:30px}
+footer.site .fb{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:22px;letter-spacing:1px;color:var(--accent)}
+footer.site .fnav{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 10px;font-size:14px}footer.site .fnav a{color:var(--ink)}
+footer.site p{margin:0}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .mc{padding-right:0;border-right:0}.top .rail{padding-left:0;margin-top:24px}
+.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;margin-left:0;margin-right:0}.grid4>.st,.grid3>.st{padding:0!important;border-left:0!important}
+header.site.home .brand .en{font-size:46px}}
+@media (max-width:600px){header.site .brand .en{font-size:25px;letter-spacing:1px}header.site.home .brand .en{font-size:33px;letter-spacing:1.5px}
+header.site .bar{font-size:12px}header.site .sf input{width:92px}
+nav.sections .in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav.sections .in::-webkit-scrollbar{display:none}
+main h1{font-size:26px}.sec-head h1{font-size:30px}
+.st.lead{grid-template-columns:1fr;gap:12px}.st.lead .im{order:-1}.st.lead .hd{font-size:24px}.st.lead .sm{font-size:15px}
+.pair{grid-template-columns:1fr;margin-top:6px;padding-top:0;border-top:0}.pair>.st{padding:0!important;border-right:0!important}
+.grid4,.grid3{grid-template-columns:1fr;row-gap:0}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start;padding:14px 0!important;border-bottom:1px solid var(--line)}
+.card .im{order:2;margin:0}.card .sm{display:none}.card .hd{font-size:17px}
+.st.row{grid-template-columns:minmax(0,1fr) 108px;gap:4px 12px;padding:14px 0}.st.row time{grid-column:1/-1;padding:0}.st.row .hd{font-size:17px}.st.row .sm{display:none}
+.related ul{grid-template-columns:1fr}.tk-s{display:none}.ticker{font-size:13px}}
+
+header.site a.sis{font-size:12.5px;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line)}header.site a.sis b{color:var(--accent)}header.site a.sis:hover{text-decoration:none;border-bottom-color:var(--accent)}
+@media (max-width:600px){header.site a.sis{font-size:11.5px;flex:0 0 auto}header.site .r{flex-wrap:wrap;justify-content:flex-end}}
+.sf2 .eps2{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5}.sf2 .eps2 li{padding:5px 0;border-top:1px dotted var(--line);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.sf2 .eps2 li b{color:var(--accent);margin-right:6px;font-weight:700}.sf2 .eps2 a{color:var(--ink)}
+.sf2 .more{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--ink);border-radius:3px;font-size:13.5px;font-weight:700;color:var(--ink)}.sf2 .more:hover{background:var(--ink);color:#fff;text-decoration:none}
+.lvp{margin:18px 0 0;padding:8px 0 4px;border-top:2px solid var(--ink)}.lvp .lvp-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#c0392b}.lvp .lvp-k span{color:var(--muted);font-weight:400}
+.lvp a.lvp-c{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lvp img{flex:0 0 52px;width:52px;height:65px;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.lvp .tx{display:flex;flex-direction:column;min-width:0}.lvp .tx b{font-size:15px}.lvp .tx .ro{font-size:12px;color:var(--muted)}
+.lvp .tx .ev{font-family:var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.lvp a.lvp-c:hover .ev{text-decoration:underline}.lvp .lvp-all{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.subnav a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px;font-weight:700;color:var(--ink)}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:#fff}.subnav a:hover{text-decoration:none;border-color:var(--accent)}
+.gread{margin:0 0 24px;padding:12px 16px 6px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--soft)}
+.gread h2{margin:0 0 6px;padding:0;border:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink)}
+.gread ol{list-style:none;margin:0;padding:0}.gread li{border-top:1px solid var(--line)}.gread li a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none}
+.gread li b{flex:0 0 18px;font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--accent)}
+.gread li span{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}.gread li a:hover span{text-decoration:underline}
+.gread li.n1 a{display:block;padding-top:8px}.gread li.n1 img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;margin:0 0 10px}
+.gread li.n1 .r{display:flex;gap:10px;align-items:flex-start;font-family:inherit}.gread li.n1 .r span{font-size:18px}
+</style>
+<meta name="theme-color" content="#1f5fbf">
+<title>유승민 대한체육회장, 탁구 금메달리스트에서 체육 행정 수장으로 | 비바 타임즈</title>
+<meta name="google-site-verification" content="7Pq7_2K4TGAEOu9igRJoLwlF8a3qUBFXRU_1vEARN2c" />
+<meta name="naver-site-verification" content="1e92ede6d4e2c7f2fcb2dfc884b8709ff455005c" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3223594013680516" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://thevivatimes.com/posts/2027/20270102-0f0c6da2">
+<meta property="og:url" content="https://thevivatimes.com/posts/2027/20270102-0f0c6da2">
+<meta property="og:title" content="유승민 대한체육회장, 탁구 금메달리스트에서 체육 행정 수장으로">
+<meta property="og:site_name" content="비바 타임즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta name="description" content="유승민 대한체육회장은 2004년 아테네 올림픽 탁구 남자 단식 금메달리스트로, 2025년 1월 제42대 회장 선거에서 당선된 선수 출신 체육 행정가다. 2027년 1월 1일 신년사에서는 지난 2년간의 제도 정비를 &#x27;체감하는 결실&#x27;로 잇겠다고 밝혔다. 이 글의 핵심 20">
+<meta property="og:description" content="유승민 대한체육회장은 2004년 아테네 올림픽 탁구 남자 단식 금메달리스트로, 2025년 1월 제42대 회장 선거에서 당선된 선수 출신 체육 행정가다. 2027년 1월 1일 신년사에서는 지난 2년간의 제도 정비를 &#x27;체감하는 결실&#x27;로 잇겠다고 밝혔다. 이 글의 핵심 20">
+<meta property="og:image" content="https://thevivatimes.com/img/0f0c6da2/photo-frame.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thevivatimes.com/img/0f0c6da2/photo-frame.jpg">
+<meta name="twitter:title" content="유승민 대한체육회장, 탁구 금메달리스트에서 체육 행정 수장으로">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T18:27:00+09:00">
+<meta property="article:section" content="인물의 스토리">
+<link rel="alternate" type="application/rss+xml" title="비바 타임즈 RSS" href="https://thevivatimes.com/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="인물의 스토리 RSS" href="https://thevivatimes.com/people/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "유승민 대한체육회장, 탁구 금메달리스트에서 체육 행정 수장으로", "description": "유승민 대한체육회장은 2004년 아테네 올림픽 탁구 남자 단식 금메달리스트로, 2025년 1월 제42대 회장 선거에서 당선된 선수 출신 체육 행정가다. 2027년 1월 1일 신년사에서는 지난 2년간의 제도 정비를 '체감하는 결실'로 잇겠다고 밝혔다. 이 글의 핵심 20", "datePublished": "2027-01-02T09:00:00+09:00", "dateModified": "2027-01-02T18:27:00+09:00", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thevivatimes.com/posts/2027/20270102-0f0c6da2"}, "url": "https://thevivatimes.com/posts/2027/20270102-0f0c6da2", "author": {"@type": "Person", "name": "JamesGold", "url": "https://thevivatimes.com/about/"}, "publisher": {"@type": "Organization", "name": "비바 타임즈", "url": "https://thevivatimes.com/"}, "inLanguage": "ko", "articleSection": "인물의 스토리", "wordCount": 3663, "isAccessibleForFree": true, "image": [{"@type": "ImageObject", "url": "https://thevivatimes.com/img/0f0c6da2/photo.jpg", "width": 1038, "height": 1200}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "비바 타임즈", "item": "https://thevivatimes.com/"}, {"@type": "ListItem", "position": 2, "name": "인물의 스토리", "item": "https://thevivatimes.com/people/"}, {"@type": "ListItem", "position": 3, "name": "유승민 대한체육회장, 탁구 금메달리스트에서 체육 행정 수장으로", "item": "https://thevivatimes.com/posts/2027/20270102-0f0c6da2"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in bar"><span class="date"></span><span class="r"><a class="sis" href="https://wealthnet.co.kr/" target="_blank" rel="noopener" title="평생 쓰는 금융 지식을 전하는 경제 자매지 웰스넷 저널">평생 쓰는 금융 지식, 경제 자매지 <b>웰스넷 저널</b> ›</a><a class="sub" href="/newsletter/">구독하기</a><form class="sf" action="/search/" role="search"><input type="search" name="q" placeholder="검색" aria-label="사이트 검색"></form></span></div><div class="mast"><a class="brand" href="/" aria-label="THE VIVA TIMES 비바 타임즈 홈"><span class="en" lang="en">THE VIVA TIMES</span></a><p class="ko"><b>비바 타임즈</b> · 건강과 투자, 여행, 시사의 생동하는 텍스트북</p></div><nav class="sections" aria-label="섹션"><div class="in"><a href="/">홈</a><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/" class="on" aria-current="page">인물의 스토리</a></div></nav></header>
+<main>
+<p class="crumbs"><a href="/">비바 타임즈</a> › <a href="/people/">인물의 스토리</a> › 유승민 대한체육회장, 탁구 금메달리스트에서 체육 행정 수장으로</p><p class="print-src">THE VIVA TIMES · https://thevivatimes.com/posts/2027/20270102-0f0c6da2</p><h1>유승민 대한체육회장, 탁구 금메달리스트에서 체육 행정 수장으로</h1><p class="meta"><a href="/people/">인물의 스토리</a> · 2027년 01월 02일 · 약 7분 읽기</p><div class="share" role="group" aria-label="이 글 공유하기"><span class="sl">공유</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2&amp;text=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2&amp;title=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C&amp;body=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><figure class="photo"><img alt="2018년 부에노스아이레스 하계 청소년올림픽 탁구 경기장의 유승민 당시 IOC 선수위원" height="1200" src="/img/0f0c6da2/photo.jpg" width="1038"/><figcaption>2018년 부에노스아이레스 하계 청소년올림픽 탁구 경기장의 유승민 당시 IOC 선수위원<br/>사진: Marcus Cyron · <a href="https://commons.wikimedia.org/wiki/File:Table_tennis_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Athlete_Role_Model%27s_on_Singles_final_day_10_(cropped).jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="nofollow noopener" target="_blank">CC BY-SA 3.0</a></figcaption></figure>
+<p class="lead">유승민 대한체육회장은 2004년 아테네 올림픽 탁구 남자 단식 금메달리스트로, 2025년 1월 제42대 회장 선거에서 당선된 선수 출신 체육 행정가다. 2027년 1월 1일 신년사에서는 지난 2년간의 제도 정비를 '체감하는 결실'로 잇겠다고 밝혔다.</p><nav aria-label="목차" class="toc auto"><span class="tt">글 싣는 순서</span><ol><li><a href="#s1">새해 신년사에서 무엇을 약속했나</a></li><li><a href="#s2">대한체육회는 어떤 조직인가</a></li><li><a href="#s3">선수에서 행정 수장까지, 세 장면</a></li><li><a href="#s4">취임 뒤 어떤 개혁을 했나</a></li><li><a href="#s5">남은 숙제와 수사 상황</a></li><li><a href="#s6">어떤 말과 태도로 일하나</a></li><li><a href="#s7">앞으로 무엇을 지켜봐야 하나</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">참고한 자료</a></li></ol></nav>
+<div class="keypoints"><strong>이 글의 핵심</strong><ul><li>2027년 신년사의 열쇳말은 '체감하는 결실'이다(대한체육회).</li><li>대한체육회는 국제올림픽위원회(IOC)에 가입한 국가올림픽위원회이며 회원종목단체가 84개다.</li><li>2027년도 예산은 4528억 원으로 전년보다 889억 원 늘었다(대한체육회).</li><li>탁구협회장 시절 의혹은 경찰 불송치 뒤 검찰 요구로 재수사 중이며 확정된 것은 없다.</li></ul></div>
+<div class="keypoints glossary"><strong>먼저 알아 둘 용어</strong><ul><li><b>국가올림픽위원회(NOC)</b>: 한 나라를 대표해 올림픽 선수단을 꾸리고 IOC와 협력하는 기구다.</li><li><b>선거인단</b>: 회장처럼 대표를 뽑는 투표권을 가진 사람들의 집단이다.</li><li><b>불송치</b>: 경찰이 혐의를 인정하기 어렵다고 보고 사건을 검찰에 넘기지 않는 결정이다.</li></ul></div>
+<h2 id="s1">새해 신년사에서 무엇을 약속했나</h2><p>유 회장은 2027년 1월 1일 신년사에서 "지난 2년간 마련한 제도적 토대 위에서 체육인과 국민의 삶에 실질적인 변화를 만들어 내겠습니다"라고 밝혔다(대한체육회).</p><p>올해 열리는 장춘 동계유니버시아드와 충청 하계유니버시아드 지원, 지방체육회의 안정적 운영 기반, 인권과 안전이 존중받는 스포츠 문화, 2028년 로스앤젤레스 올림픽 준비를 과제로 들었다. 학교체육·생활체육·전문체육을 잇겠다는 구상도 담았다. 선거제도 개선과 예산 확보는 지난 2년의 성과로 꼽았다.</p>
+<h2 id="s2">대한체육회는 어떤 조직인가</h2><p>대한체육회는 국가대표 선수단 구성과 파견, 국제 스포츠 교류, 국내외 체육대회 운영을 맡는다. 회원종목단체만 84개이고 대의원총회가 공식 의사결정기구다(뉴스1). 회장은 한 종목의 감독이 아니라 전문체육과 생활체육, 지방 체육까지 아우르는 조정자다.</p><p>2027년도 예산 4528억 원 가운데 전문체육 육성에 2771억 원, 생활체육 진흥에 1382억 원이 잡혔다(뉴스1). 경기장에서 메달을 다투는 선수뿐 아니라 동네 클럽의 참여 기회도 이 조직의 일감이다.</p>
+<h2 id="s3">선수에서 행정 수장까지, 세 장면</h2><p>첫 장면은 2004년 아테네다. 1982년생인 그는(엑스포츠뉴스) 중국의 왕하오를 꺾고 남자 단식 금메달을 땄다. 2008년 베이징 단체전 동메달과 2012년 런던 단체전 은메달도 보탰다(뉴시스).</p><p>두 번째는 행정가로의 전환이다. 2014년 6월 은퇴한 뒤 대표팀 코치를 맡았고, 2016년 리우데자네이루 올림픽에서 IOC 선수위원에 뽑혔다. 2019년 5월 대한탁구협회장 보궐선거에서 당선됐고 2020년 11월 다시 선출됐다(뉴시스).</p><p>세 번째는 2025년 1월 14일 대한체육회장 선거다. 투표한 1209명 가운데 417표를 얻어 당선됐다. 임기는 2029년 2월까지다(뉴시스).</p>
+<h3>유승민 대한체육회장 주요 연표</h3><table><tr><th>시점</th><th>주요 일</th></tr><tr><td>1982년</td><td>출생</td></tr><tr><td>2004년</td><td>아테네 올림픽 남자 단식 금메달</td></tr><tr><td>2016년</td><td>IOC 선수위원 당선</td></tr><tr><td>2019년 5월</td><td>대한탁구협회장 당선</td></tr><tr><td>2025년 1월</td><td>제42대 대한체육회장 당선</td></tr><tr><td>2026년 7월</td><td>회장 선거인단 확대 정관 의결</td></tr><tr><td>2027년 1월</td><td>신년사 발표</td></tr></table>
+<h2 id="s4">취임 뒤 어떤 개혁을 했나</h2><p>회장 선거 방식은 긴 흐름에서 바뀌어 왔다. 2015년 체육단체 통합준비위원회는 통합체육회장을 대의원총회가 아닌 별도의 선출기구에서 뽑기로 했다(문화체육관광부). 2026년 7월 16일에는 임시대의원총회가 선거인단을 추첨으로 뽑던 절차를 없애고 대상을 넓히는 정관 개정안을 만장일치로 의결했다. 유 회장 발표에 따르면 선거인단은 2200여 명에서 9만2000여 명으로 늘며 2029년 제43대 회장 선거부터 적용된다(뉴시스).</p><p>12월 14일 이사회는 감사원 특정감사의 요구에 따라 상임감사를 새로 두는 정관 개정안을 의결했다(뉴스1). 성적 면에서는 2026 밀라노·코르티나 동계올림픽에서 한국 선수 71명이 금메달 3개, 은메달 4개, 동메달 3개를 땄다(뉴시스). 같은 해 아이치·나고야 아시안게임에는 41개 종목 1052명의 선수단이 나섰다(정책브리핑).</p>
+<h2 id="s5">남은 숙제와 수사 상황</h2><p>가장 무거운 짐은 탁구협회장 시절의 의혹이다. 2025년 4월 스포츠윤리센터가 징계를 요구하자 그는 "고의성은 전혀 없었다"고 해명했다(헤럴드경제). 후원금 인센티브를 남의 이름으로 받았다는 의혹에는 국정감사에서 "사실과 다른 부분이 있다"고 했다(아주경제).</p><p>경찰은 2026년 불송치했지만 검찰이 9월 29일 재수사를 요청했고(뉴스1), 12월에는 추가 고발 사실도 보도됐다(노컷뉴스). 혐의는 확정되지 않았다.</p><p>정부의 제2차 공공기관 지방이전 계획에 체육회가 포함된 것도 현안이다. 체육회는 12월 23일 국제기구로서의 특수성이 반영되지 않았다며 유감을 표했다(뉴스1).</p>
+<h2 id="s6">어떤 말과 태도로 일하나</h2><p>2025년 2월 서울신문 인터뷰에서 그는 선수 시절의 중국, IOC 선수위원 도전 때의 낮은 인지도를 벽으로 꼽았다. 벽을 느끼면 몸으로 더 많이 움직여야 한다는 것을 체득했다고도 말했다. 같은 이름의 정치인 유승민과는 다른 사람이므로 검색할 때 직함을 함께 확인해야 한다.</p>
+<ul><li>정확한 호칭은 대한체육회장이다</li><li>최근 발언과 맞닿은 대화 주제는 지방체육 자생력, 스포츠 인권, 국가대표 훈련 환경이다</li></ul>
+<h2 id="s7">앞으로 무엇을 지켜봐야 하나</h2><p>첫째는 늘어난 예산이 훈련 환경과 생활체육 참여로 이어지는지다. 둘째는 넓어진 선거인단이 2029년 선거에서 실제로 어떻게 운영되는지다. 셋째는 재수사 결과와 지방이전 협의다. 충청 하계유니버시아드의 운영도 체육회의 역량을 가늠할 계기다.</p><p>성과는 메달 수만이 아니라 지방체육회의 재정, 인권 침해 대응, 생활체육 참여 같은 지표로 나눠 살펴야 한다.</p>
+<h2 id="s8">자주 묻는 질문</h2><h3>유승민 회장의 임기는 언제까지인가?</h3><p>2025년 1월 선거로 당선돼 시작한 임기는 2029년 2월까지다(뉴시스).</p><h3>올림픽에서 어떤 메달을 땄나?</h3><p>2004년 아테네 단식 금메달, 2008년 베이징 단체전 동메달, 2012년 런던 단체전 은메달을 땄다.</p><h3>탁구협회 관련 의혹은 끝났나?</h3><p>경찰이 불송치했지만 검찰 요청으로 재수사 중이어서 끝나지 않았고 확정된 혐의도 없다.</p>
+<div class="quiz"><strong>생각해 볼 질문</strong><ol><li>체육단체의 선거인단을 넓히면 어떤 점이 달라지는가?</li><li>체육 행정의 성과는 메달 말고 무엇으로 확인할 수 있는가?</li></ol></div>
+<h2 id="s9">참고한 자료</h2><ul><li><a href="https://www.sports.or.kr/sports/bbs/BMSR00001/view.do?boardId=73615&amp;menuNo=200024" rel="nofollow">대한체육회, 「2027년 대한체육회장 신년사」, 2027-01-01</a></li><li><a href="https://www.newsis.com/view/NISX20250114_0003032301" rel="nofollow">뉴시스, 「유승민 제42대 대한체육회장 당선」, 2025-01-14</a></li><li><a href="https://www.newsis.com/view/NISX20260716_0003712646" rel="nofollow">뉴시스, 「대한체육회 선거인단 확대 정관 개정」, 2026-07-16</a></li><li><a href="https://www.newsis.com/view/NISX20260222_0003521678" rel="nofollow">뉴시스, 「밀라노 동계올림픽 결산」, 2026-02-22</a></li><li><a href="https://www.xportsnews.com/article/1909968" rel="nofollow">엑스포츠뉴스, 「유승민 인터뷰(데스크가 만나러 갑니다)」, 2024-09-30</a></li><li><a href="https://biz.heraldcorp.com/article/10466909" rel="nofollow">헤럴드경제, 「유승민 회장의 인센티브 논란 해명」, 2025-04-16</a></li><li><a href="https://www.ajunews.com/view/20251029184149980" rel="nofollow">아주경제, 「2025 국감 유승민 회장 답변」, 2025-10-29</a></li><li><a href="https://www.seoul.co.kr/news/newsView.php?id=20250217016001" rel="nofollow">서울신문, 「유승민 대한체육회장 당선인 인터뷰」, 2025-02-17</a></li><li><a href="https://www.news1.kr/sports/general-sport/6386382" rel="nofollow">뉴스1, 「대한체육회 2027년 예산 4528억 원 의결」, 2026-12-14</a></li><li><a href="https://www.news1.kr/sports/general-sport/6397179" rel="nofollow">뉴스1, 「대한체육회 지방이전 계획에 유감」, 2026-12-23</a></li><li><a href="https://www.news1.kr/society/court-prosecution/6306501" rel="nofollow">뉴스1, 「검찰, 유승민 회장 사건 재수사 요구」, 2026-09-30</a></li><li><a href="https://www.nocutnews.co.kr/news/6626441" rel="nofollow">CBS노컷뉴스, 「유승민 회장 추가 고발」, 2026-12-24</a></li><li><a href="https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pSeq=14711" rel="nofollow">문화체육관광부, 「통합체육회장은 별도의 회장선출기구에서 선출」, 2015-11-17</a></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971155" rel="nofollow">정책브리핑(문화체육관광부), 「아이치·나고야 아시안게임 선수단 결단식」, 2026-09-03</a></li></ul>
+<p class="src">최종 확인 2027-01-02. 수치와 상황은 이 날짜 기준입니다.</p><p class="byline">글 JamesGold</p><p class="tags">#유승민 #대한체육회 #신년사 #탁구 #생활체육 #체육개혁</p>
+<div class="share end" role="group" aria-label="이 글 공유하기"><span class="sl">이 글이 도움이 되었다면 공유해 주세요</span><button type="button" class="js nat" data-a="native">공유하기</button><button type="button" class="js" data-a="copy">주소 복사</button><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2" target="_blank" rel="noopener nofollow">페이스북</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2&amp;text=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C" target="_blank" rel="noopener nofollow">X</a><a href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2&amp;title=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C" target="_blank" rel="noopener nofollow">네이버</a><a href="https://band.us/plugin/share?body=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2&amp;route=https%3A%2F%2Fthevivatimes.com" target="_blank" rel="noopener nofollow">밴드</a><a href="mailto:?subject=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C&amp;body=%EC%9C%A0%EC%8A%B9%EB%AF%BC%20%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C%EC%9E%A5%2C%20%ED%83%81%EA%B5%AC%20%EA%B8%88%EB%A9%94%EB%8B%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%B2%B4%EC%9C%A1%20%ED%96%89%EC%A0%95%20%EC%88%98%EC%9E%A5%EC%9C%BC%EB%A1%9C%0Ahttps%3A%2F%2Fthevivatimes.com%2Fposts%2F2027%2F20270102-0f0c6da2">메일</a><button type="button" class="js" data-a="print">인쇄</button></div><aside class="nl" aria-label="뉴스레터 구독"><p><strong>비바 타임즈 뉴스레터</strong>매주 토요일 아침, 분야마다 한 편씩 골라 이메일로 보내 드립니다.</p><a href="/newsletter/">이메일로 구독하기</a></aside><section class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/posts/2027/20270101-664eb164"><img src="/img/664eb164/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">추미애 경기도지사, 법사위원장에서 경기 도정 책임자로<span class="rc">인물의 스토리 · 2027-01-01</span></span></a></li><li><a href="/posts/2027/20270102-8b65475f"><img src="/img/8b65475f/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">조현준 효성그룹 회장, AI 시대를 내건 3세 경영<span class="rc">인물의 스토리 · 2027-01-02</span></span></a></li><li><a href="/posts/2027/20270101-50a22c06"><img style="object-position:100% 30%" src="/img/50a22c06/photo.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">윤진식 한국무역협회 회장, 관료와 정치를 거쳐 무역 현장에 선 사람<span class="rc">인물의 스토리 · 2027-01-01</span></span></a></li><li><a href="/posts/2026/20261225-8e5af5df"><img src="/img/8e5af5df/photo-frame.jpg" alt="" loading="lazy" width="84" height="64"><span class="rt">위성곤 제주지사, 1인 시위 계획을 접고 &#x27;제주 발전 TF&#x27;를 받은 선택<span class="rc">인물의 스토리 · 2026-12-25</span></span></a></li></ul></section><script>(function(){var bars=document.querySelectorAll('.share');if(!bars.length)return;
+var u=location.origin+location.pathname,t=document.querySelector('meta[property="og:title"]');t=t?t.content:document.title;
+function copy(b){var done=function(){var o=b.textContent;b.textContent='\ubcf5\uc0ac\ub428';setTimeout(function(){b.textContent=o},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){prompt('\uc8fc\uc18c',u)})}else{prompt('\uc8fc\uc18c',u)}}
+for(var i=0;i<bars.length;i++){var b=bars[i];b.classList.add('on');if(navigator.share)b.classList.add('nat-ok');
+b.addEventListener('click',function(e){var x=e.target.closest('[data-a]');if(!x)return;var a=x.getAttribute('data-a');
+if(a=='print'){window.print()}else if(a=='copy'){copy(x)}else if(a=='native'){navigator.share({title:t,url:u}).catch(function(){})}})}})();</script>
+</main>
+<footer class="site"><div class="in"><a class="fb" href="/" lang="en">THE VIVA TIMES</a><nav class="fnav" aria-label="섹션"><a href="/health/">건강과 의학</a><a href="/invest/">투자</a><a href="/travel/">여행과 미식</a><a href="/news/">시사와 공부</a><a href="/life/">생활정보·비교순위</a><a href="/people/">인물의 스토리</a></nav><p>© 2027 비바 타임즈 (The Viva Times) · thevivatimes.com · 같은 글을 네이버 블로그·티스토리·구글 블로거에도 싣지만, 이곳 더 비바 타임즈가 원문입니다. · 원자료와 전문기관의 근거로 쓴 생동하는 교과서. · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/search/">검색</a> · <a href="/newsletter/">뉴스레터 구독</a> · <a href="/feeds/">RSS</a> · <a href="/llms.txt">llms.txt</a></p></div></footer>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/search/*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>
